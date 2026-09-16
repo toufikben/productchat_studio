@@ -6,7 +6,6 @@ import 'package:uuid/uuid.dart';
 import '../../core/constants.dart';
 import '../../models/edit_request.dart';
 import '../../services/ai_service.dart';
-import '../../services/ai/migan_service.dart';
 import '../../services/ai/relight_service.dart';
 import '../../services/ai/colorize_service.dart';
 import '../../services/compliance_service.dart';
@@ -71,9 +70,7 @@ class ChatController extends StateNotifier<ChatState> {
   }
 
   final _border = BorderCutService();
-  final _migan = MIGanService();
-  final _seika = SeikaService(quality: 'best');
-  final _enhance = BasicEnhanceService();
+  final _seika = SeikaService();
   final _upscale = UpscaleService();
   final _shadow = ShadowService();
   final _relight = RelightService();
@@ -307,13 +304,9 @@ class ChatController extends StateNotifier<ChatState> {
     final path = state.imagePath!;
     switch (req.op) {
       case EditOp.removeBg:
-        if (await _migan.isModelReady()) return _migan.removeBg(path);
         return _border.removeBg(path);
       case EditOp.enhance:
-        if (await _seika.isUpscaleReady()) {
-          return _seika.upscale(path, factor: 4);
-        }
-        return _enhance.enhance(path, factor: 2);
+        return _upscale.upscale(path, factor: 4);
       case EditOp.shadow:
         return _shadow.addShadow(path,
             type: req.params['type'] as String? ?? 'natural');

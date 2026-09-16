@@ -6,7 +6,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.util.Log
 import io.flutter.plugin.common.MethodCall
@@ -52,72 +51,257 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
     private fun handleRemoveBg(call: MethodCall, result: MethodChannel.Result) {
         val path = call.argument<String>("path")
         val quality = call.argument<String>("quality") ?: "fast"
-        if (path == null) {
-            result.error("INVALID_ARGS", "path is null", null); return
+
+        if (path.isNullOrBlank()) {
+            result.error("INVALID_ARGS", "path is required", null)
+            return
         }
+
+        val inputFile = java.io.File(path)
+        if (!inputFile.exists() || inputFile.length() <= 0L) {
+            result.error("FILE_NOT_FOUND", "Input image does not exist", null)
+            return
+        }
+
+        // LaMa is NOT a background-removal model.
+        // Balanced/Best background removal must use MI-GAN.
         if (quality == "balanced" || quality == "best") {
             result.error(
                 "WRONG_MODEL_FOR_BACKGROUND_REMOVAL",
-                "LaMa is an inpainting model and requires a real mask. Use the MI-GAN channel for balanced/best background removal.",
+                "LaMa requires a real mask. Use MI-GAN for background removal.",
                 null
             )
             return
         }
-        val outputPath = path.replace(Regex("\\.[^.]+$"), "_nobg.png")
+
+        val outputPath = path.replace(
+            Regex("\\.[^.]+$"),
+            "_nobg.png"
+        )
+
+        var input: Bitmap? = null
+        var output: Bitmap? = null
 
         try {
-            val bmp = decodeBitmap(path)
-                ?: return result.error("DECODE_FAIL", "Cannot decode image", null)
+            input = decodeBitmap(path)
+                ?: return result.error(
+                    "DECODE_FAIL",
+                    "Unable to decode input image",
+                    null
+                )
 
-            val output: Bitmap = PatchMatchRemover().remove(bmp)
+            val processed = PatchMatchRemover().remove(input)
+            output = processed
 
-            FileOutputStream(outputPath).use {
-                output.compress(Bitmap.CompressFormat.PNG, 100, it)
+            FileOutputStream(outputPath).use { stream ->
+                if (!processed.compress(
+                        Bitmap.CompressFormat.PNG,
+                        100,
+                        stream
+                    )
+                ) {
+                    result.error(
+                        "EXPORT_FAIL",
+                        "Unable to write output image",
+                        null
+                    )
+                    return
+                }
             }
 
-            result.success(mapOf(
-                "ok" to true,
-                "outputPath" to outputPath,
-                "width" to output.width,
-                "height" to output.height,
-                "quality" to quality
-            ))
+            val outputFile = java.io.File(outputPath)
+
+            if (!outputFile.exists() || outputFile.length() <= 0L) {
+                result.error(
+                    "EXPORT_FAIL",
+                    "Output image was not created",
+                    null
+                )
+                return
+            }
+
+            result.success(
+                mapOf(
+                    "ok" to true,
+                    "outputPath" to outputPath,
+                    "width" to processed.width,
+                    "height" to processed.height,
+                    "quality" to quality
+                )
+            )
         } catch (e: Throwable) {
             Log.e(TAG, "removeBg failed", e)
-            result.error("PROCESSING_ERROR", e.message, null)
+            result.error(
+                "PROCESSING_ERROR",
+                e.message ?: "Background removal failed",
+                null
+            )
+        } finally {
+            try {
+                input?.recycle()
+            } catch (_: Throwable) {}
+
+            try {
+                output?.recycle()
+            } catch (_: Throwable) {}
         }
     }
 
-    private fun handleInpaint(call: MethodCall, result: MethodChannel.Result) {
+    private fun handleInpaint(
+        call: MethodCall,
+        result: MethodChannel.Result
+    ) {
         val path = call.argument<String>("path")
         val maskPath = call.argument<String>("maskPath")
-        if (path == null || maskPath == null) {
-            result.error("INVALID_ARGS", "path and maskPath required", null); return
+
+        if (path.isNullOrBlank() || maskPath.isNullOrBlank()) {
+            result.error(
+                "INVALID_ARGS",
+                "path and maskPath are required",
+                null
+            )
+            return
         }
-        val outputPath = path.replace(Regex("\\.[^.]+$"), "_inpaint.png")
+
+        val imageFile = java.io.File(path)
+        val maskFile = java.io.File(maskPath)
+
+        if (!imageFile.exists() || imageFile.length() <= 0L) {
+            result.error(
+                "FILE_NOT_FOUND",
+                "Input image does not exist",
+                null
+            )
+            return
+        }
+
+        if (!maskFile.exists() || maskFile.length() <= 0L) {
+            result.error(
+                "MASK_NOT_FOUND",
+                "Mask image does not exist",
+                null
+            )
+            return
+        }
+
+        val outputPath = path.replace(
+            Regex("\\.[^.]+$"),
+            "_inpaint.png"
+        )
+
+        var image: Bitmap? = null
+        var mask: Bitmap? = null
+        var output: Bitmap? = null
 
         try {
-            val img = decodeBitmap(path)
-            val mask = decodeBitmap(maskPath)
-            if (img == null || mask == null) {
-                return result.error("DECODE_FAIL", "Cannot decode", null)
+            image = decodeBitmap(path)
+                ?: return result.error(
+                    "DECODE_FAIL",
+                    "Unable to decode input image",
+                    null
+                )
+
+            mask = decodeBitmap(maskPath)
+                ?: return result.error(
+                    "MASK_DECODE_FAIL",
+                    "Unable to decode mask",
+                    null
+                )
+
+            val decodedImage = image
+                ?: return result.error(
+                    "DECODE_FAIL",
+                    "Unable to decode input image",
+                    null
+                )
+            val decodedMask = mask
+                ?: return result.error(
+                    "MASK_DECODE_FAIL",
+                    "Unable to decode mask",
+                    null
+                )
+            if (decodedMask.width <= 0 || decodedMask.height <= 0) {
+                result.error("INVALID_MASK", "Mask dimensions are invalid", null)
+                return
             }
 
-            val output = synchronized(lock) { runLaMa(img, mask) } ?: img
-            FileOutputStream(outputPath).use {
-                output.compress(Bitmap.CompressFormat.PNG, 100, it)
+            output = synchronized(lock) {
+                runLaMa(decodedImage, decodedMask)
             }
 
-            result.success(mapOf("ok" to true, "outputPath" to outputPath))
+            // NEVER return the original image when inference fails.
+            val inpainted = output
+            if (inpainted == null) {
+                result.error(
+                    "INFERENCE_FAIL",
+                    "LaMa inference failed",
+                    null
+                )
+                return
+            }
+
+            FileOutputStream(outputPath).use { stream ->
+                if (!inpainted.compress(
+                        Bitmap.CompressFormat.PNG,
+                        100,
+                        stream
+                    )
+                ) {
+                    result.error(
+                        "EXPORT_FAIL",
+                        "Unable to write inpaint output",
+                        null
+                    )
+                    return
+                }
+            }
+
+            val outputFile = java.io.File(outputPath)
+
+            if (!outputFile.exists() || outputFile.length() <= 0L) {
+                result.error(
+                    "EXPORT_FAIL",
+                    "Inpaint output was not created",
+                    null
+                )
+                return
+            }
+
+            result.success(
+                mapOf(
+                    "ok" to true,
+                    "outputPath" to outputPath,
+                    "width" to inpainted.width,
+                    "height" to inpainted.height
+                )
+            )
         } catch (e: Throwable) {
             Log.e(TAG, "inpaint failed", e)
-            result.error("INPAINT_ERROR", e.message, null)
+            result.error(
+                "INPAINT_ERROR",
+                e.message ?: "Inpaint failed",
+                null
+            )
+        } finally {
+            try { image?.recycle() } catch (_: Throwable) {}
+            try { mask?.recycle() } catch (_: Throwable) {}
+            try { output?.recycle() } catch (_: Throwable) {}
         }
     }
 
     private fun handleUpscale(call: MethodCall, result: MethodChannel.Result) {
         val path = call.argument<String>("path")
         val factor = call.argument<Int>("factor") ?: 2
+
+        if (factor != 2 && factor != 4) {
+            result.error(
+                "INVALID_FACTOR",
+                "factor must be 2 or 4",
+                null
+            )
+            return
+        }
+
         if (path == null) {
             result.error("INVALID_ARGS", "path required", null); return
         }
@@ -204,7 +388,7 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
         }
     }
 
-    private fun runLaMa(image: Bitmap, mask: Bitmap?): Bitmap? {
+    private fun runLaMa(image: Bitmap, mask: Bitmap): Bitmap? {
         val session = lamaSession ?: return null
 
         var imgTensor: OnnxTensor? = null
@@ -213,8 +397,11 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
 
         try {
             val imgResized = safeResize(image, LAMA_SIZE, LAMA_SIZE)
-            val maskResized = mask?.let { safeResize(it, LAMA_SIZE, LAMA_SIZE) }
-                ?: solidBitmap(LAMA_SIZE, LAMA_SIZE, Color.WHITE)
+            val maskResized = safeResize(
+                mask,
+                LAMA_SIZE,
+                LAMA_SIZE
+            )
 
             val imgPx = IntArray(LAMA_SIZE * LAMA_SIZE)
             imgResized.getPixels(imgPx, 0, LAMA_SIZE, 0, 0, LAMA_SIZE, LAMA_SIZE)
@@ -402,6 +589,4 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
         }
     }
 
-    private fun solidBitmap(w: Int, h: Int, color: Int): Bitmap =
-        Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { eraseColor(color) }
 }

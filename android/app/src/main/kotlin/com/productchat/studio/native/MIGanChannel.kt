@@ -1,354 +1,522 @@
 package com.productchat.studio.native
 
-import ai.onnxruntime.*
-import android.content.Context
+import ai.onnxruntime.OnnxJavaType
+import ai.onnxruntime.OnnxTensor
+import ai.onnxruntime.OrtEnvironment
+import ai.onnxruntime.OrtSession
+import ai.onnxruntime.TensorInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Log
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 import java.io.FileOutputStream
-import java.nio.FloatBuffer
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 /**
- * MI-GAN ONNX bridge.
+ * MI-GAN ONNX Pipeline bridge.
  *
- * Responsibilities:
- * - Load and validate model
- * - Run background-removal inference
- * - Always release ONNX resources
- * - Never silently fall back to another algorithm
+ * IMPORTANT:
+ * MI-GAN is an inpainting/object-removal model.
+ * It is NOT an alpha-matting/background-removal model.
+ *
+ * Official ONNX pipeline contract:
+ *   image -> uint8 RGB
+ *   mask  -> uint8 grayscale/binary
+ *   output -> processed RGB image
  */
-class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandler {
+class MIGanChannel(
+    private val context: android.content.Context,
+) : MethodChannel.MethodCallHandler {
 
     companion object {
         const val CHANNEL = "com.productchat/migan"
 
-        private const val INPUT_SIZE = 512
         private const val MAX_IMAGE_DIM = 4096
         private const val TAG = "MIGanChannel"
     }
 
     private val lock = Any()
 
-    private val env: OrtEnvironment by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+    private val env: OrtEnvironment by lazy(
+        LazyThreadSafetyMode.SYNCHRONIZED
+    ) {
         OrtEnvironment.getEnvironment()
     }
 
     private var session: OrtSession? = null
-    private var inputName: String? = null
+
+    private var imageInputName: String? = null
+    private var maskInputName: String? = null
 
     override fun onMethodCall(
         call: MethodCall,
-        result: MethodChannel.Result
+        result: MethodChannel.Result,
     ) {
         when (call.method) {
-            "loadModel" -> handleLoadModel(call, result)
-            "removeBg" -> handleRemoveBg(call, result)
-            "inspectContract" -> handleInspectContract(result)
-            "unloadModel" -> handleUnload(result)
-            "isLoaded" -> {
+            "loadModel" ->
+                handleLoadModel(call, result)
+
+            "inspectContract" ->
+                handleInspectContract(result)
+
+            "isLoaded" ->
                 synchronized(lock) {
-                    result.success(session != null)
+                    result.success(
+                        session != null &&
+                            imageInputName != null &&
+                            maskInputName != null
+                    )
                 }
-            }
-            else -> result.notImplemented()
+
+            "inpaint" ->
+                handleInpaint(call, result)
+
+            // Backward-compatible alias.
+            // It still requires image + mask.
+            "removeBg" ->
+                handleInpaint(call, result)
+
+            "unloadModel" ->
+                handleUnload(result)
+
+            else ->
+                result.notImplemented()
         }
     }
 
     private fun handleLoadModel(
         call: MethodCall,
-        result: MethodChannel.Result
+        result: MethodChannel.Result,
     ) {
-        val modelPath = call.argument<String>("modelPath")
+        val modelPath =
+            call.argument<String>("modelPath")
 
         if (modelPath.isNullOrBlank()) {
             result.error(
                 "NO_MODEL",
                 "modelPath is required",
-                null
+                null,
+            )
+            return
+        }
+
+        val modelFile = File(modelPath)
+
+        if (!modelFile.exists() ||
+            modelFile.length() <= 0L
+        ) {
+            result.error(
+                "MODEL_NOT_FOUND",
+                "MI-GAN model does not exist: $modelPath",
+                null,
             )
             return
         }
 
         try {
-            val modelFile = java.io.File(modelPath)
-
-            if (!modelFile.exists() || modelFile.length() == 0L) {
-                result.error(
-                    "MODEL_NOT_FOUND",
-                    "MI-GAN model does not exist: $modelPath",
-                    null
-                )
-                return
-            }
-
-            val options = OrtSession.SessionOptions().apply {
-                setIntraOpNumThreads(
-                    Runtime.getRuntime()
-                        .availableProcessors()
-                        .coerceAtMost(4)
-                )
-                setInterOpNumThreads(1)
-
-                setOptimizationLevel(
-                    OrtSession.SessionOptions.OptLevel.ALL_OPT
-                )
-
-                try {
-                    addConfigEntry(
-                        "session.intra_op.allow_spinning",
-                        "0"
+            val options =
+                OrtSession.SessionOptions().apply {
+                    setIntraOpNumThreads(
+                        Runtime.getRuntime()
+                            .availableProcessors()
+                            .coerceAtMost(4)
                     )
-                } catch (_: Throwable) {
-                }
 
-                try {
-                    addNnapi()
-                } catch (t: Throwable) {
-                    Log.w(
-                        TAG,
-                        "NNAPI unavailable, CPU execution will be used"
+                    setInterOpNumThreads(1)
+
+                    setOptimizationLevel(
+                        OrtSession.SessionOptions.OptLevel.ALL_OPT
                     )
+
+                    try {
+                        addConfigEntry(
+                            "session.intra_op.allow_spinning",
+                            "0",
+                        )
+                    } catch (_: Throwable) {
+                    }
+
+                    // Do not make NNAPI mandatory.
+                    try {
+                        addNnapi()
+                    } catch (t: Throwable) {
+                        Log.w(
+                            TAG,
+                            "NNAPI unavailable; CPU will be used",
+                        )
+                    }
                 }
-            }
 
             synchronized(lock) {
                 session?.close()
+
                 session = null
-                inputName = null
+                imageInputName = null
+                maskInputName = null
 
-                val newSession = env.createSession(
-                    modelPath,
-                    options
-                )
+                val newSession =
+                    env.createSession(
+                        modelPath,
+                        options,
+                    )
 
-                val names = newSession.inputNames.toList()
+                val names =
+                    newSession.inputNames.toList()
 
-                if (names.isEmpty()) {
+                if (names.size < 2) {
                     newSession.close()
 
                     result.error(
                         "INVALID_MODEL",
-                        "MI-GAN model has no input tensor",
-                        null
+                        "MI-GAN ONNX Pipeline must expose image and mask inputs. Found ${names.size}.",
+                        null,
                     )
                     return
                 }
 
-                val discoveredInput = names.first()
-
-                val info = newSession.inputInfo[discoveredInput]?.info
-
-                val tensorInfo = info as? TensorInfo
-
-                if (tensorInfo == null) {
-                    newSession.close()
-
-                    result.error(
-                        "INVALID_INPUT",
-                        "MI-GAN input is not a tensor",
-                        null
+                val imageName =
+                    findInputName(
+                        names,
+                        listOf("image", "img", "rgb"),
                     )
-                    return
-                }
 
-                val shape = tensorInfo.shape
-
-                if (shape.size != 4) {
-                    newSession.close()
-
-                    result.error(
-                        "INVALID_SHAPE",
-                        "Expected NCHW tensor, got ${shape.contentToString()}",
-                        null
+                val maskName =
+                    findInputName(
+                        names,
+                        listOf("mask", "matte"),
                     )
-                    return
-                }
 
-                if (shape[0] != 1L ||
-                    shape[1] != 3L
+                if (imageName == null ||
+                    maskName == null ||
+                    imageName == maskName
                 ) {
                     newSession.close()
 
                     result.error(
-                        "UNSUPPORTED_SHAPE",
-                        "Expected [1,3,H,W], got ${shape.contentToString()}",
-                        null
+                        "INVALID_MODEL_CONTRACT",
+                        "Could not identify separate image and mask inputs. Inputs=$names",
+                        null,
                     )
                     return
                 }
 
-                inputName = discoveredInput
-                session = newSession
-
-                Log.i(
-                    TAG,
-                    "MI-GAN loaded: input=$inputName shape=${shape.contentToString()}"
+                validateImageInput(
+                    newSession,
+                    imageName,
                 )
+
+                validateMaskInput(
+                    newSession,
+                    maskName,
+                )
+
+                session = newSession
+                imageInputName = imageName
+                maskInputName = maskName
 
                 result.success(
                     mapOf(
                         "ok" to true,
-                        "inputName" to discoveredInput,
-                        "inputShape" to shape.toList(),
-                        "outputs" to newSession.outputNames.toList()
+                        "imageInput" to imageName,
+                        "maskInput" to maskName,
+                        "inputs" to names,
+                        "outputs" to
+                            newSession.outputNames.toList(),
                     )
                 )
             }
         } catch (t: Throwable) {
-            Log.e(TAG, "loadModel failed", t)
+            Log.e(
+                TAG,
+                "MI-GAN model loading failed",
+                t,
+            )
 
             synchronized(lock) {
                 session?.close()
                 session = null
-                inputName = null
+                imageInputName = null
+                maskInputName = null
             }
 
             result.error(
                 "LOAD_ERROR",
-                t.message ?: "Unknown ONNX loading error",
-                null
+                t.message ?: "Unable to load MI-GAN",
+                null,
+            )
+        }
+    }
+
+    private fun findInputName(
+        names: List<String>,
+        keywords: List<String>,
+    ): String? {
+        return names.firstOrNull { name ->
+            val lower =
+                name.lowercase()
+
+            keywords.any {
+                lower.contains(it)
+            }
+        }
+    }
+
+    private fun validateImageInput(
+        current: OrtSession,
+        name: String,
+    ) {
+        val info =
+            current.inputInfo[name]?.info
+                as? TensorInfo
+                ?: throw IllegalStateException(
+                    "Image input is not a tensor: $name"
+                )
+
+        val shape = info.shape
+
+        if (shape.size != 4) {
+            throw IllegalStateException(
+                "Image input must be 4D. Got ${shape.contentToString()}"
+            )
+        }
+
+        if (shape[0] > 0 && shape[0] != 1L) {
+            throw IllegalStateException(
+                "Image batch must be 1. Got ${shape[0]}"
+            )
+        }
+
+        if (shape[1] > 0 && shape[1] != 3L) {
+            throw IllegalStateException(
+                "Image input must have 3 channels. Got ${shape[1]}"
+            )
+        }
+    }
+
+    private fun validateMaskInput(
+        current: OrtSession,
+        name: String,
+    ) {
+        val info =
+            current.inputInfo[name]?.info
+                as? TensorInfo
+                ?: throw IllegalStateException(
+                    "Mask input is not a tensor: $name"
+                )
+
+        val shape = info.shape
+
+        if (shape.size != 4) {
+            throw IllegalStateException(
+                "Mask input must be 4D. Got ${shape.contentToString()}"
+            )
+        }
+
+        if (shape[0] > 0 && shape[0] != 1L) {
+            throw IllegalStateException(
+                "Mask batch must be 1. Got ${shape[0]}"
+            )
+        }
+
+        if (shape[1] > 0 && shape[1] != 1L) {
+            throw IllegalStateException(
+                "Mask input must have one channel. Got ${shape[1]}"
             )
         }
     }
 
     private fun handleInspectContract(
-        result: MethodChannel.Result
+        result: MethodChannel.Result,
     ) {
         synchronized(lock) {
-            val current = session
-                ?: run {
-                    result.error(
-                        "NO_SESSION",
-                        "MI-GAN model is not loaded",
-                        null
-                    )
-                    return
-                }
+            val current =
+                session
+                    ?: run {
+                        result.error(
+                            "NO_SESSION",
+                            "MI-GAN model is not loaded",
+                            null,
+                        )
+                        return
+                    }
 
             try {
-                val contract = mutableMapOf<String, Any>()
+                val inputs =
+                    current.inputNames.associateWith { name ->
+                        val info =
+                            current.inputInfo[name]
+                                ?.info as? TensorInfo
 
-                for (name in current.inputNames) {
-                    val info = current.inputInfo[name]?.info as? TensorInfo
+                        mapOf(
+                            "shape" to
+                                (
+                                    info?.shape
+                                        ?.toList()
+                                        ?: emptyList<Long>()
+                                    ),
+                            "type" to
+                                (
+                                    info?.type
+                                        ?.toString()
+                                        ?: "unknown"
+                                    ),
+                        )
+                    }
 
-                    contract["input_$name"] = mapOf(
-                        "shape" to (
-                            info?.shape?.toList()
-                                ?: emptyList<Long>()
-                            ),
-                        "type" to (
-                            info?.type?.toString()
-                                ?: "unknown"
-                            )
+                val outputs =
+                    current.outputNames.associateWith { name ->
+                        val info =
+                            current.outputInfo[name]
+                                ?.info as? TensorInfo
+
+                        mapOf(
+                            "shape" to
+                                (
+                                    info?.shape
+                                        ?.toList()
+                                        ?: emptyList<Long>()
+                                    ),
+                            "type" to
+                                (
+                                    info?.type
+                                        ?.toString()
+                                        ?: "unknown"
+                                    ),
+                        )
+                    }
+
+                result.success(
+                    mapOf(
+                        "ok" to true,
+                        "imageInput" to imageInputName,
+                        "maskInput" to maskInputName,
+                        "inputs" to inputs,
+                        "outputs" to outputs,
                     )
-                }
-
-                for (name in current.outputNames) {
-                    val info = current.outputInfo[name]?.info as? TensorInfo
-
-                    contract["output_$name"] = mapOf(
-                        "shape" to (
-                            info?.shape?.toList()
-                                ?: emptyList<Long>()
-                            ),
-                        "type" to (
-                            info?.type?.toString()
-                                ?: "unknown"
-                            )
-                    )
-                }
-
-                result.success(contract)
+                )
             } catch (t: Throwable) {
                 result.error(
                     "INSPECT_ERROR",
-                    t.message ?: "Unable to inspect model",
-                    null
+                    t.message ?: "Inspection failed",
+                    null,
                 )
             }
         }
     }
 
-    private fun handleRemoveBg(
+    private fun handleInpaint(
         call: MethodCall,
-        result: MethodChannel.Result
+        result: MethodChannel.Result,
     ) {
-        val path = call.argument<String>("path")
+        val imagePath =
+            call.argument<String>("imagePath")
+                ?: call.argument<String>("path")
 
-        if (path.isNullOrBlank()) {
+        val maskPath =
+            call.argument<String>("maskPath")
+
+        if (imagePath.isNullOrBlank() ||
+            maskPath.isNullOrBlank()
+        ) {
             result.error(
                 "INVALID_ARGS",
-                "path is required",
-                null
+                "imagePath and maskPath are required",
+                null,
+            )
+            return
+        }
+
+        val imageFile =
+            File(imagePath)
+
+        val maskFile =
+            File(maskPath)
+
+        if (!imageFile.exists()) {
+            result.error(
+                "FILE_NOT_FOUND",
+                "Input image does not exist",
+                null,
+            )
+            return
+        }
+
+        if (!maskFile.exists()) {
+            result.error(
+                "MASK_NOT_FOUND",
+                "Mask does not exist",
+                null,
             )
             return
         }
 
         try {
-            val inputFile = java.io.File(path)
+            val image =
+                decodeBitmap(imagePath)
+                    ?: throw IllegalStateException(
+                        "Unable to decode image"
+                    )
 
-            if (!inputFile.exists()) {
-                result.error(
-                    "FILE_NOT_FOUND",
-                    "Input image does not exist",
-                    null
-                )
-                return
-            }
+            val mask =
+                decodeBitmap(maskPath)
+                    ?: throw IllegalStateException(
+                        "Unable to decode mask"
+                    )
 
-            val bitmap = decodeBitmap(path)
+            val output =
+                synchronized(lock) {
+                    runInference(
+                        image,
+                        mask,
+                    )
+                }
 
-            if (bitmap == null) {
-                result.error(
-                    "DECODE_FAIL",
-                    "Unable to decode input image",
-                    null
-                )
-                return
-            }
-
-            val output = synchronized(lock) {
-                runInference(bitmap)
-            }
-
-            bitmap.recycle()
+            image.recycle()
+            mask.recycle()
 
             if (output == null) {
                 result.error(
                     "INFERENCE_FAIL",
                     "MI-GAN inference failed",
-                    null
+                    null,
                 )
                 return
             }
 
-            val outputPath = path.replace(
-                Regex("\\.[^.]+$"),
-                "_migan.png"
-            )
+            val outputPath =
+                imagePath.replace(
+                    Regex("\\.[^.]+$"),
+                    "_migan.png",
+                )
 
-            FileOutputStream(outputPath).use { stream ->
+            FileOutputStream(
+                outputPath
+            ).use { stream ->
                 if (!output.compress(
                         Bitmap.CompressFormat.PNG,
                         100,
-                        stream
+                        stream,
                     )
                 ) {
                     output.recycle()
 
                     result.error(
                         "EXPORT_FAIL",
-                        "Unable to write PNG output",
-                        null
+                        "Unable to write MI-GAN output",
+                        null,
                     )
                     return
                 }
             }
 
-            val width = output.width
-            val height = output.height
+            val width =
+                output.width
+
+            val height =
+                output.height
 
             output.recycle()
 
@@ -358,227 +526,233 @@ class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandl
                     "outputPath" to outputPath,
                     "width" to width,
                     "height" to height,
-                    "mode" to "migan_onnx"
+                    "mode" to "migan_inpaint",
                 )
             )
         } catch (t: Throwable) {
-            Log.e(TAG, "removeBg failed", t)
+            Log.e(
+                TAG,
+                "MI-GAN inpaint failed",
+                t,
+            )
 
             result.error(
                 "PROCESSING_ERROR",
                 t.message ?: "MI-GAN processing failed",
-                null
+                null,
             )
         }
     }
 
     private fun runInference(
-        image: Bitmap
+        image: Bitmap,
+        mask: Bitmap,
     ): Bitmap? {
+        val currentSession =
+            session ?: return null
 
-        val currentSession: OrtSession
-        val currentInputName: String
+        val imageName =
+            imageInputName ?: return null
 
-        synchronized(lock) {
-            currentSession = session
-                ?: return null
+        val maskName =
+            maskInputName ?: return null
 
-            currentInputName = inputName
-                ?: return null
-        }
+        var imageTensor:
+            OnnxTensor? = null
 
-        var tensor: OnnxTensor? = null
-        var ortResult: OrtSession.Result? = null
+        var maskTensor:
+            OnnxTensor? = null
+
+        var ortResult:
+            OrtSession.Result? = null
 
         try {
-            val resized = Bitmap.createScaledBitmap(
-                image,
-                INPUT_SIZE,
-                INPUT_SIZE,
-                true
-            )
+            val width =
+                image.width
 
-            val plane = INPUT_SIZE * INPUT_SIZE
-            val pixels = IntArray(plane)
+            val height =
+                image.height
 
-            resized.getPixels(
-                pixels,
-                0,
-                INPUT_SIZE,
-                0,
-                0,
-                INPUT_SIZE,
-                INPUT_SIZE
-            )
-
-            val input = FloatArray(3 * plane)
-
-            for (i in 0 until plane) {
-                val pixel = pixels[i]
-
-                val r = (pixel shr 16) and 0xFF
-                val g = (pixel shr 8) and 0xFF
-                val b = pixel and 0xFF
-
-                // MI-GAN: [-1, 1]
-                input[i] =
-                    r / 127.5f - 1f
-
-                input[plane + i] =
-                    g / 127.5f - 1f
-
-                input[2 * plane + i] =
-                    b / 127.5f - 1f
-            }
-
-            tensor = OnnxTensor.createTensor(
-                env,
-                FloatBuffer.wrap(input),
-                longArrayOf(
-                    1,
-                    3,
-                    INPUT_SIZE.toLong(),
-                    INPUT_SIZE.toLong()
+            val resizedImage =
+                Bitmap.createScaledBitmap(
+                    image,
+                    width,
+                    height,
+                    true,
                 )
-            )
 
-            ortResult = currentSession.run(
-                mapOf(
-                    currentInputName to tensor
+            val resizedMask =
+                Bitmap.createScaledBitmap(
+                    mask,
+                    width,
+                    height,
+                    false,
                 )
-            )
+
+            val imageBuffer =
+                createRgbBuffer(
+                    resizedImage,
+                    width,
+                    height,
+                )
+
+            val maskBuffer =
+                createMaskBuffer(
+                    resizedMask,
+                    width,
+                    height,
+                )
+
+            imageTensor =
+                OnnxTensor.createTensor(
+                    env,
+                    imageBuffer,
+                    longArrayOf(
+                        1,
+                        3,
+                        height.toLong(),
+                        width.toLong(),
+                    ),
+                    OnnxJavaType.UINT8,
+                )
+
+            maskTensor =
+                OnnxTensor.createTensor(
+                    env,
+                    maskBuffer,
+                    longArrayOf(
+                        1,
+                        1,
+                        height.toLong(),
+                        width.toLong(),
+                    ),
+                    OnnxJavaType.UINT8,
+                )
+
+            ortResult =
+                currentSession.run(
+                    mapOf(
+                        imageName to imageTensor,
+                        maskName to maskTensor,
+                    )
+                )
 
             if (ortResult.size == 0) {
                 return null
             }
 
-            val value = ortResult[0]
+            val outputTensor =
+                ortResult[0] as? OnnxTensor
+                    ?: return null
 
-            if (value !is OnnxTensor) {
-                return null
-            }
-
-            val shape = value.info.shape
+            val shape =
+                outputTensor.info.shape
 
             if (shape.size != 4) {
-                Log.e(
-                    TAG,
+                throw IllegalStateException(
                     "Unexpected output shape: ${shape.contentToString()}"
                 )
-                return null
             }
 
-            val channels = shape[1].toInt()
-            val height = shape[2].toInt()
-            val width = shape[3].toInt()
+            val channels =
+                shape[1].toInt()
 
-            if (height <= 0 || width <= 0) {
-                return null
-            }
+            val outHeight =
+                shape[2].toInt()
 
-            if (channels != 1 && channels < 4) {
-                Log.e(
-                    TAG,
-                    "Unsupported MI-GAN output channels=$channels"
+            val outWidth =
+                shape[3].toInt()
+
+            if (channels != 3) {
+                throw IllegalStateException(
+                    "MI-GAN output must be RGB. Got channels=$channels"
                 )
+            }
+
+            if (outWidth <= 0 ||
+                outHeight <= 0
+            ) {
                 return null
             }
 
-            val outputPlane = width * height
+            val outputSize =
+                outWidth * outHeight
 
-            val buffer = value.floatBuffer
-                ?: return null
+            val buffer =
+                outputTensor.byteBuffer
+                    ?: return null
 
             buffer.rewind()
 
-            val floats = FloatArray(
-                channels * outputPlane
-            )
+            val expected =
+                outputSize * 3
 
-            if (buffer.remaining() < floats.size) {
-                Log.e(
-                    TAG,
+            if (buffer.remaining() < expected) {
+                throw IllegalStateException(
                     "Output tensor is smaller than expected"
                 )
-                return null
             }
 
-            buffer.get(floats)
+            val bytes =
+                ByteArray(expected)
 
-            val outBitmap = Bitmap.createBitmap(
-                width,
-                height,
-                Bitmap.Config.ARGB_8888
-            )
+            buffer.get(bytes)
 
-            val outPixels = IntArray(outputPlane)
+            val out =
+                Bitmap.createBitmap(
+                    outWidth,
+                    outHeight,
+                    Bitmap.Config.ARGB_8888,
+                )
 
-            for (i in 0 until outputPlane) {
+            val pixels =
+                IntArray(outputSize)
 
-                val alphaRaw =
-                    if (channels == 1) {
-                        floats[i]
-                    } else {
-                        floats[
-                            3 * outputPlane + i
-                        ]
-                    }
-
-                val alpha =
-                    (alphaRaw.coerceIn(0f, 1f) * 255f)
-                        .toInt()
-
-                val sourceIndex =
-                    (i * plane / outputPlane)
-                        .coerceIn(
-                            0,
-                            pixels.lastIndex
-                        )
-
-                val source =
-                    pixels[sourceIndex]
-
+            for (i in 0 until outputSize) {
                 val r =
-                    (source shr 16) and 0xFF
+                    bytes[i]
+                        .toInt() and 0xFF
 
                 val g =
-                    (source shr 8) and 0xFF
+                    bytes[outputSize + i]
+                        .toInt() and 0xFF
 
                 val b =
-                    source and 0xFF
+                    bytes[2 * outputSize + i]
+                        .toInt() and 0xFF
 
-                outPixels[i] =
-                    (alpha shl 24) or
-                    (r shl 16) or
-                    (g shl 8) or
-                    b
+                pixels[i] =
+                    (255 shl 24) or
+                        (r shl 16) or
+                        (g shl 8) or
+                        b
             }
 
-            outBitmap.setPixels(
-                outPixels,
+            out.setPixels(
+                pixels,
                 0,
-                width,
+                outWidth,
                 0,
                 0,
-                width,
-                height
+                outWidth,
+                outHeight,
             )
 
-            if (resized !== image) {
-                resized.recycle()
+            if (resizedImage !== image) {
+                resizedImage.recycle()
             }
 
-            return Bitmap.createScaledBitmap(
-                outBitmap,
-                image.width,
-                image.height,
-                true
-            ).also {
-                outBitmap.recycle()
+            if (resizedMask !== mask) {
+                resizedMask.recycle()
             }
 
+            return out
         } catch (t: Throwable) {
-            Log.e(TAG, "MI-GAN inference failed", t)
+            Log.e(
+                TAG,
+                "runInference failed",
+                t,
+            )
             return null
         } finally {
             try {
@@ -587,18 +761,132 @@ class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandl
             }
 
             try {
-                tensor?.close()
+                imageTensor?.close()
+            } catch (_: Throwable) {
+            }
+
+            try {
+                maskTensor?.close()
             } catch (_: Throwable) {
             }
         }
     }
 
+    private fun createRgbBuffer(
+        bitmap: Bitmap,
+        width: Int,
+        height: Int,
+    ): ByteBuffer {
+        val buffer =
+            ByteBuffer.allocateDirect(
+                width * height * 3
+            ).order(
+                ByteOrder.nativeOrder()
+            )
+
+        val pixels =
+            IntArray(
+                width * height
+            )
+
+        bitmap.getPixels(
+            pixels,
+            0,
+            width,
+            0,
+            0,
+            width,
+            height,
+        )
+
+        // NCHW: R plane, G plane, B plane.
+        for (i in pixels.indices) {
+            buffer.put(
+                ((pixels[i] shr 16) and 0xFF)
+                    .toByte()
+            )
+        }
+
+        for (i in pixels.indices) {
+            buffer.put(
+                ((pixels[i] shr 8) and 0xFF)
+                    .toByte()
+            )
+        }
+
+        for (i in pixels.indices) {
+            buffer.put(
+                (pixels[i] and 0xFF)
+                    .toByte()
+            )
+        }
+
+        buffer.rewind()
+        return buffer
+    }
+
+    private fun createMaskBuffer(
+        bitmap: Bitmap,
+        width: Int,
+        height: Int,
+    ): ByteBuffer {
+        val buffer =
+            ByteBuffer.allocateDirect(
+                width * height
+            ).order(
+                ByteOrder.nativeOrder()
+            )
+
+        val pixels =
+            IntArray(
+                width * height
+            )
+
+        bitmap.getPixels(
+            pixels,
+            0,
+            width,
+            0,
+            0,
+            width,
+            height,
+        )
+
+        for (pixel in pixels) {
+            val r =
+                (pixel shr 16) and 0xFF
+
+            val g =
+                (pixel shr 8) and 0xFF
+
+            val b =
+                pixel and 0xFF
+
+            val gray =
+                (
+                    0.299 * r +
+                        0.587 * g +
+                        0.114 * b
+                    ).toInt()
+
+            // Binary mask.
+            buffer.put(
+                if (gray >= 128) {
+                    255.toByte()
+                } else {
+                    0.toByte()
+                }
+            )
+        }
+
+        buffer.rewind()
+        return buffer
+    }
+
     private fun decodeBitmap(
-        path: String
+        path: String,
     ): Bitmap? {
-
         return try {
-
             val bounds =
                 BitmapFactory.Options().apply {
                     inJustDecodeBounds = true
@@ -606,7 +894,7 @@ class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandl
 
             BitmapFactory.decodeFile(
                 path,
-                bounds
+                bounds,
             )
 
             if (bounds.outWidth <= 0 ||
@@ -618,8 +906,10 @@ class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandl
             var sample = 1
 
             while (
-                bounds.outWidth / sample > MAX_IMAGE_DIM ||
-                bounds.outHeight / sample > MAX_IMAGE_DIM
+                bounds.outWidth / sample >
+                    MAX_IMAGE_DIM ||
+                bounds.outHeight / sample >
+                    MAX_IMAGE_DIM
             ) {
                 sample *= 2
             }
@@ -633,16 +923,20 @@ class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandl
 
             BitmapFactory.decodeFile(
                 path,
-                options
+                options,
             )
         } catch (t: Throwable) {
-            Log.e(TAG, "decodeBitmap failed", t)
+            Log.e(
+                TAG,
+                "decodeBitmap failed",
+                t,
+            )
             null
         }
     }
 
     private fun handleUnload(
-        result: MethodChannel.Result
+        result: MethodChannel.Result,
     ) {
         synchronized(lock) {
             try {
@@ -651,7 +945,8 @@ class MIGanChannel(private val context: Context) : MethodChannel.MethodCallHandl
             }
 
             session = null
-            inputName = null
+            imageInputName = null
+            maskInputName = null
         }
 
         result.success(true)

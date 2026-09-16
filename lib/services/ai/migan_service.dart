@@ -1,76 +1,204 @@
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
+
 import '../../models/edit_request.dart';
 
-/// MIGanService — On-device MI-GAN background removal (balanced quality).
+/// MI-GAN ONNX Pipeline.
+///
+/// MI-GAN is an image-inpainting/object-removal model.
+/// It requires:
+///   - original image
+///   - binary mask
+///
+/// It is NOT a foreground/background matting model.
 class MIGanService {
-  static const _channel = MethodChannel('com.productchat/migan');
-
-  Future<bool> isModelReady() async {
-    try {
-      await ensureLoaded();
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
+  static const MethodChannel _channel =
+      MethodChannel('com.productchat/migan');
 
   Future<String?> _modelPath() async {
     try {
-      final dir = await getApplicationSupportDirectory();
-      final file = File('${dir.path}/models/migan.onnx');
-      if (!await file.exists() || await file.length() <= 0) return null;
+      final dir =
+          await getApplicationSupportDirectory();
+
+      final file = File(
+        '${dir.path}/models/migan.onnx',
+      );
+
+      if (!await file.exists()) {
+        return null;
+      }
+
+      if (await file.length() <= 0) {
+        return null;
+      }
+
       return file.path;
     } catch (_) {
       return null;
     }
   }
 
-  Future<void> ensureLoaded() async {
+  Future<bool> isModelReady() async {
     final path = await _modelPath();
+
     if (path == null) {
-      throw StateError('MI-GAN model not downloaded');
+      return false;
     }
-    final response = await _channel.invokeMapMethod<String, dynamic>('loadModel', {
-      'modelType': 'migan',
-      'modelPath': path,
-    });
-    if (response == null || response['ok'] != true) {
-      throw StateError(response?['error']?.toString() ?? 'Unable to load MI-GAN model');
+
+    try {
+      final response =
+          await _channel.invokeMapMethod<String, dynamic>(
+        'loadModel',
+        {
+          'modelPath': path,
+        },
+      );
+
+      return response?['ok'] == true;
+    } catch (_) {
+      return false;
     }
   }
 
-  Future<EditResult> removeBg(String inputPath) async {
-    final sw = Stopwatch()..start();
+  Future<void> ensureLoaded() async {
+    final path = await _modelPath();
+
+    if (path == null) {
+      throw StateError(
+        'MI-GAN ONNX Pipeline model was not found',
+      );
+    }
+
+    final response =
+        await _channel.invokeMapMethod<String, dynamic>(
+      'loadModel',
+      {
+        'modelPath': path,
+      },
+    );
+
+    if (response == null ||
+        response['ok'] != true) {
+      throw StateError(
+        response?['error']?.toString() ??
+            'Unable to load MI-GAN model',
+      );
+    }
+  }
+
+  Future<bool> isLoaded() async {
     try {
-      if (!await File(inputPath).exists()) {
-        return const EditResult.failure('Input image does not exist');
-      }
-      await ensureLoaded();
-      final out = await _channel.invokeMapMethod<String, dynamic>('removeBg', {
-        'path': inputPath,
-      });
-      if (out == null || out['ok'] != true) {
-        return EditResult(
-          ok: false,
-          error: out?['error']?.toString() ?? 'MI-GAN failed',
+      return await _channel.invokeMethod<bool>(
+            'isLoaded',
+          ) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<Map<String, dynamic>?>
+      inspectContract() async {
+    try {
+      return await _channel
+          .invokeMapMethod<String, dynamic>(
+        'inspectContract',
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<EditResult> inpaint(
+    String imagePath,
+    String maskPath,
+  ) async {
+    final sw = Stopwatch()..start();
+
+    try {
+      final image =
+          File(imagePath);
+
+      final mask =
+          File(maskPath);
+
+      if (!await image.exists()) {
+        return const EditResult.failure(
+          'Input image does not exist',
         );
       }
-      final outputPath = out['outputPath']?.toString();
-      if (outputPath == null || outputPath.isEmpty || !await File(outputPath).exists()) {
-        return EditResult(ok: false, error: 'MI-GAN output file was not created', duration: sw.elapsed);
+
+      if (!await mask.exists()) {
+        return const EditResult.failure(
+          'Mask does not exist',
+        );
       }
+
+      await ensureLoaded();
+
+      final out =
+          await _channel.invokeMapMethod<String, dynamic>(
+        'inpaint',
+        {
+          'imagePath': imagePath,
+          'maskPath': maskPath,
+        },
+      );
+
+      if (out == null ||
+          out['ok'] != true) {
+        return EditResult(
+          ok: false,
+          error: out?['error']?.toString() ??
+              'MI-GAN inpainting failed',
+          duration: sw.elapsed,
+        );
+      }
+
+      final outputPath =
+          out['outputPath']?.toString();
+
+      if (outputPath == null ||
+          outputPath.isEmpty ||
+          !await File(outputPath).exists()) {
+        return EditResult(
+          ok: false,
+          error:
+              'MI-GAN output file was not created',
+          duration: sw.elapsed,
+        );
+      }
+
       return EditResult(
         ok: true,
         outputPath: outputPath,
-        creditsUsed: 2,
+        creditsUsed: 3,
         duration: sw.elapsed,
       );
     } on PlatformException catch (e) {
-      return EditResult(ok: false, error: '${e.code}: ${e.message}');
+      return EditResult(
+        ok: false,
+        error: '${e.code}: ${e.message}',
+        duration: sw.elapsed,
+      );
     } catch (e) {
-      return EditResult(ok: false, error: '$e');
+      return EditResult(
+        ok: false,
+        error: '$e',
+        duration: sw.elapsed,
+      );
+    }
+  }
+
+  Future<void> unload() async {
+    try {
+      await _channel.invokeMethod(
+        'unloadModel',
+      );
+    } catch (_) {
+      // Unload is best-effort.
     }
   }
 }

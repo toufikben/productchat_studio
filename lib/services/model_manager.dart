@@ -152,8 +152,24 @@ class ModelManager {
     }
   }
 
-  Future<bool> isCached(String name) async =>
-      File('${(await _modelsDir()).path}/$name').exists();
+  Future<bool> isCached(String name) async {
+    final expected = _shaFor(name);
+
+    final file = File(
+      '${(await _modelsDir()).path}/$name',
+    );
+
+    if (!await file.exists()) return false;
+
+    if (await file.length() <= 0) return false;
+
+    if (expected.isEmpty ||
+        expected == 'REPLACE_AFTER_UPLOAD') {
+      return true;
+    }
+
+    return _verifySha256(file, expected);
+  }
 
   Future<Map<String, bool>> cacheStatus() async =>
       {for (final n in _models.keys) n: await isCached(n)};
@@ -175,9 +191,36 @@ class ModelManager {
   }
 
   Future<String?> readyPath(Object modelKey) async {
-    final name =
-        modelKey is ModelSpec ? modelKey.fileName : modelKey.toString();
-    final file = File('${(await _modelsDir()).path}/$name');
-    return await file.exists() ? file.path : null;
+    final name = modelKey is ModelSpec
+        ? modelKey.fileName
+        : modelKey.toString();
+
+    final file = File(
+      '${(await _modelsDir()).path}/$name',
+    );
+
+    if (!await file.exists()) return null;
+
+    if (await file.length() <= 0) return null;
+
+    final expected = _shaFor(name);
+
+    if (expected.isNotEmpty &&
+        expected != 'REPLACE_AFTER_UPLOAD') {
+      final valid = await _verifySha256(
+        file,
+        expected,
+      );
+
+      if (!valid) {
+        try {
+          await file.delete();
+        } catch (_) {}
+
+        return null;
+      }
+    }
+
+    return file.path;
   }
 }

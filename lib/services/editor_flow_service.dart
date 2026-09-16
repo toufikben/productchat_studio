@@ -4,9 +4,7 @@ import 'package:image/image.dart' as img;
 
 import '../models/edit_request.dart';
 import 'ai_service.dart';
-import 'ai/migan_service.dart';
 import 'compliance_service.dart';
-import 'device_tier_service.dart';
 import 'export_verification_service.dart';
 import 'history_service.dart';
 import 'shadow_compositor_service.dart';
@@ -20,13 +18,11 @@ import 'shadow_compositor_service.dart';
 ///   • rollback عند الفشل
 class EditorFlowService {
   final BorderCutService _border = BorderCutService();
-  final MIGanService _migan = MIGanService();
   final ShadowCompositorService _shadow = ShadowCompositorService();
   final BasicEnhanceService _enhance = BasicEnhanceService();
   final ExportService _export = ExportService();
   final HistoryService _history = HistoryService();
   final ExportVerificationService _verify = ExportVerificationService();
-  final DeviceTierService _tier = DeviceTierService();
 
   /// مسار كامل: صورة → إزالة خلفية → ظل → تصدير.
   Future<EditResult> fullFlow(
@@ -132,23 +128,8 @@ class EditorFlowService {
   // ═══════════════════════════════════════════════════════════════
 
   Future<EditResult> _removeBackground(String path) async {
-    final tier = await _tier.detect();
-
-    // Low-end devices → MODNet, else → MI-GAN
-    if (tier.tier == DeviceTier.low) {
-      return _border.removeBg(path);
-    }
-
-    // Try MI-GAN if available
-    try {
-      final miganReady = await _migan.isModelReady();
-      if (miganReady) {
-        return await _migan.removeBg(path);
-      }
-    } catch (_) {
-      // Fall through to border
-    }
-
+    // MI-GAN requires a real mask and is not a background remover.
+    // Keep this maskless flow on the explicit fast fallback path.
     return _border.removeBg(path);
   }
 

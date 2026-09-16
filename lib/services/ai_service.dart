@@ -1,91 +1,163 @@
-// تم نقل الخدمات الفرعية إلى lib/services/ai/
-
-// Re-exports for backward compatibility
 export 'ai/migan_service.dart';
 export 'ai/relight_service.dart';
 export 'ai/colorize_service.dart';
 export 'model_manager.dart';
 
 import 'dart:io';
-import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
-import 'package:path_provider/path_provider.dart';
-import '../models/edit_request.dart';
 
-// ═══════════════════════════════════════════════════════════════
-// BorderCutService (0MB PatchMatch)
-// ═══════════════════════════════════════════════════════════════
+import '../models/edit_request.dart';
+import 'ai/migan_service.dart';
+import 'ai/relight_service.dart';
+
 class BorderCutService {
-  static const _channel = MethodChannel('com.productchat/seika');
+  static const MethodChannel _channel =
+      MethodChannel('com.productchat/seika');
 
   Future<EditResult> removeBg(String inputPath) async {
     final sw = Stopwatch()..start();
+
     try {
-      final out = await _channel.invokeMapMethod<String, dynamic>('removeBg', {
+      final file = File(inputPath);
+
+      if (!await file.exists()) {
+        return const EditResult.failure(
+          'Input image does not exist',
+        );
+      }
+
+      final out =
+          await _channel.invokeMapMethod<String, dynamic>('removeBg', {
         'path': inputPath,
         'quality': 'fast',
       });
+
       if (out == null || out['ok'] != true) {
         return EditResult(
-            ok: false, error: out?['error']?.toString() ?? 'Failed');
+          ok: false,
+          error: out?['error']?.toString() ??
+              'Fast background removal failed',
+          duration: sw.elapsed,
+        );
       }
+
+      final outputPath = out['outputPath']?.toString();
+
+      if (outputPath == null ||
+          outputPath.isEmpty ||
+          !await File(outputPath).exists()) {
+        return EditResult(
+          ok: false,
+          error: 'Background removal output was not created',
+          duration: sw.elapsed,
+        );
+      }
+
       return EditResult(
         ok: true,
-        outputPath: out['outputPath'] as String,
+        outputPath: outputPath,
         creditsUsed: 1,
         duration: sw.elapsed,
       );
     } on PlatformException catch (e) {
-      return EditResult(ok: false, error: '${e.code}: ${e.message}');
+      return EditResult(
+        ok: false,
+        error: '${e.code}: ${e.message}',
+        duration: sw.elapsed,
+      );
+    } catch (e) {
+      return EditResult(
+        ok: false,
+        error: '$e',
+        duration: sw.elapsed,
+      );
     }
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// SeikaService (LaMa — Best quality)
-// ═══════════════════════════════════════════════════════════════
 class SeikaService {
-  static const _channel = MethodChannel('com.productchat/seika');
-  final String quality;
-  SeikaService({this.quality = 'best'});
+  static const MethodChannel _channel =
+      MethodChannel('com.productchat/seika');
 
-  Future<EditResult> inpaint(String imagePath, String maskPath) async {
+  Future<EditResult> inpaint(
+    String imagePath,
+    String maskPath,
+  ) async {
+    final sw = Stopwatch()..start();
+
     if (imagePath.trim().isEmpty || maskPath.trim().isEmpty) {
-      return const EditResult.failure('A real mask is required for LaMa inpainting');
+      return const EditResult.failure(
+        'A real mask is required for inpainting',
+      );
     }
-    if (!await File(imagePath).exists() || !await File(maskPath).exists()) {
-      return const EditResult.failure('Input image and mask must exist');
+
+    final imageFile = File(imagePath);
+    final maskFile = File(maskPath);
+
+    if (!await imageFile.exists()) {
+      return const EditResult.failure(
+        'Input image does not exist',
+      );
     }
+
+    if (!await maskFile.exists()) {
+      return const EditResult.failure(
+        'Mask file does not exist',
+      );
+    }
+
     try {
-      final out = await _channel.invokeMapMethod<String, dynamic>('inpaint', {
+      final out =
+          await _channel.invokeMapMethod<String, dynamic>('inpaint', {
         'path': imagePath,
         'maskPath': maskPath,
       });
+
+      if (out == null || out['ok'] != true) {
+        return EditResult(
+          ok: false,
+          error: out?['error']?.toString() ??
+              'LaMa inpainting failed',
+          duration: sw.elapsed,
+        );
+      }
+
+      final outputPath = out['outputPath']?.toString();
+
+      if (outputPath == null ||
+          outputPath.isEmpty ||
+          !await File(outputPath).exists()) {
+        return EditResult(
+          ok: false,
+          error: 'LaMa output was not created',
+          duration: sw.elapsed,
+        );
+      }
+
       return EditResult(
-        ok: out?['ok'] == true,
-        outputPath: out?['outputPath'] as String?,
+        ok: true,
+        outputPath: outputPath,
         creditsUsed: 3,
+        duration: sw.elapsed,
       );
     } on PlatformException catch (e) {
-      return EditResult(ok: false, error: e.message);
+      return EditResult(
+        ok: false,
+        error: '${e.code}: ${e.message}',
+        duration: sw.elapsed,
+      );
+    } catch (e) {
+      return EditResult(
+        ok: false,
+        error: '$e',
+        duration: sw.elapsed,
+      );
     }
-  }
-
-  /// Compatibility API for older controllers that expose upscale through Seika.
-  bool isUpscaleReady() => false;
-
-  Future<EditResult> upscale(String inputPath, {int factor = 2}) async {
-    return const EditResult(
-      ok: false,
-      error: 'Upscale model is not available through the Seika bridge.',
-    );
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// BasicEnhanceService (Lanczos + Unsharp)
-// ═══════════════════════════════════════════════════════════════
 class BasicEnhanceService {
   Future<EditResult> enhance(
     String inputPath, {
@@ -94,11 +166,22 @@ class BasicEnhanceService {
     bool denoise = false,
   }) async {
     final sw = Stopwatch()..start();
+
     try {
+      if (factor < 1 || factor > 4) {
+        return const EditResult.failure(
+          'Enhancement factor must be between 1 and 4',
+        );
+      }
+
       final bytes = await File(inputPath).readAsBytes();
       final src = img.decodeImage(bytes);
-      if (src == null)
-        return const EditResult(ok: false, error: 'Decode failed');
+
+      if (src == null) {
+        return const EditResult.failure(
+          'Unable to decode image',
+        );
+      }
 
       var out = img.copyResize(
         src,
@@ -107,14 +190,35 @@ class BasicEnhanceService {
         interpolation: img.Interpolation.cubic,
       );
 
-      if (sharpen) out = _unsharp(out, amount: 0.5, radius: 1);
       if (denoise) {
         out = img.gaussianBlur(out, radius: 1);
-        if (sharpen) out = _unsharp(out, amount: 0.3, radius: 1);
       }
 
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_enhanced.png');
-      await File(path).writeAsBytes(img.encodePng(out));
+      if (sharpen) {
+        out = _unsharp(out, amount: 0.5, radius: 1);
+      }
+
+      final path = inputPath.replaceFirst(
+        RegExp(r'\.[^.]+$'),
+        '_enhanced.png',
+      );
+
+      final encoded = img.encodePng(out);
+
+      if (encoded.isEmpty) {
+        return const EditResult.failure(
+          'Failed to encode enhanced image',
+        );
+      }
+
+      await File(path).writeAsBytes(encoded);
+
+      if (!await File(path).exists()) {
+        return const EditResult.failure(
+          'Enhanced image was not created',
+        );
+      }
+
       return EditResult(
         ok: true,
         outputPath: path,
@@ -122,34 +226,56 @@ class BasicEnhanceService {
         duration: sw.elapsed,
       );
     } catch (e) {
-      return EditResult(ok: false, error: '$e');
+      return EditResult(
+        ok: false,
+        error: '$e',
+        duration: sw.elapsed,
+      );
     }
   }
 
-  img.Image _unsharp(img.Image src,
-      {required double amount, required int radius}) {
-    final blurred = img.gaussianBlur(src, radius: radius);
-    final out = img.Image(width: src.width, height: src.height, numChannels: 3);
+  img.Image _unsharp(
+    img.Image src, {
+    required double amount,
+    required int radius,
+  }) {
+    final blurred = img.gaussianBlur(
+      src,
+      radius: radius,
+    );
+
+    final out = img.Image(
+      width: src.width,
+      height: src.height,
+      numChannels: 4,
+    );
+
     for (var y = 0; y < src.height; y++) {
       for (var x = 0; x < src.width; x++) {
         final s = src.getPixel(x, y);
         final b = blurred.getPixel(x, y);
-        out.setPixelRgb(
+
+        out.setPixelRgba(
           x,
           y,
-          (s.r + amount * (s.r - b.r)).round().clamp(0, 255),
-          (s.g + amount * (s.g - b.g)).round().clamp(0, 255),
-          (s.b + amount * (s.b - b.b)).round().clamp(0, 255),
+          (s.r + amount * (s.r - b.r))
+              .round()
+              .clamp(0, 255),
+          (s.g + amount * (s.g - b.g))
+              .round()
+              .clamp(0, 255),
+          (s.b + amount * (s.b - b.b))
+              .round()
+              .clamp(0, 255),
+          s.a.toInt().clamp(0, 255),
         );
       }
     }
+
     return out;
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// ShadowService (Pure Dart — 3 types)
-// ═══════════════════════════════════════════════════════════════
 class ShadowService {
   Future<EditResult> addShadow(
     String inputPath, {
@@ -159,169 +285,407 @@ class ShadowService {
     try {
       final bytes = await File(inputPath).readAsBytes();
       final src = img.decodeImage(bytes);
-      if (src == null)
-        return const EditResult(ok: false, error: 'Decode failed');
 
-      final (blurRadius, dx, dy) = switch (type) {
-        'hard' => (3, 6, 6),
-        'natural' => (18, 10, 14),
-        _ => (12, 6, 8),
+      if (src == null) {
+        return const EditResult.failure(
+          'Unable to decode image',
+        );
+      }
+
+      final clampedIntensity =
+          intensity.clamp(0.0, 1.0);
+
+      final blurRadius = switch (type) {
+        'hard' => 3,
+        'natural' => 18,
+        _ => 12,
+      };
+
+      final dx = switch (type) {
+        'hard' => 6,
+        'natural' => 10,
+        _ => 6,
+      };
+
+      final dy = switch (type) {
+        'hard' => 6,
+        'natural' => 14,
+        _ => 8,
       };
 
       final alpha = _extractAlpha(src);
-      final shifted = _shift(alpha, src.width, src.height, dx, dy);
-      final blurred = _blur(shifted, src.width, src.height, blurRadius);
 
-      final out =
-          img.Image(width: src.width, height: src.height, numChannels: 4);
+      final shifted = _shift(
+        alpha,
+        src.width,
+        src.height,
+        dx,
+        dy,
+      );
+
+      final blurred = _blur(
+        shifted,
+        src.width,
+        src.height,
+        blurRadius,
+      );
+
+      final out = img.Image(
+        width: src.width,
+        height: src.height,
+        numChannels: 4,
+      );
+
       for (var y = 0; y < src.height; y++) {
         for (var x = 0; x < src.width; x++) {
-          final sp = src.getPixel(x, y);
-          final sA = blurred[y * src.width + x];
-          final scaled = (sA * intensity).round().clamp(0, 255);
-          // The shadow is composited behind the source. The previous
-          // implementation darkened opaque product pixels and made the
-          // whole image look dirty instead of adding a cast shadow.
-          final srcA = sp.a.toInt().clamp(0, 255) / 255.0;
-          final shadowA = (scaled / 255.0) * (1.0 - srcA);
-          final outA = srcA + shadowA;
-          if (outA <= 0) {
-            out.setPixelRgba(x, y, 0, 0, 0, 0);
+          final p = src.getPixel(x, y);
+
+          final sourceAlpha =
+              p.a.toInt().clamp(0, 255) / 255.0;
+
+          final shadowAlpha =
+              (blurred[y * src.width + x] *
+                      clampedIntensity) /
+                  255.0;
+
+          final finalShadowAlpha =
+              shadowAlpha * (1.0 - sourceAlpha);
+
+          final finalAlpha =
+              sourceAlpha + finalShadowAlpha;
+
+          if (finalAlpha <= 0) {
+            out.setPixelRgba(
+              x,
+              y,
+              0,
+              0,
+              0,
+              0,
+            );
           } else {
             out.setPixelRgba(
               x,
               y,
-              (sp.r * srcA / outA).round().clamp(0, 255),
-              (sp.g * srcA / outA).round().clamp(0, 255),
-              (sp.b * srcA / outA).round().clamp(0, 255),
-              (outA * 255).round().clamp(0, 255),
+              (p.r * sourceAlpha / finalAlpha)
+                  .round()
+                  .clamp(0, 255),
+              (p.g * sourceAlpha / finalAlpha)
+                  .round()
+                  .clamp(0, 255),
+              (p.b * sourceAlpha / finalAlpha)
+                  .round()
+                  .clamp(0, 255),
+              (finalAlpha * 255)
+                  .round()
+                  .clamp(0, 255),
             );
           }
         }
       }
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_shadow.png');
-      await File(path).writeAsBytes(img.encodePng(out));
-      return EditResult(ok: true, outputPath: path, creditsUsed: 1);
+
+      final path = inputPath.replaceFirst(
+        RegExp(r'\.[^.]+$'),
+        '_shadow.png',
+      );
+
+      await File(path).writeAsBytes(
+        img.encodePng(out),
+      );
+
+      return EditResult(
+        ok: true,
+        outputPath: path,
+        creditsUsed: 1,
+      );
     } catch (e) {
-      return EditResult(ok: false, error: '$e');
+      return EditResult(
+        ok: false,
+        error: '$e',
+      );
     }
   }
 
-  Uint8List _extractAlpha(img.Image im) {
-    final a = Uint8List(im.width * im.height);
-    for (var y = 0; y < im.height; y++) {
-      for (var x = 0; x < im.width; x++) {
-        a[y * im.width + x] = im.getPixel(x, y).a.toInt();
+  List<int> _extractAlpha(img.Image image) {
+    final result =
+        List<int>.filled(
+      image.width * image.height,
+      0,
+    );
+
+    for (var y = 0; y < image.height; y++) {
+      for (var x = 0; x < image.width; x++) {
+        result[y * image.width + x] =
+            image.getPixel(x, y).a.toInt();
       }
     }
-    return a;
+
+    return result;
   }
 
-  Uint8List _shift(Uint8List src, int w, int h, int dx, int dy) {
-    final out = Uint8List(w * h);
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < w; x++) {
-        final sx = x - dx, sy = y - dy;
-        if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
-          out[y * w + x] = src[sy * w + sx];
+  List<int> _shift(
+    List<int> src,
+    int width,
+    int height,
+    int dx,
+    int dy,
+  ) {
+    final out =
+        List<int>.filled(
+      width * height,
+      0,
+    );
+
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final sx = x - dx;
+        final sy = y - dy;
+
+        if (sx >= 0 &&
+            sx < width &&
+            sy >= 0 &&
+            sy < height) {
+          out[y * width + x] =
+              src[sy * width + sx];
         }
       }
     }
+
     return out;
   }
 
-  Uint8List _blur(Uint8List src, int w, int h, int radius) {
+  List<int> _blur(
+    List<int> src,
+    int width,
+    int height,
+    int radius,
+  ) {
     if (radius <= 0) return src;
-    var cur = src;
+
+    var current = src;
+
     for (var i = 0; i < 3; i++) {
-      cur = _boxBlur(cur, w, h, radius);
+      current = _boxBlur(
+        current,
+        width,
+        height,
+        radius,
+      );
     }
-    return cur;
+
+    return current;
   }
 
-  Uint8List _boxBlur(Uint8List src, int w, int h, int r) {
-    final out = Uint8List(w * h);
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < w; x++) {
-        var sum = 0, count = 0;
-        for (var dy = -r; dy <= r; dy++) {
-          for (var dx = -r; dx <= r; dx++) {
-            final nx = x + dx, ny = y + dy;
-            if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
-              sum += src[ny * w + nx];
+  List<int> _boxBlur(
+    List<int> src,
+    int width,
+    int height,
+    int radius,
+  ) {
+    final out =
+        List<int>.filled(
+      width * height,
+      0,
+    );
+
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        var sum = 0;
+        var count = 0;
+
+        for (var dy = -radius;
+            dy <= radius;
+            dy++) {
+          for (var dx = -radius;
+              dx <= radius;
+              dx++) {
+            final nx = x + dx;
+            final ny = y + dy;
+
+            if (nx >= 0 &&
+                nx < width &&
+                ny >= 0 &&
+                ny < height) {
+              sum +=
+                  src[ny * width + nx];
               count++;
             }
           }
         }
-        out[y * w + x] = (sum / count).round().clamp(0, 255);
+
+        out[y * width + x] =
+            (sum / count)
+                .round()
+                .clamp(0, 255);
       }
     }
+
     return out;
   }
 }
 
-// ═══════════════════════════════════════════════════════════════
-// UpscaleService (Real-ESRGAN wrapper)
-// ═══════════════════════════════════════════════════════════════
 class UpscaleService {
-  static const _channel = MethodChannel('com.productchat/seika');
+  static const MethodChannel _channel =
+      MethodChannel('com.productchat/seika');
 
-  Future<EditResult> upscale(String inputPath, {int factor = 2}) async {
+  Future<EditResult> upscale(
+    String inputPath, {
+    int factor = 2,
+  }) async {
     final sw = Stopwatch()..start();
+
+    if (factor < 2 || factor > 4) {
+      return const EditResult.failure(
+        'Upscale factor must be 2, 3 or 4',
+      );
+    }
+
     try {
-      final out = await _channel.invokeMapMethod<String, dynamic>('upscale', {
-        'path': inputPath,
-        'factor': factor,
-      });
+      final out =
+          await _channel.invokeMapMethod<String, dynamic>(
+        'upscale',
+        {
+          'path': inputPath,
+          'factor': factor,
+        },
+      );
+
       if (out == null || out['ok'] != true) {
         return EditResult(
-            ok: false, error: out?['error']?.toString() ?? 'Failed');
+          ok: false,
+          error: out?['error']?.toString() ??
+              'Upscale failed',
+          duration: sw.elapsed,
+        );
       }
+
+      final outputPath =
+          out['outputPath']?.toString();
+
+      if (outputPath == null ||
+          outputPath.isEmpty ||
+          !await File(outputPath).exists()) {
+        return EditResult(
+          ok: false,
+          error: 'Upscale output was not created',
+          duration: sw.elapsed,
+        );
+      }
+
       return EditResult(
         ok: true,
-        outputPath: out['outputPath'] as String,
+        outputPath: outputPath,
         creditsUsed: 2,
         duration: sw.elapsed,
       );
     } on PlatformException catch (e) {
-      return EditResult(ok: false, error: '${e.code}: ${e.message}');
+      return EditResult(
+        ok: false,
+        error: '${e.code}: ${e.message}',
+        duration: sw.elapsed,
+      );
+    } catch (e) {
+      return EditResult(
+        ok: false,
+        error: '$e',
+        duration: sw.elapsed,
+      );
     }
   }
 }
 
-/// Stable facade used by controllers and contract tests.
 class AiService {
-  final BorderCutService _border = BorderCutService();
-  final BasicEnhanceService _enhance = BasicEnhanceService();
-  final ShadowService _shadow = ShadowService();
-  final RelightService _relight = RelightService();
+  final BorderCutService _border =
+      BorderCutService();
 
-  Future<EditResult> apply(String imagePath, EditOp op,
-      {String? maskPath}) async {
+  final BasicEnhanceService _enhance =
+      BasicEnhanceService();
+
+  final ShadowService _shadow =
+      ShadowService();
+
+  final RelightService _relight =
+      RelightService();
+
+  final SeikaService _seika =
+      SeikaService();
+
+  final MIGanService _migan =
+      MIGanService();
+
+  Future<EditResult> apply(
+    String imagePath,
+    EditOp op, {
+    String? maskPath,
+  }) async {
     if (imagePath.trim().isEmpty) {
-      return const EditResult.failure('Invalid image path');
+      return const EditResult.failure(
+        'Invalid image path',
+      );
     }
-    if (op == EditOp.inpaint || op == EditOp.conversational) {
-      if (maskPath == null || maskPath.trim().isEmpty) {
-        return const EditResult.failure(
-            'A mask is required for this operation');
-      }
+
+    final imageFile = File(imagePath);
+
+    if (!await imageFile.exists()) {
+      return const EditResult.failure(
+        'Image file was not found',
+      );
     }
-    if (!await File(imagePath).exists()) {
-      return const EditResult.failure('Image file was not found');
-    }
+
     switch (op) {
       case EditOp.removeBg:
+        // Fast = real local PatchMatch.
+        // Balanced/Best must NOT be falsely routed to MI-GAN.
         return _border.removeBg(imagePath);
+
+      case EditOp.inpaint:
+        if (maskPath == null ||
+            maskPath.trim().isEmpty) {
+          return const EditResult.failure(
+            'A mask is required for inpainting',
+          );
+        }
+
+        return _seika.inpaint(
+          imagePath,
+          maskPath,
+        );
+
       case EditOp.enhance:
-        return _enhance.enhance(imagePath, factor: 2);
+        return _enhance.enhance(
+          imagePath,
+          factor: 2,
+        );
+
       case EditOp.shadow:
-        return _shadow.addShadow(imagePath);
+        return _shadow.addShadow(
+          imagePath,
+        );
+
       case EditOp.relight:
-        return _relight.relight(imagePath);
+        return _relight.relight(
+          imagePath,
+        );
+
+      case EditOp.conversational:
+        if (maskPath == null ||
+            maskPath.trim().isEmpty) {
+          return const EditResult.failure(
+            'A mask is required for conversational editing',
+          );
+        }
+
+        // MI-GAN is an inpainting engine,
+        // not a background matting engine.
+        return _migan.inpaint(
+          imagePath,
+          maskPath,
+        );
+
       default:
         return const EditResult.failure(
-            'Operation is not available through AiService');
+          'Operation is not available through AiService',
+        );
     }
   }
 }
