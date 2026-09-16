@@ -632,7 +632,8 @@ class AiService {
 
     final imageFile = File(imagePath);
 
-    if (!await imageFile.exists()) {
+    if (!await imageFile.exists() ||
+        await imageFile.length() <= 0) {
       return const EditResult.failure(
         'Image file was not found',
       );
@@ -657,6 +658,14 @@ class AiService {
             maskPath.trim().isEmpty) {
           return const EditResult.failure(
             'A mask is required for inpainting',
+          );
+        }
+
+        final inpaintMask = File(maskPath);
+        if (!await inpaintMask.exists() ||
+            await inpaintMask.length() <= 0) {
+          return const EditResult.failure(
+            'Mask file was not found for inpainting',
           );
         }
 
@@ -686,6 +695,14 @@ class AiService {
             maskPath.trim().isEmpty) {
           return const EditResult.failure(
             'A mask is required for conversational editing',
+          );
+        }
+
+        final conversationalMask = File(maskPath);
+        if (!await conversationalMask.exists() ||
+            await conversationalMask.length() <= 0) {
+          return const EditResult.failure(
+            'Mask file was not found for conversational editing',
           );
         }
 
