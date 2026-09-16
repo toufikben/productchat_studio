@@ -1,4 +1,5 @@
 export 'ai/migan_service.dart';
+export 'ai/birefnet_service.dart';
 export 'ai/relight_service.dart';
 export 'ai/colorize_service.dart';
 export 'model_manager.dart';
@@ -9,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 
 import '../models/edit_request.dart';
+import 'ai/birefnet_service.dart';
 import 'ai/migan_service.dart';
 import 'ai/relight_service.dart';
 
@@ -613,10 +615,14 @@ class AiService {
   final MIGanService _migan =
       MIGanService();
 
+  final BiRefNetService _birefnet =
+      BiRefNetService();
+
   Future<EditResult> apply(
     String imagePath,
     EditOp op, {
     String? maskPath,
+    String removeBgQuality = 'fast',
   }) async {
     if (imagePath.trim().isEmpty) {
       return const EditResult.failure(
@@ -634,9 +640,17 @@ class AiService {
 
     switch (op) {
       case EditOp.removeBg:
-        // Fast = real local PatchMatch.
-        // Balanced/Best must NOT be falsely routed to MI-GAN.
-        return _border.removeBg(imagePath);
+        switch (removeBgQuality.toLowerCase()) {
+          case 'fast':
+            return _border.removeBg(imagePath);
+          case 'balanced':
+          case 'best':
+            return _birefnet.removeBg(imagePath);
+          default:
+            return const EditResult.failure(
+              'Unsupported background-removal quality',
+            );
+        }
 
       case EditOp.inpaint:
         if (maskPath == null ||

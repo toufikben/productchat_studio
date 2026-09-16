@@ -213,6 +213,12 @@ class MIGanChannel(
                     maskName,
                 )
 
+                val outputName = newSession.outputNames.firstOrNull()
+                    ?: throw IllegalStateException(
+                        "MI-GAN model has no output tensor"
+                    )
+                validateOutputContract(newSession, outputName)
+
                 session = newSession
                 imageInputName = imageName
                 maskInputName = maskName
@@ -275,6 +281,12 @@ class MIGanChannel(
                     "Image input is not a tensor: $name"
                 )
 
+        if (info.type != OnnxJavaType.UINT8) {
+            throw IllegalStateException(
+                "Image input must be UINT8. Got ${info.type}"
+            )
+        }
+
         val shape = info.shape
 
         if (shape.size != 4) {
@@ -306,6 +318,12 @@ class MIGanChannel(
                 ?: throw IllegalStateException(
                     "Mask input is not a tensor: $name"
                 )
+
+        if (info.type != OnnxJavaType.UINT8) {
+            throw IllegalStateException(
+                "Mask input must be UINT8. Got ${info.type}"
+            )
+        }
 
         val shape = info.shape
 
@@ -404,6 +422,30 @@ class MIGanChannel(
                     null,
                 )
             }
+        }
+    }
+
+    private fun validateOutputContract(
+        current: OrtSession,
+        name: String,
+    ) {
+        val info = current.outputInfo[name]?.info as? TensorInfo
+            ?: throw IllegalStateException(
+                "MI-GAN output is not a tensor: $name"
+            )
+        val shape = info.shape
+        if (info.type != OnnxJavaType.UINT8) {
+            throw IllegalStateException(
+                "MI-GAN output must be UINT8. Got ${info.type}"
+            )
+        }
+        if (shape.size != 4 ||
+            (shape[0] > 0L && shape[0] != 1L) ||
+            (shape[1] > 0L && shape[1] != 3L)
+        ) {
+            throw IllegalStateException(
+                "MI-GAN output must be [1,3,H,W]. Got ${shape.contentToString()}"
+            )
         }
     }
 
@@ -648,7 +690,15 @@ class MIGanChannel(
             val shape =
                 outputTensor.info.shape
 
-            if (shape.size != 4) {
+            if (outputTensor.info.type != OnnxJavaType.UINT8) {
+                throw IllegalStateException(
+                    "MI-GAN output must be UINT8. Got ${outputTensor.info.type}"
+                )
+            }
+
+            if (shape.size != 4 ||
+                (shape[0] > 0L && shape[0] != 1L)
+            ) {
                 throw IllegalStateException(
                     "Unexpected output shape: ${shape.contentToString()}"
                 )
@@ -746,7 +796,18 @@ class MIGanChannel(
                 resizedMask.recycle()
             }
 
-            return out
+            if (out.width == image.width && out.height == image.height) {
+                return out
+            }
+
+            val restored = Bitmap.createScaledBitmap(
+                out,
+                image.width,
+                image.height,
+                true,
+            )
+            out.recycle()
+            return restored
         } catch (t: Throwable) {
             Log.e(
                 TAG,

@@ -64,6 +64,8 @@ class AppConstants {
       'https://huggingface.co/Toufikben/productchat-models/resolve/main/lama_fp16.onnx';
   static const modelRealEsrganUrl =
       'https://huggingface.co/Toufikben/productchat-models/resolve/main/real_esrgan_x4.onnx';
+  static const modelBiRefNetUrl =
+      'https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model_fp16.onnx';
 
   // ─── SHA-256 for committed Hugging Face artifacts ───
   static const modelMiganSha256 =
@@ -72,6 +74,8 @@ class AppConstants {
       '37f2e4888eb27aa08841786b506fa094156c497de3d954ebf7a297c61a7fb4ea';
   static const modelRealEsrganSha256 =
       '5c586662929cbc686c1a5c38d9c060dbdb4ea5863a1f7672b8c0761e6b89c033';
+  static const modelBiRefNetSha256 =
+      'd39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402';
   static const dreamLiteEnabled = false;
 
   // ─── Limits ───

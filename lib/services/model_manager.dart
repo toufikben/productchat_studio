@@ -28,6 +28,7 @@ class ModelManager {
     'migan.onnx': AppConstants.modelMiganUrl,
     'lama_fp16.onnx': AppConstants.modelLamaUrl,
     'real_esrgan_x4.onnx': AppConstants.modelRealEsrganUrl,
+    'birefnet_lite_fp16.onnx': AppConstants.modelBiRefNetUrl,
   };
 
   static const lama = ModelSpec(
@@ -45,6 +46,11 @@ class ModelManager {
       url: AppConstants.modelMiganUrl,
       fileName: 'migan.onnx',
       sha256: AppConstants.modelMiganSha256);
+  static const birefnet = ModelSpec(
+      id: 'birefnet',
+      url: AppConstants.modelBiRefNetUrl,
+      fileName: 'birefnet_lite_fp16.onnx',
+      sha256: AppConstants.modelBiRefNetSha256);
   final Dio _dio;
   final Future<Directory> Function()? _directoryProvider;
 
@@ -72,7 +78,7 @@ class ModelManager {
     final file = await modelFile(model);
     if (!await file.exists()) return false;
     final expected = model.sha256;
-    if (expected.isEmpty || expected == 'REPLACE_AFTER_UPLOAD') return true;
+    if (expected.isEmpty) return false;
     return _verifySha256(file, expected);
   }
 
@@ -83,7 +89,7 @@ class ModelManager {
     final part = File('${dir.path}/$name.part');
     if (await target.exists()) {
       final expected = _shaFor(name);
-      if (expected.isEmpty || expected == 'REPLACE_AFTER_UPLOAD' ||
+      if (expected.isNotEmpty &&
           await _verifySha256(target, expected)) {
         onProgress?.call(1.0);
         return target;
@@ -124,8 +130,7 @@ class ModelManager {
       rethrow;
     }
     final expectedSha = _shaFor(name);
-    if (expectedSha.isNotEmpty &&
-        expectedSha != 'REPLACE_AFTER_UPLOAD' &&
+    if (expectedSha.isEmpty ||
         !await _verifySha256(part, expectedSha)) {
       await part.delete();
       throw StateError('SHA-256 mismatch for $name');
@@ -140,6 +145,7 @@ class ModelManager {
     if (name.contains('migan')) return AppConstants.modelMiganSha256;
     if (name.contains('lama')) return AppConstants.modelLamaSha256;
     if (name.contains('esrgan')) return AppConstants.modelRealEsrganSha256;
+    if (name.contains('birefnet')) return AppConstants.modelBiRefNetSha256;
     return '';
   }
 
@@ -163,11 +169,7 @@ class ModelManager {
 
     if (await file.length() <= 0) return false;
 
-    if (expected.isEmpty ||
-        expected == 'REPLACE_AFTER_UPLOAD') {
-      return true;
-    }
-
+    if (expected.isEmpty) return false;
     return _verifySha256(file, expected);
   }
 
@@ -205,8 +207,7 @@ class ModelManager {
 
     final expected = _shaFor(name);
 
-    if (expected.isNotEmpty &&
-        expected != 'REPLACE_AFTER_UPLOAD') {
+    if (expected.isNotEmpty) {
       final valid = await _verifySha256(
         file,
         expected,

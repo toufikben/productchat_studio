@@ -63,12 +63,12 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             return
         }
 
-        // LaMa is NOT a background-removal model.
-        // Balanced/Best background removal must use MI-GAN.
+        // Seika handles the fast PatchMatch bridge and LaMa inpainting only.
+        // Balanced/Best background removal is owned by BiRefNetChannel.
         if (quality == "balanced" || quality == "best") {
             result.error(
-                "WRONG_MODEL_FOR_BACKGROUND_REMOVAL",
-                "LaMa requires a real mask. Use MI-GAN for background removal.",
+                "MODEL_NOT_READY",
+                "BiRefNet is required for balanced/best background removal.",
                 null
             )
             return

@@ -10,6 +10,7 @@ import com.productchat.studio.native.MobileSAMChannel
 import com.productchat.studio.native.ModelComparisonChannel
 import com.productchat.studio.native.MODNetChannel
 import com.productchat.studio.native.MIGanChannel
+import com.productchat.studio.native.BiRefNetChannel
 import com.productchat.studio.native.QuickActionsChannel
 
 class MainActivity : FlutterActivity() {
@@ -28,6 +29,7 @@ class MainActivity : FlutterActivity() {
             )
         }
         registerSafely("migan") { register(flutterEngine, MIGanChannel.CHANNEL, MIGanChannel(this)) }
+        registerSafely("birefnet") { register(flutterEngine, BiRefNetChannel.CHANNEL, BiRefNetChannel(this)) }
         registerSafely("modnet") { register(flutterEngine, MODNetChannel.CHANNEL, MODNetChannel(this)) }
         registerSafely("comparison") { register(flutterEngine, ModelComparisonChannel.CHANNEL, ModelComparisonChannel(this)) }
         registerSafely("mobilesam") { register(flutterEngine, MobileSAMChannel.CHANNEL, MobileSAMChannel(this)) }

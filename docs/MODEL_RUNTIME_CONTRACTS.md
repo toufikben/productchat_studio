@@ -4,13 +4,14 @@ These contracts are transcribed from the current Kotlin native implementations. 
 
 | Model | Input | Preprocessing | Output/postprocessing | Native source | Status |
 |---|---|---|---|---|---|
-| MI-GAN | `[1,3,512,512]`, float32, NCHW; model input is inspected and must be rank-4 with batch 1 and 3 channels | RGB normalized from 0–255 to `[-1,1]`; discovered input name is used | Requires output `[1,1,H,W]` or `[1,4,H,W]`; alpha is read from channel 0 or 3, composited over source RGB, resized to original dimensions; output/inputs are closed | `MIGanChannel.kt` | NOT RUNTIME VERIFIED |
+| BiRefNet Lite | `[1,3,1024,1024]`, float32, NCHW; verified from the official ONNX artifact | RGB `/255`, then ImageNet mean/std normalization; output sigmoid is converted to alpha and resized to source dimensions | Output `[1,1,1024,1024]`, float32; alpha is composited over source RGB into RGBA PNG | `BiRefNetChannel.kt` | NOT RUNTIME VERIFIED |
+| MI-GAN | `uint8` RGB image `[1,3,H,W]` plus `uint8` grayscale mask `[1,1,H,W]`; input names and shapes are inspected | NCHW planar RGB/mask bytes | Requires `uint8` RGB output `[1,3,H,W]`; output is resized to source dimensions; no alpha interpretation | `MIGanChannel.kt` | NOT RUNTIME VERIFIED |
 | LaMa | Image `[1,3,512,512]` and mask `[1,1,512,512]`, float32 | RGB `/255`; mask luminance thresholded to binary 0/1 | Output channels are converted to 0–255; negative ranges are rescaled; output resized to source dimensions | `SeikaChannel.kt` | NOT RUNTIME VERIFIED |
 | Real-ESRGAN | `[1,3,H,W]`, float32, dimensions limited and rounded to multiples of 32 | RGB `/255`; large images bounded by native max dimension | Output is interpreted as 3 channels, optionally rescaled from `[-1,1]`, then converted to bitmap | `SeikaChannel.kt` | NOT RUNTIME VERIFIED |
 
 ## Architectural constraint
 
-LaMa is treated as **inpainting** and receives an image plus mask. `SeikaChannel.removeBg` now rejects `balanced`/`best` requests instead of supplying an all-white mask. It remains available only through `inpaint` with a real mask. MI-GAN is the dedicated model-backed background-removal path; PatchMatch remains the explicit fast fallback path.
+LaMa is treated as **inpainting** and receives an image plus mask. `SeikaChannel.removeBg` rejects `balanced`/`best` requests instead of supplying an all-white mask. Balanced and best background removal use BiRefNet Lite; MI-GAN is reserved for masked conversational object removal/inpainting; PatchMatch remains the explicit fast fallback path.
 
 ## Missing evidence
 

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,6 +48,15 @@ const kModels = <ModelInfo>[
     url: AppConstants.modelRealEsrganUrl,
     fileName: 'real_esrgan_x4.onnx',
     sha256: AppConstants.modelRealEsrganSha256,
+  ),
+  ModelInfo(
+    id: 'birefnet',
+    name: 'BiRefNet Lite',
+    size: '~109 MB',
+    description: 'Background removal — transparent RGBA output',
+    url: AppConstants.modelBiRefNetUrl,
+    fileName: 'birefnet_lite_fp16.onnx',
+    sha256: AppConstants.modelBiRefNetSha256,
   ),
 ];
 
@@ -101,7 +111,7 @@ class ModelCenter extends StateNotifier<ModelCenterState> {
     final d = await _dir();
     for (final m in kModels) {
       final f = File('${d.path}/${m.fileName}');
-      if (await f.exists()) {
+      if (await f.exists() && await _verifySha256(f, m.sha256)) {
         states[m.id] = ModelState.ready;
         paths[m.id] = f.path;
       } else {
@@ -134,6 +144,10 @@ class ModelCenter extends StateNotifier<ModelCenterState> {
       );
 
       _update(id, ModelState.verifying, 1.0);
+      if (!await _verifySha256(part, model.sha256)) {
+        await part.delete();
+        throw StateError('SHA-256 mismatch for ${model.fileName}');
+      }
       if (await target.exists()) await target.delete();
       await part.rename(target.path);
       _update(id, ModelState.ready, 1.0, path: target.path);
@@ -160,6 +174,16 @@ class ModelCenter extends StateNotifier<ModelCenterState> {
     if (await f.exists()) await f.delete();
     if (await p.exists()) await p.delete();
     _update(id, ModelState.notDownloaded, 0.0);
+  }
+
+  Future<bool> _verifySha256(File file, String expected) async {
+    if (expected.isEmpty) return false;
+    try {
+      final digest = await sha256.bind(file.openRead()).first;
+      return digest.toString().toLowerCase() == expected.toLowerCase();
+    } catch (_) {
+      return false;
+    }
   }
 
   void _update(String id, ModelState s, double p,

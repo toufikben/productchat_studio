@@ -105,8 +105,8 @@
 | Field | Detail |
 |---|---|
 | Impact | Previously, `balanced`/`best` `removeBg` requests ran LaMa with an all-white mask, which was not valid background segmentation. |
-| Evidence | `SeikaChannel.handleRemoveBg` now rejects those qualities with `WRONG_MODEL_FOR_BACKGROUND_REMOVAL`; LaMa remains behind `inpaint` with an explicit mask, while MI-GAN is the model-backed removal channel. |
-| File | `SeikaChannel.kt`, `MIGanChannel.kt`, `lib/services/ai/migan_service.dart` |
+| Evidence | `fast` uses PatchMatch, while `balanced`/`best` route to the verified BiRefNet Lite ONNX bridge. LaMa remains behind `inpaint` with an explicit mask, while MI-GAN is reserved for masked object removal/inpainting. |
+| File | `SeikaChannel.kt`, `BiRefNetChannel.kt`, `MIGanChannel.kt`, `lib/services/ai/migan_service.dart` |
 | Status | FIXED SOURCE-LEVEL; ANDROID RUNTIME NOT VERIFIED |
 
 ### BUG-HIGH-006 — MI-GAN ONNX resource/contract safety
@@ -123,8 +123,8 @@
 | Field | Detail |
 |---|---|
 | Impact | The Dart service could previously describe LaMa as a background-removal quality path even though LaMa requires a mask. |
-| Evidence | `SeikaService.removeBg` was removed from `ai_service.dart`; `SeikaService.inpaint` now validates both image and mask paths before invoking `inpaint`. Background removal remains in `BorderCutService` or `MIGanService`. |
-| File | `lib/services/ai_service.dart` |
+| Evidence | `SeikaService.removeBg` was removed from `ai_service.dart`; `SeikaService.inpaint` now validates both image and mask paths before invoking `inpaint`. Background removal routes to PatchMatch for fast and BiRefNet for balanced/best. |
+| File | `lib/services/ai_service.dart`, `lib/services/ai/birefnet_service.dart` |
 | Status | FIXED SOURCE-LEVEL; ANDROID RUNTIME NOT VERIFIED |
 
 ### BUG-HIGH-008 — MI-GAN readiness trusted file existence only
