@@ -77,6 +77,7 @@ class ProductFidelityService {
   }
 
   double _pixelDelta(img.Pixel a, img.Pixel b) => _colorDistance([a.r.toDouble(), a.g.toDouble(), a.b.toDouble()], [b.r.toDouble(), b.g.toDouble(), b.b.toDouble()]);
+  double _colorDistance(List<double> a, List<double> b) => _distance(a, b);
   double _distance(List<double> a, List<double> b) => math.sqrt(math.pow(a[0] - b[0], 2) + math.pow(a[1] - b[1], 2) + math.pow(a[2] - b[2], 2));
 }
 

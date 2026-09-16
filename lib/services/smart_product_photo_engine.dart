@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
 import '../models/platform_spec.dart';
-import 'ai_service.dart';
+import 'ai_service.dart' hide SeikaService;
 import 'compliance_service.dart';
 import 'history_service.dart';
 import 'product_fidelity_service.dart';
@@ -188,7 +188,7 @@ class SmartProductPhotoEngine {
       return SmartProductPhotoResult(ok: false, error: decision.error ?? 'Image analysis failed');
     }
     final image = decision.analysis!;
-    final plan = _plan(image,
+    final processingPlan = _plan(image,
         forceBackgroundRemoval: forceBackgroundRemoval,
         forceEnhancement: forceEnhancement,
         forceRelight: forceRelight,
@@ -202,22 +202,22 @@ class SmartProductPhotoEngine {
 
     Future<bool> cancelled() async => isCancelled?.call() ?? false;
     Future<SmartProductPhotoResult?> step(String name, Future<EditResult> Function() action) async {
-      if (await cancelled()) return SmartProductPhotoResult(ok: false, analysis: image, plan: plan, completedSteps: completed, error: 'Operation cancelled');
+      if (await cancelled()) return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, completedSteps: completed, error: 'Operation cancelled');
       onStep?.call(name);
       final result = await action();
       if (!result.ok || result.outputPath == null) {
-        return SmartProductPhotoResult(ok: false, analysis: image, plan: plan, completedSteps: completed, error: result.error ?? '$name failed');
+        return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, completedSteps: completed, error: result.error ?? '$name failed');
       }
       current = result.outputPath!;
       completed.add(name);
       return null;
     }
 
-    if (plan.removeBackground) {
+    if (processingPlan.removeBackground) {
       final failure = await step('Removing background', () => _backgroundRemover.removeBg(current));
       if (failure != null) return failure;
     }
-    if (plan.replaceBackground) {
+    if (processingPlan.replaceBackground) {
       final replacement = await _replaceBackground(
         current,
         backgroundColor: backgroundColor!,
@@ -227,7 +227,7 @@ class SmartProductPhotoEngine {
         return SmartProductPhotoResult(
           ok: false,
           analysis: image,
-          plan: plan,
+          plan: processingPlan,
           completedSteps: completed,
           error: replacement.error ?? 'Background replacement failed',
         );
@@ -235,40 +235,40 @@ class SmartProductPhotoEngine {
       current = replacement.outputPath!;
       completed.add('Replacing background');
     }
-    if (plan.inpaint && inpaintMaskPath != null) {
+    if (processingPlan.inpaint && inpaintMaskPath != null) {
       final failure = await step(
         'Inpainting masked area',
         () => _inpainting.inpaint(current, inpaintMaskPath),
       );
       if (failure != null) return failure;
     }
-    if (plan.relight) {
+    if (processingPlan.relight) {
       final failure = await step('Correcting lighting', () => _relight.relight(current));
       if (failure != null) return failure;
     }
-    if (plan.generateShadow) {
+    if (processingPlan.generateShadow) {
       final failure = await step('Creating product shadow', () => _shadow.addShadow(current));
       if (failure != null) return failure;
     }
-    if (plan.crop) {
+    if (processingPlan.crop) {
       final failure = await step('Cropping composition', () => _cropToSquare(current));
       if (failure != null) return failure;
     }
-    if (plan.enhance) {
+    if (processingPlan.enhance) {
       final failure = await step('Enhancing details', () => _enhancer.enhance(current));
       if (failure != null) return failure;
     }
 
     if (await cancelled()) {
-      return SmartProductPhotoResult(ok: false, analysis: image, plan: plan, completedSteps: completed, error: 'Operation cancelled');
+      return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, completedSteps: completed, error: 'Operation cancelled');
     }
     onStep?.call('Checking product fidelity');
     fidelity = await _fidelity.check(originalPath: inputPath, editedPath: current);
     completed.add('Checking product fidelity');
     if (fidelity.status == FidelityStatus.reject) {
-      return SmartProductPhotoResult(ok: false, analysis: image, plan: plan, fidelity: fidelity, completedSteps: completed, error: 'Product fidelity check rejected the result');
+      return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, fidelity: fidelity, completedSteps: completed, error: 'Product fidelity check rejected the result');
     }
-    if (plan.complianceCheck) {
+    if (processingPlan.complianceCheck) {
       onStep?.call('Checking export compliance');
       compliance = await ComplianceService().check(
         current,
@@ -279,7 +279,7 @@ class SmartProductPhotoEngine {
     onStep?.call('Exporting result');
     final output = await _exporter.export(current, format: exportFormat, size: exportSize);
     if (!await output.exists()) {
-      return SmartProductPhotoResult(ok: false, analysis: image, plan: plan, fidelity: fidelity, compliance: compliance, completedSteps: completed, error: 'Export did not create a file');
+      return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, fidelity: fidelity, compliance: compliance, completedSteps: completed, error: 'Export did not create a file');
     }
     completed.add('Exporting result');
     await _history.record(
@@ -290,18 +290,18 @@ class SmartProductPhotoEngine {
       parameters: {
         'exportSize': exportSize,
         'exportFormat': exportFormat,
-        'removeBackground': plan.removeBackground,
-        'enhance': plan.enhance,
-        'relight': plan.relight,
-        'generateShadow': plan.generateShadow,
-        'crop': plan.crop,
+        'removeBackground': processingPlan.removeBackground,
+        'enhance': processingPlan.enhance,
+        'relight': processingPlan.relight,
+        'generateShadow': processingPlan.generateShadow,
+        'crop': processingPlan.crop,
       },
       fidelityStatus: fidelity!.status.name,
       exportFormat: exportFormat,
       width: image.width,
       height: image.height,
     );
-    return SmartProductPhotoResult(ok: true, outputPath: output.path, analysis: image, plan: plan, fidelity: fidelity, compliance: compliance, completedSteps: completed);
+    return SmartProductPhotoResult(ok: true, outputPath: output.path, analysis: image, plan: processingPlan, fidelity: fidelity, compliance: compliance, completedSteps: completed);
   }
 
   SmartImageAnalysis _toAnalysis(AnalysisResult result) {

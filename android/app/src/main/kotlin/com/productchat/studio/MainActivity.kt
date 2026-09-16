@@ -24,9 +24,8 @@ class MainActivity : FlutterActivity() {
         // Native AI bridges are optional. A constructor/linker/runtime error
         // in one bridge must not prevent Flutter from reaching its first UI.
         registerSafely("seika") {
-            SeikaChannel(this).attach(
-                MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SeikaChannel.CHANNEL)
-            )
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SeikaChannel.CHANNEL)
+                .setMethodCallHandler(SeikaChannel(this))
         }
         registerSafely("migan") { register(flutterEngine, MIGanChannel.CHANNEL, MIGanChannel(this)) }
         registerSafely("birefnet") { register(flutterEngine, BiRefNetChannel.CHANNEL, BiRefNetChannel(this)) }

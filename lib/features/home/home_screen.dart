@@ -11,6 +11,7 @@ import '../editor/editor_screen.dart';
 import '../batch/batch_screen.dart';
 import '../settings/settings_screen.dart';
 import '../../services/history_service.dart';
+import '../../services/storage_service.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});

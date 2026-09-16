@@ -679,7 +679,7 @@ class MIGanChannel(
                     )
                 )
 
-            if (ortResult.size == 0) {
+            if (ortResult.size() == 0) {
                 return null
             }
 
