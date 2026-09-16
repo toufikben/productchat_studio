@@ -21,6 +21,13 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -35,6 +42,9 @@ jobs:
 
       - name: Run tests
         run: flutter test --coverage
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
 
       - name: Upload coverage to Codecov
         if: always()

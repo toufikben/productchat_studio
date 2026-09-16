@@ -318,39 +318,46 @@ class BiRefNetChannel(
             buffer.get(raw)
             val finite = raw.filter { it.isFinite() }
             if (finite.size != raw.size) return null
-            val min = raw.minOrNull() ?: return null
-            val max = raw.maxOrNull() ?: return null
-            val logits = min < 0f || max > 1f
             val mask = Bitmap.createBitmap(outWidth, outHeight, Bitmap.Config.ARGB_8888)
-            val maskPixels = IntArray(count)
-            for (i in raw.indices) {
-                val probability = if (logits) sigmoid(raw[i]) else raw[i].coerceIn(0f, 1f)
-                val alpha = (probability * 255f).roundToInt().coerceIn(0, 255)
-                maskPixels[i] = alpha shl 24
+            try {
+                val maskPixels = IntArray(count)
+                for (i in raw.indices) {
+                    // The official BiRefNet pipeline applies sigmoid to output_image.
+                    val probability = sigmoid(raw[i])
+                    val alpha = (probability * 255f).roundToInt().coerceIn(0, 255)
+                    maskPixels[i] = alpha shl 24
+                }
+                mask.setPixels(maskPixels, 0, outWidth, 0, 0, outWidth, outHeight)
+                val result = Bitmap.createBitmap(image.width, image.height, Bitmap.Config.ARGB_8888)
+                val maskScaled = Bitmap.createScaledBitmap(mask, image.width, image.height, true)
+                try {
+                    val scaledMaskPixels = IntArray(image.width * image.height)
+                    val imagePixels = IntArray(image.width * image.height)
+                    image.getPixels(imagePixels, 0, image.width, 0, 0, image.width, image.height)
+                    maskScaled.getPixels(
+                        scaledMaskPixels,
+                        0,
+                        image.width,
+                        0,
+                        0,
+                        image.width,
+                        image.height,
+                    )
+                    for (i in imagePixels.indices) {
+                        imagePixels[i] = (((scaledMaskPixels[i] ushr 24) and 0xFF) shl 24) or
+                            (imagePixels[i] and 0x00FFFFFF)
+                    }
+                    result.setPixels(imagePixels, 0, image.width, 0, 0, image.width, image.height)
+                    return result
+                } catch (t: Throwable) {
+                    result.recycle()
+                    throw t
+                } finally {
+                    if (maskScaled !== mask) maskScaled.recycle()
+                }
+            } finally {
+                mask.recycle()
             }
-            mask.setPixels(maskPixels, 0, outWidth, 0, 0, outWidth, outHeight)
-            val result = Bitmap.createBitmap(image.width, image.height, Bitmap.Config.ARGB_8888)
-            val maskScaled = Bitmap.createScaledBitmap(mask, image.width, image.height, true)
-            val scaledMaskPixels = IntArray(image.width * image.height)
-            val imagePixels = IntArray(image.width * image.height)
-            image.getPixels(imagePixels, 0, image.width, 0, 0, image.width, image.height)
-            maskScaled.getPixels(
-                scaledMaskPixels,
-                0,
-                image.width,
-                0,
-                0,
-                image.width,
-                image.height,
-            )
-            for (i in imagePixels.indices) {
-                imagePixels[i] = (((scaledMaskPixels[i] ushr 24) and 0xFF) shl 24) or
-                    (imagePixels[i] and 0x00FFFFFF)
-            }
-            result.setPixels(imagePixels, 0, image.width, 0, 0, image.width, image.height)
-            mask.recycle()
-            if (maskScaled !== mask) maskScaled.recycle()
-            return result
         } finally {
             try { ortResult?.close() } catch (_: Throwable) { }
             try { tensor?.close() } catch (_: Throwable) { }
