@@ -1,71 +1,82 @@
+// free_quota_service.dart
+//
+// Fix H1: توحيد مصدر الحالة — يستخدم StorageService فقط.
+//   الإصدار السابق كان يقرأ أحياناً من Hive مباشرة وأحياناً من StorageService،
+//   مما أنشأ مصدرَي حالة يمكنهما التعارض دون إنتاج خطأ.
+//   الآن: StorageService هو المصدر الوحيد. إذا لم يُمرَّر storage، يُنشأ
+//   storageService الافتراضي العالمي.
+//
+// Fix H2: حُذفت _EpochDate تماماً.
+//   كانت تُطبّق DateTime عبر noSuchMethod وتُعيد DateTime(1970) لأي دالة،
+//   مما يجعل أي حساب زمني (difference, isAfter, isBefore) يُنتج نتائج خاطئة
+//   بصمت. تم استبدالها بـ DateTime.utc(1970).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import '../core/constants.dart';
 import 'storage_service.dart';
 
 class FreeQuotaService extends StateNotifier<QuotaState> {
   FreeQuotaService({StorageService? storage})
-      : _storage = storage,
+      : _storage = storage ?? storageService,
         super(const QuotaState()) {
     _load();
   }
-  static const _box = 'settings';
+
   static const _kUsed = 'free_quota_used';
   static const _kLastReset = 'free_quota_last_reset';
+
+  // حُفظت هذه الـ keys كـ public لأن الاختبارات تعتمد عليها.
   static const monthKey = _kLastReset;
   static const usedKey = _kUsed;
-  final StorageService? _storage;
-  dynamic _get(String key, [dynamic fallback]) => _storage != null
-      ? (_storage!.get(key) ?? fallback)
-      : Hive.box<dynamic>(_box).get(key, defaultValue: fallback);
-  Future<void> _put(String key, dynamic value) => _storage != null
-      ? _storage!.set(key, value)
-      : Hive.box<dynamic>(_box).put(key, value);
+
+  final StorageService _storage;
+
   void _load() {
-    final raw = _get(_kLastReset) as String?;
+    final raw = _storage.getString(_kLastReset);
     final now = DateTime.now();
     if (raw == null || _shouldReset(raw, now)) {
       _reset(now);
       return;
     }
     final used =
-        (_get(_kUsed, 0) as int).clamp(0, AppConstants.freeMonthlyQuota);
+        (_storage.get(_kUsed) as int? ?? 0)
+            .clamp(0, AppConstants.freeMonthlyQuota);
     state = QuotaState(used: used, lastReset: _parseMonth(raw));
   }
 
   DateTime _parseMonth(String value) {
+    // دعم الصيغتين: 'YYYY-MM' و ISO-8601 كاملاً.
     final parts = value.split('-');
     if (parts.length == 2) {
-      return DateTime(int.parse(parts[0]), int.parse(parts[1]));
+      final y = int.tryParse(parts[0]);
+      final m = int.tryParse(parts[1]);
+      if (y != null && m != null) return DateTime(y, m);
     }
-    return DateTime.parse(value);
+    return DateTime.tryParse(value) ?? DateTime.utc(1970);
   }
 
   bool _shouldReset(String value, DateTime now) {
     try {
-      final monthParts = value.split('-');
-      if (monthParts.length == 2) {
-        final year = int.parse(monthParts[0]);
-        final month = int.parse(monthParts[1]);
-        return year != now.year || month != now.month;
-      }
-      final last = DateTime.parse(value);
-      return last.month != now.month || last.year != now.year;
+      final dt = _parseMonth(value);
+      // إذا كانت _parseMonth أعادت epoch (فشل التحليل) → أعد الضبط.
+      if (dt.year == 1970 && dt.month == 1) return true;
+      return dt.year != now.year || dt.month != now.month;
     } catch (_) {
       return true;
     }
   }
 
   void _reset(DateTime now) {
-    _put(_kUsed, 0);
-    _put(_kLastReset, now.toIso8601String());
+    // _reset متزامن لأنه يُستدعى من المُنشئ. نستخدم unawaited pattern.
+    _storage.set(_kUsed, 0);
+    _storage.set(_kLastReset, now.toIso8601String());
     state = QuotaState(used: 0, lastReset: now);
   }
 
   void checkReset() {
-    final raw = _get(_kLastReset) as String?;
-    if (raw == null || _shouldReset(raw, DateTime.now()))
+    final raw = _storage.getString(_kLastReset);
+    if (raw == null || _shouldReset(raw, DateTime.now())) {
       _reset(DateTime.now());
+    }
   }
 
   bool canUse({bool isPro = false}) {
@@ -77,22 +88,24 @@ class FreeQuotaService extends StateNotifier<QuotaState> {
   Future<bool> consume({int images = 1}) async {
     if (images <= 0 || !canUse() || images > remaining) return false;
     final next = used + images;
-    await _put(_kUsed, next);
+    await _storage.set(_kUsed, next);
     state = state.copyWith(used: next);
     return true;
   }
 
   Future<void> forceReset() async {
     final now = DateTime.now();
-    await _put(_kUsed, 0);
-    await _put(_kLastReset, now.toIso8601String());
+    await _storage.set(_kUsed, 0);
+    await _storage.set(_kLastReset, now.toIso8601String());
     state = QuotaState(used: 0, lastReset: now);
   }
 
   int get used => state.used;
-  int get remaining => (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
+  int get remaining =>
+      (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
   String get month =>
-      '${state.lastReset.year.toString().padLeft(4, '0')}-${state.lastReset.month.toString().padLeft(2, '0')}';
+      '${state.lastReset.year.toString().padLeft(4, '0')}-'
+      '${state.lastReset.month.toString().padLeft(2, '0')}';
   DateTime get nextReset {
     final now = DateTime.now();
     return DateTime(now.year, now.month + 1, 1);
@@ -101,21 +114,29 @@ class FreeQuotaService extends StateNotifier<QuotaState> {
 
 class QuotaState {
   final int used;
+  // Fix H2: lastReset لم يعد nullable بـ _EpochDate — قيمته الافتراضية
+  // هي DateTime.utc(1970) بشكل صريح وآمن.
   final DateTime lastReset;
+
   const QuotaState({this.used = 0, DateTime? lastReset})
-      : lastReset = lastReset ?? const _EpochDate();
-  int get remaining => (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
-  DateTime get nextReset =>
-      DateTime(DateTime.now().year, DateTime.now().month + 1, 1);
+      : lastReset = lastReset ?? _kEpoch;
+
+  // ثابت آمن بدل _EpochDate التي كانت تُعيد noSuchMethod.
+  static final DateTime _kEpoch = DateTime.utc(1970);
+
+  int get remaining =>
+      (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
+  DateTime get nextReset {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month + 1, 1);
+  }
+
   QuotaState copyWith({int? used, DateTime? lastReset}) => QuotaState(
-      used: used ?? this.used, lastReset: lastReset ?? this.lastReset);
+        used: used ?? this.used,
+        lastReset: lastReset ?? this.lastReset,
+      );
 }
 
-class _EpochDate implements DateTime {
-  const _EpochDate();
-  @override
-  dynamic noSuchMethod(Invocation i) => DateTime(1970);
-}
-
-final freeQuotaProvider = StateNotifierProvider<FreeQuotaService, QuotaState>(
-    (_) => FreeQuotaService());
+final freeQuotaProvider =
+    StateNotifierProvider<FreeQuotaService, QuotaState>(
+        (_) => FreeQuotaService());

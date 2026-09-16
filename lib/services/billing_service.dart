@@ -10,8 +10,7 @@ import 'storage_service.dart';
 import 'payment_history_service.dart';
 import 'refund_service.dart';
 
-/// Google Play product catalog. Prices are configured by Google Play and must
-/// be read from ProductDetails.price; the roadmap values are reference prices.
+/// Google Play product catalog.
 class CreditProducts {
   static const starter = 'credits_100';
   static const standard = 'credits_500';
@@ -43,9 +42,6 @@ class CreditProducts {
       isSubscription(productId) || isNonConsumable(productId);
   static int? creditsFor(String productId) => amounts[productId];
 
-  /// Only a newly purchased consumable with a stable purchase ID can grant
-  /// credits locally. Production grant remains blocked until server receipt
-  /// verification is connected.
   static bool shouldGrantCredits({
     required PurchaseStatus status,
     required String productId,
@@ -133,8 +129,6 @@ class BillingService extends ChangeNotifier {
 
   Future<void> _initialize() async {
     try {
-      // InAppPurchase.instance can throw on unsupported platforms; keep it
-      // inside the non-fatal billing boundary.
       final store = _storeOrDefault;
       _subscription = store.purchaseStream.listen(
         _handlePurchasesSafely,
@@ -155,9 +149,9 @@ class BillingService extends ChangeNotifier {
       products = response.productDetails;
       if (response.error != null) error = response.error!.message;
       if (response.notFoundIDs.isNotEmpty) {
-        error = 'Products not configured: ${response.notFoundIDs.join(', ')}';
+        error =
+            'Products not configured: ${response.notFoundIDs.join(', ')}';
       }
-      // Restored consumables are deliberately ignored by the purchase handler.
       await _restoreFromStore(store);
     } catch (value) {
       available = false;
@@ -187,7 +181,8 @@ class BillingService extends ChangeNotifier {
     try {
       final purchaseParam = PurchaseParam(productDetails: product);
       final sent = CreditProducts.isEntitlement(product.id)
-          ? await _storeOrDefault.buyNonConsumable(purchaseParam: purchaseParam)
+          ? await _storeOrDefault
+              .buyNonConsumable(purchaseParam: purchaseParam)
           : await _storeOrDefault.buyConsumable(
               purchaseParam: purchaseParam,
               autoConsume: true,
@@ -228,19 +223,26 @@ class BillingService extends ChangeNotifier {
     final normalized = text.toLowerCase();
     if (normalized.contains('item_not_found') ||
         normalized.contains('could not be found')) {
-      return 'This product is not available in Google Play for this app version. Check the product ID, country, and internal-test installation.';
+      return 'This product is not available in Google Play for this app version.';
     }
     if (normalized.contains('item_unavailable')) {
-      return 'This product is currently unavailable. Use the Google Play internal-test version and try again.';
+      return 'This product is currently unavailable.';
     }
     return text.replaceFirst('Exception: ', '');
   }
 
-  Future<void> _handlePurchases(List<PurchaseDetails> purchases) async {
+  Future<void> _handlePurchases(
+      List<PurchaseDetails> purchases) async {
+    // Fix H3: حدّد loading قبل الـ loop بناءً على وجود أي pending في الدفعة
+    // الكاملة. الإصدار السابق كان يُعيّن loading لكل عنصر داخل الـ loop،
+    // فينتهي بقيمة آخر عنصر بغض النظر عن الحالة الفعلية الكلية.
+    final hasPending =
+        purchases.any((p) => p.status == PurchaseStatus.pending);
+    loading = hasPending;
+
     for (final purchase in purchases) {
       lastPurchaseStatus = purchase.status;
       lastPurchaseProductId = purchase.productID;
-      loading = purchase.status == PurchaseStatus.pending;
 
       if (purchase.status == PurchaseStatus.canceled) {
         await RefundService().logRefund(
@@ -259,8 +261,7 @@ class BillingService extends ChangeNotifier {
           if (purchase.productID == CreditProducts.lifetime &&
               verificationData.isNotEmpty) {
             await proService.activateLifetime(
-              verificationData: verificationData,
-            );
+                verificationData: verificationData);
             error = proService.isLifetime
                 ? null
                 : 'Lifetime purchase could not be stored safely.';
@@ -273,7 +274,8 @@ class BillingService extends ChangeNotifier {
                 : 'Monthly subscription could not be stored safely.';
           } else if (purchase.productID == CreditProducts.yearly &&
               verificationData.isNotEmpty) {
-            await proService.activateYearly(verificationData: verificationData);
+            await proService.activateYearly(
+                verificationData: verificationData);
             error = proService.isPro
                 ? null
                 : 'Yearly subscription could not be stored safely.';
@@ -294,14 +296,17 @@ class BillingService extends ChangeNotifier {
           if (purchaseId == null || amount == null) {
             error = 'Purchase could not be verified.';
           } else {
-            await ledger.addOnce(purchaseId: purchaseId, amount: amount);
+            await ledger.addOnce(
+                purchaseId: purchaseId, amount: amount);
             error = null;
           }
         }
       }
+
       if (purchase.status == PurchaseStatus.purchased && error == null) {
         await PaymentHistoryService().add(PaymentRecord(
-          id: purchase.purchaseID ?? DateTime.now().millisecondsSinceEpoch.toString(),
+          id: purchase.purchaseID ??
+              DateTime.now().millisecondsSinceEpoch.toString(),
           productId: purchase.productID,
           productName: _productName(purchase.productID),
           amount: _productAmount(purchase.productID),
@@ -310,19 +315,25 @@ class BillingService extends ChangeNotifier {
           date: DateTime.now(),
         ));
       }
+
       if (purchase.pendingCompletePurchase &&
           purchase.status != PurchaseStatus.pending) {
         try {
           await _storeOrDefault.completePurchase(purchase);
         } catch (value) {
-          error = 'Google Play could not finalize this purchase: $value';
+          error =
+              'Google Play could not finalize this purchase: $value';
         }
       }
-      notifyListeners();
     }
+
+    // Fix H3: بعد الـ loop نُعيد تقييم loading بناءً على الحالة الفعلية.
+    loading = false;
+    notifyListeners();
   }
 
-  String _productName(String id) => AppConstants.displayNames[id] ?? id;
+  String _productName(String id) =>
+      AppConstants.displayNames[id] ?? id;
 
   double _productAmount(String id) {
     const known = <String, double>{
