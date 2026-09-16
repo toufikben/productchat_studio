@@ -88,9 +88,10 @@ class ColorizeService {
         }
       }
 
+      final timestamp = DateTime.now().microsecondsSinceEpoch;
       final outputPath = path.replaceAll(
         RegExp(r'\.[^.]+$'),
-        '_colorized.png',
+        '_colorized_$timestamp.png',
       );
 
       final encoded = img.encodePng(out);

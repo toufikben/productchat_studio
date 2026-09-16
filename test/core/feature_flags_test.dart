@@ -25,7 +25,7 @@ void main() {
       expect(FeatureFlags.relight, true);
       expect(FeatureFlags.conversationalEdit, false);
       expect(FeatureFlags.recipesAutomation, true);
-      expect(FeatureFlags.compliance, false);
+      expect(FeatureFlags.compliance, true);
       expect(FeatureFlags.batchProcessing, true);
       expect(FeatureFlags.brandIdentity, true);
       expect(FeatureFlags.referral, false);
@@ -40,7 +40,7 @@ void main() {
     test('isEnabled returns false for disabled features', () {
       expect(FeatureFlags.isEnabled('miGan'), true);
       expect(FeatureFlags.isEnabled('realEsrgan'), true);
-      expect(FeatureFlags.isEnabled('compliance'), false);
+      expect(FeatureFlags.isEnabled('compliance'), true);
     });
 
     test('isEnabled returns false for unknown features', () {

@@ -1,3 +1,5 @@
+import 'constants.dart';
+
 /// FeatureFlags — نظام 3 مستويات بدون إخفاء.
 ///
 /// كل ميزة معروضة للمستخدم في واحدة من هذه الحالات:
@@ -166,6 +168,7 @@ class FeatureFlags {
   // Fix M5: useQuota و freeQuota يقرآن من AppConstants مباشرة
   // بدل قيمة ثابتة مكررة، لتجنّب التعارض عند تغيير الحد.
   static bool get useQuota => true;
+  static int get freeQuota => AppConstants.freeMonthlyQuota;
   static bool get floatingNavBar => isEnabled('floatingNavBar');
 
   static List<FeatureFlag> get allFeatures =>

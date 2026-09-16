@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
 import '../models/platform_spec.dart';
-import 'ai_service.dart' hide SeikaService;
+import 'ai_service.dart' hide ExportService;
 import 'compliance_service.dart';
 import 'history_service.dart';
 import 'product_fidelity_service.dart';

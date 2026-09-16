@@ -150,9 +150,10 @@ class RelightService {
         }
       }
 
+      final timestamp = DateTime.now().microsecondsSinceEpoch;
       final outputPath = inputPath.replaceAll(
         RegExp(r'\.[^.]+$'),
-        '_relight.png',
+        '_relight_$timestamp.png',
       );
 
       final encoded = img.encodePng(out);

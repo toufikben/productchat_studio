@@ -253,10 +253,11 @@ class ExportService {
       im = img.copyResize(im, width: size, height: size, maintainAspect: false);
     }
 
-    final tempPath = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_tmp.jpg');
+    final timestamp = DateTime.now().microsecondsSinceEpoch;
+    final tempPath = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_tmp_$timestamp.jpg');
     await File(tempPath).writeAsBytes(img.encodeJpg(im, quality: 95));
 
-    final outPath = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_out.$format');
+    final outPath = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_out_$timestamp.$format');
     final compressFormat = switch (format) {
       'png' => CompressFormat.png,
       'webp' => CompressFormat.webp,

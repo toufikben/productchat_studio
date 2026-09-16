@@ -17,7 +17,7 @@ import 'storage_service.dart';
 class FreeQuotaService extends StateNotifier<QuotaState> {
   FreeQuotaService({StorageService? storage})
       : _storage = storage ?? storageService,
-        super(const QuotaState()) {
+        super(QuotaState()) {
     _load();
   }
 
@@ -118,7 +118,7 @@ class QuotaState {
   // هي DateTime.utc(1970) بشكل صريح وآمن.
   final DateTime lastReset;
 
-  const QuotaState({this.used = 0, DateTime? lastReset})
+  QuotaState({this.used = 0, DateTime? lastReset})
       : lastReset = lastReset ?? _kEpoch;
 
   // ثابت آمن بدل _EpochDate التي كانت تُعيد noSuchMethod.
