@@ -89,6 +89,32 @@ class BatchScreen extends ConsumerWidget {
                       style: TextStyle(color: Theme.of(context).colorScheme.error),
                     ),
                   Text('${p.completed} / ${p.jobs.length} completed'),
+                  if (p.running)
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: p.paused ? service.resume : service.pause,
+                            icon: Icon(p.paused ? Icons.play_arrow : Icons.pause),
+                            label: Text(p.paused ? 'Resume' : 'Pause'),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: service.cancel,
+                            icon: const Icon(Icons.cancel_outlined),
+                            label: const Text('Cancel'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  if (!p.running && p.failedCount > 0)
+                    OutlinedButton.icon(
+                      onPressed: service.retryFailed,
+                      icon: const Icon(Icons.refresh),
+                      label: Text('Retry failed (${p.failedCount})'),
+                    ),
                   const SizedBox(height: 16),
                   Expanded(
                       child: ListView.builder(
@@ -101,8 +127,16 @@ class BatchScreen extends ConsumerWidget {
                                         ? Icons.check_circle
                                         : Icons.image),
                                 title: Text(j.input.split('/').last),
-                                subtitle:
-                                    Text(j.error ?? j.output ?? 'Waiting'));
+                                subtitle: Text(
+                                  j.error ?? j.output ?? j.status.name,
+                                ),
+                                trailing: !p.running && j.status.name == 'failed'
+                                    ? IconButton(
+                                        tooltip: 'Retry item',
+                                        onPressed: () => service.retrySingle(i),
+                                        icon: const Icon(Icons.refresh),
+                                      )
+                                    : null);
                           })),
                   if (p.jobs.isNotEmpty && !p.running)
                     OutlinedButton(

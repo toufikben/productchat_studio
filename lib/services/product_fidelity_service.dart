@@ -2,8 +2,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:image/image.dart' as img;
 
-/// ProductFidelityService — Compares before/after images to detect
-/// color/shape deviations in the product (fidelity check).
+/// Local, heuristic product-identity protection. It is a review signal, not
+/// a scientific proof of identity.
 class ProductFidelityService {
   Future<FidelityResult> check({
     required String originalPath,
@@ -11,139 +11,91 @@ class ProductFidelityService {
     double threshold = 0.15,
   }) async {
     try {
-      final origBytes = await File(originalPath).readAsBytes();
-      final editBytes = await File(editedPath).readAsBytes();
-      final orig = img.decodeImage(origBytes);
-      final edit = img.decodeImage(editBytes);
-      if (orig == null || edit == null) {
-        return const FidelityResult(passed: false, score: 0.0, deviations: []);
-      }
-
-      // ─── Analyze color histogram ───
-      final origColor = _avgColor(orig);
-      final editColor = _avgColor(edit);
-
-      final colorDelta = _colorDistance(origColor, editColor) / 255.0;
-
-      // ─── Analyze shape (product coverage) ───
-      final origCoverage = _coverage(orig);
-      final editCoverage = _coverage(edit);
-      final coverageDelta = (origCoverage - editCoverage).abs();
-
-      // ─── Analyze luminance ───
-      final origLum = _avgLuminance(orig);
-      final editLum = _avgLuminance(edit);
-      final lumDelta = (origLum - editLum).abs() / 255.0;
-
-      // ─── Score ───
-      final score = 1.0 - ((colorDelta + coverageDelta + lumDelta) / 3.0);
-      final deviations = <FidelityDeviation>[];
-
-      if (colorDelta > threshold) {
-        deviations.add(FidelityDeviation(
-          type: 'color',
-          message:
-              'Color shift detected: ${(colorDelta * 100).toStringAsFixed(0)}%',
-          severity: colorDelta > 0.3 ? 'high' : 'medium',
-        ));
-      }
-      if (coverageDelta > threshold) {
-        deviations.add(FidelityDeviation(
-          type: 'shape',
-          message:
-              'Product shape changed: ${(coverageDelta * 100).toStringAsFixed(0)}%',
-          severity: coverageDelta > 0.3 ? 'high' : 'medium',
-        ));
-      }
-      if (lumDelta > threshold) {
-        deviations.add(FidelityDeviation(
-          type: 'lighting',
-          message: 'Lighting shift: ${(lumDelta * 100).toStringAsFixed(0)}%',
-          severity: lumDelta > 0.3 ? 'high' : 'medium',
-        ));
-      }
-
-      return FidelityResult(
-        passed: score > 0.7,
-        score: score,
-        deviations: deviations,
-      );
-    } catch (e) {
-      return FidelityResult(passed: false, score: 0.0, deviations: []);
-    }
-  }
-
-  List<int> _avgColor(img.Image im) {
-    var r = 0, g = 0, b = 0, count = 0;
-    final step = math.max(1, (im.width * im.height) ~/ 1000);
-    for (var y = 0; y < im.height; y += step) {
-      for (var x = 0; x < im.width; x += step) {
-        final p = im.getPixel(x, y);
-        r += p.r.toInt();
-        g += p.g.toInt();
-        b += p.b.toInt();
-        count++;
-      }
-    }
-    return [r ~/ count, g ~/ count, b ~/ count];
-  }
-
-  double _colorDistance(List<int> a, List<int> b) {
-    final dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
-    return math.sqrt((dr * dr + dg * dg + db * db).toDouble());
-  }
-
-  double _coverage(img.Image im) {
-    final corner = im.getPixel(5, 5);
-    var productPixels = 0, total = 0;
-    final step = math.max(1, im.width ~/ 50);
-    for (var y = 0; y < im.height; y += step) {
-      for (var x = 0; x < im.width; x += step) {
-        final p = im.getPixel(x, y);
-        final d = math.sqrt(
-          math.pow(p.r - corner.r, 2) +
-              math.pow(p.g - corner.g, 2) +
-              math.pow(p.b - corner.b, 2),
+      final original = img.decodeImage(await File(originalPath).readAsBytes());
+      final edited = img.decodeImage(await File(editedPath).readAsBytes());
+      if (original == null || edited == null) {
+        return const FidelityResult(
+          passed: false,
+          status: FidelityStatus.reject,
+          score: 0,
+          deviations: [FidelityDeviation(type: 'decode', message: 'Image could not be decoded', severity: 'high')],
         );
-        if (d > 60) productPixels++;
-        total++;
       }
+
+      final a = _metrics(original);
+      final b = _metrics(edited);
+      final color = _distance(a.color, b.color) / 441.67;
+      final silhouette = (a.coverage - b.coverage).abs();
+      final aspect = (a.aspect - b.aspect).abs() / math.max(a.aspect, b.aspect);
+      final edge = (a.edgeDensity - b.edgeDensity).abs();
+      final luminance = (a.luminance - b.luminance).abs() / 255;
+      final score = (1 - (color * .25 + silhouette * .30 + aspect * .15 + edge * .15 + luminance * .15)).clamp(0.0, 1.0);
+      final deviations = <FidelityDeviation>[];
+      _add(deviations, 'color', color, threshold, 'Color shift detected');
+      _add(deviations, 'silhouette', silhouette, threshold, 'Product silhouette changed');
+      _add(deviations, 'aspect', aspect, threshold, 'Product proportions changed');
+      _add(deviations, 'edges', edge, threshold, 'Product edge structure changed');
+      _add(deviations, 'lighting', luminance, threshold, 'Lighting shift detected');
+      final status = score >= .78
+          ? FidelityStatus.pass
+          : score >= .55
+              ? FidelityStatus.warning
+              : FidelityStatus.reject;
+      return FidelityResult(passed: status == FidelityStatus.pass, status: status, score: score, deviations: deviations);
+    } catch (_) {
+      return const FidelityResult(
+        passed: false,
+        status: FidelityStatus.reject,
+        score: 0,
+        deviations: [FidelityDeviation(type: 'error', message: 'Fidelity check failed', severity: 'high')],
+      );
     }
-    return total > 0 ? productPixels / total : 0.0;
   }
 
-  double _avgLuminance(img.Image im) {
-    var sum = 0.0, count = 0;
-    final step = math.max(1, (im.width * im.height) ~/ 1000);
-    for (var y = 0; y < im.height; y += step) {
-      for (var x = 0; x < im.width; x += step) {
-        final p = im.getPixel(x, y);
-        sum += 0.299 * p.r + 0.587 * p.g + 0.114 * p.b;
-        count++;
+  void _add(List<FidelityDeviation> out, String type, double value, double threshold, String message) {
+    if (value > threshold) {
+      out.add(FidelityDeviation(type: type, message: '$message: ${(value * 100).toStringAsFixed(0)}%', severity: value > .30 ? 'high' : 'medium'));
+    }
+  }
+
+  _Metrics _metrics(img.Image image) {
+    final step = math.max(1, math.sqrt(image.width * image.height / 1200).floor());
+    final bg = image.getPixel(0, 0);
+    var r = 0.0, g = 0.0, b = 0.0, lum = 0.0, foreground = 0, samples = 0, edges = 0;
+    for (var y = 0; y < image.height; y += step) {
+      for (var x = 0; x < image.width; x += step) {
+        final p = image.getPixel(x, y);
+        r += p.r.toDouble(); g += p.g.toDouble(); b += p.b.toDouble();
+        lum += .299 * p.r + .587 * p.g + .114 * p.b;
+        if (_colorDistance([p.r.toDouble(), p.g.toDouble(), p.b.toDouble()], [bg.r.toDouble(), bg.g.toDouble(), bg.b.toDouble()]) > 60) foreground++;
+        if (x > 0 && _pixelDelta(image.getPixel(x - step < 0 ? 0 : x - step, y), p) > 35) edges++;
+        samples++;
       }
     }
-    return count > 0 ? sum / count : 0.0;
+    final coverage = samples == 0 ? 0.0 : foreground / samples;
+    return _Metrics([r / math.max(1, samples), g / math.max(1, samples), b / math.max(1, samples)], lum / math.max(1, samples), coverage, image.width / math.max(1, image.height), edges / math.max(1, samples));
   }
+
+  double _pixelDelta(img.Pixel a, img.Pixel b) => _colorDistance([a.r.toDouble(), a.g.toDouble(), a.b.toDouble()], [b.r.toDouble(), b.g.toDouble(), b.b.toDouble()]);
+  double _distance(List<double> a, List<double> b) => math.sqrt(math.pow(a[0] - b[0], 2) + math.pow(a[1] - b[1], 2) + math.pow(a[2] - b[2], 2));
 }
+
+class _Metrics {
+  final List<double> color; final double luminance, coverage, aspect, edgeDensity;
+  const _Metrics(this.color, this.luminance, this.coverage, this.aspect, this.edgeDensity);
+}
+
+enum FidelityStatus { pass, warning, reject }
 
 class FidelityResult {
   final bool passed;
+  final FidelityStatus status;
   final double score;
   final List<FidelityDeviation> deviations;
-  const FidelityResult({
-    required this.passed,
-    required this.score,
-    required this.deviations,
-  });
+  const FidelityResult({required this.passed, this.status = FidelityStatus.reject, required this.score, required this.deviations});
 }
 
 class FidelityDeviation {
-  final String type;
-  final String message;
-  final String severity;
-  const FidelityDeviation({
-    required this.type,
-    required this.message,
-    required this.severity,
-  });
+  final String type, message, severity;
+  const FidelityDeviation({required this.type, required this.message, required this.severity});
 }

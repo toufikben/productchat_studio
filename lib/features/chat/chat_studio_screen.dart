@@ -64,11 +64,6 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
             child: Row(
               children: [
-                IconButton(
-                  icon: const Icon(Icons.add_photo_alternate_outlined),
-                  onPressed: () {},
-                  color: AppColors.primary,
-                ),
                 Expanded(
                   child: Container(
                     decoration: BoxDecoration(

@@ -67,24 +67,41 @@ final routerProvider = Provider<GoRouter>((ref) {
       // ─── Editor ───
       GoRoute(
         path: '/editor',
-        builder: (_, s) => EditorScreen(imagePath: s.extra as String?),
+        builder: (_, s) => EditorScreen(
+          imagePath: _stringExtra(s.extra) ?? _stringExtra(s.uri.queryParameters['imagePath']),
+        ),
       ),
       GoRoute(
         path: '/mask-painter',
-        builder: (_, s) => MaskPainterScreen(imagePath: s.extra as String),
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'An image is required.')
+              : MaskPainterScreen(imagePath: path);
+        },
       ),
       GoRoute(path: '/presets', builder: (_, __) => const PresetsScreen()),
       GoRoute(
         path: '/filters',
-        builder: (_, s) => FiltersScreen(imagePath: s.extra as String),
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'An image is required.')
+              : FiltersScreen(imagePath: path);
+        },
       ),
       GoRoute(
         path: '/compare',
         builder: (_, s) {
-          final args = s.extra as Map<String, String>;
+          final args = _stringMapExtra(s.extra);
+          final before = args?['before'];
+          final after = args?['after'];
+          if (before == null || after == null) {
+            return const _InvalidRouteScreen(message: 'Comparison images are required.');
+          }
           return CompareScreen(
-            beforePath: args['before']!,
-            afterPath: args['after']!,
+            beforePath: before,
+            afterPath: after,
           );
         },
       ),
@@ -92,7 +109,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       // ─── Advanced ───
       GoRoute(
         path: '/ai-description',
-        builder: (_, s) => AIDescriptionScreen(imagePath: s.extra as String),
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'An image is required.')
+              : AIDescriptionScreen(imagePath: path);
+        },
       ),
 
       // ─── Features ───
@@ -177,4 +199,28 @@ extension RouterProviderCompatibility on Provider<GoRouter> {
     // Navigation is normally performed after reading this provider with ref.
     // Retain a harmless compatibility entry point for legacy smoke tests.
   }
+}
+
+String? _stringExtra(Object? extra) => extra is String && extra.trim().isNotEmpty ? extra : null;
+
+Map<String, String>? _stringMapExtra(Object? extra) {
+  if (extra is! Map) return null;
+  final result = <String, String>{};
+  for (final entry in extra.entries) {
+    if (entry.key is String && entry.value is String) {
+      result[entry.key as String] = entry.value as String;
+    }
+  }
+  return result;
+}
+
+class _InvalidRouteScreen extends StatelessWidget {
+  final String message;
+  const _InvalidRouteScreen({required this.message});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Unable to open')),
+        body: Center(child: Text(message)),
+      );
 }

@@ -7,7 +7,6 @@ import '../../core/constants.dart';
 import '../../models/edit_request.dart';
 import '../../services/ai_service.dart';
 import '../../services/ai/migan_service.dart';
-import '../../services/ai/qwen_edit_service.dart';
 import '../../services/ai/relight_service.dart';
 import '../../services/ai/colorize_service.dart';
 import '../../services/compliance_service.dart';
@@ -74,7 +73,6 @@ class ChatController extends StateNotifier<ChatState> {
   final _border = BorderCutService();
   final _migan = MIGanService();
   final _seika = SeikaService(quality: 'best');
-  final _qwen = QwenEditService();
   final _enhance = BasicEnhanceService();
   final _upscale = UpscaleService();
   final _shadow = ShadowService();
@@ -335,7 +333,9 @@ class ChatController extends StateNotifier<ChatState> {
         return _seika.inpaint(path, maskPath);
       case EditOp.conversational:
       case EditOp.recipe:
-        return _qwen.run(req, path);
+        return const EditResult.failure(
+          'Conversational editing is not available offline. Use the local editor tools instead.',
+        );
       case EditOp.batch:
         return EditResult.failure('Batch processing not supported here');
     }

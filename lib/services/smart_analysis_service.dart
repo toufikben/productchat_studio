@@ -173,13 +173,17 @@ class SmartAnalysisService {
   double _bgComplexity(img.Image im) {
     final samples = <List<int>>[];
     final step = math.max(1, math.min(im.width, im.height) ~/ 50);
+    final top = math.min(5, im.height - 1);
+    final bottom = math.max(0, im.height - 6);
     for (var x = 0; x < im.width; x += step) {
-      samples.add([im.getPixel(x, 5).r.toInt(), im.getPixel(x, 5).g.toInt(), im.getPixel(x, 5).b.toInt()]);
-      samples.add([im.getPixel(x, im.height - 6).r.toInt(), im.getPixel(x, im.height - 6).g.toInt(), im.getPixel(x, im.height - 6).b.toInt()]);
+      samples.add([im.getPixel(x, top).r.toInt(), im.getPixel(x, top).g.toInt(), im.getPixel(x, top).b.toInt()]);
+      samples.add([im.getPixel(x, bottom).r.toInt(), im.getPixel(x, bottom).g.toInt(), im.getPixel(x, bottom).b.toInt()]);
     }
+    final left = math.min(5, im.width - 1);
+    final right = math.max(0, im.width - 6);
     for (var y = 0; y < im.height; y += step) {
-      samples.add([im.getPixel(5, y).r.toInt(), im.getPixel(5, y).g.toInt(), im.getPixel(5, y).b.toInt()]);
-      samples.add([im.getPixel(im.width - 6, y).r.toInt(), im.getPixel(im.width - 6, y).g.toInt(), im.getPixel(im.width - 6, y).b.toInt()]);
+      samples.add([im.getPixel(left, y).r.toInt(), im.getPixel(left, y).g.toInt(), im.getPixel(left, y).b.toInt()]);
+      samples.add([im.getPixel(right, y).r.toInt(), im.getPixel(right, y).g.toInt(), im.getPixel(right, y).b.toInt()]);
     }
     if (samples.isEmpty) return 0;
     var r = 0.0, g = 0.0, b = 0.0;
@@ -209,10 +213,14 @@ class SmartAnalysisService {
   }
 
   double _coverage(img.Image im) {
+    final left = math.min(5, im.width - 1);
+    final right = math.max(0, im.width - 6);
+    final top = math.min(5, im.height - 1);
+    final bottom = math.max(0, im.height - 6);
     final borderColor = [
-      im.getPixel(5, 5).r.toInt(),
-      im.getPixel(5, 5).g.toInt(),
-      im.getPixel(5, 5).b.toInt(),
+      im.getPixel(left, top).r.toInt(),
+      im.getPixel(left, top).g.toInt(),
+      im.getPixel(left, top).b.toInt(),
     ];
     var productPixels = 0, totalPixels = 0;
     final step = math.max(1, im.width ~/ 50);

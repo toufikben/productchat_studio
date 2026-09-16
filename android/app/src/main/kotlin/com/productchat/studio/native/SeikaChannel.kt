@@ -55,20 +55,21 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
         if (path == null) {
             result.error("INVALID_ARGS", "path is null", null); return
         }
+        if (quality == "balanced" || quality == "best") {
+            result.error(
+                "WRONG_MODEL_FOR_BACKGROUND_REMOVAL",
+                "LaMa is an inpainting model and requires a real mask. Use the MI-GAN channel for balanced/best background removal.",
+                null
+            )
+            return
+        }
         val outputPath = path.replace(Regex("\\.[^.]+$"), "_nobg.png")
 
         try {
             val bmp = decodeBitmap(path)
                 ?: return result.error("DECODE_FAIL", "Cannot decode image", null)
 
-            val output: Bitmap = when (quality) {
-                "balanced", "best" -> {
-                    synchronized(lock) {
-                        runLaMa(bmp, null)
-                    } ?: return result.error("INFERENCE_FAIL", "LaMa inference failed", null)
-                }
-                else -> PatchMatchRemover().remove(bmp)
-            }
+            val output: Bitmap = PatchMatchRemover().remove(bmp)
 
             FileOutputStream(outputPath).use {
                 output.compress(Bitmap.CompressFormat.PNG, 100, it)

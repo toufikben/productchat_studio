@@ -10,6 +10,7 @@ import '../../models/edit_request.dart';
 import '../../services/billing_service.dart';
 import '../../services/permission_service.dart';
 import '../../services/smart_analysis_service.dart';
+import '../../services/smart_product_photo_engine.dart';
 import 'chat_controller.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -92,6 +93,32 @@ class _ChatScreenState extends State<ChatScreen> {
         _analysisResult = null;
       } else {
         _error = result.error ?? 'PatchMatch failed.';
+      }
+    });
+  }
+
+  Future<void> _runSmartProductPhoto() async {
+    final image = _imagePath;
+    if (image == null || _busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final result = await SmartProductPhotoEngine().run(
+      image,
+      onStep: (step) {
+        if (mounted) setState(() => _error = step);
+      },
+    );
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      if (result.ok && result.outputPath != null) {
+        _imagePath = result.outputPath;
+        _analysisResult = null;
+        _error = null;
+      } else {
+        _error = result.error ?? 'Smart Product Photo failed.';
       }
     });
   }
@@ -207,6 +234,16 @@ class _ChatScreenState extends State<ChatScreen> {
                           )
                         : const Icon(Icons.auto_fix_high),
                     label: const Text('Remove background (PatchMatch)'),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Semantics(
+                  button: true,
+                  label: 'Create a local smart product photo',
+                  child: FilledButton.icon(
+                    onPressed: _imagePath == null || _busy ? null : _runSmartProductPhoto,
+                    icon: const Icon(Icons.auto_awesome),
+                    label: const Text('Smart Product Photo'),
                   ),
                 ),
                 if (FeatureFlags.isBeta('recipesAutomation'))

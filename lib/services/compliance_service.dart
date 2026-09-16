@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:math' as math;
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image/image.dart' as img;
 import '../models/platform_spec.dart';
@@ -84,11 +85,15 @@ class ComplianceService {
 
     // ─── 3. Background color ───
     if (spec.bgHex == '#FFFFFF') {
+      final left = math.min(5, im.width - 1);
+      final right = math.max(0, im.width - 6);
+      final top = math.min(5, im.height - 1);
+      final bottom = math.max(0, im.height - 6);
       final corners = [
-        im.getPixel(5, 5),
-        im.getPixel(im.width - 6, 5),
-        im.getPixel(5, im.height - 6),
-        im.getPixel(im.width - 6, im.height - 6),
+        im.getPixel(left, top),
+        im.getPixel(right, top),
+        im.getPixel(left, bottom),
+        im.getPixel(right, bottom),
       ];
       final isWhite = corners.every((p) => p.r > 250 && p.g > 250 && p.b > 250);
       if (!isWhite) {
@@ -150,7 +155,7 @@ class ComplianceService {
             total++;
           }
         }
-        if (alphaCount / total > 0.1) {
+        if (total > 0 && alphaCount / total > 0.1) {
           issues.add(const ComplianceIssue(
             code: 'TRANSPARENT_BG',
             message:
@@ -207,11 +212,15 @@ class ComplianceService {
   }
 
   List<int> _avgCorners(img.Image im) {
+    final left = math.min(5, im.width - 1);
+    final right = math.max(0, im.width - 6);
+    final top = math.min(5, im.height - 1);
+    final bottom = math.max(0, im.height - 6);
     final pts = [
-      im.getPixel(5, 5),
-      im.getPixel(im.width - 6, 5),
-      im.getPixel(5, im.height - 6),
-      im.getPixel(im.width - 6, im.height - 6),
+      im.getPixel(left, top),
+      im.getPixel(right, top),
+      im.getPixel(left, bottom),
+      im.getPixel(right, bottom),
     ];
     var r = 0, g = 0, b = 0;
     for (final p in pts) {

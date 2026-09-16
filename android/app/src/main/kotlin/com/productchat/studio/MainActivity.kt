@@ -10,7 +10,6 @@ import com.productchat.studio.native.MobileSAMChannel
 import com.productchat.studio.native.ModelComparisonChannel
 import com.productchat.studio.native.MODNetChannel
 import com.productchat.studio.native.MIGanChannel
-import com.productchat.studio.native.QwenEditChannel
 import com.productchat.studio.native.QuickActionsChannel
 
 class MainActivity : FlutterActivity() {
@@ -32,7 +31,6 @@ class MainActivity : FlutterActivity() {
         registerSafely("modnet") { register(flutterEngine, MODNetChannel.CHANNEL, MODNetChannel(this)) }
         registerSafely("comparison") { register(flutterEngine, ModelComparisonChannel.CHANNEL, ModelComparisonChannel(this)) }
         registerSafely("mobilesam") { register(flutterEngine, MobileSAMChannel.CHANNEL, MobileSAMChannel(this)) }
-        registerSafely("qwen") { register(flutterEngine, QwenEditChannel.CHANNEL, QwenEditChannel(this)) }
         registerSafely("quick-actions") { register(flutterEngine, QuickActionsChannel.CHANNEL, QuickActionsChannel(applicationContext)) }
         registerSafely("shortcut-intent") { handleShortcutIntent(intent, flutterEngine) }
     }

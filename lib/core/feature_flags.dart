@@ -125,11 +125,6 @@ class FeatureFlags {
       tier: FeatureTier.beta,
       betaMessage: 'First use requires ~64MB model download',
     ),
-    'qwenEdit': FeatureFlag(
-      key: 'qwenEdit',
-      tier: FeatureTier.beta,
-      betaMessage: 'Requires internet connection',
-    ),
     'batchProcessing': FeatureFlag(
       key: 'batchProcessing',
       tier: FeatureTier.beta,

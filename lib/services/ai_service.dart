@@ -2,7 +2,6 @@
 
 // Re-exports for backward compatibility
 export 'ai/migan_service.dart';
-export 'ai/qwen_edit_service.dart';
 export 'ai/relight_service.dart';
 export 'ai/colorize_service.dart';
 export 'model_manager.dart';
@@ -51,29 +50,13 @@ class SeikaService {
   final String quality;
   SeikaService({this.quality = 'best'});
 
-  Future<EditResult> removeBg(String inputPath) async {
-    final sw = Stopwatch()..start();
-    try {
-      final out = await _channel.invokeMapMethod<String, dynamic>('removeBg', {
-        'path': inputPath,
-        'quality': quality,
-      });
-      if (out == null || out['ok'] != true) {
-        return EditResult(
-            ok: false, error: out?['error']?.toString() ?? 'Failed');
-      }
-      return EditResult(
-        ok: true,
-        outputPath: out['outputPath'] as String,
-        creditsUsed: 3,
-        duration: sw.elapsed,
-      );
-    } on PlatformException catch (e) {
-      return EditResult(ok: false, error: '${e.code}: ${e.message}');
-    }
-  }
-
   Future<EditResult> inpaint(String imagePath, String maskPath) async {
+    if (imagePath.trim().isEmpty || maskPath.trim().isEmpty) {
+      return const EditResult.failure('A real mask is required for LaMa inpainting');
+    }
+    if (!await File(imagePath).exists() || !await File(maskPath).exists()) {
+      return const EditResult.failure('Input image and mask must exist');
+    }
     try {
       final out = await _channel.invokeMapMethod<String, dynamic>('inpaint', {
         'path': imagePath,
@@ -311,19 +294,21 @@ class AiService {
   final BorderCutService _border = BorderCutService();
   final BasicEnhanceService _enhance = BasicEnhanceService();
   final ShadowService _shadow = ShadowService();
+  final RelightService _relight = RelightService();
 
   Future<EditResult> apply(String imagePath, EditOp op,
       {String? maskPath}) async {
     if (imagePath.trim().isEmpty) {
       return const EditResult.failure('Invalid image path');
     }
-    if (op == EditOp.relight ||
-        op == EditOp.inpaint ||
-        op == EditOp.conversational) {
+    if (op == EditOp.inpaint || op == EditOp.conversational) {
       if (maskPath == null || maskPath.trim().isEmpty) {
         return const EditResult.failure(
             'A mask is required for this operation');
       }
+    }
+    if (!await File(imagePath).exists()) {
+      return const EditResult.failure('Image file was not found');
     }
     switch (op) {
       case EditOp.removeBg:
@@ -332,6 +317,8 @@ class AiService {
         return _enhance.enhance(imagePath, factor: 2);
       case EditOp.shadow:
         return _shadow.addShadow(imagePath);
+      case EditOp.relight:
+        return _relight.relight(imagePath);
       default:
         return const EditResult.failure(
             'Operation is not available through AiService');

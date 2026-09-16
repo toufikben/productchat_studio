@@ -82,8 +82,13 @@ class ModelManager {
     final target = File('${dir.path}/$name');
     final part = File('${dir.path}/$name.part');
     if (await target.exists()) {
-      onProgress?.call(1.0);
-      return target;
+      final expected = _shaFor(name);
+      if (expected.isEmpty || expected == 'REPLACE_AFTER_UPLOAD' ||
+          await _verifySha256(target, expected)) {
+        onProgress?.call(1.0);
+        return target;
+      }
+      await target.delete();
     }
     final url = _models[name];
     if (url == null) throw StateError('Unknown model: $name');

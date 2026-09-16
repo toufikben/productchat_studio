@@ -7,6 +7,7 @@ import 'text_panel.dart';
 import 'export_dialog.dart';
 import '../../core/theme.dart';
 import '../../services/billing_service.dart';
+import '../../services/compliance_service.dart';
 
 class EditorScreen extends ConsumerStatefulWidget {
   final String? imagePath;
@@ -123,10 +124,24 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   Future<void> _export() async {
     final options = await showModalBottomSheet<ExportOptions>(
         context: context, builder: (_) => const ExportDialog());
-    if (mounted && options != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content:
-              Text('Export requested: ${options.format} ${options.size}px')));
+    final input = ref.read(editorProvider).imagePath;
+    if (!mounted || options == null || input == null) return;
+    try {
+      final output = await ExportService().export(
+        input,
+        format: options.format,
+        size: options.size,
+        quality: (options.quality * 100).round(),
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Exported: ${output.path}')),
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Export failed. Please try again.')),
+      );
     }
   }
 }

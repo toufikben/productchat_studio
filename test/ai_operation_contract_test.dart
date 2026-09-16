@@ -16,12 +16,12 @@ void main() {
     expect(result.error, contains('image path'));
   });
 
-  test('AI service requires a mask for conversational editor operations', () async {
+  test('AI service does not require a mask for local relighting', () async {
     final result = await AiService().apply('/tmp/image.png', EditOp.relight);
 
     expect(result.ok, isFalse);
     expect(result.outputPath, isNull);
-    expect(result.error, contains('mask'));
+    expect(result.error, contains('Image file'));
   });
 
   test('chat dispatch fails safely when no image is selected', () async {

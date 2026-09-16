@@ -1,6 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
 import '../../core/feature_flags.dart';
 import '../../widgets/floating_nav_bar.dart';
@@ -8,6 +10,7 @@ import '../chat/chat_screen.dart';
 import '../editor/editor_screen.dart';
 import '../batch/batch_screen.dart';
 import '../settings/settings_screen.dart';
+import '../../services/history_service.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -67,8 +70,8 @@ class _HomeDashboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final creditsBox = Hive.box<dynamic>('credits');
-    final credits = creditsBox.get('balance', defaultValue: 0);
+    final credits = storageService.getCredits();
+    final history = historyService.all();
 
     return SafeArea(
       child: Padding(
@@ -123,6 +126,7 @@ class _HomeDashboard extends ConsumerWidget {
                     icon: Icons.content_cut,
                     label: 'Remove BG',
                     color: AppColors.primary,
+                    onTap: () => context.push('/chat'),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -131,6 +135,7 @@ class _HomeDashboard extends ConsumerWidget {
                     icon: Icons.auto_awesome,
                     label: 'Enhance',
                     color: AppColors.success,
+                    onTap: () => context.push('/editor'),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -139,6 +144,7 @@ class _HomeDashboard extends ConsumerWidget {
                     icon: Icons.brightness_4,
                     label: 'Shadow',
                     color: AppColors.warning,
+                    onTap: () => context.push('/editor'),
                   ),
                 ),
               ],
@@ -149,29 +155,48 @@ class _HomeDashboard extends ConsumerWidget {
               children: [
                 Text('Recent',
                     style: Theme.of(context).textTheme.titleLarge),
-                TextButton(onPressed: () {}, child: const Text('See all')),
+                TextButton(onPressed: () => context.push('/history'), child: const Text('See all')),
               ],
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: GridView.builder(
+              child: history.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.photo_library_outlined, size: 44),
+                          const SizedBox(height: 8),
+                          const Text('No projects yet'),
+                          TextButton(onPressed: () => context.push('/chat'), child: const Text('Create your first product photo')),
+                        ],
+                      ),
+                    )
+                  : GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
                 ),
-                itemCount: 9,
-                itemBuilder: (_, i) => Container(
+                  itemCount: history.length,
+                itemBuilder: (_, i) {
+                  final entry = history[i];
+                  final path = entry.path;
+                  final validPath = path != null && File(path).existsSync();
+                  return InkWell(
+                    onTap: !validPath ? null : () => context.push('/editor', extra: path),
+                    child: Container(
                   decoration: BoxDecoration(
                     color: AppColors.surfaceAlt,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: AppColors.border),
                   ),
-                  child: const Center(
-                    child: Icon(Icons.image_outlined,
-                        color: AppColors.textTertiary, size: 24),
-                  ),
-                ),
+                      child: validPath
+                          ? Image.file(File(path), fit: BoxFit.cover)
+                          : const Center(child: Icon(Icons.image_outlined, color: AppColors.textTertiary, size: 24)),
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -185,16 +210,21 @@ class _QuickAction extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
+  final VoidCallback onTap;
 
   const _QuickAction({
     required this.icon,
     required this.label,
     required this.color,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -219,6 +249,7 @@ class _QuickAction extends StatelessWidget {
                 color: AppColors.textPrimary,
               )),
         ],
+      ),
       ),
     );
   }

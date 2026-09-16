@@ -1,7 +1,7 @@
 class AppConstants {
   static const appName = 'ProductChat Studio';
-  static const appVersion = '1.0.0';
-  static const buildNumber = 1;
+  static const appVersion = '1.0.2';
+  static const buildNumber = 3;
 
   // ─── Quotas & Credits ───
   static const freeMonthlyQuota = 3;
