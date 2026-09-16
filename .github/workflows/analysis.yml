@@ -54,6 +54,7 @@ jobs:
         run: flutter test --coverage
 
       - name: Build Android debug APK
+        if: always()
         run: flutter build apk --debug
 
       - name: Upload coverage to Codecov
