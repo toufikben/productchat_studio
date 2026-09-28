@@ -140,7 +140,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
       GoRoute(path: '/models', builder: (_, __) => const ModelsScreen()),
       GoRoute(path: '/brand', builder: (_, __) => const BrandScreen()),
-      GoRoute(path: '/developer', builder: (_, __) => const DeveloperScreen()),
+      GoRoute(
+          path: '/developer',
+          redirect: (_, __) => kDebugMode ? null : '/',
+          builder: (_, __) => const DeveloperScreen()),
       GoRoute(path: '/crash-logs', builder: (_, __) => const CrashLogsScreen()),
       GoRoute(
           path: '/marketplace', builder: (_, __) => const MarketplaceScreen()),

@@ -158,7 +158,6 @@ analyzer:
     - 'ios/**'
     - 'android/**'
     - 'web/**'
-    - 'test/**'
 
   language:
     strict-casts: true

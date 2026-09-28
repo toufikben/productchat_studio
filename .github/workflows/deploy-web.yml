@@ -31,9 +31,7 @@ jobs:
       - name: Build web
         run: |
           flutter build web --release \
-            --web-renderer canvaskit \
-            --pwa-strategy offline-first \
-            --dart-define=FLUTTER_WEB_USE_SKIA=true
+            --pwa-strategy offline-first
 
       - name: Verify build
         run: |
