@@ -40,7 +40,7 @@ void main() {
         }
       }
       expect(changedPixels, greaterThan(0));
-      expect(output.path.endsWith('_free_watermarked.png'), isTrue);
+      expect(output.path, contains('_free_watermarked_'));
       await output.delete();
     });
   }
