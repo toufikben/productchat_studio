@@ -32,16 +32,19 @@ class BiRefNetService {
     }
 
     try {
-      final loaded = await _channel.invokeMapMethod<String, dynamic>(
-        'loadModel',
-        {'modelPath': modelPath},
-      );
-      if (loaded == null || loaded['ok'] != true) {
-        return EditResult(
-          ok: false,
-          error: loaded?['error']?.toString() ?? 'MODEL_LOAD_FAILED',
-          duration: sw.elapsed,
+      final isLoaded = await _channel.invokeMethod<bool>('isLoaded') ?? false;
+      if (!isLoaded) {
+        final loaded = await _channel.invokeMapMethod<String, dynamic>(
+          'loadModel',
+          {'modelPath': modelPath},
         );
+        if (loaded == null || loaded['ok'] != true) {
+          return EditResult(
+            ok: false,
+            error: loaded?['error']?.toString() ?? 'MODEL_LOAD_FAILED',
+            duration: sw.elapsed,
+          );
+        }
       }
 
       final output = await _channel.invokeMapMethod<String, dynamic>(
