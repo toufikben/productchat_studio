@@ -11,7 +11,7 @@ import '../editor/editor_screen.dart';
 import '../batch/batch_screen.dart';
 import '../settings/settings_screen.dart';
 import '../../services/history_service.dart';
-import '../../services/storage_service.dart';
+import '../../services/billing_service.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -71,7 +71,7 @@ class _HomeDashboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final credits = storageService.getCredits();
+    final credits = ref.watch(billingProvider).credits;
     final history = historyService.all();
 
     return SafeArea(

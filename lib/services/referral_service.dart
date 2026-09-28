@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'billing_service.dart';
+
 class ReferralResult {
   final String status; // success, invalid, alreadyUsed, ownCode, limitReached
   final int credits;
@@ -47,9 +49,7 @@ class ReferralService {
     used.add(code);
     await box.put(_usedKey, used);
 
-    final credits = Hive.box<dynamic>('credits');
-    final current = credits.get('balance', defaultValue: 0) as int;
-    await credits.put('balance', current + _rewardPerReferral);
+    await billingService.grantCredits(_rewardPerReferral);
 
     return ReferralResult.success(credits: _rewardPerReferral);
   }

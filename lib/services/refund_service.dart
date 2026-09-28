@@ -1,4 +1,6 @@
 import 'package:hive_flutter/hive_flutter.dart';
+
+import 'billing_service.dart';
 /// RefundService — يعالج الاسترداد وحالات Chargeback.
 ///
 /// القواعد:
@@ -39,17 +41,13 @@ class RefundService {
 
   /// استرداد Credits.
   Future<void> refundCredits(int amount) async {
-    final box = Hive.box<dynamic>('credits');
-    final current = box.get('balance', defaultValue: 0) as int;
-    await box.put('balance', current + amount);
+    await billingService.grantCredits(amount);
   }
 
   /// تعليق Pro بعد Chargeback.
   Future<void> suspendPro({String reason = 'chargeback'}) async {
+    await billingService.proService.deactivate();
     final box = Hive.box<dynamic>('settings');
-    await box.put('isPro', false);
-    await box.put('isLifetime', false);
-    await box.put('proExpiry', '');
     await box.put('suspension_reason', reason);
     await box.put('suspended_at', DateTime.now().toIso8601String());
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import '../core/constants.dart';
 
@@ -91,6 +92,14 @@ class CreditsLedger {
     final deducted = balance >= amount ? amount : balance;
     await storage.set(_balanceKey, balance - deducted);
   }
+
+  /// Adds credits outside of a Play purchase (promos, referrals, refunds).
+  /// All non-purchase credit grants must go through here so every wallet in
+  /// the UI shows the same balance.
+  Future<void> grant(int amount) async {
+    if (amount <= 0) return;
+    await storage.set(_balanceKey, balance + amount);
+  }
 }
 
 class BillingService extends ChangeNotifier {
@@ -125,6 +134,12 @@ class BillingService extends ChangeNotifier {
     final spent = await ledger.spend(amount);
     if (spent) notifyListeners();
     return spent;
+  }
+
+  Future<void> grantCredits(int amount) async {
+    if (amount <= 0) return;
+    await ledger.grant(amount);
+    notifyListeners();
   }
 
   Future<void> init() => _initFuture ??= _initialize();
@@ -428,3 +443,8 @@ class BillingService extends ChangeNotifier {
 }
 
 final billingService = BillingService();
+
+/// The single shared BillingService as a listenable provider, so every widget
+/// that shows credits/Pro reflects the same ledger immediately.
+final billingProvider =
+    ChangeNotifierProvider<BillingService>((_) => billingService);

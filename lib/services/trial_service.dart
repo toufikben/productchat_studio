@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'billing_service.dart';
+
 class TrialState {
   final bool isActive;
   final bool hasUsedTrial;
@@ -48,7 +50,11 @@ class TrialService extends StateNotifier<TrialState> {
       return;
     }
 
-    final started = DateTime.parse(startedStr);
+    final started = DateTime.tryParse(startedStr);
+    if (started == null) {
+      state = TrialState(hasUsedTrial: hasUsed);
+      return;
+    }
     final now = DateTime.now();
     final elapsed = now.difference(started).inDays;
     final remaining = (_trialDays - elapsed).clamp(0, _trialDays);
@@ -69,8 +75,12 @@ class TrialService extends StateNotifier<TrialState> {
     final now = DateTime.now();
     await box.put(_kStarted, now.toIso8601String());
     await box.put(_kUsed, true);
-    await box.put('isPro', true);
-    await box.put('proExpiry', now.add(const Duration(days: _trialDays)).toIso8601String());
+    // Grant Pro through ProService (the single reader of the entitlement);
+    // the old direct `settings.isPro` write was never seen by ProService.
+    await billingService.proService.activateLocalTrial(
+      duration: const Duration(days: _trialDays),
+      sourceId: 'trial',
+    );
 
     state = TrialState(
       isActive: true,
@@ -82,14 +92,22 @@ class TrialService extends StateNotifier<TrialState> {
 
   Future<void> endTrial() async {
     final box = Hive.box<dynamic>('settings');
-    await box.put('isPro', false);
-    await box.put('proExpiry', '');
+    // Only revoke Pro when the active entitlement really is the trial —
+    // never kill a paid subscription or lifetime purchase.
+    if (billingService.proService.productId == 'trial') {
+      await billingService.proService.deactivate();
+    }
+    await box.put('trialEndedAt', DateTime.now().toIso8601String());
     state = state.copyWith(isActive: false, daysRemaining: 0);
   }
 
   int get trialDays => _trialDays;
 }
 
+/// Single shared instance — the paywall and the subscription status screen
+/// must observe the same trial state; separate instances went stale.
+final trialService = TrialService();
+
 final trialProvider = StateNotifierProvider<TrialService, TrialState>(
-  (_) => TrialService(),
+  (_) => trialService,
 );

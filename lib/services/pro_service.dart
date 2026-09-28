@@ -122,8 +122,32 @@ class ProService extends ChangeNotifier {
         verificationData: verificationData,
       );
 
-  Future<void> activateLifetime({required String verificationData}) async {
+  /// Grants a locally-managed Pro period (trial, promo code, support credit).
+  /// Written through ProService so every consumer of [isPro] sees it — the
+  /// old code wrote `isPro` into the Hive settings box that ProService never
+  /// read, so these grants silently did nothing.
+  Future<void> activateLocalTrial({
+    required Duration duration,
+    required String sourceId,
+  }) async {
+    if (_isLifetime) return;
     final fingerprint = PurchaseSecurity.fingerprint(
+      productId: sourceId,
+      verificationData: 'local:$sourceId',
+    );
+    if (fingerprint == null) return;
+    final base = (_expiry != null && _expiry!.isAfter(DateTime.now()))
+        ? _expiry!
+        : DateTime.now();
+    _isPro = true;
+    _expiry = base.add(duration);
+    _productId = sourceId;
+    _purchaseFingerprint = fingerprint;
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> activateLifetime({required String verificationData}) async {    final fingerprint = PurchaseSecurity.fingerprint(
       productId: 'lifetime',
       verificationData: verificationData,
     );

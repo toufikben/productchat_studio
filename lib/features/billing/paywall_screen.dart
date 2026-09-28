@@ -23,19 +23,19 @@ class PaywallScreen extends StatefulWidget {
 
 class _PaywallScreenState extends State<PaywallScreen> {
   BillingService get _billing => widget.billing ?? billingService;
-  late final TrialService _trial;
+  TrialService get _trial => trialService;
 
   @override
   void initState() {
     super.initState();
-    _trial = TrialService();
     if (widget.initializeBilling) _billing.init();
     _billing.addListener(_refresh);
+    _trial.addListener(_refresh);
   }
 
   @override
   void dispose() {
-    _trial.dispose();
+    _trial.removeListener(_refresh);
     _billing.removeListener(_refresh);
     super.dispose();
   }

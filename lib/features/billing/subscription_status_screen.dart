@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hive_flutter/hive_flutter.dart';
 import '../../core/theme.dart';
 import '../../core/constants.dart';
 import '../../services/pro_service.dart';
@@ -16,7 +15,8 @@ class SubscriptionStatusScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pro = billingService.proService;
+    final billing = ref.watch(billingProvider);
+    final pro = billing.proService;
     final trial = ref.watch(trialProvider);
     final quota = ref.watch(freeQuotaProvider);
     final history = PaymentHistoryService().getAll();
@@ -99,7 +99,7 @@ class SubscriptionStatusScreen extends ConsumerWidget {
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bolt, color: AppColors.warning),
               title: Text(
-                '${Hive.box<dynamic>('credits').get('balance', defaultValue: 0)} credits',
+                '${billing.credits} credits',
                 style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
               ),
               trailing: TextButton(
@@ -209,8 +209,13 @@ class SubscriptionStatusScreen extends ConsumerWidget {
               leading: const Icon(Icons.restore, color: AppColors.primary),
               title: const Text('Restore Purchases'),
               onTap: () async {
-                // Trigger restore
-                showSuccessSnack(context, 'Restore initiated');
+                await billingService.restorePurchases();
+                if (!context.mounted) return;
+                if (billingService.error != null) {
+                  showErrorSnack(context, billingService.error!);
+                } else {
+                  showSuccessSnack(context, 'Purchases restored');
+                }
               },
             ),
             ListTile(

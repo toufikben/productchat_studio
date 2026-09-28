@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -13,7 +12,6 @@ import '../../services/product_fidelity_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/storage_service.dart';
 import '../../services/seika_service.dart';
-import '../../services/pro_service.dart';
 import '../../services/billing_service.dart';
 
 class ChatMessage {
@@ -66,10 +64,12 @@ class ChatState {
 
 class ChatController extends StateNotifier<ChatState> {
   ChatController({String? imagePath, BillingService? billing})
-      : super(ChatState(imagePath: imagePath)) {
+      : _billing = billing ?? billingService,
+        super(ChatState(imagePath: imagePath)) {
     _init();
   }
 
+  final BillingService _billing;
   final _border = BorderCutService();
   final _seika = SeikaService();
   final _upscale = UpscaleService();
@@ -78,14 +78,14 @@ class ChatController extends StateNotifier<ChatState> {
   final _colorize = ColorizeService();
   final _fidelity = ProductFidelityService();
   final _export = ExportService();
-  final _store = StorageService();
   final _smart = SmartAnalysisService();
-  final _pro = ProService();
   final _stt = SpeechToText();
+
+  bool get _isPro => _billing.proService.isPro;
 
   Future<void> _init() async {
     state = state.copyWith(
-      credits: _store.getCredits(),
+      credits: _billing.credits,
       messages: [
         ChatMessage(
             role: 'assistant',
@@ -162,10 +162,23 @@ class ChatController extends StateNotifier<ChatState> {
     }
 
     state = state.copyWith(busy: true, lastError: null);
-    final balanceBefore = _store.getCredits();
-    if (!_pro.isPro) {
-      await _store.addCredits(-cost);
-      state = state.copyWith(credits: _store.getCredits());
+    final isPro = _isPro;
+    var charged = false;
+    if (!isPro && cost > 0) {
+      charged = await _billing.spend(cost);
+      state = state.copyWith(credits: _billing.credits);
+      if (!charged) {
+        state = state.copyWith(
+          busy: false,
+          messages: [
+            ...state.messages,
+            ChatMessage(
+                role: 'assistant',
+                text: 'Need $cost credits. You have ${_billing.credits}.'),
+          ],
+        );
+        return;
+      }
     }
 
     try {
@@ -177,7 +190,7 @@ class ChatController extends StateNotifier<ChatState> {
           editedPath: res.outputPath!,
         );
 
-        _store.addHistory({
+        storageService.addHistory({
           'input': before,
           'output': res.outputPath,
           'op': req.op.name,
@@ -186,7 +199,7 @@ class ChatController extends StateNotifier<ChatState> {
 
         state = state.copyWith(
           imagePath: res.outputPath,
-          credits: _store.getCredits(),
+          credits: _billing.credits,
           lastFidelity: fidelity,
           clearAnalysis: true,
           messages: [
@@ -198,11 +211,9 @@ class ChatController extends StateNotifier<ChatState> {
           ],
         );
       } else {
-        if (!_pro.isPro) {
-          await _store.setCredits(balanceBefore);
-          state = state.copyWith(credits: _store.getCredits());
-        }
+        if (charged) await _billing.grantCredits(cost);
         state = state.copyWith(
+          credits: _billing.credits,
           lastError: res.error,
           messages: [
             ...state.messages,
@@ -213,11 +224,11 @@ class ChatController extends StateNotifier<ChatState> {
         );
       }
     } catch (e) {
-      if (!_pro.isPro) {
-        await _store.setCredits(balanceBefore);
-        state = state.copyWith(credits: _store.getCredits());
-      }
-      state = state.copyWith(lastError: '$e');
+      if (charged) await _billing.grantCredits(cost);
+      state = state.copyWith(
+        lastError: '$e',
+        credits: _billing.credits,
+      );
     } finally {
       state = state.copyWith(busy: false);
     }
@@ -262,40 +273,35 @@ class ChatController extends StateNotifier<ChatState> {
         EditOp.removeBg => AppConstants.creditsPerBackgroundFast,
         EditOp.enhance => AppConstants.creditsPerEnhance,
         EditOp.shadow => AppConstants.creditsPerShadow,
-        EditOp.relight => 2,
-        EditOp.colorize => 2,
+        EditOp.relight => AppConstants.creditsPerRelight,
+        EditOp.colorize => AppConstants.creditsPerColorize,
         EditOp.conversational => AppConstants.creditsPerConversational,
-        EditOp.inpaint => 3,
-        EditOp.export => 0,
+        EditOp.inpaint => AppConstants.creditsPerInpaint,
+        EditOp.export => AppConstants.creditsPerExport,
         EditOp.recipe => AppConstants.creditsPerConversational,
-        EditOp.batch => 1,
+        EditOp.batch => AppConstants.creditsPerShadow,
       };
 
+  static const _proOnlyOps = {
+    EditOp.conversational,
+    EditOp.inpaint,
+    EditOp.relight,
+    EditOp.colorize,
+  };
+
   bool _canUseFeature(EditOp op, int cost) {
-    if (_pro.isPro) return true;
-    const proOnly = {
-      EditOp.conversational,
-      EditOp.inpaint,
-      EditOp.relight,
-      EditOp.colorize,
-    };
-    if (proOnly.contains(op)) return false;
-    return _store.getCredits() >= cost;
+    if (_isPro) return true;
+    if (_proOnlyOps.contains(op)) return false;
+    return _billing.credits >= cost;
   }
 
   String _gateMessage(EditOp op, int cost) {
-    if (!_pro.isPro) {
-      const proOnly = {
-        EditOp.conversational,
-        EditOp.inpaint,
-        EditOp.relight,
-        EditOp.colorize,
-      };
-      if (proOnly.contains(op)) {
+    if (!_isPro) {
+      if (_proOnlyOps.contains(op)) {
         return 'This feature requires Pro. Tap the pill to upgrade.';
       }
-      if (_store.getCredits() < cost) {
-        return 'Need $cost credits. You have ${_store.getCredits()}.';
+      if (_billing.credits < cost) {
+        return 'Need $cost credits. You have ${_billing.credits}.';
       }
     }
     return 'Cannot perform operation.';

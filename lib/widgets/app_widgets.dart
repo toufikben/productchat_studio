@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import '../core/theme.dart';
 import '../features/chat/chat_controller.dart';
+import '../services/billing_service.dart';
 import '../services/platform/connectivity_service.dart';
 
 // ═══════════════════════════════════════════════════════════════
@@ -185,7 +186,7 @@ class CreditsPill extends ConsumerWidget {
 
   @override
   Widget build(BuildContext c, WidgetRef r) {
-    final credits = r.watch(chatProvider).credits;
+    final credits = r.watch(billingProvider).credits;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: InkWell(

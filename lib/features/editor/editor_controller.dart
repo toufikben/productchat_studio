@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../services/ai_service.dart';
+import '../../core/constants.dart';
 import '../../services/billing_service.dart';
 import '../../services/free_watermark_service.dart';
 import '../../services/history_service.dart';
@@ -128,11 +129,13 @@ class EditorController extends StateNotifier<EditorState> {
         final spent = !isPro && op == EditOp.removeBg
             ? await billingService.freeQuota.consume()
             : await billingService.spend(result.creditsUsed);
-        if (spent || result.creditsUsed == 0) {
+        if (spent) {
           await _push(outputPath, op.name);
         } else {
           state = state.copyWith(
-              error: 'Credits changed before the operation completed.');
+              error: !isPro && op == EditOp.removeBg
+                  ? 'Free monthly quota is exhausted. Upgrade to Pro to continue.'
+                  : 'Credits changed before the operation completed.');
         }
       } else {
         state =
@@ -144,24 +147,28 @@ class EditorController extends StateNotifier<EditorState> {
   }
 
   int _costFor(EditOp op) {
+    // Pre-check amounts only; the actual charge is result.creditsUsed from
+    // the executing service. These values match the services' reported costs
+    // and AppConstants (audit: relight was pre-checked as 3 but charged 2).
     switch (op) {
       case EditOp.removeBg:
       case EditOp.shadow:
-        return 1;
+        return AppConstants.creditsPerShadow;
       case EditOp.enhance:
-        return 2;
+        return AppConstants.creditsPerEnhance;
       case EditOp.export:
-        return 0;
+        return AppConstants.creditsPerExport;
       case EditOp.inpaint:
+        return AppConstants.creditsPerInpaint;
       case EditOp.relight:
-        return 3;
+        return AppConstants.creditsPerRelight;
       case EditOp.colorize:
-        return 2;
+        return AppConstants.creditsPerColorize;
       case EditOp.batch:
-        return 1;
+        return AppConstants.creditsPerShadow;
       case EditOp.recipe:
       case EditOp.conversational:
-        return 3;
+        return AppConstants.creditsPerConversational;
     }
   }
 

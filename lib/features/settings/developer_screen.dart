@@ -8,6 +8,8 @@ import 'package:path_provider/path_provider.dart';
 import '../../core/theme.dart';
 import '../../core/constants.dart';
 import '../../services/model_manager.dart';
+import '../../services/billing_service.dart';
+import '../../services/storage_service.dart';
 import '../../widgets/app_widgets.dart';
 
 class DeveloperScreen extends ConsumerStatefulWidget {
@@ -100,8 +102,7 @@ Models: $count (${(size / 1024 / 1024).toStringAsFixed(1)} MB)
               contentPadding: EdgeInsets.zero,
               title: const Text('Add 100 credits'),
               onTap: () {
-                final box = Hive.box<dynamic>('credits');
-                box.put('balance', (box.get('balance', defaultValue: 0) as int) + 100);
+                billingService.grantCredits(100);
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('+100 credits')));
               },
@@ -116,7 +117,10 @@ Models: $count (${(size / 1024 / 1024).toStringAsFixed(1)} MB)
               contentPadding: EdgeInsets.zero,
               title: const Text('Activate Pro (test)'),
               onTap: () {
-                Hive.box<dynamic>('settings').put('isPro', true);
+                billingService.proService.activateLocalTrial(
+                  duration: const Duration(days: 30),
+                  sourceId: 'dev-test',
+                );
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Pro activated')));
               },
@@ -125,8 +129,7 @@ Models: $count (${(size / 1024 / 1024).toStringAsFixed(1)} MB)
               contentPadding: EdgeInsets.zero,
               title: const Text('Deactivate Pro'),
               onTap: () {
-                Hive.box<dynamic>('settings').put('isPro', false);
-                Hive.box<dynamic>('settings').put('isLifetime', false);
+                billingService.proService.deactivate();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Pro deactivated')));
               },
@@ -147,6 +150,7 @@ Models: $count (${(size / 1024 / 1024).toStringAsFixed(1)} MB)
                   await Hive.box<dynamic>('history').clear();
                   await Hive.box<dynamic>('credits').clear();
                   await Hive.box<dynamic>('analytics').clear();
+                  await storageService.clearAll();
                   await ModelManager().clearAll();
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(

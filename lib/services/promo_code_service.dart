@@ -1,6 +1,8 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 
+import 'billing_service.dart';
+
 class PromoCode {
   final String code;
   final String type; // 'credits', 'discount', 'free_pro'
@@ -83,16 +85,15 @@ class PromoCodeService {
     // ─── تطبيق المكافأة ───
     switch (promo.type) {
       case 'credits':
-        final credits = Hive.box<dynamic>('credits');
-        final current = credits.get('balance', defaultValue: 0) as int;
-        await credits.put('balance', current + promo.value);
+        await billingService.grantCredits(promo.value);
         break;
       case 'free_pro':
-        // تفعيل Pro لعدد أيام
-        final settings = Hive.box<dynamic>('settings');
-        await settings.put('isPro', true);
-        final expiry = DateTime.now().add(Duration(days: promo.value));
-        await settings.put('proExpiry', expiry.toIso8601String());
+        // Grant through ProService — writing the Hive `settings` key left
+        // the entitlement invisible to every ProService consumer.
+        await billingService.proService.activateLocalTrial(
+          duration: Duration(days: promo.value),
+          sourceId: 'promo_$normalized',
+        );
         break;
       case 'discount':
         // حفظ الخصم لتطبيقه في الدفع

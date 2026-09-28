@@ -12,6 +12,7 @@
 //   بصمت. تم استبدالها بـ DateTime.utc(1970).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/constants.dart';
+import 'billing_service.dart';
 import 'storage_service.dart';
 
 class FreeQuotaService extends StateNotifier<QuotaState> {
@@ -139,4 +140,4 @@ class QuotaState {
 
 final freeQuotaProvider =
     StateNotifierProvider<FreeQuotaService, QuotaState>(
-        (_) => FreeQuotaService());
+        (_) => billingService.freeQuota);

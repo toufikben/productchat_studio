@@ -6,12 +6,10 @@ import 'package:image_picker/image_picker.dart';
 import '../../core/constants.dart';
 import '../../core/feature_flags.dart';
 import '../../widgets/beta_badge.dart';
-import '../../models/edit_request.dart';
 import '../../services/billing_service.dart';
 import '../../services/permission_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/smart_product_photo_engine.dart';
-import 'chat_controller.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -75,26 +73,13 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _analysisResult = result);
   }
 
-  Future<void> _runPatchMatch() async {
+  void _runPatchMatch() {
     final image = _imagePath;
     if (image == null || _busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    final result = await ChatController(imagePath: image).dispatch(
-      const EditRequest(op: EditOp.removeBg),
-    );
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      if (result.ok && result.outputPath != null) {
-        _imagePath = result.outputPath;
-        _analysisResult = null;
-      } else {
-        _error = result.error ?? 'PatchMatch failed.';
-      }
-    });
+    // Route through the Editor's canonical pipeline (quota check + Free
+    // watermark + credit accounting). Running a throwaway ChatController
+    // here bypassed watermarking and never decremented the free quota.
+    context.push('/editor?imagePath=${Uri.encodeComponent(image)}');
   }
 
   Future<void> _runSmartProductPhoto() async {
