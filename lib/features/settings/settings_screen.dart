@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -229,11 +230,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: const Text('Shopify, WooCommerce'),
               onTap: () => context.push('/marketplace'),
             ),
-            ListTile(
-              leading: const Icon(Icons.developer_mode),
-              title: const Text('Developer Options'),
-              onTap: () => context.push('/developer'),
-            ),
+            if (kDebugMode)
+              ListTile(
+                leading: const Icon(Icons.developer_mode),
+                title: const Text('Developer Options'),
+                onTap: () => context.push('/developer'),
+              ),
             const Divider(height: 28),
             const Text('Voice & Audio', style: TextStyle(fontWeight: FontWeight.w600)),
             ListTile(
