@@ -285,6 +285,9 @@ class BillingService extends ChangeNotifier {
       lastPurchaseProductId = purchase.productID;
 
       if (purchase.status == PurchaseStatus.canceled) {
+        if (CreditProducts.isEntitlement(purchase.productID)) {
+          await proService.deactivate();
+        }
         await RefundService().logRefund(
           productId: purchase.productID,
           reason: 'cancelled',
@@ -292,9 +295,6 @@ class BillingService extends ChangeNotifier {
         );
       } else if (purchase.status == PurchaseStatus.error) {
         error = purchase.error?.message ?? 'Purchase failed.';
-      } else if (purchase.status == PurchaseStatus.expired &&
-          CreditProducts.isEntitlement(purchase.productID)) {
-        await proService.deactivate();
       } else if (purchase.status == PurchaseStatus.purchased ||
           purchase.status == PurchaseStatus.restored) {
         if (CreditProducts.isEntitlement(purchase.productID)) {

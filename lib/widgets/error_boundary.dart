@@ -17,7 +17,7 @@ class ErrorBoundary extends StatefulWidget {
 class _ErrorBoundaryState extends State<ErrorBoundary> {
   Object? _error;
   StackTrace? _stackTrace;
-  FlutterErrorWidgetBuilder? _previousErrorWidgetBuilder;
+  ErrorWidgetBuilder? _previousErrorWidgetBuilder;
 
   @override
   void initState() {
