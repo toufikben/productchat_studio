@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
+import 'output_paths.dart';
 
 /// CropRotateService — Crop, rotate, flip, and straighten images.
 class CropRotateService {
@@ -24,7 +25,7 @@ class CropRotateService {
       final hC = height.clamp(1, src.height - yC).toInt();
 
       final out = img.copyCrop(src, x: xC, y: yC, width: wC, height: hC);
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_cropped.png');
+      final path = nextOutputPath(inputPath, '_cropped');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(
         ok: true,
@@ -54,7 +55,7 @@ class CropRotateService {
         default: out = src;
       }
 
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_rotated.png');
+      final path = nextOutputPath(inputPath, '_rotated');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(
         ok: true,
@@ -75,7 +76,7 @@ class CropRotateService {
       if (src == null) return const EditResult(ok: false, error: 'Decode failed');
 
       final out = horizontal ? img.flipHorizontal(src) : img.flipVertical(src);
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_flipped.png');
+      final path = nextOutputPath(inputPath, '_flipped');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(ok: true, outputPath: path, creditsUsed: 1);
     } catch (e) {
@@ -95,7 +96,7 @@ class CropRotateService {
       final y = (src.height - size) ~/ 2;
       final out = img.copyCrop(src, x: x, y: y, width: size, height: size);
 
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_square.png');
+      final path = nextOutputPath(inputPath, '_square');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(ok: true, outputPath: path, creditsUsed: 1);
     } catch (e) {
@@ -123,7 +124,7 @@ class CropRotateService {
         interpolation: img.Interpolation.cubic,
       );
 
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_resized.png');
+      final path = nextOutputPath(inputPath, '_resized');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(ok: true, outputPath: path, creditsUsed: 1);
     } catch (e) {

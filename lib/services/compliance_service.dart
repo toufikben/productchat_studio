@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image/image.dart' as img;
 import '../models/platform_spec.dart';
+import 'output_paths.dart';
 
 // ═══════════════════════════════════════════════════════════════
 // Compliance Result
@@ -248,33 +249,50 @@ class ExportService {
     int quality = 92,
   }) async {
     final bytes = await File(inputPath).readAsBytes();
-    var im = img.decodeImage(bytes)!;
+    final decoded = img.decodeImage(bytes);
+    if (decoded == null) {
+      throw const FormatException('Cannot decode image for export');
+    }
+    var im = decoded;
     if (size != null) {
       im = img.copyResize(im, width: size, height: size, maintainAspect: false);
     }
 
-    final timestamp = DateTime.now().microsecondsSinceEpoch;
-    final tempPath = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_tmp_$timestamp.jpg');
-    await File(tempPath).writeAsBytes(img.encodeJpg(im, quality: 95));
+    final outPath = nextOutputPath(inputPath, '_out', ext: format);
 
-    final outPath = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_out_$timestamp.$format');
-    final compressFormat = switch (format) {
-      'png' => CompressFormat.png,
-      'webp' => CompressFormat.webp,
-      'heic' => CompressFormat.heic,
-      _ => CompressFormat.jpeg,
-    };
+    if (format == 'png' || format == 'webp') {
+      final encoded = format == 'png'
+          ? img.encodePng(im)
+          : img.encodeWebp(im, quality: quality);
+      await File(outPath).writeAsBytes(encoded);
+      return File(outPath);
+    }
 
-    await FlutterImageCompress.compressAndGetFile(
-      tempPath,
-      outPath,
-      format: compressFormat,
-      quality: quality,
-      minWidth: size ?? im.width,
-      minHeight: size ?? im.height,
-    );
-    await File(tempPath).delete();
-    return File(outPath);
+    final flattened = flattenOntoWhite(im);
+    final tempPath = nextOutputPath(inputPath, '_tmp', ext: 'jpg');
+    try {
+      await File(tempPath)
+          .writeAsBytes(img.encodeJpg(flattened, quality: 95));
+      final compressed = await FlutterImageCompress.compressAndGetFile(
+        tempPath,
+        outPath,
+        format: format == 'heic'
+            ? CompressFormat.heic
+            : CompressFormat.jpeg,
+        quality: quality,
+        minWidth: im.width,
+        minHeight: im.height,
+      );
+      if (compressed == null) {
+        await File(outPath)
+            .writeAsBytes(img.encodeJpg(flattened, quality: quality));
+      }
+      return File(outPath);
+    } finally {
+      try {
+        await File(tempPath).delete();
+      } catch (_) {}
+    }
   }
 
   Future<List<File>> batchExport(

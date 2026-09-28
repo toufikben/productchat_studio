@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:image/image.dart' as img;
 import 'package:uuid/uuid.dart';
+import 'output_paths.dart';
 
 /// WatermarkPreset — Configurable watermark for exports.
 class WatermarkPreset {
@@ -189,7 +190,7 @@ class WatermarkPresetService {
       }
     }
 
-    final path = imagePath.replaceAll(RegExp(r'\.[^.]+$'), '_wm.png');
+    final path = nextOutputPath(imagePath, '_wm');
     await File(path).writeAsBytes(img.encodePng(image));
     return path;
   }

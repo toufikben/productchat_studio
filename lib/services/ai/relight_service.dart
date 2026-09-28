@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:image/image.dart' as img;
 import '../../models/edit_request.dart';
+import '../output_paths.dart';
 
 class RelightService {
   Future<EditResult> relight(
@@ -150,11 +151,7 @@ class RelightService {
         }
       }
 
-      final timestamp = DateTime.now().microsecondsSinceEpoch;
-      final outputPath = inputPath.replaceAll(
-        RegExp(r'\.[^.]+$'),
-        '_relight_$timestamp.png',
-      );
+      final outputPath = nextOutputPath(inputPath, '_relight');
 
       final encoded = img.encodePng(out);
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:image/image.dart' as img;
+import 'output_paths.dart';
 
 /// ExifService — Read, edit, and remove EXIF metadata.
 class ExifService {
@@ -29,7 +30,7 @@ class ExifService {
       final clean = img.Image.from(image);
       clean.exif.clear();
 
-      final path = imagePath.replaceAll(RegExp(r'\.[^.]+$'), '_clean.jpg');
+      final path = nextOutputPath(imagePath, '_clean', ext: 'jpg');
       await File(path).writeAsBytes(img.encodeJpg(clean, quality: 95));
       return path;
     } catch (e) {
@@ -58,7 +59,7 @@ class ExifService {
       if (software != null) exif.imageIfd['Software'] = software;
       exif.imageIfd['DateTime'] = DateTime.now().toIso8601String();
 
-      final path = imagePath.replaceAll(RegExp(r'\.[^.]+$'), '_meta.jpg');
+      final path = nextOutputPath(imagePath, '_meta', ext: 'jpg');
       await File(path).writeAsBytes(img.encodeJpg(image, quality: 95));
       return path;
     } catch (e) {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:image/image.dart' as img;
+import 'output_paths.dart';
 
 class BrandProfile {
   final String? logoPath;
@@ -103,7 +104,7 @@ class BrandService {
 
     img.compositeImage(image, resizedLogo, dstX: x, dstY: y);
 
-    final outPath = imagePath.replaceAll(RegExp(r'\.[^.]+$'), '_branded.png');
+    final outPath = nextOutputPath(imagePath, '_branded');
     await File(outPath).writeAsBytes(img.encodePng(image));
     return outPath;
   }

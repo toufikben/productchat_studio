@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:image/image.dart' as img;
+import 'output_paths.dart';
 
 /// WatermarkService — Adds a configurable watermark to exported images.
 class WatermarkService {
@@ -37,7 +38,7 @@ class WatermarkService {
       }
     }
 
-    final path = imagePath.replaceAll(RegExp(r'\.[^.]+$'), '_wm.png');
+    final path = nextOutputPath(imagePath, '_wm');
     await File(path).writeAsBytes(img.encodePng(image));
     return path;
   }
@@ -70,7 +71,7 @@ class WatermarkService {
 
     img.compositeImage(image, resized, dstX: x, dstY: y);
 
-    final path = imagePath.replaceAll(RegExp(r'\.[^.]+$'), '_logo.png');
+    final path = nextOutputPath(imagePath, '_logo');
     await File(path).writeAsBytes(img.encodePng(image));
     return path;
   }

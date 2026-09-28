@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
+import 'output_paths.dart';
 
 /// BackgroundBlurService — Blurs background while keeping subject sharp.
 class BackgroundBlurService {
@@ -56,7 +57,7 @@ class BackgroundBlurService {
         }
       }
 
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_blur.png');
+      final path = nextOutputPath(inputPath, '_blur');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(
         ok: true,

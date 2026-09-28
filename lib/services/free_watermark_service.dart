@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:image/image.dart' as img;
+import 'output_paths.dart';
 
 /// Applies a visible, deterministic Free-tier watermark without network calls.
 ///
@@ -55,13 +56,8 @@ class FreeWatermarkService {
     }
   }
 
-  String _watermarkedPath(String path) {
-    final slash = path.lastIndexOf(RegExp(r'[/\\]'));
-    final dot = path.lastIndexOf('.');
-    final baseStart = slash < 0 ? 0 : slash + 1;
-    final extensionStart = dot > baseStart ? dot : path.length;
-    return '${path.substring(0, extensionStart)}_free_watermarked.png';
-  }
+  String _watermarkedPath(String path) =>
+      nextOutputPath(path, '_free_watermarked');
 }
 
 const freeWatermarkService = FreeWatermarkService();

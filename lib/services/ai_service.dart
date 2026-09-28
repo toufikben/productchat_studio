@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 
 import '../models/edit_request.dart';
+import 'output_paths.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
 import 'ai/migan_service.dart';
@@ -156,10 +157,7 @@ class BasicEnhanceService {
       if (denoise) out = img.gaussianBlur(out, radius: 1);
       if (sharpen) out = _unsharp(out, amount: 0.5, radius: 1);
 
-      // Fix H4: إضافة timestamp لضمان uniqueness المسار حتى مع معالجة نفس
-      // الصورة أكثر من مرة في نفس الجلسة.
-      final ts = DateTime.now().microsecondsSinceEpoch;
-      final path = _outputPath(inputPath, '_enhanced_$ts');
+      final path = _outputPath(inputPath, '_enhanced');
       final encoded = img.encodePng(out);
       if (encoded.isEmpty) {
         return const EditResult.failure('Failed to encode enhanced image');
@@ -263,9 +261,7 @@ class ShadowService {
           }
         }
       }
-      // Fix H4: timestamp لضمان uniqueness.
-      final ts = DateTime.now().microsecondsSinceEpoch;
-      final path = _outputPath(inputPath, '_shadow_$ts');
+      final path = _outputPath(inputPath, '_shadow');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(ok: true, outputPath: path, creditsUsed: 1);
     } catch (e) {
@@ -400,12 +396,13 @@ class ExportService {
       if (src == null) {
         return const EditResult.failure('Unable to decode image for export');
       }
-      final ts = DateTime.now().microsecondsSinceEpoch;
-      final path = _outputPath(inputPath, '_exported_$ts',
+      final path = _outputPath(inputPath, '_exported',
           ext: format == 'png' ? 'png' : 'jpg');
       final encoded = format == 'png'
           ? img.encodePng(src)
-          : img.encodeJpg(src, quality: quality);
+          // JPEG has no alpha channel: flatten onto white so transparent
+          // remove-bg results don't come out with a black background.
+          : img.encodeJpg(flattenOntoWhite(src), quality: quality);
       if (encoded.isEmpty) {
         return const EditResult.failure('Failed to encode image for export');
       }
@@ -421,15 +418,11 @@ class ExportService {
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared helper — يُنشئ مسار إخراج آمن من مسار الدخل.
 // Fix H4: نستخدم stem الاسم فقط (بدون extension) لتجنّب تراكم الامتدادات.
+// Fix audit batch 3: delegated to nextOutputPath (unique suffix + safe for
+// extension-less inputs that previously overwrote the source file).
 // ─────────────────────────────────────────────────────────────────────────────
-String _outputPath(String input, String suffix, {String ext = 'png'}) {
-  final sep = RegExp(r'[/\\]');
-  final dot = input.lastIndexOf('.');
-  final slashIdx = input.lastIndexOf(sep);
-  final baseStart = slashIdx < 0 ? 0 : slashIdx + 1;
-  final stem = dot > baseStart ? input.substring(0, dot) : input;
-  return '$stem$suffix.$ext';
-}
+String _outputPath(String input, String suffix, {String ext = 'png'}) =>
+    nextOutputPath(input, suffix, ext: ext);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AiService — Fix C1/C2:

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
+import 'output_paths.dart';
 
 enum FilterPreset {
   none,
@@ -34,7 +35,7 @@ class FiltersService {
       if (src == null) return const EditResult(ok: false, error: 'Decode failed');
 
       final out = _applyPreset(src, preset, intensity);
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_${preset.name}.png');
+      final path = nextOutputPath(inputPath, '_${preset.name}');
       await File(path).writeAsBytes(img.encodePng(out));
       return EditResult(
         ok: true,

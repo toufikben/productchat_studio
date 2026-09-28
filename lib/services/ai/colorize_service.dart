@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:image/image.dart' as img;
 
 import '../../models/edit_request.dart';
+import '../output_paths.dart';
 
 /// Lightweight artistic colorization.
 /// This is NOT AI photo restoration.
@@ -88,11 +89,7 @@ class ColorizeService {
         }
       }
 
-      final timestamp = DateTime.now().microsecondsSinceEpoch;
-      final outputPath = path.replaceAll(
-        RegExp(r'\.[^.]+$'),
-        '_colorized_$timestamp.png',
-      );
+      final outputPath = nextOutputPath(path, '_colorized');
 
       final encoded = img.encodePng(out);
 

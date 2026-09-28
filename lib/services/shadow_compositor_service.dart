@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:image/image.dart' as img;
 
 import '../models/edit_request.dart';
+import 'output_paths.dart';
 
 /// ShadowCompositorService — ظل حتمي (deterministic).
 ///
@@ -83,10 +84,7 @@ class ShadowCompositorService {
         }
       }
 
-      final outPath = inputPath.replaceAll(
-        RegExp(r'\.[^.]+$'),
-        '_shadow.png',
-      );
+      final outPath = nextOutputPath(inputPath, '_shadow');
       await File(outPath).writeAsBytes(img.encodePng(out));
 
       return EditResult(

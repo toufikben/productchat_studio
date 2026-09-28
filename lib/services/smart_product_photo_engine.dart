@@ -10,6 +10,7 @@ import 'history_service.dart';
 import 'product_fidelity_service.dart';
 import 'smart_analysis_service.dart';
 import 'seika_service.dart';
+import 'output_paths.dart';
 
 class OperationPlanStep {
   final String operation;
@@ -375,7 +376,7 @@ class SmartProductPhotoEngine {
       final left = (source.width - side) ~/ 2;
       final top = (source.height - side) ~/ 2;
       final cropped = img.copyCrop(source, x: left, y: top, width: side, height: side);
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_cropped.png');
+      final path = nextOutputPath(inputPath, '_cropped');
       await File(path).writeAsBytes(img.encodePng(cropped));
       return EditResult.success(outputPath: path, creditsUsed: 0);
     } catch (error) {
@@ -406,7 +407,7 @@ class SmartProductPhotoEngine {
         }
       }
       img.compositeImage(canvas, source);
-      final path = inputPath.replaceAll(RegExp(r'\.[^.]+$'), '_background.png');
+      final path = nextOutputPath(inputPath, '_background');
       await File(path).writeAsBytes(img.encodePng(canvas));
       return EditResult.success(outputPath: path);
     } catch (error) {

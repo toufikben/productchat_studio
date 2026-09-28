@@ -166,7 +166,7 @@ class HistoryService {
   }
 
   static bool _isManagedOutput(String path) {
-    if (path.contains('_free_watermarked.')) return true;
+    if (path.contains('_free_watermarked')) return true;
     final fileName = path.split(Platform.pathSeparator).last;
     if (!fileName.startsWith('batch_')) return false;
     const appDirHints = ['com.productchat', 'Application Support', 'tmp', 'cache'];
