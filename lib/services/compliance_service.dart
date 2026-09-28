@@ -260,39 +260,40 @@ class ExportService {
 
     final outPath = nextOutputPath(inputPath, '_out', ext: format);
 
-    if (format == 'png' || format == 'webp') {
-      final encoded = format == 'png'
-          ? img.encodePng(im)
-          : img.encodeWebp(im, quality: quality);
-      await File(outPath).writeAsBytes(encoded);
+    if (format == 'png') {
+      await File(outPath).writeAsBytes(img.encodePng(im));
       return File(outPath);
     }
 
-    final flattened = flattenOntoWhite(im);
-    final tempPath = nextOutputPath(inputPath, '_tmp', ext: 'jpg');
+    final tempExt = format == 'webp' ? 'png' : 'jpg';
+    final tempBytes = format == 'webp'
+        ? img.encodePng(im)
+        : img.encodeJpg(flattenOntoWhite(im), quality: 95);
+    final tempPath = nextOutputPath(inputPath, '_tmp', ext: tempExt);
     try {
-      await File(tempPath)
-          .writeAsBytes(img.encodeJpg(flattened, quality: 95));
+      await File(tempPath).writeAsBytes(tempBytes);
       final compressed = await FlutterImageCompress.compressAndGetFile(
         tempPath,
         outPath,
-        format: format == 'heic'
-            ? CompressFormat.heic
-            : CompressFormat.jpeg,
+        format: switch (format) {
+          'webp' => CompressFormat.webp,
+          'heic' => CompressFormat.heic,
+          _ => CompressFormat.jpeg,
+        },
         quality: quality,
         minWidth: im.width,
         minHeight: im.height,
       );
-      if (compressed == null) {
-        await File(outPath)
-            .writeAsBytes(img.encodeJpg(flattened, quality: quality));
-      }
-      return File(outPath);
+      if (compressed != null) return File(outPath);
     } finally {
       try {
         await File(tempPath).delete();
       } catch (_) {}
     }
+
+    final fallback = nextOutputPath(inputPath, '_out', ext: 'png');
+    await File(fallback).writeAsBytes(img.encodePng(im));
+    return File(fallback);
   }
 
   Future<List<File>> batchExport(

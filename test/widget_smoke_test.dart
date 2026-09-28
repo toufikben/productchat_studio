@@ -34,8 +34,10 @@ void main() {
     final billing = BillingService(storage: StorageService());
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: PaywallScreen(billing: billing, initializeBilling: false),
+      ProviderScope(
+        child: MaterialApp(
+          home: PaywallScreen(billing: billing, initializeBilling: false),
+        ),
       ),
     );
     await tester.pump();

@@ -24,6 +24,6 @@ String nextOutputPath(String input, String suffix, {String ext = 'png'}) {
 /// transparent, which destroyed transparent remove-bg/shadow results.
 img.Image flattenOntoWhite(img.Image src) {
   final bg = img.Image(width: src.width, height: src.height, numChannels: 3);
-  img.fill(image: bg, color: img.ColorRgb8(255, 255, 255));
+  img.fill(bg, color: img.ColorRgb8(255, 255, 255));
   return img.compositeImage(bg, src);
 }

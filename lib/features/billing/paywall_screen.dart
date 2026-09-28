@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:go_router/go_router.dart';
 
@@ -7,7 +8,7 @@ import '../../core/theme.dart';
 import '../../services/billing_service.dart';
 import '../../services/trial_service.dart';
 
-class PaywallScreen extends StatefulWidget {
+class PaywallScreen extends ConsumerStatefulWidget {
   const PaywallScreen({
     super.key,
     this.billing,
@@ -18,10 +19,10 @@ class PaywallScreen extends StatefulWidget {
   final bool initializeBilling;
 
   @override
-  State<PaywallScreen> createState() => _PaywallScreenState();
+  ConsumerState<PaywallScreen> createState() => _PaywallScreenState();
 }
 
-class _PaywallScreenState extends State<PaywallScreen> {
+class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   BillingService get _billing => widget.billing ?? billingService;
   TrialService get _trial => trialService;
 
@@ -30,12 +31,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
     super.initState();
     if (widget.initializeBilling) _billing.init();
     _billing.addListener(_refresh);
-    _trial.addListener(_refresh);
   }
 
   @override
   void dispose() {
-    _trial.removeListener(_refresh);
     _billing.removeListener(_refresh);
     super.dispose();
   }
@@ -45,7 +44,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    ref.listen<TrialState>(trialProvider, (_, __) => _refresh());
+    return Scaffold(
         appBar: AppBar(title: const Text('Unlock ProductChat Studio')),
         body: SafeArea(
           child: RefreshIndicator(
@@ -90,7 +91,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
                     ),
                   ),
                 ],
-                if (!_billing.proService.isPro && !_trial.state.hasUsedTrial)
+                if (!_billing.proService.isPro &&
+                    !ref.watch(trialProvider).hasUsedTrial)
                   Container(
                     margin: const EdgeInsets.only(top: 16),
                     padding: const EdgeInsets.all(16),
@@ -175,7 +177,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
             ),
           ),
         ),
-      );
+    );
+  }
 
   Widget _productSection(String productId) {
     final matches = _billing.products.where((p) => p.id == productId);

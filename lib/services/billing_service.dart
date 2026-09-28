@@ -268,32 +268,9 @@ class BillingService extends ChangeNotifier {
     return DateTime.fromMillisecondsSinceEpoch(millis).add(cycle);
   }
 
-  Future<void> _handleRefund(PurchaseDetails purchase) async {
-    final amount = CreditProducts.creditsFor(purchase.productID) ?? 0;
-    if (CreditProducts.isEntitlement(purchase.productID)) {
-      await proService.deactivate();
-    } else if (amount > 0) {
-      await ledger.clawback(amount);
-    }
-    lastPurchaseStatus = PurchaseStatus.refunded;
-    error = null;
-    await RefundService().logRefund(
-      productId: purchase.productID,
-      reason: 'refunded',
-      creditsRefunded: amount,
-    );
-    await PaymentHistoryService().add(PaymentRecord(
-      id: purchase.purchaseID ??
-          DateTime.now().millisecondsSinceEpoch.toString(),
-      productId: purchase.productID,
-      productName: _productName(purchase.productID),
-      amount: _productAmount(purchase.productID),
-      currency: 'USD',
-      status: 'refunded',
-      date: DateTime.now(),
-    ));
-  }
-
+  /// Refunds never surface on purchaseStream; they only appear as purchases
+  /// missing from a fresh query. Real-time refund webhooks (server-side) are
+  /// the reliable path; locally we deactivate on `expired` and log cancels.
   Future<void> _handlePurchases(
       List<PurchaseDetails> purchases) async {
     // Fix H3: حدّد loading قبل الـ loop بناءً على وجود أي pending في الدفعة
@@ -315,12 +292,12 @@ class BillingService extends ChangeNotifier {
         );
       } else if (purchase.status == PurchaseStatus.error) {
         error = purchase.error?.message ?? 'Purchase failed.';
+      } else if (purchase.status == PurchaseStatus.expired &&
+          CreditProducts.isEntitlement(purchase.productID)) {
+        await proService.deactivate();
       } else if (purchase.status == PurchaseStatus.purchased ||
-          purchase.status == PurchaseStatus.restored ||
-          purchase.status == PurchaseStatus.refunded) {
-        if (purchase.status == PurchaseStatus.refunded) {
-          await _handleRefund(purchase);
-        } else if (CreditProducts.isEntitlement(purchase.productID)) {
+          purchase.status == PurchaseStatus.restored) {
+        if (CreditProducts.isEntitlement(purchase.productID)) {
           lastEntitlementProductId = purchase.productID;
           final verificationData =
               purchase.verificationData.serverVerificationData.trim();

@@ -142,7 +142,7 @@ Future<void> _boot() async {
   try {
     await SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitUp]);
-    await SystemChrome.setSystemUIOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(
         const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
