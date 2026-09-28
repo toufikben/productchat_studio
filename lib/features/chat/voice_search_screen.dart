@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,11 +18,19 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
   final _search = VoiceSearchService();
   final _ctrl = TextEditingController();
   List<Map<String, dynamic>> _results = [];
+  StreamSubscription<String>? _transcriptionSub;
 
   @override
   void initState() {
     super.initState();
     _results = StorageService().getHistory();
+  }
+
+  @override
+  void dispose() {
+    _transcriptionSub?.cancel();
+    _ctrl.dispose();
+    super.dispose();
   }
 
   void _performSearch(String query) {
@@ -37,8 +46,8 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
     final voice = ref.read(voiceProvider.notifier);
     await voice.startListening();
 
-    // Listen to first result
-    voice.onTranscription.listen((text) {
+    await _transcriptionSub?.cancel();
+    _transcriptionSub = voice.onTranscription.listen((text) {
       if (text.isNotEmpty && mounted) {
         _ctrl.text = text;
         _performSearch(text);

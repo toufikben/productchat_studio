@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,540 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'ProductChat Studio';
 
   @override
-  String get smartAnalysis => 'Análisis inteligente';
+  String get appTagline => 'IA conversacional para fotos de productos';
 
   @override
-  String get uploadPrompt => 'Sube una imagen de producto para comenzar';
+  String get navHome => 'Inicio';
+
+  @override
+  String get navChat => 'Chat';
+
+  @override
+  String get navEditor => 'Editor';
+
+  @override
+  String get navBatch => 'Lote';
+
+  @override
+  String get navSettings => 'Ajustes';
+
+  @override
+  String get actionRemoveBg => 'Quitar fondo';
+
+  @override
+  String get actionEnhance => 'Mejorar';
+
+  @override
+  String get actionShadow => 'Sombra';
+
+  @override
+  String get actionRecipes => 'Recetas';
+
+  @override
+  String get actionCheck => 'Verificar';
+
+  @override
+  String get actionRelight => 'Iluminar';
+
+  @override
+  String get actionColorize => 'Colorear';
+
+  @override
+  String get actionInpaint => 'Quitar objeto';
+
+  @override
+  String get actionExport => 'Exportar';
+
+  @override
+  String get homeWelcome => 'Bienvenido';
+
+  @override
+  String get homeQuickActions => 'Acciones rápidas';
+
+  @override
+  String get homeRecent => 'Reciente';
+
+  @override
+  String get homeSeeAll => 'Ver todo';
+
+  @override
+  String get homeRemoveBg => 'Quitar fondo';
+
+  @override
+  String get homeEnhance => 'Mejorar';
+
+  @override
+  String get homeShadow => 'Sombra';
+
+  @override
+  String get emptyChat => 'Sube una foto de producto para empezar';
+
+  @override
+  String get emptyChatHint => 'O escribe tu comando directamente';
+
+  @override
+  String get uploadImage => 'Subir imagen';
+
+  @override
+  String get takePhoto => 'Tomar foto';
+
+  @override
+  String get fromGallery => 'Desde galería';
+
+  @override
+  String get voiceInput => 'Entrada de voz';
+
+  @override
+  String get send => 'Enviar';
+
+  @override
+  String get typeMessage => 'Escribe tu comando...';
+
+  @override
+  String get chatStudioTitle => 'Estudio de chat';
+
+  @override
+  String get chatStudioWelcome =>
+      '¡Bienvenido! Sube una imagen y escribe tu comando.';
+
+  @override
+  String get chatStudioType => 'Escribe tu comando...';
+
+  @override
+  String get processing => 'Procesando...';
+
+  @override
+  String get done => '¡Listo!';
+
+  @override
+  String get success => 'Éxito';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get loading => 'Cargando...';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get delete => 'Eliminar';
+
+  @override
+  String get confirm => 'Confirmar';
+
+  @override
+  String get yes => 'Sí';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get apply => 'Aplicar';
+
+  @override
+  String get clear => 'Limpiar';
+
+  @override
+  String get undo => 'Deshacer';
+
+  @override
+  String get redo => 'Rehacer';
+
+  @override
+  String get close => 'Cerrar';
+
+  @override
+  String get back => 'Atrás';
+
+  @override
+  String get next => 'Siguiente';
+
+  @override
+  String get skip => 'Saltar';
+
+  @override
+  String get start => 'Empezar';
+
+  @override
+  String get outOfCredits => 'Sin créditos. Toca para actualizar.';
+
+  @override
+  String get featureProOnly =>
+      'Esta función requiere Pro. Toca para actualizar.';
+
+  @override
+  String get featureDisabled => 'Esta función está en desarrollo';
+
+  @override
+  String get modelNotReady => 'Modelo no cargado. Descárgalo desde Ajustes.';
+
+  @override
+  String get downloadModel => 'Descargar modelo';
+
+  @override
+  String get creditsRefunded => 'Créditos reembolsados';
+
+  @override
+  String get voiceTitle => 'Comandos de voz';
+
+  @override
+  String get voiceStart => 'Iniciar escucha';
+
+  @override
+  String get voiceStop => 'Detener escucha';
+
+  @override
+  String get voiceSpeak => 'Hablar';
+
+  @override
+  String get voiceStopSpeak => 'Dejar de hablar';
+
+  @override
+  String get voiceListening => 'Escuchando...';
+
+  @override
+  String get voiceError => 'Error de voz';
+
+  @override
+  String get voiceSettings => 'Ajustes de voz';
+
+  @override
+  String get voiceFeedback => 'Respuesta de voz';
+
+  @override
+  String get voiceLanguage => 'Idioma de voz';
+
+  @override
+  String get voiceSpeed => 'Velocidad del habla';
+
+  @override
+  String get voicePitch => 'Tono';
+
+  @override
+  String get voicePresets => 'Ajustes de voz';
+
+  @override
+  String get voiceSearch => 'Búsqueda de voz';
+
+  @override
+  String get modelsTitle => 'Modelos IA';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$ready de $total listos';
+  }
+
+  @override
+  String get modelsDownloadHint => 'Descarga solo lo que necesites';
+
+  @override
+  String get modelsDownload => 'Descargar';
+
+  @override
+  String get modelsCancel => 'Cancelar';
+
+  @override
+  String get modelsDelete => 'Eliminar';
+
+  @override
+  String get modelsReady => 'Listo';
+
+  @override
+  String get modelsFailed => 'Falló';
+
+  @override
+  String get modelsDownloading => 'Descargando...';
+
+  @override
+  String get modelsVerifying => 'Verificando...';
+
+  @override
+  String get maskPainterTitle => 'Dibujar máscara';
+
+  @override
+  String get maskPainterApply => 'Aplicar';
+
+  @override
+  String get maskPainterClear => 'Limpiar';
+
+  @override
+  String get maskPainterUndo => 'Deshacer';
+
+  @override
+  String get maskPainterBrushSize => 'Tamaño del pincel';
+
+  @override
+  String get settingsAccount => 'Cuenta';
+
+  @override
+  String get settingsPro => 'Actualizar a Pro';
+
+  @override
+  String get settingsProSub => 'Desde \$4.99/mes';
+
+  @override
+  String get settingsCredits => 'Comprar créditos';
+
+  @override
+  String get settingsCreditsSub => 'Añade créditos a tu cuenta';
+
+  @override
+  String get settingsModels => 'Modelos IA';
+
+  @override
+  String get settingsModelsSub => 'Descargar/eliminar modelos';
+
+  @override
+  String get settingsBrand => 'Identidad de marca';
+
+  @override
+  String get settingsBrandColor => 'Color de marca';
+
+  @override
+  String get settingsBrandFont => 'Fuente preferida';
+
+  @override
+  String get settingsAppearance => 'Apariencia';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsThemeDark => 'Oscuro';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String get settingsThemeAuto => 'Auto';
+
+  @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsNotifications => 'Notificaciones';
+
+  @override
+  String get settingsSound => 'Efectos de sonido';
+
+  @override
+  String get settingsHaptics => 'Vibración';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsClearCache => 'Limpiar caché';
+
+  @override
+  String get settingsClearHistory => 'Borrar historial';
+
+  @override
+  String get settingsAbout => 'Acerca de';
+
+  @override
+  String get settingsSupport => 'Soporte';
+
+  @override
+  String get settingsFAQ => 'Preguntas frecuentes';
+
+  @override
+  String get settingsContact => 'Contáctanos';
+
+  @override
+  String get settingsRate => 'Calificar app';
+
+  @override
+  String get settingsShare => 'Compartir app';
+
+  @override
+  String get settingsPrivacy => 'Política de privacidad';
+
+  @override
+  String get settingsTerms => 'Términos de servicio';
+
+  @override
+  String get settingsDeveloper => 'Opciones de desarrollador';
+
+  @override
+  String get settingsMarketplace => 'Integración marketplace';
+
+  @override
+  String get settingsFavorites => 'Favoritos';
+
+  @override
+  String get settingsFeedback => 'Enviar comentarios';
+
+  @override
+  String get settingsUpdate => 'Buscar actualizaciones';
+
+  @override
+  String get settingsAnalytics => 'Estadísticas';
+
+  @override
+  String get settingsRoadmap => 'Hoja de ruta';
+
+  @override
+  String get billingTitle => 'Actualizar';
+
+  @override
+  String get billingUnlock => 'Desbloquear todo';
+
+  @override
+  String get billingSubtitle =>
+      'Imágenes ilimitadas • Todos los modelos • Sin marca de agua';
+
+  @override
+  String get billingLifetime => 'De por vida';
+
+  @override
+  String get billingLifetimeDesc => 'Pago único, tuyo para siempre';
+
+  @override
+  String get billingMonthly => 'Pro mensual';
+
+  @override
+  String get billingYearly => 'Pro anual';
+
+  @override
+  String get billingYearlySave => 'Ahorra 50%';
+
+  @override
+  String get billingCredits => 'Créditos';
+
+  @override
+  String get billingRestore => 'Restaurar compras';
+
+  @override
+  String get billingTrial => 'Prueba Pro gratis 7 días';
+
+  @override
+  String get billingTrialSub => 'Sin tarjeta de crédito';
+
+  @override
+  String get billingStart => 'Empezar';
+
+  @override
+  String get billingPromoCode => '¿Tienes un código promocional?';
+
+  @override
+  String get billingSubscription => 'Estado de suscripción';
+
+  @override
+  String get billingPaymentHistory => 'Historial de pagos';
+
+  @override
+  String get billingNoPayments => 'Sin pagos aún';
+
+  @override
+  String get billingCancel => 'Cancelar suscripción';
+
+  @override
+  String get batchTitle => 'Procesamiento por lotes';
+
+  @override
+  String get batchSelect => 'Seleccionar';
+
+  @override
+  String get batchProcess => 'Procesar todo';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '$done/$total procesados';
+  }
+
+  @override
+  String get batchProOnly => 'El procesamiento por lotes es Pro';
+
+  @override
+  String get complianceTitle => 'Verificación de cumplimiento';
+
+  @override
+  String get complianceSelectPlatform => 'Seleccionar plataforma';
+
+  @override
+  String get complianceCheck => 'Verificar';
+
+  @override
+  String get compliancePassed => 'Aprobado';
+
+  @override
+  String get complianceIssues => 'Problemas encontrados';
+
+  @override
+  String get historyTitle => 'Historial';
+
+  @override
+  String get historyEmpty => 'Sin historial aún';
+
+  @override
+  String get historyEmptySub => 'Tus ediciones aparecerán aquí';
+
+  @override
+  String get brandTitle => 'Identidad de marca';
+
+  @override
+  String get brandLogo => 'Tu logo';
+
+  @override
+  String get brandColor => 'Color de marca';
+
+  @override
+  String get brandFont => 'Fuente';
+
+  @override
+  String get brandTagline => 'Lema (opcional)';
+
+  @override
+  String get brandWatermark => 'Mostrar marca de agua';
+
+  @override
+  String get brandPreview => 'Vista previa';
+
+  @override
+  String get brandSave => 'Guardar marca';
+
+  @override
+  String get errorNetwork => 'Sin conexión a internet';
+
+  @override
+  String get errorGeneric => 'Algo salió mal';
+
+  @override
+  String get errorDecode => 'Error al decodificar imagen';
+
+  @override
+  String get errorModelMissing => 'Modelo no descargado';
+
+  @override
+  String get errorPermissionDenied => 'Permiso denegado';
+
+  @override
+  String get errorStorageFull => 'Almacenamiento lleno';
+
+  @override
+  String get confirmDelete => '¿Eliminar?';
+
+  @override
+  String get confirmDeleteMessage => 'Esta acción no se puede deshacer.';
+
+  @override
+  String get confirmClear => '¿Limpiar?';
+
+  @override
+  String get confirmClearMessage => 'Todos los elementos serán eliminados.';
 }

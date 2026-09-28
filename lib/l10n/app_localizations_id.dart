@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,540 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'ProductChat Studio';
 
   @override
-  String get smartAnalysis => 'Analisis Cerdas';
+  String get appTagline => 'AI percakapan untuk foto produk';
 
   @override
-  String get uploadPrompt => 'Unggah gambar produk untuk memulai';
+  String get navHome => 'Beranda';
+
+  @override
+  String get navChat => 'Obrolan';
+
+  @override
+  String get navEditor => 'Editor';
+
+  @override
+  String get navBatch => 'Batch';
+
+  @override
+  String get navSettings => 'Pengaturan';
+
+  @override
+  String get actionRemoveBg => 'Hapus latar';
+
+  @override
+  String get actionEnhance => 'Tingkatkan';
+
+  @override
+  String get actionShadow => 'Bayangan';
+
+  @override
+  String get actionRecipes => 'Resep';
+
+  @override
+  String get actionCheck => 'Periksa';
+
+  @override
+  String get actionRelight => 'Pencahayaan';
+
+  @override
+  String get actionColorize => 'Warnai';
+
+  @override
+  String get actionInpaint => 'Hapus objek';
+
+  @override
+  String get actionExport => 'Ekspor';
+
+  @override
+  String get homeWelcome => 'Selamat datang';
+
+  @override
+  String get homeQuickActions => 'Aksi cepat';
+
+  @override
+  String get homeRecent => 'Terbaru';
+
+  @override
+  String get homeSeeAll => 'Lihat semua';
+
+  @override
+  String get homeRemoveBg => 'Hapus latar';
+
+  @override
+  String get homeEnhance => 'Tingkatkan';
+
+  @override
+  String get homeShadow => 'Bayangan';
+
+  @override
+  String get emptyChat => 'Unggah foto produk untuk memulai';
+
+  @override
+  String get emptyChatHint => 'Atau ketik perintah Anda langsung';
+
+  @override
+  String get uploadImage => 'Unggah gambar';
+
+  @override
+  String get takePhoto => 'Ambil foto';
+
+  @override
+  String get fromGallery => 'Dari galeri';
+
+  @override
+  String get voiceInput => 'Input suara';
+
+  @override
+  String get send => 'Kirim';
+
+  @override
+  String get typeMessage => 'Ketik perintah Anda...';
+
+  @override
+  String get chatStudioTitle => 'Studio obrolan';
+
+  @override
+  String get chatStudioWelcome =>
+      'Selamat datang! Unggah gambar dan ketik perintah Anda.';
+
+  @override
+  String get chatStudioType => 'Ketik perintah Anda...';
+
+  @override
+  String get processing => 'Memproses...';
+
+  @override
+  String get done => 'Selesai!';
+
+  @override
+  String get success => 'Berhasil';
+
+  @override
+  String get error => 'Kesalahan';
+
+  @override
+  String get loading => 'Memuat...';
+
+  @override
+  String get retry => 'Coba lagi';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get delete => 'Hapus';
+
+  @override
+  String get confirm => 'Konfirmasi';
+
+  @override
+  String get yes => 'Ya';
+
+  @override
+  String get no => 'Tidak';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get apply => 'Terapkan';
+
+  @override
+  String get clear => 'Bersihkan';
+
+  @override
+  String get undo => 'Batalkan';
+
+  @override
+  String get redo => 'Ulangi';
+
+  @override
+  String get close => 'Tutup';
+
+  @override
+  String get back => 'Kembali';
+
+  @override
+  String get next => 'Berikutnya';
+
+  @override
+  String get skip => 'Lewati';
+
+  @override
+  String get start => 'Mulai';
+
+  @override
+  String get outOfCredits => 'Kredit habis. Ketuk untuk meningkatkan.';
+
+  @override
+  String get featureProOnly =>
+      'Fitur ini memerlukan Pro. Ketuk untuk meningkatkan.';
+
+  @override
+  String get featureDisabled => 'Fitur ini sedang dikembangkan';
+
+  @override
+  String get modelNotReady => 'Model tidak dimuat. Unduh dari Pengaturan.';
+
+  @override
+  String get downloadModel => 'Unduh model';
+
+  @override
+  String get creditsRefunded => 'Kredit dikembalikan';
+
+  @override
+  String get voiceTitle => 'Perintah suara';
+
+  @override
+  String get voiceStart => 'Mulai mendengarkan';
+
+  @override
+  String get voiceStop => 'Berhenti mendengarkan';
+
+  @override
+  String get voiceSpeak => 'Bicara';
+
+  @override
+  String get voiceStopSpeak => 'Berhenti bicara';
+
+  @override
+  String get voiceListening => 'Mendengarkan...';
+
+  @override
+  String get voiceError => 'Kesalahan suara';
+
+  @override
+  String get voiceSettings => 'Pengaturan suara';
+
+  @override
+  String get voiceFeedback => 'Umpan balik suara';
+
+  @override
+  String get voiceLanguage => 'Bahasa suara';
+
+  @override
+  String get voiceSpeed => 'Kecepatan bicara';
+
+  @override
+  String get voicePitch => 'Nada';
+
+  @override
+  String get voicePresets => 'Preset suara';
+
+  @override
+  String get voiceSearch => 'Pencarian suara';
+
+  @override
+  String get modelsTitle => 'Model AI';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$ready dari $total siap';
+  }
+
+  @override
+  String get modelsDownloadHint => 'Unduh hanya yang Anda butuhkan';
+
+  @override
+  String get modelsDownload => 'Unduh';
+
+  @override
+  String get modelsCancel => 'Batal';
+
+  @override
+  String get modelsDelete => 'Hapus';
+
+  @override
+  String get modelsReady => 'Siap';
+
+  @override
+  String get modelsFailed => 'Gagal';
+
+  @override
+  String get modelsDownloading => 'Mengunduh...';
+
+  @override
+  String get modelsVerifying => 'Memverifikasi...';
+
+  @override
+  String get maskPainterTitle => 'Gambar topeng';
+
+  @override
+  String get maskPainterApply => 'Terapkan';
+
+  @override
+  String get maskPainterClear => 'Bersihkan';
+
+  @override
+  String get maskPainterUndo => 'Batalkan';
+
+  @override
+  String get maskPainterBrushSize => 'Ukuran kuas';
+
+  @override
+  String get settingsAccount => 'Akun';
+
+  @override
+  String get settingsPro => 'Tingkatkan ke Pro';
+
+  @override
+  String get settingsProSub => 'Mulai \$4.99/bulan';
+
+  @override
+  String get settingsCredits => 'Beli kredit';
+
+  @override
+  String get settingsCreditsSub => 'Tambahkan kredit ke akun Anda';
+
+  @override
+  String get settingsModels => 'Model AI';
+
+  @override
+  String get settingsModelsSub => 'Unduh/hapus model';
+
+  @override
+  String get settingsBrand => 'Identitas merek';
+
+  @override
+  String get settingsBrandColor => 'Warna merek';
+
+  @override
+  String get settingsBrandFont => 'Font pilihan';
+
+  @override
+  String get settingsAppearance => 'Tampilan';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsThemeDark => 'Gelap';
+
+  @override
+  String get settingsThemeLight => 'Terang';
+
+  @override
+  String get settingsThemeAuto => 'Otomatis';
+
+  @override
+  String get settingsLanguage => 'Bahasa';
+
+  @override
+  String get settingsNotifications => 'Notifikasi';
+
+  @override
+  String get settingsSound => 'Efek suara';
+
+  @override
+  String get settingsHaptics => 'Getaran';
+
+  @override
+  String get settingsGeneral => 'Umum';
+
+  @override
+  String get settingsClearCache => 'Bersihkan cache';
+
+  @override
+  String get settingsClearHistory => 'Hapus riwayat';
+
+  @override
+  String get settingsAbout => 'Tentang';
+
+  @override
+  String get settingsSupport => 'Dukungan';
+
+  @override
+  String get settingsFAQ => 'FAQ';
+
+  @override
+  String get settingsContact => 'Hubungi kami';
+
+  @override
+  String get settingsRate => 'Beri nilai aplikasi';
+
+  @override
+  String get settingsShare => 'Bagikan aplikasi';
+
+  @override
+  String get settingsPrivacy => 'Kebijakan privasi';
+
+  @override
+  String get settingsTerms => 'Ketentuan layanan';
+
+  @override
+  String get settingsDeveloper => 'Opsi pengembang';
+
+  @override
+  String get settingsMarketplace => 'Integrasi marketplace';
+
+  @override
+  String get settingsFavorites => 'Favorit';
+
+  @override
+  String get settingsFeedback => 'Kirim masukan';
+
+  @override
+  String get settingsUpdate => 'Periksa pembaruan';
+
+  @override
+  String get settingsAnalytics => 'Statistik';
+
+  @override
+  String get settingsRoadmap => 'Peta jalan';
+
+  @override
+  String get billingTitle => 'Tingkatkan';
+
+  @override
+  String get billingUnlock => 'Buka semuanya';
+
+  @override
+  String get billingSubtitle =>
+      'Gambar tak terbatas • Semua model • Tanpa tanda air';
+
+  @override
+  String get billingLifetime => 'Seumur hidup';
+
+  @override
+  String get billingLifetimeDesc => 'Pembayaran sekali, milik Anda selamanya';
+
+  @override
+  String get billingMonthly => 'Pro bulanan';
+
+  @override
+  String get billingYearly => 'Pro tahunan';
+
+  @override
+  String get billingYearlySave => 'Hemat 50%';
+
+  @override
+  String get billingCredits => 'Kredit';
+
+  @override
+  String get billingRestore => 'Pulihkan pembelian';
+
+  @override
+  String get billingTrial => 'Coba Pro gratis 7 hari';
+
+  @override
+  String get billingTrialSub => 'Tanpa kartu kredit';
+
+  @override
+  String get billingStart => 'Mulai';
+
+  @override
+  String get billingPromoCode => 'Punya kode promo?';
+
+  @override
+  String get billingSubscription => 'Status langganan';
+
+  @override
+  String get billingPaymentHistory => 'Riwayat pembayaran';
+
+  @override
+  String get billingNoPayments => 'Belum ada pembayaran';
+
+  @override
+  String get billingCancel => 'Batalkan langganan';
+
+  @override
+  String get batchTitle => 'Pemrosesan batch';
+
+  @override
+  String get batchSelect => 'Pilih';
+
+  @override
+  String get batchProcess => 'Proses semua';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '$done/$total diproses';
+  }
+
+  @override
+  String get batchProOnly => 'Pemrosesan batch adalah Pro';
+
+  @override
+  String get complianceTitle => 'Pemeriksaan kepatuhan';
+
+  @override
+  String get complianceSelectPlatform => 'Pilih platform';
+
+  @override
+  String get complianceCheck => 'Periksa';
+
+  @override
+  String get compliancePassed => 'Lulus';
+
+  @override
+  String get complianceIssues => 'Masalah ditemukan';
+
+  @override
+  String get historyTitle => 'Riwayat';
+
+  @override
+  String get historyEmpty => 'Belum ada riwayat';
+
+  @override
+  String get historyEmptySub => 'Hasil edit Anda akan muncul di sini';
+
+  @override
+  String get brandTitle => 'Identitas merek';
+
+  @override
+  String get brandLogo => 'Logo Anda';
+
+  @override
+  String get brandColor => 'Warna merek';
+
+  @override
+  String get brandFont => 'Font';
+
+  @override
+  String get brandTagline => 'Tagline (opsional)';
+
+  @override
+  String get brandWatermark => 'Tampilkan tanda air';
+
+  @override
+  String get brandPreview => 'Pratinjau';
+
+  @override
+  String get brandSave => 'Simpan merek';
+
+  @override
+  String get errorNetwork => 'Tidak ada koneksi internet';
+
+  @override
+  String get errorGeneric => 'Terjadi kesalahan';
+
+  @override
+  String get errorDecode => 'Gagal mendekode gambar';
+
+  @override
+  String get errorModelMissing => 'Model tidak diunduh';
+
+  @override
+  String get errorPermissionDenied => 'Izin ditolak';
+
+  @override
+  String get errorStorageFull => 'Penyimpanan penuh';
+
+  @override
+  String get confirmDelete => 'Hapus?';
+
+  @override
+  String get confirmDeleteMessage => 'Tindakan ini tidak dapat dibatalkan.';
+
+  @override
+  String get confirmClear => 'Bersihkan?';
+
+  @override
+  String get confirmClearMessage => 'Semua item akan dihapus.';
 }

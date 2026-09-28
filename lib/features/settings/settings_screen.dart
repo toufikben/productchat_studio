@@ -79,7 +79,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               label: const Text('Restore purchases'),
             ),
             OutlinedButton.icon(
-              onPressed: () => context.push('/credits'),
+              onPressed: () => context.push('/paywall'),
               icon: const Icon(Icons.workspace_premium_outlined),
               label: const Text('View Pro and Lifetime plans'),
             ),
@@ -175,7 +175,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ListTile(
               leading: const Icon(Icons.policy_outlined),
               title: const Text('Privacy and Terms'),
-              onTap: () => context.push('/legal'),
+              onTap: () => context.push('/terms'),
             ),
             ListTile(
               leading: const Icon(Icons.menu_book_outlined),

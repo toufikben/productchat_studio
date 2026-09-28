@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,539 @@ class AppLocalizationsTr extends AppLocalizations {
   AppLocalizationsTr([String locale = 'tr']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'ProductChat Studio';
 
   @override
-  String get smartAnalysis => 'Akıllı Analiz';
+  String get appTagline => 'Ürün fotoğrafları için konuşma yapay zekası';
 
   @override
-  String get uploadPrompt => 'Başlamak için bir ürün görseli yükleyin';
+  String get navHome => 'Ana Sayfa';
+
+  @override
+  String get navChat => 'Sohbet';
+
+  @override
+  String get navEditor => 'Düzenleyici';
+
+  @override
+  String get navBatch => 'Toplu';
+
+  @override
+  String get navSettings => 'Ayarlar';
+
+  @override
+  String get actionRemoveBg => 'Arka planı sil';
+
+  @override
+  String get actionEnhance => 'İyileştir';
+
+  @override
+  String get actionShadow => 'Gölge';
+
+  @override
+  String get actionRecipes => 'Tarifler';
+
+  @override
+  String get actionCheck => 'Kontrol et';
+
+  @override
+  String get actionRelight => 'Işıklandır';
+
+  @override
+  String get actionColorize => 'Renklendir';
+
+  @override
+  String get actionInpaint => 'Nesneyi sil';
+
+  @override
+  String get actionExport => 'Dışa aktar';
+
+  @override
+  String get homeWelcome => 'Hoş geldiniz';
+
+  @override
+  String get homeQuickActions => 'Hızlı işlemler';
+
+  @override
+  String get homeRecent => 'Son kullanılanlar';
+
+  @override
+  String get homeSeeAll => 'Tümünü gör';
+
+  @override
+  String get homeRemoveBg => 'Arka planı sil';
+
+  @override
+  String get homeEnhance => 'İyileştir';
+
+  @override
+  String get homeShadow => 'Gölge';
+
+  @override
+  String get emptyChat => 'Başlamak için bir ürün fotoğrafı yükleyin';
+
+  @override
+  String get emptyChatHint => 'Veya komutunuzu doğrudan yazın';
+
+  @override
+  String get uploadImage => 'Resim yükle';
+
+  @override
+  String get takePhoto => 'Fotoğraf çek';
+
+  @override
+  String get fromGallery => 'Galeriden';
+
+  @override
+  String get voiceInput => 'Sesli giriş';
+
+  @override
+  String get send => 'Gönder';
+
+  @override
+  String get typeMessage => 'Komutunuzu yazın...';
+
+  @override
+  String get chatStudioTitle => 'Sohbet stüdyosu';
+
+  @override
+  String get chatStudioWelcome =>
+      'Hoş geldiniz! Bir resim yükleyin ve komutunuzu yazın.';
+
+  @override
+  String get chatStudioType => 'Komutunuzu yazın...';
+
+  @override
+  String get processing => 'İşleniyor...';
+
+  @override
+  String get done => 'Tamamlandı!';
+
+  @override
+  String get success => 'Başarılı';
+
+  @override
+  String get error => 'Hata';
+
+  @override
+  String get loading => 'Yükleniyor...';
+
+  @override
+  String get retry => 'Tekrar dene';
+
+  @override
+  String get cancel => 'İptal';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get delete => 'Sil';
+
+  @override
+  String get confirm => 'Onayla';
+
+  @override
+  String get yes => 'Evet';
+
+  @override
+  String get no => 'Hayır';
+
+  @override
+  String get ok => 'Tamam';
+
+  @override
+  String get apply => 'Uygula';
+
+  @override
+  String get clear => 'Temizle';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get redo => 'Yinele';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String get next => 'İleri';
+
+  @override
+  String get skip => 'Atla';
+
+  @override
+  String get start => 'Başla';
+
+  @override
+  String get outOfCredits => 'Kredi bitti. Yükseltmek için dokunun.';
+
+  @override
+  String get featureProOnly =>
+      'Bu özellik Pro gerektirir. Yükseltmek için dokunun.';
+
+  @override
+  String get featureDisabled => 'Bu özellik geliştiriliyor';
+
+  @override
+  String get modelNotReady => 'Model yüklenmedi. Ayarlardan indirin.';
+
+  @override
+  String get downloadModel => 'Modeli indir';
+
+  @override
+  String get creditsRefunded => 'Krediler iade edildi';
+
+  @override
+  String get voiceTitle => 'Sesli komutlar';
+
+  @override
+  String get voiceStart => 'Dinlemeyi başlat';
+
+  @override
+  String get voiceStop => 'Dinlemeyi durdur';
+
+  @override
+  String get voiceSpeak => 'Konuş';
+
+  @override
+  String get voiceStopSpeak => 'Konuşmayı durdur';
+
+  @override
+  String get voiceListening => 'Dinliyorum...';
+
+  @override
+  String get voiceError => 'Ses hatası';
+
+  @override
+  String get voiceSettings => 'Ses ayarları';
+
+  @override
+  String get voiceFeedback => 'Sesli geri bildirim';
+
+  @override
+  String get voiceLanguage => 'Ses dili';
+
+  @override
+  String get voiceSpeed => 'Konuşma hızı';
+
+  @override
+  String get voicePitch => 'Ses tonu';
+
+  @override
+  String get voicePresets => 'Ses ön ayarları';
+
+  @override
+  String get voiceSearch => 'Sesli arama';
+
+  @override
+  String get modelsTitle => 'Yapay Zeka Modelleri';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$total modelden $ready hazır';
+  }
+
+  @override
+  String get modelsDownloadHint => 'Sadece ihtiyacınız olanı indirin';
+
+  @override
+  String get modelsDownload => 'İndir';
+
+  @override
+  String get modelsCancel => 'İptal';
+
+  @override
+  String get modelsDelete => 'Sil';
+
+  @override
+  String get modelsReady => 'Hazır';
+
+  @override
+  String get modelsFailed => 'Başarısız';
+
+  @override
+  String get modelsDownloading => 'İndiriliyor...';
+
+  @override
+  String get modelsVerifying => 'Doğrulanıyor...';
+
+  @override
+  String get maskPainterTitle => 'Maske çiz';
+
+  @override
+  String get maskPainterApply => 'Uygula';
+
+  @override
+  String get maskPainterClear => 'Temizle';
+
+  @override
+  String get maskPainterUndo => 'Geri al';
+
+  @override
+  String get maskPainterBrushSize => 'Fırça boyutu';
+
+  @override
+  String get settingsAccount => 'Hesap';
+
+  @override
+  String get settingsPro => 'Pro\'ya yükselt';
+
+  @override
+  String get settingsProSub => 'Aylık \$4.99\'dan başlayan';
+
+  @override
+  String get settingsCredits => 'Kredi satın al';
+
+  @override
+  String get settingsCreditsSub => 'Hesabınıza kredi ekleyin';
+
+  @override
+  String get settingsModels => 'Yapay Zeka Modelleri';
+
+  @override
+  String get settingsModelsSub => 'Modelleri indir/sil';
+
+  @override
+  String get settingsBrand => 'Marka Kimliği';
+
+  @override
+  String get settingsBrandColor => 'Marka rengi';
+
+  @override
+  String get settingsBrandFont => 'Tercih edilen yazı tipi';
+
+  @override
+  String get settingsAppearance => 'Görünüm';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get settingsThemeDark => 'Koyu';
+
+  @override
+  String get settingsThemeLight => 'Açık';
+
+  @override
+  String get settingsThemeAuto => 'Otomatik';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get settingsNotifications => 'Bildirimler';
+
+  @override
+  String get settingsSound => 'Ses efektleri';
+
+  @override
+  String get settingsHaptics => 'Titreşim';
+
+  @override
+  String get settingsGeneral => 'Genel';
+
+  @override
+  String get settingsClearCache => 'Önbelleği temizle';
+
+  @override
+  String get settingsClearHistory => 'Geçmişi temizle';
+
+  @override
+  String get settingsAbout => 'Hakkında';
+
+  @override
+  String get settingsSupport => 'Destek';
+
+  @override
+  String get settingsFAQ => 'SSS';
+
+  @override
+  String get settingsContact => 'İletişime geç';
+
+  @override
+  String get settingsRate => 'Uygulamayı değerlendir';
+
+  @override
+  String get settingsShare => 'Uygulamayı paylaş';
+
+  @override
+  String get settingsPrivacy => 'Gizlilik Politikası';
+
+  @override
+  String get settingsTerms => 'Hizmet Şartları';
+
+  @override
+  String get settingsDeveloper => 'Geliştirici seçenekleri';
+
+  @override
+  String get settingsMarketplace => 'Marketplace entegrasyonu';
+
+  @override
+  String get settingsFavorites => 'Favoriler';
+
+  @override
+  String get settingsFeedback => 'Geri bildirim gönder';
+
+  @override
+  String get settingsUpdate => 'Güncellemeleri kontrol et';
+
+  @override
+  String get settingsAnalytics => 'İstatistikler';
+
+  @override
+  String get settingsRoadmap => 'Yol haritası';
+
+  @override
+  String get billingTitle => 'Yükselt';
+
+  @override
+  String get billingUnlock => 'Her şeyi aç';
+
+  @override
+  String get billingSubtitle => 'Sınırsız resim • Tüm modeller • Filigran yok';
+
+  @override
+  String get billingLifetime => 'Ömür boyu';
+
+  @override
+  String get billingLifetimeDesc => 'Tek seferlik ödeme, sonsuza dek sizin';
+
+  @override
+  String get billingMonthly => 'Pro Aylık';
+
+  @override
+  String get billingYearly => 'Pro Yıllık';
+
+  @override
+  String get billingYearlySave => '%50 tasarruf';
+
+  @override
+  String get billingCredits => 'Krediler';
+
+  @override
+  String get billingRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get billingTrial => 'Pro\'yu 7 gün ücretsiz deneyin';
+
+  @override
+  String get billingTrialSub => 'Kredi kartı gerekmez';
+
+  @override
+  String get billingStart => 'Başla';
+
+  @override
+  String get billingPromoCode => 'Promosyon kodunuz var mı?';
+
+  @override
+  String get billingSubscription => 'Abonelik durumu';
+
+  @override
+  String get billingPaymentHistory => 'Ödeme geçmişi';
+
+  @override
+  String get billingNoPayments => 'Henüz ödeme yok';
+
+  @override
+  String get billingCancel => 'Aboneliği iptal et';
+
+  @override
+  String get batchTitle => 'Toplu işleme';
+
+  @override
+  String get batchSelect => 'Seç';
+
+  @override
+  String get batchProcess => 'Tümünü işle';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '$done/$total işlendi';
+  }
+
+  @override
+  String get batchProOnly => 'Toplu işleme Pro özelliğidir';
+
+  @override
+  String get complianceTitle => 'Uyumluluk kontrolü';
+
+  @override
+  String get complianceSelectPlatform => 'Platform seçin';
+
+  @override
+  String get complianceCheck => 'Kontrol et';
+
+  @override
+  String get compliancePassed => 'Geçti';
+
+  @override
+  String get complianceIssues => 'Sorunlar bulundu';
+
+  @override
+  String get historyTitle => 'Geçmiş';
+
+  @override
+  String get historyEmpty => 'Henüz geçmiş yok';
+
+  @override
+  String get historyEmptySub => 'Düzenlemeleriniz burada görünecek';
+
+  @override
+  String get brandTitle => 'Marka Kimliği';
+
+  @override
+  String get brandLogo => 'Logonuz';
+
+  @override
+  String get brandColor => 'Marka rengi';
+
+  @override
+  String get brandFont => 'Yazı tipi';
+
+  @override
+  String get brandTagline => 'Slogan (isteğe bağlı)';
+
+  @override
+  String get brandWatermark => 'Filigranı göster';
+
+  @override
+  String get brandPreview => 'Önizleme';
+
+  @override
+  String get brandSave => 'Markayı kaydet';
+
+  @override
+  String get errorNetwork => 'İnternet bağlantısı yok';
+
+  @override
+  String get errorGeneric => 'Bir şeyler yanlış gitti';
+
+  @override
+  String get errorDecode => 'Resim çözülemedi';
+
+  @override
+  String get errorModelMissing => 'Model indirilmedi';
+
+  @override
+  String get errorPermissionDenied => 'İzin reddedildi';
+
+  @override
+  String get errorStorageFull => 'Depolama alanı dolu';
+
+  @override
+  String get confirmDelete => 'Silinsin mi?';
+
+  @override
+  String get confirmDeleteMessage => 'Bu işlem geri alınamaz.';
+
+  @override
+  String get confirmClear => 'Temizlensin mi?';
+
+  @override
+  String get confirmClearMessage => 'Tüm öğeler kaldırılacak.';
 }

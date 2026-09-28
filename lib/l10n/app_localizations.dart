@@ -77,12 +77,12 @@ import 'app_localizations_zh.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -100,11 +100,11 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -123,26 +123,1070 @@ abstract class AppLocalizations {
     Locale('ru'),
     Locale('tr'),
     Locale('ur'),
-    Locale('zh')
+    Locale('zh'),
   ];
 
-  /// No description provided for @appTitle.
+  /// No description provided for @appName.
   ///
   /// In en, this message translates to:
   /// **'ProductChat Studio'**
-  String get appTitle;
+  String get appName;
 
-  /// No description provided for @smartAnalysis.
+  /// No description provided for @appTagline.
   ///
   /// In en, this message translates to:
-  /// **'Smart Analysis'**
-  String get smartAnalysis;
+  /// **'Conversational AI for Product Photos'**
+  String get appTagline;
 
-  /// No description provided for @uploadPrompt.
+  /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
-  /// **'Upload a product image to begin'**
-  String get uploadPrompt;
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get navChat;
+
+  /// No description provided for @navEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor'**
+  String get navEditor;
+
+  /// No description provided for @navBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch'**
+  String get navBatch;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get navSettings;
+
+  /// No description provided for @actionRemoveBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove BG'**
+  String get actionRemoveBg;
+
+  /// No description provided for @actionEnhance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance'**
+  String get actionEnhance;
+
+  /// No description provided for @actionShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow'**
+  String get actionShadow;
+
+  /// No description provided for @actionRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get actionRecipes;
+
+  /// No description provided for @actionCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get actionCheck;
+
+  /// No description provided for @actionRelight.
+  ///
+  /// In en, this message translates to:
+  /// **'Relight'**
+  String get actionRelight;
+
+  /// No description provided for @actionColorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Colorize'**
+  String get actionColorize;
+
+  /// No description provided for @actionInpaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Object'**
+  String get actionInpaint;
+
+  /// No description provided for @actionExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get actionExport;
+
+  /// No description provided for @homeWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeWelcome;
+
+  /// No description provided for @homeQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get homeQuickActions;
+
+  /// No description provided for @homeRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get homeRecent;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeRemoveBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove BG'**
+  String get homeRemoveBg;
+
+  /// No description provided for @homeEnhance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhance'**
+  String get homeEnhance;
+
+  /// No description provided for @homeShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow'**
+  String get homeShadow;
+
+  /// No description provided for @emptyChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a product photo to begin'**
+  String get emptyChat;
+
+  /// No description provided for @emptyChatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or type your command directly'**
+  String get emptyChatHint;
+
+  /// No description provided for @uploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Image'**
+  String get uploadImage;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get takePhoto;
+
+  /// No description provided for @fromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'From Gallery'**
+  String get fromGallery;
+
+  /// No description provided for @voiceInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Input'**
+  String get voiceInput;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your command...'**
+  String get typeMessage;
+
+  /// No description provided for @chatStudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat Studio'**
+  String get chatStudioTitle;
+
+  /// No description provided for @chatStudioWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome! Upload an image and type your command.'**
+  String get chatStudioWelcome;
+
+  /// No description provided for @chatStudioType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your command...'**
+  String get chatStudioType;
+
+  /// No description provided for @processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing...'**
+  String get processing;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done!'**
+  String get done;
+
+  /// No description provided for @success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get success;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loading;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @redo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get redo;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @start.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get start;
+
+  /// No description provided for @outOfCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of credits. Tap to upgrade.'**
+  String get outOfCredits;
+
+  /// No description provided for @featureProOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature requires Pro. Tap to upgrade.'**
+  String get featureProOnly;
+
+  /// No description provided for @featureDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is under development'**
+  String get featureDisabled;
+
+  /// No description provided for @modelNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Model not loaded. Download it from Settings.'**
+  String get modelNotReady;
+
+  /// No description provided for @downloadModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Model'**
+  String get downloadModel;
+
+  /// No description provided for @creditsRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits refunded'**
+  String get creditsRefunded;
+
+  /// No description provided for @voiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Commands'**
+  String get voiceTitle;
+
+  /// No description provided for @voiceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start listening'**
+  String get voiceStart;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get voiceStop;
+
+  /// No description provided for @voiceSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get voiceSpeak;
+
+  /// No description provided for @voiceStopSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop speaking'**
+  String get voiceStopSpeak;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening...'**
+  String get voiceListening;
+
+  /// No description provided for @voiceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice error'**
+  String get voiceError;
+
+  /// No description provided for @voiceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Settings'**
+  String get voiceSettings;
+
+  /// No description provided for @voiceFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Feedback'**
+  String get voiceFeedback;
+
+  /// No description provided for @voiceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Language'**
+  String get voiceLanguage;
+
+  /// No description provided for @voiceSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech Rate'**
+  String get voiceSpeed;
+
+  /// No description provided for @voicePitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get voicePitch;
+
+  /// No description provided for @voicePresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Presets'**
+  String get voicePresets;
+
+  /// No description provided for @voiceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Search'**
+  String get voiceSearch;
+
+  /// No description provided for @modelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Models'**
+  String get modelsTitle;
+
+  /// No description provided for @modelsReadyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {total} ready'**
+  String modelsReadyCount(Object ready, Object total);
+
+  /// No description provided for @modelsDownloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download only what you need'**
+  String get modelsDownloadHint;
+
+  /// No description provided for @modelsDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get modelsDownload;
+
+  /// No description provided for @modelsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get modelsCancel;
+
+  /// No description provided for @modelsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get modelsDelete;
+
+  /// No description provided for @modelsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get modelsReady;
+
+  /// No description provided for @modelsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get modelsFailed;
+
+  /// No description provided for @modelsDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get modelsDownloading;
+
+  /// No description provided for @modelsVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying...'**
+  String get modelsVerifying;
+
+  /// No description provided for @maskPainterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw Mask'**
+  String get maskPainterTitle;
+
+  /// No description provided for @maskPainterApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get maskPainterApply;
+
+  /// No description provided for @maskPainterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get maskPainterClear;
+
+  /// No description provided for @maskPainterUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get maskPainterUndo;
+
+  /// No description provided for @maskPainterBrushSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush Size'**
+  String get maskPainterBrushSize;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get settingsPro;
+
+  /// No description provided for @settingsProSub.
+  ///
+  /// In en, this message translates to:
+  /// **'From \$4.99/month'**
+  String get settingsProSub;
+
+  /// No description provided for @settingsCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Credits'**
+  String get settingsCredits;
+
+  /// No description provided for @settingsCreditsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add credits to your account'**
+  String get settingsCreditsSub;
+
+  /// No description provided for @settingsModels.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Models'**
+  String get settingsModels;
+
+  /// No description provided for @settingsModelsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Download/delete on-device models'**
+  String get settingsModelsSub;
+
+  /// No description provided for @settingsBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Identity'**
+  String get settingsBrand;
+
+  /// No description provided for @settingsBrandColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Color'**
+  String get settingsBrandColor;
+
+  /// No description provided for @settingsBrandFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Font'**
+  String get settingsBrandFont;
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get settingsThemeAuto;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound Effects'**
+  String get settingsSound;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic Feedback'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsClearCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Cache'**
+  String get settingsClearCache;
+
+  /// No description provided for @settingsClearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear History'**
+  String get settingsClearHistory;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupport;
+
+  /// No description provided for @settingsFAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get settingsFAQ;
+
+  /// No description provided for @settingsContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get settingsContact;
+
+  /// No description provided for @settingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate App'**
+  String get settingsRate;
+
+  /// No description provided for @settingsShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share App'**
+  String get settingsShare;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsDeveloper.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer Options'**
+  String get settingsDeveloper;
+
+  /// No description provided for @settingsMarketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace Integration'**
+  String get settingsMarketplace;
+
+  /// No description provided for @settingsFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get settingsFavorites;
+
+  /// No description provided for @settingsFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Feedback'**
+  String get settingsFeedback;
+
+  /// No description provided for @settingsUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get settingsUpdate;
+
+  /// No description provided for @settingsAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get settingsAnalytics;
+
+  /// No description provided for @settingsRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Roadmap'**
+  String get settingsRoadmap;
+
+  /// No description provided for @billingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade'**
+  String get billingTitle;
+
+  /// No description provided for @billingUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Everything'**
+  String get billingUnlock;
+
+  /// No description provided for @billingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited images • All models • No watermark'**
+  String get billingSubtitle;
+
+  /// No description provided for @billingLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Access'**
+  String get billingLifetime;
+
+  /// No description provided for @billingLifetimeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time payment, forever yours'**
+  String get billingLifetimeDesc;
+
+  /// No description provided for @billingMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Monthly'**
+  String get billingMonthly;
+
+  /// No description provided for @billingYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Yearly'**
+  String get billingYearly;
+
+  /// No description provided for @billingYearlySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save 50%'**
+  String get billingYearlySave;
+
+  /// No description provided for @billingCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get billingCredits;
+
+  /// No description provided for @billingRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get billingRestore;
+
+  /// No description provided for @billingTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Pro Free for 7 Days'**
+  String get billingTrial;
+
+  /// No description provided for @billingTrialSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No credit card required'**
+  String get billingTrialSub;
+
+  /// No description provided for @billingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get billingStart;
+
+  /// No description provided for @billingPromoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a promo code?'**
+  String get billingPromoCode;
+
+  /// No description provided for @billingSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Status'**
+  String get billingSubscription;
+
+  /// No description provided for @billingPaymentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment History'**
+  String get billingPaymentHistory;
+
+  /// No description provided for @billingNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get billingNoPayments;
+
+  /// No description provided for @billingCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get billingCancel;
+
+  /// No description provided for @batchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch Processing'**
+  String get batchTitle;
+
+  /// No description provided for @batchSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get batchSelect;
+
+  /// No description provided for @batchProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Process All'**
+  String get batchProcess;
+
+  /// No description provided for @batchProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} processed'**
+  String batchProgress(Object done, Object total);
+
+  /// No description provided for @batchProOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch Processing is Pro'**
+  String get batchProOnly;
+
+  /// No description provided for @complianceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compliance Check'**
+  String get complianceTitle;
+
+  /// No description provided for @complianceSelectPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Select platform'**
+  String get complianceSelectPlatform;
+
+  /// No description provided for @complianceCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get complianceCheck;
+
+  /// No description provided for @compliancePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get compliancePassed;
+
+  /// No description provided for @complianceIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Issues found'**
+  String get complianceIssues;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get historyEmpty;
+
+  /// No description provided for @historyEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edits will appear here'**
+  String get historyEmptySub;
+
+  /// No description provided for @brandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Identity'**
+  String get brandTitle;
+
+  /// No description provided for @brandLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Logo'**
+  String get brandLogo;
+
+  /// No description provided for @brandColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand Color'**
+  String get brandColor;
+
+  /// No description provided for @brandFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Font Family'**
+  String get brandFont;
+
+  /// No description provided for @brandTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tagline (optional)'**
+  String get brandTagline;
+
+  /// No description provided for @brandWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'Show watermark'**
+  String get brandWatermark;
+
+  /// No description provided for @brandPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get brandPreview;
+
+  /// No description provided for @brandSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Brand'**
+  String get brandSave;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get errorNetwork;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorGeneric;
+
+  /// No description provided for @errorDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to decode image'**
+  String get errorDecode;
+
+  /// No description provided for @errorModelMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Model not downloaded'**
+  String get errorModelMissing;
+
+  /// No description provided for @errorPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied'**
+  String get errorPermissionDenied;
+
+  /// No description provided for @errorStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage full'**
+  String get errorStorageFull;
+
+  /// No description provided for @confirmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete?'**
+  String get confirmDelete;
+
+  /// No description provided for @confirmDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get confirmDeleteMessage;
+
+  /// No description provided for @confirmClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear?'**
+  String get confirmClear;
+
+  /// No description provided for @confirmClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'All items will be removed.'**
+  String get confirmClearMessage;
 }
 
 class _AppLocalizationsDelegate
@@ -156,23 +1200,23 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
-        'ar',
-        'de',
-        'en',
-        'es',
-        'fa',
-        'fr',
-        'hi',
-        'id',
-        'it',
-        'ja',
-        'ko',
-        'pt',
-        'ru',
-        'tr',
-        'ur',
-        'zh'
-      ].contains(locale.languageCode);
+    'ar',
+    'de',
+    'en',
+    'es',
+    'fa',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'pt',
+    'ru',
+    'tr',
+    'ur',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -216,8 +1260,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

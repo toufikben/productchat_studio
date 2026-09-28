@@ -187,14 +187,14 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
         builder: (_, sc) => ListView.builder(
           controller: sc,
           itemCount: _languages.length,
-          itemBuilder: (_, i) {
+          itemBuilder: (ctx, i) {
             final l = _languages[i];
             final isSel = l['code'] == current;
             return ListTile(
               title: Text(l['name']!),
               subtitle: Text(l['code']!),
               trailing: isSel ? const Icon(Icons.check, color: AppColors.success) : null,
-              onTap: () => Navigator.pop(context, l['code']),
+              onTap: () => Navigator.pop(ctx, l['code']),
             );
           },
         ),

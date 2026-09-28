@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,539 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'ProductChat Studio';
 
   @override
-  String get smartAnalysis => 'Умный анализ';
+  String get appTagline => 'Разговорный ИИ для фотографий товаров';
 
   @override
-  String get uploadPrompt => 'Загрузите изображение товара, чтобы начать';
+  String get navHome => 'Главная';
+
+  @override
+  String get navChat => 'Чат';
+
+  @override
+  String get navEditor => 'Редактор';
+
+  @override
+  String get navBatch => 'Пакет';
+
+  @override
+  String get navSettings => 'Настройки';
+
+  @override
+  String get actionRemoveBg => 'Удалить фон';
+
+  @override
+  String get actionEnhance => 'Улучшить';
+
+  @override
+  String get actionShadow => 'Тень';
+
+  @override
+  String get actionRecipes => 'Рецепты';
+
+  @override
+  String get actionCheck => 'Проверить';
+
+  @override
+  String get actionRelight => 'Освещение';
+
+  @override
+  String get actionColorize => 'Раскрасить';
+
+  @override
+  String get actionInpaint => 'Удалить объект';
+
+  @override
+  String get actionExport => 'Экспорт';
+
+  @override
+  String get homeWelcome => 'Добро пожаловать';
+
+  @override
+  String get homeQuickActions => 'Быстрые действия';
+
+  @override
+  String get homeRecent => 'Недавние';
+
+  @override
+  String get homeSeeAll => 'Смотреть все';
+
+  @override
+  String get homeRemoveBg => 'Удалить фон';
+
+  @override
+  String get homeEnhance => 'Улучшить';
+
+  @override
+  String get homeShadow => 'Тень';
+
+  @override
+  String get emptyChat => 'Загрузите фото товара для начала';
+
+  @override
+  String get emptyChatHint => 'Или введите команду напрямую';
+
+  @override
+  String get uploadImage => 'Загрузить изображение';
+
+  @override
+  String get takePhoto => 'Сделать фото';
+
+  @override
+  String get fromGallery => 'Из галереи';
+
+  @override
+  String get voiceInput => 'Голосовой ввод';
+
+  @override
+  String get send => 'Отправить';
+
+  @override
+  String get typeMessage => 'Введите команду...';
+
+  @override
+  String get chatStudioTitle => 'Студия чата';
+
+  @override
+  String get chatStudioWelcome =>
+      'Добро пожаловать! Загрузите изображение и введите команду.';
+
+  @override
+  String get chatStudioType => 'Введите команду...';
+
+  @override
+  String get processing => 'Обработка...';
+
+  @override
+  String get done => 'Готово!';
+
+  @override
+  String get success => 'Успех';
+
+  @override
+  String get error => 'Ошибка';
+
+  @override
+  String get loading => 'Загрузка...';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get confirm => 'Подтвердить';
+
+  @override
+  String get yes => 'Да';
+
+  @override
+  String get no => 'Нет';
+
+  @override
+  String get ok => 'ОК';
+
+  @override
+  String get apply => 'Применить';
+
+  @override
+  String get clear => 'Очистить';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get redo => 'Повторить';
+
+  @override
+  String get close => 'Закрыть';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get skip => 'Пропустить';
+
+  @override
+  String get start => 'Начать';
+
+  @override
+  String get outOfCredits => 'Кредиты закончились. Нажмите для обновления.';
+
+  @override
+  String get featureProOnly => 'Требуется Pro. Нажмите для обновления.';
+
+  @override
+  String get featureDisabled => 'Функция в разработке';
+
+  @override
+  String get modelNotReady => 'Модель не загружена. Загрузите в Настройках.';
+
+  @override
+  String get downloadModel => 'Загрузить модель';
+
+  @override
+  String get creditsRefunded => 'Кредиты возвращены';
+
+  @override
+  String get voiceTitle => 'Голосовые команды';
+
+  @override
+  String get voiceStart => 'Начать прослушивание';
+
+  @override
+  String get voiceStop => 'Остановить прослушивание';
+
+  @override
+  String get voiceSpeak => 'Говорить';
+
+  @override
+  String get voiceStopSpeak => 'Прекратить говорить';
+
+  @override
+  String get voiceListening => 'Слушаю...';
+
+  @override
+  String get voiceError => 'Голосовая ошибка';
+
+  @override
+  String get voiceSettings => 'Настройки голоса';
+
+  @override
+  String get voiceFeedback => 'Голосовой отклик';
+
+  @override
+  String get voiceLanguage => 'Язык голоса';
+
+  @override
+  String get voiceSpeed => 'Скорость речи';
+
+  @override
+  String get voicePitch => 'Тон';
+
+  @override
+  String get voicePresets => 'Голосовые настройки';
+
+  @override
+  String get voiceSearch => 'Голосовой поиск';
+
+  @override
+  String get modelsTitle => 'Модели ИИ';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$ready из $total готовы';
+  }
+
+  @override
+  String get modelsDownloadHint => 'Загружайте только необходимое';
+
+  @override
+  String get modelsDownload => 'Загрузить';
+
+  @override
+  String get modelsCancel => 'Отмена';
+
+  @override
+  String get modelsDelete => 'Удалить';
+
+  @override
+  String get modelsReady => 'Готово';
+
+  @override
+  String get modelsFailed => 'Ошибка';
+
+  @override
+  String get modelsDownloading => 'Загрузка...';
+
+  @override
+  String get modelsVerifying => 'Проверка...';
+
+  @override
+  String get maskPainterTitle => 'Нарисовать маску';
+
+  @override
+  String get maskPainterApply => 'Применить';
+
+  @override
+  String get maskPainterClear => 'Очистить';
+
+  @override
+  String get maskPainterUndo => 'Отменить';
+
+  @override
+  String get maskPainterBrushSize => 'Размер кисти';
+
+  @override
+  String get settingsAccount => 'Аккаунт';
+
+  @override
+  String get settingsPro => 'Обновить до Pro';
+
+  @override
+  String get settingsProSub => 'От \$4.99/месяц';
+
+  @override
+  String get settingsCredits => 'Купить кредиты';
+
+  @override
+  String get settingsCreditsSub => 'Добавьте кредиты на счёт';
+
+  @override
+  String get settingsModels => 'Модели ИИ';
+
+  @override
+  String get settingsModelsSub => 'Загрузить/удалить модели';
+
+  @override
+  String get settingsBrand => 'Идентичность бренда';
+
+  @override
+  String get settingsBrandColor => 'Цвет бренда';
+
+  @override
+  String get settingsBrandFont => 'Предпочитаемый шрифт';
+
+  @override
+  String get settingsAppearance => 'Внешний вид';
+
+  @override
+  String get settingsTheme => 'Тема';
+
+  @override
+  String get settingsThemeDark => 'Тёмная';
+
+  @override
+  String get settingsThemeLight => 'Светлая';
+
+  @override
+  String get settingsThemeAuto => 'Авто';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get settingsNotifications => 'Уведомления';
+
+  @override
+  String get settingsSound => 'Звуковые эффекты';
+
+  @override
+  String get settingsHaptics => 'Вибрация';
+
+  @override
+  String get settingsGeneral => 'Общие';
+
+  @override
+  String get settingsClearCache => 'Очистить кэш';
+
+  @override
+  String get settingsClearHistory => 'Очистить историю';
+
+  @override
+  String get settingsAbout => 'О приложении';
+
+  @override
+  String get settingsSupport => 'Поддержка';
+
+  @override
+  String get settingsFAQ => 'Вопросы';
+
+  @override
+  String get settingsContact => 'Связаться с нами';
+
+  @override
+  String get settingsRate => 'Оценить';
+
+  @override
+  String get settingsShare => 'Поделиться';
+
+  @override
+  String get settingsPrivacy => 'Политика конфиденциальности';
+
+  @override
+  String get settingsTerms => 'Условия использования';
+
+  @override
+  String get settingsDeveloper => 'Опции разработчика';
+
+  @override
+  String get settingsMarketplace => 'Интеграция с маркетплейсами';
+
+  @override
+  String get settingsFavorites => 'Избранное';
+
+  @override
+  String get settingsFeedback => 'Отправить отзыв';
+
+  @override
+  String get settingsUpdate => 'Проверить обновления';
+
+  @override
+  String get settingsAnalytics => 'Статистика';
+
+  @override
+  String get settingsRoadmap => 'План развития';
+
+  @override
+  String get billingTitle => 'Обновить';
+
+  @override
+  String get billingUnlock => 'Разблокировать всё';
+
+  @override
+  String get billingSubtitle =>
+      'Неограниченные изображения • Все модели • Без водяных знаков';
+
+  @override
+  String get billingLifetime => 'Навсегда';
+
+  @override
+  String get billingLifetimeDesc => 'Единый платёж, навсегда ваш';
+
+  @override
+  String get billingMonthly => 'Pro ежемесячно';
+
+  @override
+  String get billingYearly => 'Pro ежегодно';
+
+  @override
+  String get billingYearlySave => 'Экономия 50%';
+
+  @override
+  String get billingCredits => 'Кредиты';
+
+  @override
+  String get billingRestore => 'Восстановить покупки';
+
+  @override
+  String get billingTrial => 'Попробуйте Pro бесплатно 7 дней';
+
+  @override
+  String get billingTrialSub => 'Без кредитной карты';
+
+  @override
+  String get billingStart => 'Начать';
+
+  @override
+  String get billingPromoCode => 'Есть промокод?';
+
+  @override
+  String get billingSubscription => 'Статус подписки';
+
+  @override
+  String get billingPaymentHistory => 'История платежей';
+
+  @override
+  String get billingNoPayments => 'Платежей пока нет';
+
+  @override
+  String get billingCancel => 'Отменить подписку';
+
+  @override
+  String get batchTitle => 'Пакетная обработка';
+
+  @override
+  String get batchSelect => 'Выбрать';
+
+  @override
+  String get batchProcess => 'Обработать всё';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '$done/$total обработано';
+  }
+
+  @override
+  String get batchProOnly => 'Пакетная обработка — Pro';
+
+  @override
+  String get complianceTitle => 'Проверка соответствия';
+
+  @override
+  String get complianceSelectPlatform => 'Выберите платформу';
+
+  @override
+  String get complianceCheck => 'Проверить';
+
+  @override
+  String get compliancePassed => 'Пройдено';
+
+  @override
+  String get complianceIssues => 'Найдены проблемы';
+
+  @override
+  String get historyTitle => 'История';
+
+  @override
+  String get historyEmpty => 'История пуста';
+
+  @override
+  String get historyEmptySub => 'Здесь появятся ваши правки';
+
+  @override
+  String get brandTitle => 'Идентичность бренда';
+
+  @override
+  String get brandLogo => 'Ваш логотип';
+
+  @override
+  String get brandColor => 'Цвет бренда';
+
+  @override
+  String get brandFont => 'Шрифт';
+
+  @override
+  String get brandTagline => 'Слоган (необязательно)';
+
+  @override
+  String get brandWatermark => 'Показать водяной знак';
+
+  @override
+  String get brandPreview => 'Предпросмотр';
+
+  @override
+  String get brandSave => 'Сохранить бренд';
+
+  @override
+  String get errorNetwork => 'Нет подключения к интернету';
+
+  @override
+  String get errorGeneric => 'Что-то пошло не так';
+
+  @override
+  String get errorDecode => 'Не удалось декодировать изображение';
+
+  @override
+  String get errorModelMissing => 'Модель не загружена';
+
+  @override
+  String get errorPermissionDenied => 'Доступ запрещён';
+
+  @override
+  String get errorStorageFull => 'Хранилище заполнено';
+
+  @override
+  String get confirmDelete => 'Удалить?';
+
+  @override
+  String get confirmDeleteMessage => 'Это действие нельзя отменить.';
+
+  @override
+  String get confirmClear => 'Очистить?';
+
+  @override
+  String get confirmClearMessage => 'Все элементы будут удалены.';
 }

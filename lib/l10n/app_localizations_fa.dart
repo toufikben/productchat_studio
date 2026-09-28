@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,539 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get appTitle => 'استودیو محصولات';
+  String get appName => 'استودیو محصولات';
 
   @override
-  String get smartAnalysis => 'تحلیل هوشمند';
+  String get appTagline => 'هوش مصنوعی مکالمه‌ای برای عکس محصولات';
 
   @override
-  String get uploadPrompt => 'برای شروع، تصویر محصول را بارگذاری کنید';
+  String get navHome => 'خانه';
+
+  @override
+  String get navChat => 'گفتگو';
+
+  @override
+  String get navEditor => 'ویرایشگر';
+
+  @override
+  String get navBatch => 'دسته‌ای';
+
+  @override
+  String get navSettings => 'تنظیمات';
+
+  @override
+  String get actionRemoveBg => 'حذف پس‌زمینه';
+
+  @override
+  String get actionEnhance => 'بهبود';
+
+  @override
+  String get actionShadow => 'سایه';
+
+  @override
+  String get actionRecipes => 'دستورها';
+
+  @override
+  String get actionCheck => 'بررسی';
+
+  @override
+  String get actionRelight => 'نورپردازی';
+
+  @override
+  String get actionColorize => 'رنگ‌آمیزی';
+
+  @override
+  String get actionInpaint => 'حذف شیء';
+
+  @override
+  String get actionExport => 'خروجی';
+
+  @override
+  String get homeWelcome => 'خوش آمدید';
+
+  @override
+  String get homeQuickActions => 'اقدامات سریع';
+
+  @override
+  String get homeRecent => 'اخیر';
+
+  @override
+  String get homeSeeAll => 'مشاهده همه';
+
+  @override
+  String get homeRemoveBg => 'حذف پس‌زمینه';
+
+  @override
+  String get homeEnhance => 'بهبود';
+
+  @override
+  String get homeShadow => 'سایه';
+
+  @override
+  String get emptyChat => 'برای شروع عکس محصول را بارگذاری کنید';
+
+  @override
+  String get emptyChatHint => 'یا دستور خود را مستقیم بنویسید';
+
+  @override
+  String get uploadImage => 'بارگذاری تصویر';
+
+  @override
+  String get takePhoto => 'گرفتن عکس';
+
+  @override
+  String get fromGallery => 'از گالری';
+
+  @override
+  String get voiceInput => 'ورودی صوتی';
+
+  @override
+  String get send => 'ارسال';
+
+  @override
+  String get typeMessage => 'دستور خود را بنویسید...';
+
+  @override
+  String get chatStudioTitle => 'استودیوی گفتگو';
+
+  @override
+  String get chatStudioWelcome =>
+      'خوش آمدید! تصویر را بارگذاری کنید و دستور خود را بنویسید.';
+
+  @override
+  String get chatStudioType => 'دستور خود را بنویسید...';
+
+  @override
+  String get processing => 'در حال پردازش...';
+
+  @override
+  String get done => 'انجام شد!';
+
+  @override
+  String get success => 'موفق';
+
+  @override
+  String get error => 'خطا';
+
+  @override
+  String get loading => 'در حال بارگذاری...';
+
+  @override
+  String get retry => 'تلاش مجدد';
+
+  @override
+  String get cancel => 'لغو';
+
+  @override
+  String get save => 'ذخیره';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get confirm => 'تأیید';
+
+  @override
+  String get yes => 'بله';
+
+  @override
+  String get no => 'خیر';
+
+  @override
+  String get ok => 'باشه';
+
+  @override
+  String get apply => 'اعمال';
+
+  @override
+  String get clear => 'پاک کردن';
+
+  @override
+  String get undo => 'واگرد';
+
+  @override
+  String get redo => 'تکرار';
+
+  @override
+  String get close => 'بستن';
+
+  @override
+  String get back => 'بازگشت';
+
+  @override
+  String get next => 'بعدی';
+
+  @override
+  String get skip => 'رد کردن';
+
+  @override
+  String get start => 'شروع';
+
+  @override
+  String get outOfCredits => 'اعتبار تمام شد. برای ارتقا ضربه بزنید.';
+
+  @override
+  String get featureProOnly =>
+      'این ویژگی نیازمند Pro است. برای ارتقا ضربه بزنید.';
+
+  @override
+  String get featureDisabled => 'این ویژگی در حال توسعه است';
+
+  @override
+  String get modelNotReady => 'مدل بارگذاری نشده. از تنظیمات دانلود کنید.';
+
+  @override
+  String get downloadModel => 'دانلود مدل';
+
+  @override
+  String get creditsRefunded => 'اعتبار بازگردانده شد';
+
+  @override
+  String get voiceTitle => 'دستورات صوتی';
+
+  @override
+  String get voiceStart => 'شروع گوش دادن';
+
+  @override
+  String get voiceStop => 'توقف گوش دادن';
+
+  @override
+  String get voiceSpeak => 'صحبت';
+
+  @override
+  String get voiceStopSpeak => 'توقف صحبت';
+
+  @override
+  String get voiceListening => 'در حال گوش دادن...';
+
+  @override
+  String get voiceError => 'خطای صوتی';
+
+  @override
+  String get voiceSettings => 'تنظیمات صوتی';
+
+  @override
+  String get voiceFeedback => 'بازخورد صوتی';
+
+  @override
+  String get voiceLanguage => 'زبان صوتی';
+
+  @override
+  String get voiceSpeed => 'سرعت گفتار';
+
+  @override
+  String get voicePitch => 'زیر و بمی';
+
+  @override
+  String get voicePresets => 'پیش‌تنظیمات صوتی';
+
+  @override
+  String get voiceSearch => 'جستجوی صوتی';
+
+  @override
+  String get modelsTitle => 'مدل‌های هوش مصنوعی';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$ready از $total آماده';
+  }
+
+  @override
+  String get modelsDownloadHint => 'فقط آنچه نیاز دارید دانلود کنید';
+
+  @override
+  String get modelsDownload => 'دانلود';
+
+  @override
+  String get modelsCancel => 'لغو';
+
+  @override
+  String get modelsDelete => 'حذف';
+
+  @override
+  String get modelsReady => 'آماده';
+
+  @override
+  String get modelsFailed => 'شکست';
+
+  @override
+  String get modelsDownloading => 'در حال دانلود...';
+
+  @override
+  String get modelsVerifying => 'در حال بررسی...';
+
+  @override
+  String get maskPainterTitle => 'رسم ماسک';
+
+  @override
+  String get maskPainterApply => 'اعمال';
+
+  @override
+  String get maskPainterClear => 'پاک کردن';
+
+  @override
+  String get maskPainterUndo => 'واگرد';
+
+  @override
+  String get maskPainterBrushSize => 'اندازه قلم';
+
+  @override
+  String get settingsAccount => 'حساب';
+
+  @override
+  String get settingsPro => 'ارتقا به Pro';
+
+  @override
+  String get settingsProSub => 'از \$4.99 در ماه';
+
+  @override
+  String get settingsCredits => 'خرید اعتبار';
+
+  @override
+  String get settingsCreditsSub => 'افزودن اعتبار به حساب شما';
+
+  @override
+  String get settingsModels => 'مدل‌های هوش مصنوعی';
+
+  @override
+  String get settingsModelsSub => 'دانلود/حذف مدل‌ها';
+
+  @override
+  String get settingsBrand => 'هویت برند';
+
+  @override
+  String get settingsBrandColor => 'رنگ برند';
+
+  @override
+  String get settingsBrandFont => 'فونت مورد علاقه';
+
+  @override
+  String get settingsAppearance => 'ظاهر';
+
+  @override
+  String get settingsTheme => 'پوسته';
+
+  @override
+  String get settingsThemeDark => 'تیره';
+
+  @override
+  String get settingsThemeLight => 'روشن';
+
+  @override
+  String get settingsThemeAuto => 'خودکار';
+
+  @override
+  String get settingsLanguage => 'زبان';
+
+  @override
+  String get settingsNotifications => 'اعلان‌ها';
+
+  @override
+  String get settingsSound => 'جلوه‌های صوتی';
+
+  @override
+  String get settingsHaptics => 'بازخورد لمسی';
+
+  @override
+  String get settingsGeneral => 'عمومی';
+
+  @override
+  String get settingsClearCache => 'پاک کردن حافظه پنهان';
+
+  @override
+  String get settingsClearHistory => 'پاک کردن تاریخچه';
+
+  @override
+  String get settingsAbout => 'درباره';
+
+  @override
+  String get settingsSupport => 'پشتیبانی';
+
+  @override
+  String get settingsFAQ => 'سوالات متداول';
+
+  @override
+  String get settingsContact => 'تماس با ما';
+
+  @override
+  String get settingsRate => 'امتیاز به برنامه';
+
+  @override
+  String get settingsShare => 'اشتراک‌گذاری برنامه';
+
+  @override
+  String get settingsPrivacy => 'سیاست حفظ حریم خصوصی';
+
+  @override
+  String get settingsTerms => 'شرایط خدمات';
+
+  @override
+  String get settingsDeveloper => 'گزینه‌های توسعه‌دهنده';
+
+  @override
+  String get settingsMarketplace => 'ادغام بازار';
+
+  @override
+  String get settingsFavorites => 'علاقه‌مندی‌ها';
+
+  @override
+  String get settingsFeedback => 'ارسال بازخورد';
+
+  @override
+  String get settingsUpdate => 'بررسی به‌روزرسانی';
+
+  @override
+  String get settingsAnalytics => 'آمار';
+
+  @override
+  String get settingsRoadmap => 'نقشه راه';
+
+  @override
+  String get billingTitle => 'ارتقا';
+
+  @override
+  String get billingUnlock => 'باز کردن همه';
+
+  @override
+  String get billingSubtitle => 'تصاویر نامحدود • همه مدل‌ها • بدون واترمارک';
+
+  @override
+  String get billingLifetime => 'مادام‌العمر';
+
+  @override
+  String get billingLifetimeDesc => 'پرداخت یک‌بار، برای همیشه';
+
+  @override
+  String get billingMonthly => 'Pro ماهانه';
+
+  @override
+  String get billingYearly => 'Pro سالانه';
+
+  @override
+  String get billingYearlySave => '۵۰٪ صرفه‌جویی';
+
+  @override
+  String get billingCredits => 'اعتبار';
+
+  @override
+  String get billingRestore => 'بازیابی خریدها';
+
+  @override
+  String get billingTrial => 'Pro را ۷ روز رایگان امتحان کنید';
+
+  @override
+  String get billingTrialSub => 'بدون کارت اعتباری';
+
+  @override
+  String get billingStart => 'شروع';
+
+  @override
+  String get billingPromoCode => 'کد تخفیف دارید؟';
+
+  @override
+  String get billingSubscription => 'وضعیت اشتراک';
+
+  @override
+  String get billingPaymentHistory => 'تاریخچه پرداخت';
+
+  @override
+  String get billingNoPayments => 'هنوز پرداختی نیست';
+
+  @override
+  String get billingCancel => 'لغو اشتراک';
+
+  @override
+  String get batchTitle => 'پردازش دسته‌ای';
+
+  @override
+  String get batchSelect => 'انتخاب';
+
+  @override
+  String get batchProcess => 'پردازش همه';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '$done/$total پردازش شد';
+  }
+
+  @override
+  String get batchProOnly => 'پردازش دسته‌ای Pro است';
+
+  @override
+  String get complianceTitle => 'بررسی انطباق';
+
+  @override
+  String get complianceSelectPlatform => 'انتخاب پلتفرم';
+
+  @override
+  String get complianceCheck => 'بررسی';
+
+  @override
+  String get compliancePassed => 'قبول';
+
+  @override
+  String get complianceIssues => 'مشکلات یافت شد';
+
+  @override
+  String get historyTitle => 'تاریخچه';
+
+  @override
+  String get historyEmpty => 'هنوز تاریخچه‌ای نیست';
+
+  @override
+  String get historyEmptySub => 'ویرایش‌های شما اینجا ظاهر می‌شود';
+
+  @override
+  String get brandTitle => 'هویت برند';
+
+  @override
+  String get brandLogo => 'لوگوی شما';
+
+  @override
+  String get brandColor => 'رنگ برند';
+
+  @override
+  String get brandFont => 'فونت';
+
+  @override
+  String get brandTagline => 'شعار (اختیاری)';
+
+  @override
+  String get brandWatermark => 'نمایش واترمارک';
+
+  @override
+  String get brandPreview => 'پیش‌نمایش';
+
+  @override
+  String get brandSave => 'ذخیره برند';
+
+  @override
+  String get errorNetwork => 'اتصال اینترنت نیست';
+
+  @override
+  String get errorGeneric => 'مشکلی پیش آمد';
+
+  @override
+  String get errorDecode => 'رمزگشایی تصویر ناموفق';
+
+  @override
+  String get errorModelMissing => 'مدل دانلود نشده';
+
+  @override
+  String get errorPermissionDenied => 'اجازه رد شد';
+
+  @override
+  String get errorStorageFull => 'حافظه پر است';
+
+  @override
+  String get confirmDelete => 'حذف؟';
+
+  @override
+  String get confirmDeleteMessage => 'این عمل قابل بازگشت نیست.';
+
+  @override
+  String get confirmClear => 'پاک کردن؟';
+
+  @override
+  String get confirmClearMessage => 'همه موارد حذف خواهند شد.';
 }

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,538 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'استوديو المنتجات';
 
   @override
-  String get smartAnalysis => 'التحليل الذكي';
+  String get appTagline => 'ذكاء اصطناعي محادثي لصور المنتجات';
 
   @override
-  String get uploadPrompt => 'ارفع صورة المنتج للبدء';
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navChat => 'المحادثة';
+
+  @override
+  String get navEditor => 'المحرر';
+
+  @override
+  String get navBatch => 'الدفعات';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get actionRemoveBg => 'إزالة الخلفية';
+
+  @override
+  String get actionEnhance => 'تحسين';
+
+  @override
+  String get actionShadow => 'ظل';
+
+  @override
+  String get actionRecipes => 'وصفات';
+
+  @override
+  String get actionCheck => 'فحص';
+
+  @override
+  String get actionRelight => 'إضاءة';
+
+  @override
+  String get actionColorize => 'تلوين';
+
+  @override
+  String get actionInpaint => 'إزالة عنصر';
+
+  @override
+  String get actionExport => 'تصدير';
+
+  @override
+  String get homeWelcome => 'مرحباً';
+
+  @override
+  String get homeQuickActions => 'إجراءات سريعة';
+
+  @override
+  String get homeRecent => 'الأحدث';
+
+  @override
+  String get homeSeeAll => 'عرض الكل';
+
+  @override
+  String get homeRemoveBg => 'إزالة خلفية';
+
+  @override
+  String get homeEnhance => 'تحسين';
+
+  @override
+  String get homeShadow => 'ظل';
+
+  @override
+  String get emptyChat => 'ارفع صورة منتج للبدء';
+
+  @override
+  String get emptyChatHint => 'أو اكتب أمرك مباشرة';
+
+  @override
+  String get uploadImage => 'رفع صورة';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get fromGallery => 'من المعرض';
+
+  @override
+  String get voiceInput => 'إدخال صوتي';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get typeMessage => 'اكتب أمرك...';
+
+  @override
+  String get chatStudioTitle => 'استوديو المحادثة';
+
+  @override
+  String get chatStudioWelcome => 'مرحباً! ارفع صورة واكتب أمرك.';
+
+  @override
+  String get chatStudioType => 'اكتب أمرك...';
+
+  @override
+  String get processing => 'جارٍ المعالجة...';
+
+  @override
+  String get done => 'تم!';
+
+  @override
+  String get success => 'نجاح';
+
+  @override
+  String get error => 'خطأ';
+
+  @override
+  String get loading => 'جارٍ التحميل...';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get ok => 'حسناً';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get clear => 'مسح';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get redo => 'إعادة';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get back => 'رجوع';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get skip => 'تخطّي';
+
+  @override
+  String get start => 'ابدأ الآن';
+
+  @override
+  String get outOfCredits => 'نفدت أرصدتك. اضغط للترقية.';
+
+  @override
+  String get featureProOnly => 'هذه الميزة تتطلب Pro. اضغط للترقية.';
+
+  @override
+  String get featureDisabled => 'هذه الميزة قيد التطوير';
+
+  @override
+  String get modelNotReady => 'النموذج غير محمّل. حمّله من الإعدادات.';
+
+  @override
+  String get downloadModel => 'تحميل النموذج';
+
+  @override
+  String get creditsRefunded => 'تم استرجاع الرصيد';
+
+  @override
+  String get voiceTitle => 'الأوامر الصوتية';
+
+  @override
+  String get voiceStart => 'بدء الاستماع';
+
+  @override
+  String get voiceStop => 'إيقاف الاستماع';
+
+  @override
+  String get voiceSpeak => 'تحدّث';
+
+  @override
+  String get voiceStopSpeak => 'إيقاف التحدث';
+
+  @override
+  String get voiceListening => 'جارٍ الاستماع...';
+
+  @override
+  String get voiceError => 'خطأ صوتي';
+
+  @override
+  String get voiceSettings => 'إعدادات الصوت';
+
+  @override
+  String get voiceFeedback => 'الردود الصوتية';
+
+  @override
+  String get voiceLanguage => 'لغة الصوت';
+
+  @override
+  String get voiceSpeed => 'سرعة الكلام';
+
+  @override
+  String get voicePitch => 'نبرة الصوت';
+
+  @override
+  String get voicePresets => 'أوامر صوتية محفوظة';
+
+  @override
+  String get voiceSearch => 'بحث صوتي';
+
+  @override
+  String get modelsTitle => 'نماذج AI';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$ready من $total جاهز';
+  }
+
+  @override
+  String get modelsDownloadHint => 'حمّل ما تحتاجه فقط';
+
+  @override
+  String get modelsDownload => 'تحميل';
+
+  @override
+  String get modelsCancel => 'إلغاء';
+
+  @override
+  String get modelsDelete => 'حذف';
+
+  @override
+  String get modelsReady => 'جاهز';
+
+  @override
+  String get modelsFailed => 'فشل';
+
+  @override
+  String get modelsDownloading => 'جارٍ التحميل...';
+
+  @override
+  String get modelsVerifying => 'جارٍ التحقق...';
+
+  @override
+  String get maskPainterTitle => 'رسم قناع';
+
+  @override
+  String get maskPainterApply => 'تطبيق';
+
+  @override
+  String get maskPainterClear => 'مسح';
+
+  @override
+  String get maskPainterUndo => 'تراجع';
+
+  @override
+  String get maskPainterBrushSize => 'حجم الفرشاة';
+
+  @override
+  String get settingsAccount => 'الحساب';
+
+  @override
+  String get settingsPro => 'الترقية إلى Pro';
+
+  @override
+  String get settingsProSub => 'من \$4.99/شهر';
+
+  @override
+  String get settingsCredits => 'شراء أرصدة';
+
+  @override
+  String get settingsCreditsSub => 'أضف رصيداً لحسابك';
+
+  @override
+  String get settingsModels => 'نماذج AI';
+
+  @override
+  String get settingsModelsSub => 'تحميل/حذف النماذج المحلية';
+
+  @override
+  String get settingsBrand => 'هوية العلامة';
+
+  @override
+  String get settingsBrandColor => 'لون العلامة';
+
+  @override
+  String get settingsBrandFont => 'الخط المفضل';
+
+  @override
+  String get settingsAppearance => 'المظهر';
+
+  @override
+  String get settingsTheme => 'الثيم';
+
+  @override
+  String get settingsThemeDark => 'داكن';
+
+  @override
+  String get settingsThemeLight => 'فاتح';
+
+  @override
+  String get settingsThemeAuto => 'تلقائي';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsNotifications => 'الإشعارات';
+
+  @override
+  String get settingsSound => 'المؤثرات الصوتية';
+
+  @override
+  String get settingsHaptics => 'الاهتزاز';
+
+  @override
+  String get settingsGeneral => 'عام';
+
+  @override
+  String get settingsClearCache => 'مسح الذاكرة';
+
+  @override
+  String get settingsClearHistory => 'مسح السجل';
+
+  @override
+  String get settingsAbout => 'حول التطبيق';
+
+  @override
+  String get settingsSupport => 'الدعم';
+
+  @override
+  String get settingsFAQ => 'الأسئلة الشائعة';
+
+  @override
+  String get settingsContact => 'اتصل بنا';
+
+  @override
+  String get settingsRate => 'قيّم التطبيق';
+
+  @override
+  String get settingsShare => 'شارك التطبيق';
+
+  @override
+  String get settingsPrivacy => 'سياسة الخصوصية';
+
+  @override
+  String get settingsTerms => 'شروط الخدمة';
+
+  @override
+  String get settingsDeveloper => 'إعدادات المطور';
+
+  @override
+  String get settingsMarketplace => 'ربط المتاجر';
+
+  @override
+  String get settingsFavorites => 'المفضلة';
+
+  @override
+  String get settingsFeedback => 'إرسال ملاحظات';
+
+  @override
+  String get settingsUpdate => 'التحقق من التحديثات';
+
+  @override
+  String get settingsAnalytics => 'الإحصاءات';
+
+  @override
+  String get settingsRoadmap => 'خارطة الطريق';
+
+  @override
+  String get billingTitle => 'الترقية';
+
+  @override
+  String get billingUnlock => 'افتح كل الميزات';
+
+  @override
+  String get billingSubtitle =>
+      'صور غير محدودة • كل النماذج • بدون علامة مائية';
+
+  @override
+  String get billingLifetime => 'مدى الحياة';
+
+  @override
+  String get billingLifetimeDesc => 'دفعة واحدة، للأبد';
+
+  @override
+  String get billingMonthly => 'Pro شهري';
+
+  @override
+  String get billingYearly => 'Pro سنوي';
+
+  @override
+  String get billingYearlySave => 'وفّر 50%';
+
+  @override
+  String get billingCredits => 'الأرصدة';
+
+  @override
+  String get billingRestore => 'استعادة المشتريات';
+
+  @override
+  String get billingTrial => 'جرّب Pro مجاناً 7 أيام';
+
+  @override
+  String get billingTrialSub => 'بدون بطاقة ائتمان';
+
+  @override
+  String get billingStart => 'ابدأ';
+
+  @override
+  String get billingPromoCode => 'لديك كود خصم؟';
+
+  @override
+  String get billingSubscription => 'حالة الاشتراك';
+
+  @override
+  String get billingPaymentHistory => 'سجل المدفوعات';
+
+  @override
+  String get billingNoPayments => 'لا توجد مدفوعات';
+
+  @override
+  String get billingCancel => 'إلغاء الاشتراك';
+
+  @override
+  String get batchTitle => 'معالجة دفعات';
+
+  @override
+  String get batchSelect => 'اختر';
+
+  @override
+  String get batchProcess => 'معالجة الكل';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return 'تم $done/$total';
+  }
+
+  @override
+  String get batchProOnly => 'معالجة الدفعات تتطلب Pro';
+
+  @override
+  String get complianceTitle => 'فحص التوافق';
+
+  @override
+  String get complianceSelectPlatform => 'اختر المنصة';
+
+  @override
+  String get complianceCheck => 'فحص';
+
+  @override
+  String get compliancePassed => 'ناجح';
+
+  @override
+  String get complianceIssues => 'مشاكل موجودة';
+
+  @override
+  String get historyTitle => 'السجل';
+
+  @override
+  String get historyEmpty => 'لا يوجد سجل بعد';
+
+  @override
+  String get historyEmptySub => 'ستظهر عملياتك هنا';
+
+  @override
+  String get brandTitle => 'هوية العلامة';
+
+  @override
+  String get brandLogo => 'شعارك';
+
+  @override
+  String get brandColor => 'لون العلامة';
+
+  @override
+  String get brandFont => 'الخط';
+
+  @override
+  String get brandTagline => 'شعار نصي (اختياري)';
+
+  @override
+  String get brandWatermark => 'إظهار العلامة المائية';
+
+  @override
+  String get brandPreview => 'معاينة';
+
+  @override
+  String get brandSave => 'حفظ الهوية';
+
+  @override
+  String get errorNetwork => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get errorGeneric => 'حدث خطأ';
+
+  @override
+  String get errorDecode => 'فشل فك الصورة';
+
+  @override
+  String get errorModelMissing => 'النموذج غير محمّل';
+
+  @override
+  String get errorPermissionDenied => 'تم رفض الإذن';
+
+  @override
+  String get errorStorageFull => 'المساحة ممتلئة';
+
+  @override
+  String get confirmDelete => 'حذف؟';
+
+  @override
+  String get confirmDeleteMessage => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get confirmClear => 'مسح؟';
+
+  @override
+  String get confirmClearMessage => 'سيتم إزالة كل العناصر.';
 }

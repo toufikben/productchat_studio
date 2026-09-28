@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,537 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'ProductChat Studio';
 
   @override
-  String get smartAnalysis => '智能分析';
+  String get appTagline => '对话式 AI 产品照片编辑';
 
   @override
-  String get uploadPrompt => '上传产品图片以开始';
+  String get navHome => '首页';
+
+  @override
+  String get navChat => '聊天';
+
+  @override
+  String get navEditor => '编辑器';
+
+  @override
+  String get navBatch => '批量';
+
+  @override
+  String get navSettings => '设置';
+
+  @override
+  String get actionRemoveBg => '移除背景';
+
+  @override
+  String get actionEnhance => '增强';
+
+  @override
+  String get actionShadow => '阴影';
+
+  @override
+  String get actionRecipes => '配方';
+
+  @override
+  String get actionCheck => '检查';
+
+  @override
+  String get actionRelight => '调整光照';
+
+  @override
+  String get actionColorize => '上色';
+
+  @override
+  String get actionInpaint => '移除对象';
+
+  @override
+  String get actionExport => '导出';
+
+  @override
+  String get homeWelcome => '欢迎';
+
+  @override
+  String get homeQuickActions => '快捷操作';
+
+  @override
+  String get homeRecent => '最近';
+
+  @override
+  String get homeSeeAll => '查看全部';
+
+  @override
+  String get homeRemoveBg => '移除背景';
+
+  @override
+  String get homeEnhance => '增强';
+
+  @override
+  String get homeShadow => '阴影';
+
+  @override
+  String get emptyChat => '上传产品照片开始编辑';
+
+  @override
+  String get emptyChatHint => '或直接输入您的命令';
+
+  @override
+  String get uploadImage => '上传图片';
+
+  @override
+  String get takePhoto => '拍照';
+
+  @override
+  String get fromGallery => '从相册选择';
+
+  @override
+  String get voiceInput => '语音输入';
+
+  @override
+  String get send => '发送';
+
+  @override
+  String get typeMessage => '输入您的命令...';
+
+  @override
+  String get chatStudioTitle => '聊天工作室';
+
+  @override
+  String get chatStudioWelcome => '欢迎！上传图片并输入您的命令。';
+
+  @override
+  String get chatStudioType => '输入您的命令...';
+
+  @override
+  String get processing => '处理中...';
+
+  @override
+  String get done => '完成！';
+
+  @override
+  String get success => '成功';
+
+  @override
+  String get error => '错误';
+
+  @override
+  String get loading => '加载中...';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get save => '保存';
+
+  @override
+  String get delete => '删除';
+
+  @override
+  String get confirm => '确认';
+
+  @override
+  String get yes => '是';
+
+  @override
+  String get no => '否';
+
+  @override
+  String get ok => '确定';
+
+  @override
+  String get apply => '应用';
+
+  @override
+  String get clear => '清除';
+
+  @override
+  String get undo => '撤销';
+
+  @override
+  String get redo => '重做';
+
+  @override
+  String get close => '关闭';
+
+  @override
+  String get back => '返回';
+
+  @override
+  String get next => '下一步';
+
+  @override
+  String get skip => '跳过';
+
+  @override
+  String get start => '开始使用';
+
+  @override
+  String get outOfCredits => '积分不足。点击升级。';
+
+  @override
+  String get featureProOnly => '此功能需要 Pro。点击升级。';
+
+  @override
+  String get featureDisabled => '此功能正在开发中';
+
+  @override
+  String get modelNotReady => '模型未加载。请在设置中下载。';
+
+  @override
+  String get downloadModel => '下载模型';
+
+  @override
+  String get creditsRefunded => '积分已退还';
+
+  @override
+  String get voiceTitle => '语音命令';
+
+  @override
+  String get voiceStart => '开始聆听';
+
+  @override
+  String get voiceStop => '停止聆听';
+
+  @override
+  String get voiceSpeak => '说话';
+
+  @override
+  String get voiceStopSpeak => '停止说话';
+
+  @override
+  String get voiceListening => '聆听中...';
+
+  @override
+  String get voiceError => '语音错误';
+
+  @override
+  String get voiceSettings => '语音设置';
+
+  @override
+  String get voiceFeedback => '语音反馈';
+
+  @override
+  String get voiceLanguage => '语音语言';
+
+  @override
+  String get voiceSpeed => '语速';
+
+  @override
+  String get voicePitch => '音调';
+
+  @override
+  String get voicePresets => '语音预设';
+
+  @override
+  String get voiceSearch => '语音搜索';
+
+  @override
+  String get modelsTitle => 'AI 模型';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$ready/$total 已就绪';
+  }
+
+  @override
+  String get modelsDownloadHint => '仅下载您需要的模型';
+
+  @override
+  String get modelsDownload => '下载';
+
+  @override
+  String get modelsCancel => '取消';
+
+  @override
+  String get modelsDelete => '删除';
+
+  @override
+  String get modelsReady => '就绪';
+
+  @override
+  String get modelsFailed => '失败';
+
+  @override
+  String get modelsDownloading => '下载中...';
+
+  @override
+  String get modelsVerifying => '验证中...';
+
+  @override
+  String get maskPainterTitle => '绘制蒙版';
+
+  @override
+  String get maskPainterApply => '应用';
+
+  @override
+  String get maskPainterClear => '清除';
+
+  @override
+  String get maskPainterUndo => '撤销';
+
+  @override
+  String get maskPainterBrushSize => '画笔大小';
+
+  @override
+  String get settingsAccount => '账户';
+
+  @override
+  String get settingsPro => '升级到 Pro';
+
+  @override
+  String get settingsProSub => '\$4.99/月起';
+
+  @override
+  String get settingsCredits => '购买积分';
+
+  @override
+  String get settingsCreditsSub => '为您的账户添加积分';
+
+  @override
+  String get settingsModels => 'AI 模型';
+
+  @override
+  String get settingsModelsSub => '下载/删除本地模型';
+
+  @override
+  String get settingsBrand => '品牌身份';
+
+  @override
+  String get settingsBrandColor => '品牌颜色';
+
+  @override
+  String get settingsBrandFont => '首选字体';
+
+  @override
+  String get settingsAppearance => '外观';
+
+  @override
+  String get settingsTheme => '主题';
+
+  @override
+  String get settingsThemeDark => '深色';
+
+  @override
+  String get settingsThemeLight => '浅色';
+
+  @override
+  String get settingsThemeAuto => '自动';
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get settingsNotifications => '通知';
+
+  @override
+  String get settingsSound => '音效';
+
+  @override
+  String get settingsHaptics => '触觉反馈';
+
+  @override
+  String get settingsGeneral => '通用';
+
+  @override
+  String get settingsClearCache => '清除缓存';
+
+  @override
+  String get settingsClearHistory => '清除历史记录';
+
+  @override
+  String get settingsAbout => '关于';
+
+  @override
+  String get settingsSupport => '支持';
+
+  @override
+  String get settingsFAQ => '常见问题';
+
+  @override
+  String get settingsContact => '联系我们';
+
+  @override
+  String get settingsRate => '评价应用';
+
+  @override
+  String get settingsShare => '分享应用';
+
+  @override
+  String get settingsPrivacy => '隐私政策';
+
+  @override
+  String get settingsTerms => '服务条款';
+
+  @override
+  String get settingsDeveloper => '开发者选项';
+
+  @override
+  String get settingsMarketplace => '市场整合';
+
+  @override
+  String get settingsFavorites => '收藏夹';
+
+  @override
+  String get settingsFeedback => '发送反馈';
+
+  @override
+  String get settingsUpdate => '检查更新';
+
+  @override
+  String get settingsAnalytics => '统计';
+
+  @override
+  String get settingsRoadmap => '路线图';
+
+  @override
+  String get billingTitle => '升级';
+
+  @override
+  String get billingUnlock => '解锁全部功能';
+
+  @override
+  String get billingSubtitle => '无限图片 • 所有模型 • 无水印';
+
+  @override
+  String get billingLifetime => '终身访问';
+
+  @override
+  String get billingLifetimeDesc => '一次性付款，永久拥有';
+
+  @override
+  String get billingMonthly => 'Pro 月度';
+
+  @override
+  String get billingYearly => 'Pro 年度';
+
+  @override
+  String get billingYearlySave => '节省 50%';
+
+  @override
+  String get billingCredits => '积分';
+
+  @override
+  String get billingRestore => '恢复购买';
+
+  @override
+  String get billingTrial => '免费试用 Pro 7 天';
+
+  @override
+  String get billingTrialSub => '无需信用卡';
+
+  @override
+  String get billingStart => '开始';
+
+  @override
+  String get billingPromoCode => '有促销代码吗？';
+
+  @override
+  String get billingSubscription => '订阅状态';
+
+  @override
+  String get billingPaymentHistory => '付款历史';
+
+  @override
+  String get billingNoPayments => '暂无付款记录';
+
+  @override
+  String get billingCancel => '取消订阅';
+
+  @override
+  String get batchTitle => '批量处理';
+
+  @override
+  String get batchSelect => '选择';
+
+  @override
+  String get batchProcess => '全部处理';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '已处理 $done/$total';
+  }
+
+  @override
+  String get batchProOnly => '批量处理为 Pro 功能';
+
+  @override
+  String get complianceTitle => '合规检查';
+
+  @override
+  String get complianceSelectPlatform => '选择平台';
+
+  @override
+  String get complianceCheck => '检查';
+
+  @override
+  String get compliancePassed => '通过';
+
+  @override
+  String get complianceIssues => '发现问题';
+
+  @override
+  String get historyTitle => '历史记录';
+
+  @override
+  String get historyEmpty => '暂无历史记录';
+
+  @override
+  String get historyEmptySub => '您的编辑将显示在此处';
+
+  @override
+  String get brandTitle => '品牌身份';
+
+  @override
+  String get brandLogo => '您的徽标';
+
+  @override
+  String get brandColor => '品牌颜色';
+
+  @override
+  String get brandFont => '字体';
+
+  @override
+  String get brandTagline => '标语（可选）';
+
+  @override
+  String get brandWatermark => '显示水印';
+
+  @override
+  String get brandPreview => '预览';
+
+  @override
+  String get brandSave => '保存品牌';
+
+  @override
+  String get errorNetwork => '无网络连接';
+
+  @override
+  String get errorGeneric => '出错了';
+
+  @override
+  String get errorDecode => '图片解码失败';
+
+  @override
+  String get errorModelMissing => '模型未下载';
+
+  @override
+  String get errorPermissionDenied => '权限被拒绝';
+
+  @override
+  String get errorStorageFull => '存储空间已满';
+
+  @override
+  String get confirmDelete => '删除？';
+
+  @override
+  String get confirmDeleteMessage => '此操作无法撤销。';
+
+  @override
+  String get confirmClear => '清除？';
+
+  @override
+  String get confirmClearMessage => '所有项目将被移除。';
 }

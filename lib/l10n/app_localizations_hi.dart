@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,11 +10,539 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get appTitle => 'ProductChat Studio';
+  String get appName => 'ProductChat Studio';
 
   @override
-  String get smartAnalysis => 'स्मार्ट विश्लेषण';
+  String get appTagline => 'उत्पाद फ़ोटो के लिए संवादात्मक AI';
 
   @override
-  String get uploadPrompt => 'शुरू करने के लिए उत्पाद की फ़ोटो अपलोड करें';
+  String get navHome => 'होम';
+
+  @override
+  String get navChat => 'चैट';
+
+  @override
+  String get navEditor => 'संपादक';
+
+  @override
+  String get navBatch => 'बैच';
+
+  @override
+  String get navSettings => 'सेटिंग्स';
+
+  @override
+  String get actionRemoveBg => 'पृष्ठभूमि हटाएं';
+
+  @override
+  String get actionEnhance => 'बेहतर करें';
+
+  @override
+  String get actionShadow => 'छाया';
+
+  @override
+  String get actionRecipes => 'रेसिपी';
+
+  @override
+  String get actionCheck => 'जांचें';
+
+  @override
+  String get actionRelight => 'रोशनी';
+
+  @override
+  String get actionColorize => 'रंग भरें';
+
+  @override
+  String get actionInpaint => 'ऑब्जेक्ट हटाएं';
+
+  @override
+  String get actionExport => 'निर्यात';
+
+  @override
+  String get homeWelcome => 'स्वागत है';
+
+  @override
+  String get homeQuickActions => 'त्वरित कार्रवाई';
+
+  @override
+  String get homeRecent => 'हाल का';
+
+  @override
+  String get homeSeeAll => 'सभी देखें';
+
+  @override
+  String get homeRemoveBg => 'पृष्ठभूमि हटाएं';
+
+  @override
+  String get homeEnhance => 'बेहतर करें';
+
+  @override
+  String get homeShadow => 'छाया';
+
+  @override
+  String get emptyChat => 'शुरू करने के लिए उत्पाद फ़ोटो अपलोड करें';
+
+  @override
+  String get emptyChatHint => 'या सीधे अपना आदेश टाइप करें';
+
+  @override
+  String get uploadImage => 'छवि अपलोड करें';
+
+  @override
+  String get takePhoto => 'फ़ोटो लें';
+
+  @override
+  String get fromGallery => 'गैलरी से';
+
+  @override
+  String get voiceInput => 'आवाज़ इनपुट';
+
+  @override
+  String get send => 'भेजें';
+
+  @override
+  String get typeMessage => 'अपना आदेश टाइप करें...';
+
+  @override
+  String get chatStudioTitle => 'चैट स्टूडियो';
+
+  @override
+  String get chatStudioWelcome =>
+      'स्वागत है! छवि अपलोड करें और अपना आदेश टाइप करें।';
+
+  @override
+  String get chatStudioType => 'अपना आदेश टाइप करें...';
+
+  @override
+  String get processing => 'प्रक्रिया हो रही है...';
+
+  @override
+  String get done => 'हो गया!';
+
+  @override
+  String get success => 'सफल';
+
+  @override
+  String get error => 'त्रुटि';
+
+  @override
+  String get loading => 'लोड हो रहा है...';
+
+  @override
+  String get retry => 'पुनः प्रयास';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get save => 'सहेजें';
+
+  @override
+  String get delete => 'हटाएं';
+
+  @override
+  String get confirm => 'पुष्टि करें';
+
+  @override
+  String get yes => 'हाँ';
+
+  @override
+  String get no => 'नहीं';
+
+  @override
+  String get ok => 'ठीक है';
+
+  @override
+  String get apply => 'लागू करें';
+
+  @override
+  String get clear => 'साफ़ करें';
+
+  @override
+  String get undo => 'पूर्ववत करें';
+
+  @override
+  String get redo => 'फिर से करें';
+
+  @override
+  String get close => 'बंद करें';
+
+  @override
+  String get back => 'वापस';
+
+  @override
+  String get next => 'अगला';
+
+  @override
+  String get skip => 'छोड़ें';
+
+  @override
+  String get start => 'शुरू करें';
+
+  @override
+  String get outOfCredits => 'क्रेडिट खत्म। अपग्रेड के लिए टैप करें।';
+
+  @override
+  String get featureProOnly =>
+      'इस सुविधा के लिए Pro चाहिए। अपग्रेड के लिए टैप करें।';
+
+  @override
+  String get featureDisabled => 'यह सुविधा विकास में है';
+
+  @override
+  String get modelNotReady => 'मॉडल लोड नहीं है। सेटिंग्स से डाउनलोड करें।';
+
+  @override
+  String get downloadModel => 'मॉडल डाउनलोड करें';
+
+  @override
+  String get creditsRefunded => 'क्रेडिट वापस कर दिए गए';
+
+  @override
+  String get voiceTitle => 'आवाज़ आदेश';
+
+  @override
+  String get voiceStart => 'सुनना शुरू करें';
+
+  @override
+  String get voiceStop => 'सुनना बंद करें';
+
+  @override
+  String get voiceSpeak => 'बोलें';
+
+  @override
+  String get voiceStopSpeak => 'बोलना बंद करें';
+
+  @override
+  String get voiceListening => 'सुन रहा है...';
+
+  @override
+  String get voiceError => 'आवाज़ त्रुटि';
+
+  @override
+  String get voiceSettings => 'आवाज़ सेटिंग्स';
+
+  @override
+  String get voiceFeedback => 'आवाज़ प्रतिक्रिया';
+
+  @override
+  String get voiceLanguage => 'आवाज़ भाषा';
+
+  @override
+  String get voiceSpeed => 'बोलने की गति';
+
+  @override
+  String get voicePitch => 'पिच';
+
+  @override
+  String get voicePresets => 'आवाज़ प्रीसेट';
+
+  @override
+  String get voiceSearch => 'आवाज़ खोज';
+
+  @override
+  String get modelsTitle => 'AI मॉडल';
+
+  @override
+  String modelsReadyCount(Object ready, Object total) {
+    return '$total में से $ready तैयार';
+  }
+
+  @override
+  String get modelsDownloadHint => 'केवल वही डाउनलोड करें जो चाहिए';
+
+  @override
+  String get modelsDownload => 'डाउनलोड';
+
+  @override
+  String get modelsCancel => 'रद्द करें';
+
+  @override
+  String get modelsDelete => 'हटाएं';
+
+  @override
+  String get modelsReady => 'तैयार';
+
+  @override
+  String get modelsFailed => 'विफल';
+
+  @override
+  String get modelsDownloading => 'डाउनलोड हो रहा है...';
+
+  @override
+  String get modelsVerifying => 'सत्यापित हो रहा है...';
+
+  @override
+  String get maskPainterTitle => 'मास्क बनाएं';
+
+  @override
+  String get maskPainterApply => 'लागू करें';
+
+  @override
+  String get maskPainterClear => 'साफ़ करें';
+
+  @override
+  String get maskPainterUndo => 'पूर्ववत करें';
+
+  @override
+  String get maskPainterBrushSize => 'ब्रश आकार';
+
+  @override
+  String get settingsAccount => 'खाता';
+
+  @override
+  String get settingsPro => 'Pro में अपग्रेड करें';
+
+  @override
+  String get settingsProSub => '\$4.99/माह से';
+
+  @override
+  String get settingsCredits => 'क्रेडिट खरीदें';
+
+  @override
+  String get settingsCreditsSub => 'अपने खाते में क्रेडिट जोड़ें';
+
+  @override
+  String get settingsModels => 'AI मॉडल';
+
+  @override
+  String get settingsModelsSub => 'मॉडल डाउनलोड/हटाएं';
+
+  @override
+  String get settingsBrand => 'ब्रांड पहचान';
+
+  @override
+  String get settingsBrandColor => 'ब्रांड रंग';
+
+  @override
+  String get settingsBrandFont => 'पसंदीदा फ़ॉन्ट';
+
+  @override
+  String get settingsAppearance => 'दिखावट';
+
+  @override
+  String get settingsTheme => 'थीम';
+
+  @override
+  String get settingsThemeDark => 'गहरा';
+
+  @override
+  String get settingsThemeLight => 'हल्का';
+
+  @override
+  String get settingsThemeAuto => 'स्वचालित';
+
+  @override
+  String get settingsLanguage => 'भाषा';
+
+  @override
+  String get settingsNotifications => 'सूचनाएं';
+
+  @override
+  String get settingsSound => 'ध्वनि प्रभाव';
+
+  @override
+  String get settingsHaptics => 'कंपन';
+
+  @override
+  String get settingsGeneral => 'सामान्य';
+
+  @override
+  String get settingsClearCache => 'कैश साफ़ करें';
+
+  @override
+  String get settingsClearHistory => 'इतिहास साफ़ करें';
+
+  @override
+  String get settingsAbout => 'के बारे में';
+
+  @override
+  String get settingsSupport => 'समर्थन';
+
+  @override
+  String get settingsFAQ => 'सामान्य प्रश्न';
+
+  @override
+  String get settingsContact => 'संपर्क करें';
+
+  @override
+  String get settingsRate => 'ऐप को रेट करें';
+
+  @override
+  String get settingsShare => 'ऐप साझा करें';
+
+  @override
+  String get settingsPrivacy => 'गोपनीयता नीति';
+
+  @override
+  String get settingsTerms => 'सेवा की शर्तें';
+
+  @override
+  String get settingsDeveloper => 'डेवलपर विकल्प';
+
+  @override
+  String get settingsMarketplace => 'मार्केटप्लेस एकीकरण';
+
+  @override
+  String get settingsFavorites => 'पसंदीदा';
+
+  @override
+  String get settingsFeedback => 'प्रतिक्रिया भेजें';
+
+  @override
+  String get settingsUpdate => 'अपडेट जांचें';
+
+  @override
+  String get settingsAnalytics => 'आंकड़े';
+
+  @override
+  String get settingsRoadmap => 'रोडमैप';
+
+  @override
+  String get billingTitle => 'अपग्रेड';
+
+  @override
+  String get billingUnlock => 'सब कुछ अनलॉक करें';
+
+  @override
+  String get billingSubtitle => 'असीमित छवियां • सभी मॉडल • बिना वॉटरमार्क';
+
+  @override
+  String get billingLifetime => 'आजीवन';
+
+  @override
+  String get billingLifetimeDesc => 'एक बार भुगतान, हमेशा के लिए';
+
+  @override
+  String get billingMonthly => 'Pro मासिक';
+
+  @override
+  String get billingYearly => 'Pro वार्षिक';
+
+  @override
+  String get billingYearlySave => '50% बचाएं';
+
+  @override
+  String get billingCredits => 'क्रेडिट';
+
+  @override
+  String get billingRestore => 'खरीद बहाल करें';
+
+  @override
+  String get billingTrial => 'Pro 7 दिन मुफ्त आज़माएं';
+
+  @override
+  String get billingTrialSub => 'क्रेडिट कार्ड की आवश्यकता नहीं';
+
+  @override
+  String get billingStart => 'शुरू करें';
+
+  @override
+  String get billingPromoCode => 'प्रोमो कोड है?';
+
+  @override
+  String get billingSubscription => 'सदस्यता स्थिति';
+
+  @override
+  String get billingPaymentHistory => 'भुगतान इतिहास';
+
+  @override
+  String get billingNoPayments => 'अभी तक कोई भुगतान नहीं';
+
+  @override
+  String get billingCancel => 'सदस्यता रद्द करें';
+
+  @override
+  String get batchTitle => 'बैच प्रोसेसिंग';
+
+  @override
+  String get batchSelect => 'चुनें';
+
+  @override
+  String get batchProcess => 'सभी प्रोसेस करें';
+
+  @override
+  String batchProgress(Object done, Object total) {
+    return '$done/$total प्रोसेस हो गए';
+  }
+
+  @override
+  String get batchProOnly => 'बैच प्रोसेसिंग Pro है';
+
+  @override
+  String get complianceTitle => 'अनुपालन जांच';
+
+  @override
+  String get complianceSelectPlatform => 'प्लेटफ़ॉर्म चुनें';
+
+  @override
+  String get complianceCheck => 'जांचें';
+
+  @override
+  String get compliancePassed => 'पास';
+
+  @override
+  String get complianceIssues => 'समस्याएं मिलीं';
+
+  @override
+  String get historyTitle => 'इतिहास';
+
+  @override
+  String get historyEmpty => 'अभी तक कोई इतिहास नहीं';
+
+  @override
+  String get historyEmptySub => 'आपके संपादन यहां दिखेंगे';
+
+  @override
+  String get brandTitle => 'ब्रांड पहचान';
+
+  @override
+  String get brandLogo => 'आपका लोगो';
+
+  @override
+  String get brandColor => 'ब्रांड रंग';
+
+  @override
+  String get brandFont => 'फ़ॉन्ट';
+
+  @override
+  String get brandTagline => 'टैगलाइन (वैकल्पिक)';
+
+  @override
+  String get brandWatermark => 'वॉटरमार्क दिखाएं';
+
+  @override
+  String get brandPreview => 'पूर्वावलोकन';
+
+  @override
+  String get brandSave => 'ब्रांड सहेजें';
+
+  @override
+  String get errorNetwork => 'इंटरनेट कनेक्शन नहीं';
+
+  @override
+  String get errorGeneric => 'कुछ गलत हो गया';
+
+  @override
+  String get errorDecode => 'छवि डिकोड करने में विफल';
+
+  @override
+  String get errorModelMissing => 'मॉडल डाउनलोड नहीं हुआ';
+
+  @override
+  String get errorPermissionDenied => 'अनुमति अस्वीकृत';
+
+  @override
+  String get errorStorageFull => 'संग्रहण भरा हुआ';
+
+  @override
+  String get confirmDelete => 'हटाएं?';
+
+  @override
+  String get confirmDeleteMessage => 'यह क्रिया पूर्ववत नहीं की जा सकती।';
+
+  @override
+  String get confirmClear => 'साफ़ करें?';
+
+  @override
+  String get confirmClearMessage => 'सभी आइटम हटा दिए जाएंगे।';
 }
