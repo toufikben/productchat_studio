@@ -84,6 +84,13 @@ class CreditsLedger {
     await storage.set(_balanceKey, balance - amount);
     return true;
   }
+
+  /// Removes granted credits after a refund, clamped at zero.
+  Future<void> clawback(int amount) async {
+    if (amount <= 0) return;
+    final deducted = balance >= amount ? amount : balance;
+    await storage.set(_balanceKey, balance - deducted);
+  }
 }
 
 class BillingService extends ChangeNotifier {
@@ -114,6 +121,7 @@ class BillingService extends ChangeNotifier {
   bool canSpend(int amount) => amount <= 0 || credits >= amount;
 
   Future<bool> spend(int amount) async {
+    if (amount <= 0) return true;
     final spent = await ledger.spend(amount);
     if (spent) notifyListeners();
     return spent;
@@ -123,6 +131,11 @@ class BillingService extends ChangeNotifier {
 
   Future<void> retry() async {
     if (loading) return;
+    // Cancel the previous stream listener before re-initializing, otherwise
+    // every retry attaches a second listener and purchases grant credits
+    // twice.
+    await _subscription?.cancel();
+    _subscription = null;
     _initFuture = null;
     await init();
   }
@@ -231,6 +244,41 @@ class BillingService extends ChangeNotifier {
     return text.replaceFirst('Exception: ', '');
   }
 
+  /// Computes the local expiry of a restored subscription from the Play
+  /// transaction timestamp (epoch milliseconds, start of the current cycle).
+  static DateTime? _restoredExpiry(
+      String? transactionDate, Duration cycle) {
+    final millis = int.tryParse(transactionDate ?? '');
+    if (millis == null) return null;
+    return DateTime.fromMillisecondsSinceEpoch(millis).add(cycle);
+  }
+
+  Future<void> _handleRefund(PurchaseDetails purchase) async {
+    final amount = CreditProducts.creditsFor(purchase.productID) ?? 0;
+    if (CreditProducts.isEntitlement(purchase.productID)) {
+      await proService.deactivate();
+    } else if (amount > 0) {
+      await ledger.clawback(amount);
+    }
+    lastPurchaseStatus = PurchaseStatus.refunded;
+    error = null;
+    await RefundService().logRefund(
+      productId: purchase.productID,
+      reason: 'refunded',
+      creditsRefunded: amount,
+    );
+    await PaymentHistoryService().add(PaymentRecord(
+      id: purchase.purchaseID ??
+          DateTime.now().millisecondsSinceEpoch.toString(),
+      productId: purchase.productID,
+      productName: _productName(purchase.productID),
+      amount: _productAmount(purchase.productID),
+      currency: 'USD',
+      status: 'refunded',
+      date: DateTime.now(),
+    ));
+  }
+
   Future<void> _handlePurchases(
       List<PurchaseDetails> purchases) async {
     // Fix H3: حدّد loading قبل الـ loop بناءً على وجود أي pending في الدفعة
@@ -253,8 +301,11 @@ class BillingService extends ChangeNotifier {
       } else if (purchase.status == PurchaseStatus.error) {
         error = purchase.error?.message ?? 'Purchase failed.';
       } else if (purchase.status == PurchaseStatus.purchased ||
-          purchase.status == PurchaseStatus.restored) {
-        if (CreditProducts.isEntitlement(purchase.productID)) {
+          purchase.status == PurchaseStatus.restored ||
+          purchase.status == PurchaseStatus.refunded) {
+        if (purchase.status == PurchaseStatus.refunded) {
+          await _handleRefund(purchase);
+        } else if (CreditProducts.isEntitlement(purchase.productID)) {
           lastEntitlementProductId = purchase.productID;
           final verificationData =
               purchase.verificationData.serverVerificationData.trim();
@@ -265,20 +316,42 @@ class BillingService extends ChangeNotifier {
             error = proService.isLifetime
                 ? null
                 : 'Lifetime purchase could not be stored safely.';
-          } else if (purchase.productID == CreditProducts.monthly &&
+          } else if (CreditProducts.isSubscription(purchase.productID) &&
               verificationData.isNotEmpty) {
-            await proService.activateMonthly(
-                verificationData: verificationData);
+            final duration = purchase.productID == CreditProducts.monthly
+                ? const Duration(days: 30)
+                : const Duration(days: 365);
+            if (purchase.status == PurchaseStatus.purchased) {
+              if (purchase.productID == CreditProducts.monthly) {
+                await proService.activateMonthly(
+                    verificationData: verificationData);
+              } else {
+                await proService.activateYearly(
+                    verificationData: verificationData);
+              }
+            } else {
+              // Restored subscriptions must NOT re-add a full period on every
+              // launch. Anchor the expiry to the actual Play transaction time
+              // (the start of the current billing cycle) so a restored or
+              // cancelled-then-expired subscription cannot extend Pro
+              // indefinitely.
+              final restoredExpiry =
+                  _restoredExpiry(purchase.transactionDate, duration);
+              if (restoredExpiry == null) {
+                error =
+                    'Restored purchase is missing its transaction date.';
+              } else {
+                await proService.restoreFromPurchase(
+                  productId: purchase.productID,
+                  verificationData: verificationData,
+                  expiry: restoredExpiry,
+                );
+              }
+            }
             error = proService.isPro
                 ? null
-                : 'Monthly subscription could not be stored safely.';
-          } else if (purchase.productID == CreditProducts.yearly &&
-              verificationData.isNotEmpty) {
-            await proService.activateYearly(
-                verificationData: verificationData);
-            error = proService.isPro
-                ? null
-                : 'Yearly subscription could not be stored safely.';
+                : (error ??
+                    'Subscription could not be stored safely.');
           } else {
             error = 'Purchase verification data was unavailable.';
           }

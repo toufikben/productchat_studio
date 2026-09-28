@@ -142,7 +142,8 @@ Future<void> _boot() async {
   try {
     await SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitUp]);
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    await SystemChrome.setSystemUIOverlayStyle(
+        const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
     ));
@@ -151,8 +152,8 @@ Future<void> _boot() async {
   }
 
   // ── 10. Launch ───────────────────────────────────────────────────────────
-  _appStarted = true;
   runApp(const ProviderScope(child: ProductChatApp()));
+  _appStarted = true;
 }
 
 void _runFallbackApp() {

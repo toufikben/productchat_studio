@@ -269,7 +269,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     onPressed: _imagePath == null
                         ? null
                         : () => context.push(
-                            '/editor?imagePath=\${Uri.encodeComponent(_imagePath!)}'),
+                            '/editor?imagePath=${Uri.encodeComponent(_imagePath!)}'),
                     child: const Text('Open editor'),
                   ),
                 ),

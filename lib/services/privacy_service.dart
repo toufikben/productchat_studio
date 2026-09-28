@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'storage_service.dart';
+
 /// PrivacyService — يحذف كل بيانات المستخدم.
 ///
 /// يشمل:
@@ -59,13 +61,25 @@ class PrivacyService {
       await Hive.box('watermark_presets').clear();
       await Hive.box('export_presets').clear();
       await Hive.box('favorites').clear();
-      report['settings_boxes'] = 7;
+      await Hive.box('drafts').clear();
+      await Hive.box('promos').clear();
+      await Hive.box('tickets').clear();
+      await Hive.box('feedback').clear();
+      await Hive.box('payments').clear();
+      // SharedPreferences holds the billing ledger, Pro entitlement, free
+      // quota and history index — without clearing it, "delete everything"
+      // silently keeps user and billing data on the device.
+      await storageService.clearAll();
+      report['settings_boxes'] = 12;
     }
 
     if (deleteAnalytics) {
       await Hive.box('analytics').clear();
-      await Hive.box('crash_logs').clear();
-      report['analytics_boxes'] = 2;
+      await Hive.box('rate_limits').clear();
+      if (Hive.isBoxOpen('crash_reports')) {
+        await Hive.box('crash_reports').clear();
+      }
+      report['analytics_boxes'] = 3;
     }
 
     return DeleteReport(report);
@@ -169,7 +183,7 @@ class DeleteReport {
   const DeleteReport(this.counts);
 
   int get totalFiles {
-    return counts['history_files']! +
+    return (counts['history_files'] ?? 0) +
         (counts['model_files'] ?? 0) +
         (counts['cached_files'] ?? 0);
   }

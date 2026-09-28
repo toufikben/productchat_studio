@@ -60,7 +60,7 @@ class FreeWatermarkService {
     final dot = path.lastIndexOf('.');
     final baseStart = slash < 0 ? 0 : slash + 1;
     final extensionStart = dot > baseStart ? dot : path.length;
-    return '\${path.substring(0, extensionStart)}_free_watermarked.png';
+    return '${path.substring(0, extensionStart)}_free_watermarked.png';
   }
 }
 

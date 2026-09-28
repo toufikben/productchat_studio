@@ -90,7 +90,14 @@ class ProService extends ChangeNotifier {
     if (fingerprint == null) return;
     _isPro = true;
     _isLifetime = false;
-    _expiry = DateTime.now().add(duration);
+    // Renewals while the current period is still active extend from the
+    // existing expiry instead of resetting it to now + period.
+    final base = (_expiry != null &&
+            _productId == productId &&
+            _expiry!.isAfter(DateTime.now()))
+        ? _expiry!
+        : DateTime.now();
+    _expiry = base.add(duration);
     _productId = productId;
     _purchaseFingerprint = fingerprint;
     await _persist();

@@ -96,6 +96,14 @@ class StorageService {
     _memory.remove(key);
     await _preferences?.remove(key);
   }
+
+  /// Wipes every SharedPreferences entry and in-memory value. Used by the
+  /// privacy "delete my data" flows — clearing Hive alone leaves entitlements
+  /// and quota counters behind.
+  Future<void> clearAll() async {
+    _memory.clear();
+    await _preferences?.clear();
+  }
 }
 
 final storageService = StorageService();

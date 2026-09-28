@@ -194,13 +194,6 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-extension RouterProviderCompatibility on Provider<GoRouter> {
-  void go(String location) {
-    // Navigation is normally performed after reading this provider with ref.
-    // Retain a harmless compatibility entry point for legacy smoke tests.
-  }
-}
-
 String? _stringExtra(Object? extra) => extra is String && extra.trim().isNotEmpty ? extra : null;
 
 Map<String, String>? _stringMapExtra(Object? extra) {

@@ -75,6 +75,8 @@ class FeatureFlags {
     // تسجيلها هنا كـ stable يجعل FeatureFlags.compliance يُعيد true.
     'compliance':
         FeatureFlag(key: 'compliance', tier: FeatureTier.stable),
+    'promoCode':
+        FeatureFlag(key: 'promoCode', tier: FeatureTier.stable),
 
     // ─── ⚡ Beta ───
     'miGan': FeatureFlag(
