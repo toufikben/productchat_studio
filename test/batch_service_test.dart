@@ -15,14 +15,19 @@ void main() {
     expect(service.state.error, contains('requires Pro'));
   });
 
-  test('Batch applies the injected processor and records successful outputs', () async {
-    final directory = await Directory.systemTemp.createTemp('productchat_batch_test');
-    final input = File('${directory.path}/input.png')..writeAsStringSync('input');
-    final output = File('${directory.path}/output.png')..writeAsStringSync('output');
+  test('Batch applies the injected processor and records successful outputs',
+      () async {
+    final directory =
+        await Directory.systemTemp.createTemp('productchat_batch_test');
+    final input = File('${directory.path}/input.png')
+      ..writeAsStringSync('input');
+    final output = File('${directory.path}/output.png')
+      ..writeAsStringSync('output');
     final calls = <EditOp>[];
 
     final service = BatchService(
       isPro: true,
+      creditsSpender: (_) async => true,
       processor: (path, operation) async {
         expect(path, input.path);
         calls.add(operation);
@@ -40,16 +45,21 @@ void main() {
   });
 
   test('Batch surfaces processor failures per image and continues', () async {
-    final directory = await Directory.systemTemp.createTemp('productchat_batch_failure_test');
-    final first = File('${directory.path}/first.png')..writeAsStringSync('first');
-    final second = File('${directory.path}/second.png')..writeAsStringSync('second');
+    final directory =
+        await Directory.systemTemp.createTemp('productchat_batch_failure_test');
+    final first = File('${directory.path}/first.png')
+      ..writeAsStringSync('first');
+    final second = File('${directory.path}/second.png')
+      ..writeAsStringSync('second');
     var calls = 0;
 
     final service = BatchService(
       isPro: true,
+      creditsSpender: (_) async => true,
       processor: (path, operation) async {
         calls++;
-        if (path == first.path) return const EditResult.failure('native failure');
+        if (path == first.path)
+          return const EditResult.failure('native failure');
         return EditResult(ok: true, outputPath: second.path);
       },
     );
@@ -60,6 +70,39 @@ void main() {
     expect(service.state.jobs[0].error, contains('native failure'));
     expect(service.state.jobs[1].output, second.path);
     expect(service.state.completed, 2);
+    await directory.delete(recursive: true);
+  });
+
+  test(
+      'Batch spends credits per successful image and stops when the wallet runs dry',
+      () async {
+    final directory =
+        await Directory.systemTemp.createTemp('productchat_batch_billing_test');
+    final paths = <String>[];
+    for (final name in ['first', 'second', 'third']) {
+      final file = File('${directory.path}/$name.png')..writeAsStringSync(name);
+      paths.add(file.path);
+    }
+    final charged = <int>[];
+
+    final service = BatchService(
+      isPro: true,
+      creditsSpender: (credits) async {
+        charged.add(credits);
+        return charged.length == 1;
+      },
+      processor: (path, operation) async =>
+          EditResult(ok: true, outputPath: path, creditsUsed: 3),
+    );
+
+    await service.processAll(paths);
+
+    expect(charged, [3]);
+    expect(service.state.jobs[0].status, BatchItemStatus.completed);
+    expect(service.state.jobs[1].status, BatchItemStatus.failed);
+    expect(service.state.jobs[1].error, contains('Ran out of credits'));
+    expect(service.state.jobs[2].status, BatchItemStatus.cancelled);
+    expect(service.state.error, contains('Ran out of credits'));
     await directory.delete(recursive: true);
   });
 

@@ -13,6 +13,12 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
   final _ctrl = TextEditingController();
 
   @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final voice = ref.watch(voiceProvider);
 
@@ -96,11 +102,15 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: voice.isListening ? AppColors.danger : AppColors.primary,
+                      color: voice.isListening
+                          ? AppColors.danger
+                          : AppColors.primary,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: (voice.isListening ? AppColors.danger : AppColors.primary)
+                          color: (voice.isListening
+                                  ? AppColors.danger
+                                  : AppColors.primary)
                               .withValues(alpha: 0.4),
                           blurRadius: 12,
                         ),
@@ -133,7 +143,8 @@ class _ChatBubble extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+        constraints:
+            BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
         decoration: BoxDecoration(
           color: isUser ? AppColors.primary : AppColors.surface,
           borderRadius: BorderRadius.circular(18),

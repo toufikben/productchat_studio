@@ -328,8 +328,8 @@ class UpscaleService {
 
   Future<EditResult> upscale(String inputPath, {int factor = 2}) async {
     final sw = Stopwatch()..start();
-    if (factor < 2 || factor > 4) {
-      return const EditResult.failure('Upscale factor must be 2, 3 or 4');
+    if (factor != 2 && factor != 4) {
+      return const EditResult.failure('Upscale factor must be 2 or 4');
     }
     try {
       final loadError = await _ensureEsrganLoaded();

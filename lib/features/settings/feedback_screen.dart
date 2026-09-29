@@ -26,6 +26,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     'other': 'Other',
   };
 
+  @override
+  void dispose() {
+    _messageCtrl.dispose();
+    _emailCtrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _submit() async {
     if (_messageCtrl.text.trim().isEmpty) {
       showErrorSnack(context, 'Please enter your feedback');

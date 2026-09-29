@@ -39,7 +39,8 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
   }
 
   Future<void> _saveWoo() async {
-    if (_wooUrl.text.isEmpty || _wooKey.text.isEmpty || _wooSecret.text.isEmpty) return;
+    if (_wooUrl.text.isEmpty || _wooKey.text.isEmpty || _wooSecret.text.isEmpty)
+      return;
     await Hive.box<dynamic>('settings').put('woo_creds', {
       'url': _wooUrl.text,
       'key': _wooKey.text,
@@ -52,8 +53,19 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
   }
 
   Future<void> _disconnect(String which) async {
-    await Hive.box<dynamic>('settings').delete(which == 'shopify' ? 'shopify_creds' : 'woo_creds');
-    setState(() {});
+    await Hive.box<dynamic>('settings')
+        .delete(which == 'shopify' ? 'shopify_creds' : 'woo_creds');
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _shopifyShop.dispose();
+    _shopifyToken.dispose();
+    _wooUrl.dispose();
+    _wooKey.dispose();
+    _wooSecret.dispose();
+    super.dispose();
   }
 
   @override
@@ -69,8 +81,15 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
             brandColor: const Color(0xFF96BF48),
             connected: _shopifyConnected,
             fields: [
-              _Field(controller: _shopifyShop, label: 'Store URL', hint: 'mystore.myshopify.com'),
-              _Field(controller: _shopifyToken, label: 'Access Token', hint: 'shpat_...', obscure: true),
+              _Field(
+                  controller: _shopifyShop,
+                  label: 'Store URL',
+                  hint: 'mystore.myshopify.com'),
+              _Field(
+                  controller: _shopifyToken,
+                  label: 'Access Token',
+                  hint: 'shpat_...',
+                  obscure: true),
             ],
             onSave: _saveShopify,
             onDisconnect: () => _disconnect('shopify'),
@@ -82,9 +101,20 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
             brandColor: const Color(0xFF7F54B3),
             connected: _wooConnected,
             fields: [
-              _Field(controller: _wooUrl, label: 'Store URL', hint: 'https://mystore.com'),
-              _Field(controller: _wooKey, label: 'Consumer Key', hint: 'ck_...', obscure: true),
-              _Field(controller: _wooSecret, label: 'Consumer Secret', hint: 'cs_...', obscure: true),
+              _Field(
+                  controller: _wooUrl,
+                  label: 'Store URL',
+                  hint: 'https://mystore.com'),
+              _Field(
+                  controller: _wooKey,
+                  label: 'Consumer Key',
+                  hint: 'ck_...',
+                  obscure: true),
+              _Field(
+                  controller: _wooSecret,
+                  label: 'Consumer Secret',
+                  hint: 'cs_...',
+                  obscure: true),
             ],
             onSave: _saveWoo,
             onDisconnect: () => _disconnect('woo'),
@@ -100,12 +130,19 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Note', style: TextStyle(
-                  color: AppColors.primary, fontWeight: FontWeight.w600, fontSize: 13)),
+                Text('Note',
+                    style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13)),
                 SizedBox(height: 8),
-                Text('After connecting, you can upload images directly from the editor. '
+                Text(
+                    'After connecting, you can upload images directly from the editor. '
                     'All credentials are stored locally on your device only.',
-                    style: TextStyle(color: AppColors.textSecondary, fontSize: 12, height: 1.6)),
+                    style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                        height: 1.6)),
               ],
             ),
           ),
@@ -122,65 +159,72 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
     required List<_Field> fields,
     required VoidCallback onSave,
     required VoidCallback onDisconnect,
-  }) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(
-        color: connected ? brandColor.withValues(alpha: 0.5) : AppColors.border,
-        width: connected ? 1.5 : 1,
-      ),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(children: [
-          AppIcons.outline(icon, size: 48, color: brandColor),
-          const SizedBox(width: 14),
-          Expanded(child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(name, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 2),
-              Text(connected ? '✓ Connected' : 'Not connected',
-                style: TextStyle(
-                  color: connected ? AppColors.success : AppColors.textTertiary,
-                  fontSize: 12, fontWeight: FontWeight.w600)),
-            ],
-          )),
-          if (connected)
-            TextButton(
-              onPressed: onDisconnect,
-              child: const Text('Disconnect',
-                style: TextStyle(color: AppColors.danger, fontSize: 12)),
-            ),
-        ]),
-        if (!connected) ...[
-          const Divider(height: 24),
-          ...fields.map((f) => Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: TextField(
-              controller: f.controller,
-              obscureText: f.obscure,
-              decoration: InputDecoration(
-                labelText: f.label,
-                hintText: f.hint,
-              ),
-            ),
-          )),
-          const SizedBox(height: 8),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: onSave,
-              child: const Text('Save'),
-            ),
+  }) =>
+      Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: connected
+                ? brandColor.withValues(alpha: 0.5)
+                : AppColors.border,
+            width: connected ? 1.5 : 1,
           ),
-        ],
-      ],
-    ),
-  );
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              AppIcons.outline(icon, size: 48, color: brandColor),
+              const SizedBox(width: 14),
+              Expanded(
+                  child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name, style: Theme.of(context).textTheme.titleLarge),
+                  const SizedBox(height: 2),
+                  Text(connected ? '✓ Connected' : 'Not connected',
+                      style: TextStyle(
+                          color: connected
+                              ? AppColors.success
+                              : AppColors.textTertiary,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600)),
+                ],
+              )),
+              if (connected)
+                TextButton(
+                  onPressed: onDisconnect,
+                  child: const Text('Disconnect',
+                      style: TextStyle(color: AppColors.danger, fontSize: 12)),
+                ),
+            ]),
+            if (!connected) ...[
+              const Divider(height: 24),
+              ...fields.map((f) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: TextField(
+                      controller: f.controller,
+                      obscureText: f.obscure,
+                      decoration: InputDecoration(
+                        labelText: f.label,
+                        hintText: f.hint,
+                      ),
+                    ),
+                  )),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: onSave,
+                  child: const Text('Save'),
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
 }
 
 class _Field {
@@ -231,17 +275,20 @@ class MarketplaceService {
       final dio = Dio(BaseOptions(
         baseUrl: '${creds['url']}/wp-json/wp/v2',
         headers: {
-          'Authorization': 'Basic ${base64Encode(utf8.encode('${creds['key']}:${creds['secret']}'))}',
+          'Authorization':
+              'Basic ${base64Encode(utf8.encode('${creds['key']}:${creds['secret']}'))}',
         },
       ));
       final bytes = await File(imagePath).readAsBytes();
       final res = await dio.post('/media',
-        data: bytes,
-        options: Options(headers: {
-          'Content-Disposition': 'attachment; filename="${imagePath.split('/').last}"',
-          'Content-Type': 'image/png',
-        }));
-      if (res.statusCode == 201) return UploadResult.success('${res.data['id']}');
+          data: bytes,
+          options: Options(headers: {
+            'Content-Disposition':
+                'attachment; filename="${imagePath.split('/').last}"',
+            'Content-Type': 'image/png',
+          }));
+      if (res.statusCode == 201)
+        return UploadResult.success('${res.data['id']}');
       return UploadResult.error('Status: ${res.statusCode}');
     } catch (e) {
       return UploadResult.error('$e');

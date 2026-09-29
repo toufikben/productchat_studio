@@ -7,7 +7,8 @@ import '../../widgets/app_widgets.dart';
 class VoiceSettingsScreen extends ConsumerStatefulWidget {
   const VoiceSettingsScreen({super.key});
   @override
-  ConsumerState<VoiceSettingsScreen> createState() => _VoiceSettingsScreenState();
+  ConsumerState<VoiceSettingsScreen> createState() =>
+      _VoiceSettingsScreenState();
 }
 
 class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
@@ -34,6 +35,12 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
   ];
 
   @override
+  void dispose() {
+    _testCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final voice = ref.watch(voiceProvider);
     final settings = voice.settings;
@@ -50,14 +57,17 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
             title: const Text('Voice Feedback'),
             subtitle: const Text('Confirm operations with voice'),
             value: settings.voiceFeedback,
-            onChanged: (v) => ref.read(voiceProvider.notifier).toggleVoiceFeedback(v),
+            onChanged: (v) =>
+                ref.read(voiceProvider.notifier).toggleVoiceFeedback(v),
           ),
           SwitchListTile(
-            secondary: const Icon(Icons.record_voice_over, color: AppColors.primary),
+            secondary:
+                const Icon(Icons.record_voice_over, color: AppColors.primary),
             title: const Text('Auto-speak results'),
             subtitle: const Text('Read results out loud'),
             value: settings.autoSpeak,
-            onChanged: (v) => ref.read(voiceProvider.notifier).toggleAutoSpeak(v),
+            onChanged: (v) =>
+                ref.read(voiceProvider.notifier).toggleAutoSpeak(v),
           ),
           SwitchListTile(
             secondary: const Icon(Icons.hearing, color: AppColors.primary),
@@ -93,7 +103,8 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
               max: 1.0,
               divisions: 9,
               label: settings.speechRate.toStringAsFixed(1),
-              onChanged: (v) => ref.read(voiceProvider.notifier).setSpeechRate(v),
+              onChanged: (v) =>
+                  ref.read(voiceProvider.notifier).setSpeechRate(v),
             ),
           ),
           ListTile(
@@ -127,7 +138,9 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
                   children: [
                     Expanded(
                       child: FilledButton.icon(
-                        onPressed: () => ref.read(voiceProvider.notifier).speak(_testCtrl.text),
+                        onPressed: () => ref
+                            .read(voiceProvider.notifier)
+                            .speak(_testCtrl.text),
                         icon: const Icon(Icons.play_arrow),
                         label: const Text('Speak'),
                       ),
@@ -135,7 +148,8 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: OutlinedButton.icon(
-                        onPressed: () => ref.read(voiceProvider.notifier).stopSpeaking(),
+                        onPressed: () =>
+                            ref.read(voiceProvider.notifier).stopSpeaking(),
                         icon: const Icon(Icons.stop),
                         label: const Text('Stop'),
                       ),
@@ -157,10 +171,14 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
                 child: Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: langs.take(20).map((l) => Chip(
-                    label: Text(l, style: const TextStyle(fontSize: 11)),
-                    backgroundColor: AppColors.surfaceAlt,
-                  )).toList(),
+                  children: langs
+                      .take(20)
+                      .map((l) => Chip(
+                            label:
+                                Text(l, style: const TextStyle(fontSize: 11)),
+                            backgroundColor: AppColors.surfaceAlt,
+                          ))
+                      .toList(),
                 ),
               );
             },
@@ -171,13 +189,17 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
   }
 
   Widget _section(String title) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-    child: Text(title.toUpperCase(), style: const TextStyle(
-      color: AppColors.textTertiary, fontSize: 11,
-      letterSpacing: 0.8, fontWeight: FontWeight.w600)),
-  );
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+        child: Text(title.toUpperCase(),
+            style: const TextStyle(
+                color: AppColors.textTertiary,
+                fontSize: 11,
+                letterSpacing: 0.8,
+                fontWeight: FontWeight.w600)),
+      );
 
-  Future<void> _pickLanguage(BuildContext context, WidgetRef ref, String current) async {
+  Future<void> _pickLanguage(
+      BuildContext context, WidgetRef ref, String current) async {
     final selected = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -193,7 +215,9 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
             return ListTile(
               title: Text(l['name']!),
               subtitle: Text(l['code']!),
-              trailing: isSel ? const Icon(Icons.check, color: AppColors.success) : null,
+              trailing: isSel
+                  ? const Icon(Icons.check, color: AppColors.success)
+                  : null,
               onTap: () => Navigator.pop(ctx, l['code']),
             );
           },

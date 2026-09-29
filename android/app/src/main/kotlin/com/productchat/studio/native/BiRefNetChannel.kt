@@ -230,7 +230,10 @@ class BiRefNetChannel(
                     result.error("DECODE_FAILED", "Unable to decode input image", null)
                     return
                 }
-            val source = image ?: return
+            val source = image ?: run {
+                result.error("DECODE_FAILED", "Unable to decode input image", null)
+                return
+            }
             output = synchronized(lock) { runInference(source) }
             if (output == null) {
                 result.error("INFERENCE_FAILED", "BiRefNet inference failed", null)

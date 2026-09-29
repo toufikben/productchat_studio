@@ -34,11 +34,11 @@ const kModels = <ModelInfo>[
   ModelInfo(
     id: 'lama',
     name: 'LaMa',
-    size: '~208 MB',
+    size: '~103 MB',
     description: 'Inpainting — remove objects, fill areas',
     url: AppConstants.modelLamaUrl,
     fileName: 'lama_fp16.onnx',
-    sha256: '',
+    sha256: AppConstants.modelLamaSha256,
   ),
   ModelInfo(
     id: 'real_esrgan',
@@ -123,14 +123,13 @@ class ModelCenter extends StateNotifier<ModelCenterState> {
 
   Future<void> download(String id) async {
     final model = kModels.firstWhere((m) => m.id == id);
-    if (_tokens.containsKey(id)) return;
+    final token = CancelToken();
+    if (_tokens.putIfAbsent(id, () => token) != token) return;
 
     final d = await _dir();
     final target = File('${d.path}/${model.fileName}');
     final part = File('${d.path}/${model.fileName}.part');
 
-    final token = CancelToken();
-    _tokens[id] = token;
     _update(id, ModelState.downloading, 0.0);
 
     try {

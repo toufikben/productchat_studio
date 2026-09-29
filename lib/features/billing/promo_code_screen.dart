@@ -19,6 +19,12 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
   bool _loading = false;
   PromoResult? _result;
 
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _redeem() async {
     if (_ctrl.text.isEmpty) return;
     setState(() {
@@ -124,26 +130,28 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
   }
 
   Widget _exampleCode(String code, String reward) => Container(
-    margin: const EdgeInsets.only(bottom: 6),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    decoration: BoxDecoration(
-      color: AppColors.surfaceAlt,
-      borderRadius: BorderRadius.circular(10),
-      border: Border.all(color: AppColors.border),
-    ),
-    child: Row(
-      children: [
-        Text(code, style: const TextStyle(
-          fontFamily: 'monospace',
-          fontWeight: FontWeight.w700,
-          color: AppColors.primary,
-        )),
-        const Spacer(),
-        Text(reward, style: const TextStyle(
-          color: AppColors.textSecondary,
-          fontSize: 12,
-        )),
-      ],
-    ),
-  );
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceAlt,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Row(
+          children: [
+            Text(code,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.primary,
+                )),
+            const Spacer(),
+            Text(reward,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
+                )),
+          ],
+        ),
+      );
 }

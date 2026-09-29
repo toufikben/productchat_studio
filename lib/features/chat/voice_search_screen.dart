@@ -45,6 +45,7 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
   Future<void> _startVoiceSearch() async {
     final voice = ref.read(voiceProvider.notifier);
     await voice.startListening();
+    if (!mounted) return;
 
     await _transcriptionSub?.cancel();
     _transcriptionSub = voice.onTranscription.listen((text) {
@@ -53,6 +54,12 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
         _performSearch(text);
       }
     });
+  }
+
+  static String _timestampLabel(Object? raw) {
+    final text = raw?.toString() ?? '';
+    if (text.length < 16) return text;
+    return text.substring(0, 16);
   }
 
   @override
@@ -96,7 +103,9 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: voice.isListening ? AppColors.danger : AppColors.primary,
+                      color: voice.isListening
+                          ? AppColors.danger
+                          : AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -112,11 +121,13 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               child: Text('Listening: "${voice.lastTranscription}"',
-                style: const TextStyle(color: AppColors.primary, fontSize: 13)),
+                  style:
+                      const TextStyle(color: AppColors.primary, fontSize: 13)),
             ),
           Expanded(
             child: _results.isEmpty
-                ? const Center(child: Text('No results — try a different search'))
+                ? const Center(
+                    child: Text('No results — try a different search'))
                 : ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     itemCount: _results.length,
@@ -129,7 +140,8 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
                           leading: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: SizedBox(
-                              width: 48, height: 48,
+                              width: 48,
+                              height: 48,
                               child: output != null && File(output).existsSync()
                                   ? Image.file(File(output), fit: BoxFit.cover)
                                   : Container(color: AppColors.surfaceAlt),
@@ -137,13 +149,14 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
                           ),
                           title: Text(item['op']?.toString() ?? ''),
                           subtitle: Text(
-                            (item['ts'] as String? ?? '').substring(0, 16),
+                            _timestampLabel(item['ts']),
                             style: const TextStyle(fontSize: 11),
                           ),
                           trailing: output != null
                               ? IconButton(
                                   icon: const Icon(Icons.share, size: 18),
-                                  onPressed: () => Share.shareXFiles([XFile(output)]),
+                                  onPressed: () =>
+                                      Share.shareXFiles([XFile(output)]),
                                 )
                               : null,
                         ),

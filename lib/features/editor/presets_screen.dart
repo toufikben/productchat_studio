@@ -20,25 +20,31 @@ class EditorPreset {
   });
 
   Map<String, dynamic> toMap() => {
-    'id': id, 'name': name, 'operations': operations,
-    'createdAt': createdAt.toIso8601String(),
-  };
+        'id': id,
+        'name': name,
+        'operations': operations,
+        'createdAt': createdAt.toIso8601String(),
+      };
 
   factory EditorPreset.fromMap(Map<String, dynamic> m) => EditorPreset(
-    id: m['id'] as String? ?? '',
-    name: m['name'] as String? ?? '',
-    operations: m['operations'] is Map
-        ? Map<String, dynamic>.from(m['operations'] as Map)
-        : <String, dynamic>{},
-    createdAt: DateTime.tryParse(m['createdAt'] as String? ?? '') ?? DateTime.now(),
-  );
+        id: m['id'] as String? ?? '',
+        name: m['name'] as String? ?? '',
+        operations: m['operations'] is Map
+            ? Map<String, dynamic>.from(m['operations'] as Map)
+            : <String, dynamic>{},
+        createdAt: DateTime.tryParse(m['createdAt'] as String? ?? '') ??
+            DateTime.now(),
+      );
 }
 
-final presetsProvider = StateNotifierProvider<PresetsNotifier, List<EditorPreset>>(
-  (_) => PresetsNotifier());
+final presetsProvider =
+    StateNotifierProvider<PresetsNotifier, List<EditorPreset>>(
+        (_) => PresetsNotifier());
 
 class PresetsNotifier extends StateNotifier<List<EditorPreset>> {
-  PresetsNotifier() : super([]) { _load(); }
+  PresetsNotifier() : super([]) {
+    _load();
+  }
 
   void _load() {
     final box = Hive.box<dynamic>('presets');
@@ -107,8 +113,11 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
                   title: Text(presets[i].name),
                   subtitle: Text('${presets[i].operations.length} operations'),
                   trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline, color: AppColors.danger),
-                    onPressed: () => ref.read(presetsProvider.notifier).remove(presets[i].id),
+                    icon: const Icon(Icons.delete_outline,
+                        color: AppColors.danger),
+                    onPressed: () => ref
+                        .read(presetsProvider.notifier)
+                        .remove(presets[i].id),
                   ),
                   onTap: () => Navigator.pop(context, presets[i]),
                 ),
@@ -128,7 +137,8 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
           decoration: const InputDecoration(hintText: 'Preset name'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
           FilledButton(
             onPressed: () => Navigator.pop(c, ctrl.text),
             child: const Text('Save'),
@@ -136,6 +146,7 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
         ],
       ),
     );
+    ctrl.dispose();
     if (name != null && name.isNotEmpty) {
       await ref.read(presetsProvider.notifier).add(name, {'sample': true});
       if (context.mounted) showSuccessSnack(context, 'Preset saved');

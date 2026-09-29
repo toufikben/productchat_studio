@@ -5,8 +5,9 @@ import '../../models/edit_request.dart';
 import '../../services/voice_presets_service.dart';
 import '../../widgets/app_widgets.dart';
 
-final voicePresetsProvider = StateNotifierProvider<VoicePresetsNotifier, List<VoicePreset>>(
-  (_) => VoicePresetsNotifier());
+final voicePresetsProvider =
+    StateNotifierProvider<VoicePresetsNotifier, List<VoicePreset>>(
+        (_) => VoicePresetsNotifier());
 
 class VoicePresetsNotifier extends StateNotifier<List<VoicePreset>> {
   VoicePresetsNotifier() : super([]) {
@@ -19,7 +20,8 @@ class VoicePresetsNotifier extends StateNotifier<List<VoicePreset>> {
     state = _service.getAll();
   }
 
-  Future<void> add(String phrase, EditOp op, {Map<String, dynamic> params = const {}}) async {
+  Future<void> add(String phrase, EditOp op,
+      {Map<String, dynamic> params = const {}}) async {
     await _service.add(phrase: phrase, operation: op, params: params);
     _load();
   }
@@ -60,13 +62,15 @@ class VoicePresetsScreen extends ConsumerWidget {
                   AppIcons.circle(Icons.record_voice_over, size: 88),
                   const SizedBox(height: 16),
                   const Text('No presets yet',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                      style:
+                          TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
                   const Text('Save your common voice commands',
-                    style: TextStyle(color: AppColors.textSecondary)),
+                      style: TextStyle(color: AppColors.textSecondary)),
                   const SizedBox(height: 24),
                   FilledButton.icon(
-                    onPressed: () => ref.read(voicePresetsProvider.notifier).seedDefaults(),
+                    onPressed: () =>
+                        ref.read(voicePresetsProvider.notifier).seedDefaults(),
                     icon: const Icon(Icons.download),
                     label: const Text('Load Defaults'),
                   ),
@@ -83,8 +87,11 @@ class VoicePresetsScreen extends ConsumerWidget {
                   title: Text('"${presets[i].phrase}"'),
                   subtitle: Text(presets[i].operation),
                   trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline, color: AppColors.danger),
-                    onPressed: () => ref.read(voicePresetsProvider.notifier).remove(presets[i].id),
+                    icon: const Icon(Icons.delete_outline,
+                        color: AppColors.danger),
+                    onPressed: () => ref
+                        .read(voicePresetsProvider.notifier)
+                        .remove(presets[i].id),
                   ),
                 ),
               ),
@@ -115,18 +122,23 @@ class VoicePresetsScreen extends ConsumerWidget {
               DropdownButtonFormField<EditOp>(
                 value: selectedOp,
                 decoration: const InputDecoration(labelText: 'Operation'),
-                items: EditOp.values.map((op) =>
-                  DropdownMenuItem(value: op, child: Text(op.name))).toList(),
+                items: EditOp.values
+                    .map((op) =>
+                        DropdownMenuItem(value: op, child: Text(op.name)))
+                    .toList(),
                 onChanged: (v) => setState(() => selectedOp = v!),
               ),
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+            TextButton(
+                onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
             FilledButton(
               onPressed: () {
                 if (phraseCtrl.text.isNotEmpty) {
-                  ref.read(voicePresetsProvider.notifier).add(phraseCtrl.text, selectedOp);
+                  ref
+                      .read(voicePresetsProvider.notifier)
+                      .add(phraseCtrl.text, selectedOp);
                   Navigator.pop(c);
                 }
               },
@@ -136,5 +148,6 @@ class VoicePresetsScreen extends ConsumerWidget {
         ),
       ),
     );
+    phraseCtrl.dispose();
   }
 }

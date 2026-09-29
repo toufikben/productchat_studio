@@ -10,14 +10,17 @@ import 'package:productchat_studio/services/smart_product_photo_engine.dart';
 import 'package:productchat_studio/models/edit_result.dart';
 
 void main() {
-  test('smart engine rejects a missing input before any pipeline stage', () async {
-    final result = await SmartProductPhotoEngine().run('/tmp/does-not-exist.png');
+  test('smart engine rejects a missing input before any pipeline stage',
+      () async {
+    final result =
+        await SmartProductPhotoEngine().run('/tmp/does-not-exist.png');
     expect(result.ok, isFalse);
     expect(result.completedSteps, isEmpty);
     expect(result.error, contains('not found'));
   });
 
-  test('planner produces a deterministic plan for clean and complex fixtures', () async {
+  test('planner produces a deterministic plan for clean and complex fixtures',
+      () async {
     final engine = SmartProductPhotoEngine();
     final clean = await engine.plan('assets/test_fixtures/white_bg_simple.png');
     final complex = await engine.plan('assets/test_fixtures/complex_bg.png');
@@ -30,9 +33,15 @@ void main() {
     expect(complex.plan!.removeBackground, isTrue);
   });
 
-  test('planner handles transparent, text, shadow, and edge fixtures', () async {
+  test('planner handles transparent, text, shadow, and edge fixtures',
+      () async {
     final engine = SmartProductPhotoEngine();
-    for (final name in ['glass_transparent.png', 'arabic_text.png', 'shadow_existing.png', 'hair_edges.png']) {
+    for (final name in [
+      'glass_transparent.png',
+      'arabic_text.png',
+      'shadow_existing.png',
+      'hair_edges.png'
+    ]) {
       final result = await engine.plan('assets/test_fixtures/$name');
       expect(result.ok, isTrue, reason: name);
       expect(result.analysis!.confidence, greaterThan(0), reason: name);
@@ -51,7 +60,8 @@ void main() {
     expect(size.resized, isTrue);
   });
 
-  test('history stores replay metadata and reads legacy-compatible entries', () async {
+  test('history stores replay metadata and reads legacy-compatible entries',
+      () async {
     final service = HistoryService(storage: StorageService());
     await service.record(
       path: '/tmp/result.jpg',
@@ -73,13 +83,17 @@ void main() {
   });
 
   test('batch cancellation stops starting the next queued item', () async {
-    final directory = await Directory.systemTemp.createTemp('batch_cancel_contract');
-    final first = File('${directory.path}/first.png')..writeAsStringSync('first');
-    final second = File('${directory.path}/second.png')..writeAsStringSync('second');
+    final directory =
+        await Directory.systemTemp.createTemp('batch_cancel_contract');
+    final first = File('${directory.path}/first.png')
+      ..writeAsStringSync('first');
+    final second = File('${directory.path}/second.png')
+      ..writeAsStringSync('second');
     final calls = <String>[];
     final gate = Completer<void>();
     final service = BatchService(
       isPro: true,
+      creditsSpender: (_) async => true,
       processor: (path, operation) async {
         calls.add(path);
         if (path == first.path) await gate.future;
@@ -96,14 +110,20 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  test('batch pauses between items and resumes without reprocessing completed work', () async {
-    final directory = await Directory.systemTemp.createTemp('batch_pause_contract');
-    final first = File('${directory.path}/first.png')..writeAsStringSync('first');
-    final second = File('${directory.path}/second.png')..writeAsStringSync('second');
+  test(
+      'batch pauses between items and resumes without reprocessing completed work',
+      () async {
+    final directory =
+        await Directory.systemTemp.createTemp('batch_pause_contract');
+    final first = File('${directory.path}/first.png')
+      ..writeAsStringSync('first');
+    final second = File('${directory.path}/second.png')
+      ..writeAsStringSync('second');
     final gate = Completer<void>();
     final calls = <String>[];
     final service = BatchService(
       isPro: true,
+      creditsSpender: (_) async => true,
       processor: (path, operation) async {
         calls.add(path);
         if (path == first.path) await gate.future;
@@ -118,18 +138,25 @@ void main() {
     service.resume();
     await run;
     expect(calls, [first.path, second.path]);
-    expect(service.state.jobs.every((job) => job.status == BatchItemStatus.completed), isTrue);
+    expect(
+        service.state.jobs
+            .every((job) => job.status == BatchItemStatus.completed),
+        isTrue);
     await directory.delete(recursive: true);
   });
 
   test('retryFailed processes failed items only', () async {
-    final directory = await Directory.systemTemp.createTemp('batch_retry_contract');
-    final failed = File('${directory.path}/failed.png')..writeAsStringSync('failed');
-    final successful = File('${directory.path}/successful.png')..writeAsStringSync('successful');
+    final directory =
+        await Directory.systemTemp.createTemp('batch_retry_contract');
+    final failed = File('${directory.path}/failed.png')
+      ..writeAsStringSync('failed');
+    final successful = File('${directory.path}/successful.png')
+      ..writeAsStringSync('successful');
     var failOnce = true;
     final calls = <String>[];
     final service = BatchService(
       isPro: true,
+      creditsSpender: (_) async => true,
       processor: (path, operation) async {
         calls.add(path);
         if (path == failed.path && failOnce) {
