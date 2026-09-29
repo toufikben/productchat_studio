@@ -54,8 +54,11 @@ flutter:
     - assets/test_fixtures/
 flutter_launcher_icons:
   android: true
-  ios: true
+  # No ios/Runner.xcodeproj yet — enabling this makes the generator throw.
+  ios: false
   image_path: assets/icons/app_icon.png
+  # app_icon_fg.png has its background flattened to this exact colour, so the
+  # adaptive background layer is seamless under any mask shape.
   adaptive_icon_background: '#6C5CE7'
   adaptive_icon_foreground: assets/icons/app_icon_fg.png
   web:
