@@ -74,9 +74,9 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             return
         }
 
-        val outputPath = path.replace(
-            Regex("\\.[^.]+$"),
-            "_nobg_${System.currentTimeMillis()}.png"
+        val outputPath = derivedOutputPath(
+            path,
+            "_nobg_${System.currentTimeMillis()}"
         )
 
         var input: Bitmap? = null
@@ -184,9 +184,9 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             return
         }
 
-        val outputPath = path.replace(
-            Regex("\\.[^.]+$"),
-            "_inpaint_${System.currentTimeMillis()}.png"
+        val outputPath = derivedOutputPath(
+            path,
+            "_inpaint_${System.currentTimeMillis()}"
         )
 
         var image: Bitmap? = null
@@ -306,7 +306,7 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             result.error("INVALID_ARGS", "path required", null); return
         }
         val outputPath =
-            path.replace(Regex("\\.[^.]+$"), "_${factor}x_${System.currentTimeMillis()}.png")
+            derivedOutputPath(path, "_${factor}x_${System.currentTimeMillis()}")
 
         try {
             val bmp = decodeBitmap(path)

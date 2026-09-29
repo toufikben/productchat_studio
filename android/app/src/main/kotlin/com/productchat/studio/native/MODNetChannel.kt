@@ -72,7 +72,7 @@ class MODNetChannel(private val context: Context)
     private fun handleExtractAlpha(call: MethodCall, result: MethodChannel.Result) {
         val path = call.argument<String>("path")
             ?: return result.error("INVALID_ARGS", "path required", null)
-        val outputPath = path.replace(Regex("\\.[^.]+$"), "_modnet.png")
+        val outputPath = derivedOutputPath(path, "_modnet")
 
         try {
             val bmp = decodeBitmap(path)

@@ -529,10 +529,7 @@ class MIGanChannel(
             }
 
             val outputPath =
-                imagePath.replace(
-                    Regex("\\.[^.]+$"),
-                    "_migan.png",
-                )
+                derivedOutputPath(imagePath, "_migan")
 
             FileOutputStream(
                 outputPath

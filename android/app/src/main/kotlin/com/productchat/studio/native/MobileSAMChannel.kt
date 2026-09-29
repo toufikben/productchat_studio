@@ -82,7 +82,7 @@ class MobileSAMChannel(private val context: Context)
             ?: return result.error("ARGS", "path required", null)
         val x = call.argument<Double>("x")?.toFloat() ?: 0f
         val y = call.argument<Double>("y")?.toFloat() ?: 0f
-        val outputPath = path.replace(Regex("\\.[^.]+$"), "_mask.png")
+        val outputPath = derivedOutputPath(path, "_mask")
 
         try {
             val bmp = BitmapFactory.decodeFile(path)

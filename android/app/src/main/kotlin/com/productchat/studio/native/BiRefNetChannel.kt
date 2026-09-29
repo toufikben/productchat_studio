@@ -238,7 +238,7 @@ class BiRefNetChannel(
             }
 
             val outputPath =
-                path.replace(Regex("\\.[^.]+$"), "_nobg_${System.currentTimeMillis()}.png")
+                derivedOutputPath(path, "_nobg_${System.currentTimeMillis()}")
             FileOutputStream(outputPath).use { stream ->
                 if (!output!!.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
                     result.error("OUTPUT_INVALID", "Unable to encode BiRefNet output", null)
