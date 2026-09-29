@@ -6,6 +6,8 @@ import 'layer_panel.dart';
 import 'text_panel.dart';
 import 'export_dialog.dart';
 import '../../core/theme.dart';
+import '../../core/feature_flags.dart';
+import '../../widgets/floating_nav_bar.dart';
 import '../../services/billing_service.dart';
 import '../../services/compliance_service.dart';
 
@@ -37,6 +39,9 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     }
     final display =
         s.showBefore && s.originalPath != null ? s.originalPath! : s.imagePath!;
+    final navClearance = FeatureFlags.floatingNavBar
+        ? FloatingNavBar.clearance(MediaQuery.viewPaddingOf(context).bottom)
+        : 0.0;
     return Scaffold(
         appBar: AppBar(title: const Text('Editor'), actions: [
           IconButton(
@@ -89,7 +94,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           if (s.showLayers) const LayerPanel(),
           if (s.selectedTextIndex != null) const TextPanel(),
           Padding(
-              padding: const EdgeInsets.all(10),
+              padding: EdgeInsets.fromLTRB(10, 10, 10, 10 + navClearance),
               child: Row(children: [
                 Expanded(
                     child: OutlinedButton(

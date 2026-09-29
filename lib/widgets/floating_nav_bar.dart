@@ -22,15 +22,23 @@ class FloatingNavBar extends StatelessWidget {
     required this.items,
   });
 
+  static const double barHeight = 64;
+  static const double edgeMargin = 20;
+
+  /// Bottom space scrollable content needs so the last row is not hidden
+  /// behind the floating bar. Pass the same viewPadding used by the bar.
+  static double clearance(double systemInset) =>
+      barHeight + edgeMargin * 2 + systemInset;
+
   @override
   Widget build(BuildContext context) {
     // viewPadding, not padding: the system gesture bar height must not shrink
     // when the keyboard opens, or the bar jumps.
     final systemInset = MediaQuery.viewPaddingOf(context).bottom;
     return Positioned(
-      left: 20,
-      right: 20,
-      bottom: 20 + systemInset,
+      left: edgeMargin,
+      right: edgeMargin,
+      bottom: edgeMargin + systemInset,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(28),
         child: BackdropFilter(

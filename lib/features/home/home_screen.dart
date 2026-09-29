@@ -77,10 +77,16 @@ class _HomeDashboard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final credits = ref.watch(billingProvider).credits;
     final history = historyService.all();
+    // The floating bar lifts itself by the system inset, so the scrollable
+    // content has to make the same amount of room or the last row hides
+    // behind it.
+    final navClearance = FeatureFlags.floatingNavBar
+        ? FloatingNavBar.clearance(MediaQuery.viewPaddingOf(context).bottom)
+        : 20.0;
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
+        padding: EdgeInsets.fromLTRB(20, 20, 20, navClearance),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

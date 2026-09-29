@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feature_flags.dart';
 import '../../services/billing_service.dart';
 import '../../widgets/beta_badge.dart';
+import '../../widgets/floating_nav_bar.dart';
 import '../../services/platform/locale_service.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -43,11 +44,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isPro = _billing.proService.isPro;
     final isLifetime = _billing.proService.isLifetime;
     final expiry = _billing.proService.expiry;
+    final navClearance = FeatureFlags.floatingNavBar
+        ? FloatingNavBar.clearance(MediaQuery.viewPaddingOf(context).bottom)
+        : 32.0;
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          padding: EdgeInsets.fromLTRB(16, 16, 16, navClearance),
           children: [
             Card(
               child: ListTile(
