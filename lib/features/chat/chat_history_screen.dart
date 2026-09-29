@@ -23,12 +23,12 @@ class ChatHistoryScreen extends ConsumerWidget {
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: () async {
                 final ok = await showConfirmDialog(context,
-                  title: 'Clear history?',
-                  message: 'Cannot be undone',
-                  destructive: true);
+                    title: 'Clear history?',
+                    message: 'Cannot be undone',
+                    destructive: true);
                 if (ok) {
                   await store.clearHistory();
-                  (context as Element).markNeedsBuild();
+                  if (context.mounted) (context as Element).markNeedsBuild();
                 }
               },
             ),
@@ -73,22 +73,30 @@ class _HistoryCard extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: SizedBox(
-              width: 60, height: 60,
+              width: 60,
+              height: 60,
               child: output != null && File(output).existsSync()
                   ? Image.file(File(output), fit: BoxFit.cover)
-                  : Container(color: AppColors.surfaceAlt,
-                      child: const Icon(Icons.image, color: AppColors.textTertiary)),
+                  : Container(
+                      color: AppColors.surfaceAlt,
+                      child: const Icon(Icons.image,
+                          color: AppColors.textTertiary)),
             ),
           ),
           const SizedBox(width: 12),
-          Expanded(child: Column(
+          Expanded(
+              child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_labelFor(op), style: const TextStyle(
-                color: AppColors.textPrimary, fontSize: 14, fontWeight: FontWeight.w600)),
+              Text(_labelFor(op),
+                  style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
               Text(_formatDate(ts),
-                style: const TextStyle(color: AppColors.textTertiary, fontSize: 11)),
+                  style: const TextStyle(
+                      color: AppColors.textTertiary, fontSize: 11)),
             ],
           )),
           if (output != null && File(output).existsSync())
@@ -102,15 +110,15 @@ class _HistoryCard extends StatelessWidget {
   }
 
   String _labelFor(String op) => switch (op) {
-    'removeBg' => 'Background Removed',
-    'enhance' => 'Enhanced',
-    'shadow' => 'Shadow Added',
-    'relight' => 'Relit',
-    'colorize' => 'Colorized',
-    'inpaint' => 'Object Removed',
-    'conversational' => 'AI Edit',
-    _ => op,
-  };
+        'removeBg' => 'Background Removed',
+        'enhance' => 'Enhanced',
+        'shadow' => 'Shadow Added',
+        'relight' => 'Relit',
+        'colorize' => 'Colorized',
+        'inpaint' => 'Object Removed',
+        'conversational' => 'AI Edit',
+        _ => op,
+      };
 
   String _formatDate(String iso) {
     try {

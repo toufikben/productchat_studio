@@ -52,6 +52,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     if (await canLaunchUrl(emailUri)) {
       // Ask user if they want to send via email too
     }
+    if (!mounted) return;
     Navigator.pop(context);
   }
 
@@ -63,33 +64,43 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           Text('Your feedback helps us improve',
-            style: Theme.of(context).textTheme.titleLarge),
+              style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 20),
-          const Text('Category', style: TextStyle(
-            color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.w600)),
+          const Text('Category',
+              style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
             value: _category,
             dropdownColor: AppColors.surfaceAlt,
             decoration: const InputDecoration(),
-            items: _categories.entries.map((e) => DropdownMenuItem(
-              value: e.key, child: Text(e.value))).toList(),
+            items: _categories.entries
+                .map(
+                    (e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+                .toList(),
             onChanged: (v) => setState(() => _category = v!),
           ),
           const SizedBox(height: 20),
-          const Text('Rate your experience', style: TextStyle(
-            color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.w600)),
+          const Text('Rate your experience',
+              style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(5, (i) => IconButton(
-              icon: Icon(
-                i < _rating ? Icons.star : Icons.star_border,
-                color: AppColors.warning,
-                size: 32,
-              ),
-              onPressed: () => setState(() => _rating = i + 1),
-            )),
+            children: List.generate(
+                5,
+                (i) => IconButton(
+                      icon: Icon(
+                        i < _rating ? Icons.star : Icons.star_border,
+                        color: AppColors.warning,
+                        size: 32,
+                      ),
+                      onPressed: () => setState(() => _rating = i + 1),
+                    )),
           ),
           const SizedBox(height: 20),
           TextField(
@@ -119,7 +130,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
               ),
             ),
           ),
