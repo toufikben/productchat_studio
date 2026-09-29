@@ -34,98 +34,101 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
             ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              children: const [
-                _ChatBubble(
-                  text: 'Welcome! Upload an image and type your command.',
-                  isUser: false,
-                ),
-              ],
-            ),
-          ),
-          if (voice.isListening)
-            Container(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(20, (i) {
-                  return AnimatedContainer(
-                    duration: Duration(milliseconds: 100 + (i * 30)),
-                    margin: const EdgeInsets.symmetric(horizontal: 2),
-                    width: 4,
-                    height: 10 + (i % 5) * 8.0,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  );
-                }),
+      body: SafeArea(
+        top: false,
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                children: const [
+                  _ChatBubble(
+                    text: 'Welcome! Upload an image and type your command.',
+                    isUser: false,
+                  ),
+                ],
               ),
             ),
-          Container(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.surfaceAlt,
-                      borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: AppColors.border),
-                    ),
-                    child: TextField(
-                      controller: _ctrl,
-                      decoration: const InputDecoration(
-                        hintText: 'Type your command...',
-                        border: InputBorder.none,
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            if (voice.isListening)
+              Container(
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(20, (i) {
+                    return AnimatedContainer(
+                      duration: Duration(milliseconds: 100 + (i * 30)),
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                      width: 4,
+                      height: 10 + (i % 5) * 8.0,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    );
+                  }),
+                ),
+              ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceAlt,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: TextField(
+                        controller: _ctrl,
+                        decoration: const InputDecoration(
+                          hintText: 'Type your command...',
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 12),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                GestureDetector(
-                  onTap: () {
-                    if (voice.isListening) {
-                      ref.read(voiceProvider.notifier).stopListening();
-                    } else {
-                      ref.read(voiceProvider.notifier).startListening();
-                    }
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: voice.isListening
-                          ? AppColors.danger
-                          : AppColors.primary,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: (voice.isListening
-                                  ? AppColors.danger
-                                  : AppColors.primary)
-                              .withValues(alpha: 0.4),
-                          blurRadius: 12,
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      voice.isListening ? Icons.stop : Icons.mic,
-                      color: Colors.white,
+                  const SizedBox(width: 8),
+                  GestureDetector(
+                    onTap: () {
+                      if (voice.isListening) {
+                        ref.read(voiceProvider.notifier).stopListening();
+                      } else {
+                        ref.read(voiceProvider.notifier).startListening();
+                      }
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: voice.isListening
+                            ? AppColors.danger
+                            : AppColors.primary,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: (voice.isListening
+                                    ? AppColors.danger
+                                    : AppColors.primary)
+                                .withValues(alpha: 0.4),
+                            blurRadius: 12,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        voice.isListening ? Icons.stop : Icons.mic,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

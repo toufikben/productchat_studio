@@ -6,7 +6,8 @@ class NavItem {
   final IconData icon;
   final IconData activeIcon;
   final String label;
-  const NavItem({required this.icon, required this.activeIcon, required this.label});
+  const NavItem(
+      {required this.icon, required this.activeIcon, required this.label});
 }
 
 class FloatingNavBar extends StatelessWidget {
@@ -23,10 +24,13 @@ class FloatingNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // viewPadding, not padding: the system gesture bar height must not shrink
+    // when the keyboard opens, or the bar jumps.
+    final systemInset = MediaQuery.viewPaddingOf(context).bottom;
     return Positioned(
       left: 20,
       right: 20,
-      bottom: 20,
+      bottom: 20 + systemInset,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(28),
         child: BackdropFilter(
@@ -73,7 +77,9 @@ class FloatingNavBar extends StatelessWidget {
                       children: [
                         Icon(
                           selected ? item.activeIcon : item.icon,
-                          color: selected ? AppColors.primary : AppColors.textSecondary,
+                          color: selected
+                              ? AppColors.primary
+                              : AppColors.textSecondary,
                           size: 22,
                         ),
                         if (selected) ...[
