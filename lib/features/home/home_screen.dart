@@ -26,8 +26,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     NavItem(icon: Icons.home_outlined, activeIcon: Icons.home, label: 'Home'),
     NavItem(icon: Icons.chat_outlined, activeIcon: Icons.chat, label: 'Chat'),
     NavItem(icon: Icons.edit_outlined, activeIcon: Icons.edit, label: 'Editor'),
-    NavItem(icon: Icons.layers_outlined, activeIcon: Icons.layers, label: 'Batch'),
-    NavItem(icon: Icons.settings_outlined, activeIcon: Icons.settings, label: 'Settings'),
+    NavItem(
+        icon: Icons.layers_outlined, activeIcon: Icons.layers, label: 'Batch'),
+    NavItem(
+        icon: Icons.settings_outlined,
+        activeIcon: Icons.settings,
+        label: 'Settings'),
   ];
 
   @override
@@ -89,22 +93,30 @@ class _HomeDashboard extends ConsumerWidget {
                       Text('Welcome 👋',
                           style: Theme.of(context).textTheme.bodyLarge),
                       const SizedBox(height: 4),
-                      Text('ProductChat Studio',
-                          style: Theme.of(context).textTheme.displayLarge),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text('ProductChat Studio',
+                            maxLines: 1,
+                            style: Theme.of(context).textTheme.displayLarge),
+                      ),
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: AppColors.warning.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
+                    border: Border.all(
+                        color: AppColors.warning.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.bolt, size: 16, color: AppColors.warning),
+                      const Icon(Icons.bolt,
+                          size: 16, color: AppColors.warning),
                       const SizedBox(width: 4),
                       Text('$credits',
                           style: const TextStyle(
@@ -154,9 +166,10 @@ class _HomeDashboard extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Recent',
-                    style: Theme.of(context).textTheme.titleLarge),
-                TextButton(onPressed: () => context.push('/history'), child: const Text('See all')),
+                Text('Recent', style: Theme.of(context).textTheme.titleLarge),
+                TextButton(
+                    onPressed: () => context.push('/history'),
+                    child: const Text('See all')),
               ],
             ),
             const SizedBox(height: 12),
@@ -169,36 +182,46 @@ class _HomeDashboard extends ConsumerWidget {
                           const Icon(Icons.photo_library_outlined, size: 44),
                           const SizedBox(height: 8),
                           const Text('No projects yet'),
-                          TextButton(onPressed: () => context.push('/chat'), child: const Text('Create your first product photo')),
+                          TextButton(
+                              onPressed: () => context.push('/chat'),
+                              child: const Text(
+                                  'Create your first product photo')),
                         ],
                       ),
                     )
                   : GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
-                ),
-                  itemCount: history.length,
-                itemBuilder: (_, i) {
-                  final entry = history[i];
-                  final path = entry.path;
-                  final validPath = path != null && File(path).existsSync();
-                  return InkWell(
-                    onTap: !validPath ? null : () => context.push('/editor', extra: path),
-                    child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceAlt,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.border),
-                  ),
-                      child: validPath
-                          ? Image.file(File(path), fit: BoxFit.cover)
-                          : const Center(child: Icon(Icons.image_outlined, color: AppColors.textTertiary, size: 24)),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                      ),
+                      itemCount: history.length,
+                      itemBuilder: (_, i) {
+                        final entry = history[i];
+                        final path = entry.path;
+                        final validPath =
+                            path != null && File(path).existsSync();
+                        return InkWell(
+                          onTap: !validPath
+                              ? null
+                              : () => context.push('/editor', extra: path),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceAlt,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: AppColors.border),
+                            ),
+                            child: validPath
+                                ? Image.file(File(path), fit: BoxFit.cover)
+                                : const Center(
+                                    child: Icon(Icons.image_outlined,
+                                        color: AppColors.textTertiary,
+                                        size: 24)),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
             ),
           ],
         ),
@@ -226,31 +249,31 @@ class _QuickAction extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.15),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: color, size: 20),
             ),
-            child: Icon(icon, color: color, size: 20),
-          ),
-          const SizedBox(height: 8),
-          Text(label,
-              style: const TextStyle(
-                fontSize: 11,
-                color: AppColors.textPrimary,
-              )),
-        ],
-      ),
+            const SizedBox(height: 8),
+            Text(label,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.textPrimary,
+                )),
+          ],
+        ),
       ),
     );
   }

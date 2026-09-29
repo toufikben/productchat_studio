@@ -14,6 +14,7 @@ import 'package:image/image.dart' as img;
 
 import '../models/edit_request.dart';
 import 'output_paths.dart';
+import 'model_manager.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
 import 'ai/migan_service.dart';
@@ -25,8 +26,7 @@ import 'ai/relight_service.dart';
 // إلى _InternalInpaintBridge لتمييزها بوضوح.
 // ─────────────────────────────────────────────────────────────────────────────
 class BorderCutService {
-  static const MethodChannel _channel =
-      MethodChannel('com.productchat/seika');
+  static const MethodChannel _channel = MethodChannel('com.productchat/seika');
 
   Future<EditResult> removeBg(String inputPath) async {
     final sw = Stopwatch()..start();
@@ -35,8 +35,7 @@ class BorderCutService {
       if (!await file.exists()) {
         return const EditResult.failure('Input image does not exist');
       }
-      final out = await _channel
-          .invokeMapMethod<String, dynamic>('removeBg', {
+      final out = await _channel.invokeMapMethod<String, dynamic>('removeBg', {
         'path': inputPath,
         'quality': 'fast',
       });
@@ -64,9 +63,7 @@ class BorderCutService {
           duration: sw.elapsed);
     } on PlatformException catch (e) {
       return EditResult(
-          ok: false,
-          error: '${e.code}: ${e.message}',
-          duration: sw.elapsed);
+          ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
     } catch (e) {
       return EditResult(ok: false, error: '$e', duration: sw.elapsed);
     }
@@ -76,14 +73,12 @@ class BorderCutService {
 // Fix C3: الكلاس الداخلية للـ inpaint عبر قناة com.productchat/seika.
 // لا تُستخدم خارج هذا الملف؛ أي استخدام خارجي يجب أن يعبر seika_service.dart.
 class _InternalInpaintBridge {
-  static const MethodChannel _channel =
-      MethodChannel('com.productchat/seika');
+  static const MethodChannel _channel = MethodChannel('com.productchat/seika');
 
   Future<EditResult> inpaint(String imagePath, String maskPath) async {
     final sw = Stopwatch()..start();
     if (imagePath.trim().isEmpty || maskPath.trim().isEmpty) {
-      return const EditResult.failure(
-          'A real mask is required for inpainting');
+      return const EditResult.failure('A real mask is required for inpainting');
     }
     if (!await File(imagePath).exists()) {
       return const EditResult.failure('Input image does not exist');
@@ -92,8 +87,7 @@ class _InternalInpaintBridge {
       return const EditResult.failure('Mask file does not exist');
     }
     try {
-      final out = await _channel
-          .invokeMapMethod<String, dynamic>('inpaint', {
+      final out = await _channel.invokeMapMethod<String, dynamic>('inpaint', {
         'path': imagePath,
         'maskPath': maskPath,
       });
@@ -121,9 +115,7 @@ class _InternalInpaintBridge {
           duration: sw.elapsed);
     } on PlatformException catch (e) {
       return EditResult(
-          ok: false,
-          error: '${e.code}: ${e.message}',
-          duration: sw.elapsed);
+          ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
     } catch (e) {
       return EditResult(ok: false, error: '$e', duration: sw.elapsed);
     }
@@ -176,8 +168,7 @@ class BasicEnhanceService {
   img.Image _unsharp(img.Image src,
       {required double amount, required int radius}) {
     final blurred = img.gaussianBlur(src, radius: radius);
-    final out =
-        img.Image(width: src.width, height: src.height, numChannels: 4);
+    final out = img.Image(width: src.width, height: src.height, numChannels: 4);
     for (var y = 0; y < src.height; y++) {
       for (var x = 0; x < src.width; x++) {
         final s = src.getPixel(x, y);
@@ -279,8 +270,7 @@ class ShadowService {
     return result;
   }
 
-  List<int> _shift(
-      List<int> src, int width, int height, int dx, int dy) {
+  List<int> _shift(List<int> src, int width, int height, int dx, int dy) {
     final out = List<int>.filled(width * height, 0);
     for (var y = 0; y < height; y++) {
       for (var x = 0; x < width; x++) {
@@ -294,8 +284,7 @@ class ShadowService {
     return out;
   }
 
-  List<int> _blur(
-      List<int> src, int width, int height, int radius) {
+  List<int> _blur(List<int> src, int width, int height, int radius) {
     if (radius <= 0) return src;
     var current = src;
     for (var i = 0; i < 3; i++) {
@@ -304,8 +293,7 @@ class ShadowService {
     return current;
   }
 
-  List<int> _boxBlur(
-      List<int> src, int width, int height, int radius) {
+  List<int> _boxBlur(List<int> src, int width, int height, int radius) {
     final out = List<int>.filled(width * height, 0);
     for (var y = 0; y < height; y++) {
       for (var x = 0; x < width; x++) {
@@ -329,8 +317,14 @@ class ShadowService {
 }
 
 class UpscaleService {
-  static const MethodChannel _channel =
-      MethodChannel('com.productchat/seika');
+  static const MethodChannel _channel = MethodChannel('com.productchat/seika');
+  final ModelManager _models;
+
+  /// Path currently loaded into the native Real-ESRGAN session, so the ONNX
+  /// session is not recreated on every upscale call.
+  String? _loadedEsrganPath;
+
+  UpscaleService({ModelManager? models}) : _models = models ?? ModelManager();
 
   Future<EditResult> upscale(String inputPath, {int factor = 2}) async {
     final sw = Stopwatch()..start();
@@ -338,8 +332,10 @@ class UpscaleService {
       return const EditResult.failure('Upscale factor must be 2, 3 or 4');
     }
     try {
-      final out = await _channel
-          .invokeMapMethod<String, dynamic>('upscale', {
+      final loadError = await _ensureEsrganLoaded();
+      if (loadError != null) return loadError;
+
+      final out = await _channel.invokeMapMethod<String, dynamic>('upscale', {
         'path': inputPath,
         'factor': factor,
       });
@@ -365,11 +361,38 @@ class UpscaleService {
           duration: sw.elapsed);
     } on PlatformException catch (e) {
       return EditResult(
-          ok: false,
-          error: '${e.code}: ${e.message}',
-          duration: sw.elapsed);
+          ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
     } catch (e) {
       return EditResult(ok: false, error: '$e', duration: sw.elapsed);
+    }
+  }
+
+  /// Downloads/verifies the Real-ESRGAN model and loads it into the native
+  /// session once per instance. Returns null on success or a failure result.
+  Future<EditResult?> _ensureEsrganLoaded() async {
+    final modelPath = await _models.readyPath(ModelManager.realEsrgan);
+    if (modelPath == null) {
+      return const EditResult.failure(
+          'Real-ESRGAN model is not downloaded or failed SHA-256 verification.');
+    }
+    if (_loadedEsrganPath == modelPath) return null;
+    try {
+      final out = await _channel.invokeMapMethod<String, dynamic>(
+        'loadModel',
+        {'modelType': 'esrgan', 'modelPath': modelPath},
+      );
+      if (out == null || out['ok'] != true) {
+        return EditResult.failure(out?['error']?.toString() ??
+            'Failed to load the Real-ESRGAN model.');
+      }
+      _loadedEsrganPath = modelPath;
+      return null;
+    } on MissingPluginException {
+      return const EditResult.failure(
+          'Seika native bridge is not implemented on this platform.');
+    } on PlatformException catch (e) {
+      return EditResult.failure(
+          'Failed to load Real-ESRGAN model: ${e.message ?? e.code}');
     }
   }
 }
@@ -471,8 +494,7 @@ class AiService {
 
       case EditOp.inpaint:
         if (maskPath == null || maskPath.trim().isEmpty) {
-          return const EditResult.failure(
-              'A mask is required for inpainting');
+          return const EditResult.failure('A mask is required for inpainting');
         }
         final maskFile = File(maskPath);
         if (!await maskFile.exists() || await maskFile.length() <= 0) {
