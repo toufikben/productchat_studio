@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-
-import '../lib/core/constants.dart';
-import '../lib/services/model_manager.dart';
+import 'package:productchat_studio/core/constants.dart';
+import 'package:productchat_studio/services/model_manager.dart';
 
 void main() {
   group('BiRefNet model contract', () {

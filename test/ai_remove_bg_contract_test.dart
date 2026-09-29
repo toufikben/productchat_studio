@@ -1,8 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-
-import '../lib/models/edit_request.dart';
+import 'package:productchat_studio/models/edit_request.dart';
 
 void main() {
   group('AI operation contracts', () {
@@ -26,8 +25,7 @@ void main() {
     });
 
     test('missing input image must be rejected', () {
-      final file =
-          File('/this/file/does/not/exist.png');
+      final file = File('/this/file/does/not/exist.png');
 
       expect(
         file.existsSync(),

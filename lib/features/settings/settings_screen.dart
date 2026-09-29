@@ -93,10 +93,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (FeatureFlags.isEnabled('promoCode'))
               ListTile(
                 leading: const Icon(Icons.card_giftcard),
-              title: const Text('Promo Code'),
-              subtitle: const Text('Redeem a code'),
-              onTap: () => context.push('/promo-code'),
-            ),
+                title: const Text('Promo Code'),
+                subtitle: const Text('Redeem a code'),
+                onTap: () => context.push('/promo-code'),
+              ),
             ListTile(
               leading: const Icon(Icons.language),
               title: const Text('Language'),
@@ -108,11 +108,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (FeatureFlags.isEnabled('brandIdentity'))
               ListTile(
                 leading: const Icon(Icons.branding_watermark_outlined),
-              title: const Text('Brand Identity'),
-              subtitle: Text(
-                  isPro ? 'Configure locally' : 'Pro or Lifetime required'),
+                title: const Text('Brand Identity'),
+                subtitle: Text(
+                    isPro ? 'Configure locally' : 'Pro or Lifetime required'),
                 trailing: FeatureFlags.isBeta('brandIdentity')
-                    ? BetaBadge(message: FeatureFlags.flag('brandIdentity').betaMessage)
+                    ? BetaBadge(
+                        message: FeatureFlags.flag('brandIdentity').betaMessage)
                     : null,
                 onTap: () => context.push('/brand'),
               ),
@@ -125,10 +126,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (FeatureFlags.isEnabled('referral'))
               ListTile(
                 leading: const Icon(Icons.card_giftcard_outlined),
-              title: const Text('Invite friends'),
-              subtitle: const Text('Earn credits with referrals'),
-              onTap: () => context.push('/referral'),
-            ),
+                title: const Text('Invite friends'),
+                subtitle: const Text('Earn credits with referrals'),
+                onTap: () => context.push('/referral'),
+              ),
             ListTile(
               leading: const Icon(Icons.map_outlined),
               title: const Text('Product roadmap'),
@@ -146,20 +147,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (FeatureFlags.isEnabled('batchProcessing'))
               ListTile(
                 leading: const Icon(Icons.collections_outlined),
-              title: const Text('Batch processing'),
-              subtitle:
-                  Text(isPro ? 'Up to 100 images' : 'Pro or Lifetime required'),
+                title: const Text('Batch processing'),
+                subtitle: Text(
+                    isPro ? 'Up to 100 images' : 'Pro or Lifetime required'),
                 trailing: FeatureFlags.isBeta('batchProcessing')
-                    ? BetaBadge(message: FeatureFlags.flag('batchProcessing').betaMessage)
+                    ? BetaBadge(
+                        message:
+                            FeatureFlags.flag('batchProcessing').betaMessage)
                     : null,
                 onTap: () => context.push('/batch'),
               ),
             if (FeatureFlags.isEnabled('modelCenter'))
               ListTile(
                 leading: const Icon(Icons.auto_awesome_outlined),
-              title: const Text('Models and capabilities'),
+                title: const Text('Models and capabilities'),
                 trailing: FeatureFlags.isBeta('modelCenter')
-                    ? BetaBadge(message: FeatureFlags.flag('modelCenter').betaMessage)
+                    ? BetaBadge(
+                        message: FeatureFlags.flag('modelCenter').betaMessage)
                     : null,
                 onTap: () => context.push('/models'),
               ),
@@ -224,12 +228,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
               subtitle: const Text('Save operation combinations'),
               onTap: () => context.push('/presets'),
             ),
-            ListTile(
-              leading: const Icon(Icons.store),
-              title: const Text('Marketplace Integration'),
-              subtitle: const Text('Shopify, WooCommerce'),
-              onTap: () => context.push('/marketplace'),
-            ),
+            if (FeatureFlags.isEnabled('marketplace'))
+              ListTile(
+                leading: const Icon(Icons.store),
+                title: const Text('Marketplace Integration'),
+                subtitle: const Text('Shopify, WooCommerce'),
+                onTap: () => context.push('/marketplace'),
+              ),
             if (kDebugMode)
               ListTile(
                 leading: const Icon(Icons.developer_mode),
@@ -237,7 +242,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onTap: () => context.push('/developer'),
               ),
             const Divider(height: 28),
-            const Text('Voice & Audio', style: TextStyle(fontWeight: FontWeight.w600)),
+            const Text('Voice & Audio',
+                style: TextStyle(fontWeight: FontWeight.w600)),
             ListTile(
               leading: const Icon(Icons.record_voice_over),
               title: const Text('Voice Settings'),

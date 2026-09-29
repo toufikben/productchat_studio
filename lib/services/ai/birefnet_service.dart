@@ -11,8 +11,7 @@ class BiRefNetService {
 
   final ModelManager _models;
 
-  BiRefNetService({ModelManager? models})
-      : _models = models ?? ModelManager();
+  BiRefNetService({ModelManager? models}) : _models = models ?? ModelManager();
 
   Future<EditResult> removeBg(String inputPath) async {
     final sw = Stopwatch()..start();
@@ -74,7 +73,7 @@ class BiRefNetService {
       return EditResult(
         ok: true,
         outputPath: outputPath,
-        creditsUsed: 2,
+        creditsUsed: 1,
         duration: sw.elapsed,
       );
     } on PlatformException catch (e) {

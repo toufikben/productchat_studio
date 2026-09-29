@@ -1,6 +1,7 @@
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'billing_service.dart';
+
 /// RefundService — يعالج الاسترداد وحالات Chargeback.
 ///
 /// القواعد:
@@ -39,9 +40,9 @@ class RefundService {
     await history.put(_kRefundHistory, list);
   }
 
-  /// استرداد Credits.
+  /// استرداد Credits: خصم الرصيد المسترد من المحفظة.
   Future<void> refundCredits(int amount) async {
-    await billingService.grantCredits(amount);
+    await billingService.clawback(amount);
   }
 
   /// تعليق Pro بعد Chargeback.
@@ -53,13 +54,15 @@ class RefundService {
   }
 
   /// عدد الاستردادات.
-  int getRefundCount() => Hive.box<dynamic>('analytics').values
+  int getRefundCount() => Hive.box<dynamic>('analytics')
+      .values
       .where((e) => (e as Map)['event'] == 'refund')
       .length;
 
   /// سجل الاستردادات.
   List<Map<String, dynamic>> getHistory() {
-    final list = Hive.box<dynamic>('settings').get(_kRefundHistory, defaultValue: []) as List;
+    final list = Hive.box<dynamic>('settings')
+        .get(_kRefundHistory, defaultValue: []) as List;
     return list.map((e) => Map<String, dynamic>.from(e as Map)).toList();
   }
 

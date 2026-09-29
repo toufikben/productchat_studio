@@ -59,7 +59,7 @@ void main() {
 
     final first = await service.removeBg(input.path);
     expect(first.ok, isTrue);
-    expect(first.creditsUsed, 2);
+    expect(first.creditsUsed, 1);
     expect(calls.map((c) => c.method), ['isLoaded', 'loadModel', 'removeBg']);
 
     calls.clear();
@@ -74,8 +74,7 @@ void main() {
 
     await BiRefNetService(models: _FakeModelManager()).removeBg(input.path);
 
-    final removeBgCall =
-        calls.firstWhere((c) => c.method == 'removeBg');
+    final removeBgCall = calls.firstWhere((c) => c.method == 'removeBg');
     expect((removeBgCall.arguments as Map)['path'], input.path);
   });
 
