@@ -97,7 +97,7 @@ void main() {
 
     await service.processAll(paths);
 
-    expect(charged, [3]);
+    expect(charged, [3, 3]);
     expect(service.state.jobs[0].status, BatchItemStatus.completed);
     expect(service.state.jobs[1].status, BatchItemStatus.failed);
     expect(service.state.jobs[1].error, contains('Ran out of credits'));
