@@ -42,7 +42,7 @@ class RefundService {
 
   /// استرداد Credits: خصم الرصيد المسترد من المحفظة.
   Future<void> refundCredits(int amount) async {
-    await billingService.clawback(amount);
+    await billingService.ledger.clawback(amount);
   }
 
   /// تعليق Pro بعد Chargeback.
