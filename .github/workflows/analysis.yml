@@ -14,6 +14,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Two commits. The formatting gate below diffs HEAD^ HEAD, and on the
+          # default one-commit shallow checkout the revision does not exist, git
+          # fails inside the process substitution, and the gate passed while
+          # checking nothing.
+          fetch-depth: 2
 
       - uses: subosito/flutter-action@v2
         with:
@@ -38,10 +44,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t DART_FILES < <(
-            git diff --name-only HEAD^ HEAD -- 'lib/**/*.dart' 'test/**/*.dart'
-          )
+          if git rev-parse --verify --quiet HEAD^ >/dev/null; then
+            CHANGED=$(git diff --name-only HEAD^ HEAD -- 'lib/**/*.dart' 'test/**/*.dart')
+          else
+            # Root commit: nothing to diff against, so check this commit's files.
+            CHANGED=$(git show --name-only --pretty=format: HEAD -- 'lib/**/*.dart' 'test/**/*.dart')
+          fi
+          mapfile -t DART_FILES < <(printf '%s\n' "$CHANGED" | awk 'NF')
           if [ "${#DART_FILES[@]}" -gt 0 ]; then
+            echo "Checking formatting of ${#DART_FILES[@]} changed Dart file(s):"
+            printf '  %s\n' "${DART_FILES[@]}"
             dart format --output=none --set-exit-if-changed "${DART_FILES[@]}"
           else
             echo "No Dart files changed in this commit."
