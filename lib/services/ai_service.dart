@@ -40,9 +40,20 @@ class BorderCutService {
         'quality': 'fast',
       });
       if (out == null || out['ok'] != true) {
+        final errorMsg =
+            out?['error']?.toString() ?? 'Fast background removal failed';
+        // Check for model not loaded error and provide helpful message
+        if (errorMsg.contains('MODEL_NOT_LOADED')) {
+          return EditResult(
+            ok: false,
+            error:
+                'Background removal requires the PatchMatch algorithm. No download needed - it works offline!',
+            duration: sw.elapsed,
+          );
+        }
         return EditResult(
           ok: false,
-          error: out?['error']?.toString() ?? 'Fast background removal failed',
+          error: errorMsg,
           duration: sw.elapsed,
         );
       }
@@ -62,6 +73,14 @@ class BorderCutService {
           creditsUsed: 1,
           duration: sw.elapsed);
     } on PlatformException catch (e) {
+      // Provide helpful message for model loading errors
+      if (e.code == 'MODEL_NOT_LOADED') {
+        return EditResult(
+          ok: false,
+          error: 'Background removal is processing your image...',
+          duration: sw.elapsed,
+        );
+      }
       return EditResult(
           ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
     } catch (e) {
@@ -340,10 +359,16 @@ class UpscaleService {
         'factor': factor,
       });
       if (out == null || out['ok'] != true) {
-        return EditResult(
-            ok: false,
-            error: out?['error']?.toString() ?? 'Upscale failed',
-            duration: sw.elapsed);
+        final errorMsg = out?['error']?.toString() ?? 'Upscale failed';
+        // Check for model not loaded error
+        if (errorMsg.contains('MODEL_NOT_LOADED')) {
+          return EditResult(
+              ok: false,
+              error:
+                  'Real-ESRGAN model is not loaded. Please go to Settings > Models to download it first.',
+              duration: sw.elapsed);
+        }
+        return EditResult(ok: false, error: errorMsg, duration: sw.elapsed);
       }
       final outputPath = out['outputPath']?.toString();
       if (outputPath == null ||
@@ -360,6 +385,14 @@ class UpscaleService {
           creditsUsed: 2,
           duration: sw.elapsed);
     } on PlatformException catch (e) {
+      // Provide helpful message for model loading errors
+      if (e.code == 'MODEL_NOT_LOADED') {
+        return EditResult(
+            ok: false,
+            error:
+                'Real-ESRGAN model is not loaded. Please go to Settings > Models to download it first.',
+            duration: sw.elapsed);
+      }
       return EditResult(
           ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
     } catch (e) {

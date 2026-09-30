@@ -79,72 +79,113 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             "_nobg_${System.currentTimeMillis()}"
         )
 
-        var input: Bitmap? = null
-        var output: Bitmap? = null
+        // Run heavy processing on background thread to avoid ANR
+        Thread {
+            var input: Bitmap? = null
+            var output: Bitmap? = null
 
-        try {
-            input = decodeBitmap(path)
-                ?: return result.error(
-                    "DECODE_FAIL",
-                    "Unable to decode input image",
-                    null
-                )
+            try {
+                input = decodeBitmap(path)
+                    ?: run {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error(
+                                "DECODE_FAIL",
+                                "Unable to decode input image",
+                                null
+                            )
+                        }
+                        return@Thread
+                    }
 
-            val processed = PatchMatchRemover().remove(input)
-            output = processed
+                // Check image size before processing
+                if (input.width <= 2 || input.height <= 2) {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        result.error(
+                            "IMAGE_TOO_SMALL",
+                            "Image is too small for background removal (minimum 3x3 pixels)",
+                            null
+                        )
+                    }
+                    input.recycle()
+                    return@Thread
+                }
 
-            FileOutputStream(outputPath).use { stream ->
-                if (!processed.compress(
-                        Bitmap.CompressFormat.PNG,
-                        100,
-                        stream
+                val processed = PatchMatchRemover().remove(input)
+                output = processed
+
+                FileOutputStream(outputPath).use { stream ->
+                    if (!processed.compress(
+                            Bitmap.CompressFormat.PNG,
+                            100,
+                            stream
+                        )
+                    ) {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error(
+                                "EXPORT_FAIL",
+                                "Unable to write output image",
+                                null
+                            )
+                        }
+                        return@Thread
+                    }
+                }
+
+                val outputFile = java.io.File(outputPath)
+
+                if (!outputFile.exists() || outputFile.length() <= 0L) {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        result.error(
+                            "EXPORT_FAIL",
+                            "Output image was not created",
+                            null
+                        )
+                    }
+                    return@Thread
+                }
+
+                val finalWidth = processed.width
+                val finalHeight = processed.height
+
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    result.success(
+                        mapOf(
+                            "ok" to true,
+                            "outputPath" to outputPath,
+                            "width" to finalWidth,
+                            "height" to finalHeight,
+                            "quality" to quality
+                        )
                     )
-                ) {
+                }
+            } catch (e: IllegalArgumentException) {
+                Log.e(TAG, "removeBg failed - invalid image", e)
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
                     result.error(
-                        "EXPORT_FAIL",
-                        "Unable to write output image",
+                        "INVALID_IMAGE",
+                        e.message ?: "Image is not suitable for background removal",
                         null
                     )
-                    return
                 }
+            } catch (e: Throwable) {
+                Log.e(TAG, "removeBg failed", e)
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    result.error(
+                        "PROCESSING_ERROR",
+                        e.message ?: "Background removal failed",
+                        null
+                    )
+                }
+            } finally {
+                try {
+                    input?.recycle()
+                } catch (_: Throwable) {}
+
+                try {
+                    output?.recycle()
+                } catch (_: Throwable) {}
             }
-
-            val outputFile = java.io.File(outputPath)
-
-            if (!outputFile.exists() || outputFile.length() <= 0L) {
-                result.error(
-                    "EXPORT_FAIL",
-                    "Output image was not created",
-                    null
-                )
-                return
-            }
-
-            result.success(
-                mapOf(
-                    "ok" to true,
-                    "outputPath" to outputPath,
-                    "width" to processed.width,
-                    "height" to processed.height,
-                    "quality" to quality
-                )
-            )
-        } catch (e: Throwable) {
-            Log.e(TAG, "removeBg failed", e)
-            result.error(
-                "PROCESSING_ERROR",
-                e.message ?: "Background removal failed",
-                null
-            )
-        } finally {
-            try {
-                input?.recycle()
-            } catch (_: Throwable) {}
-
-            try {
-                output?.recycle()
-            } catch (_: Throwable) {}
-        }
+        }.start()
     }
 
     private fun handleInpaint(
@@ -184,109 +225,139 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             return
         }
 
+        // Check if LaMa model is loaded before processing
+        synchronized(lock) {
+            if (lamaSession == null) {
+                result.error(
+                    "MODEL_NOT_LOADED",
+                    "LaMa model is not loaded. Please download models from Settings > Models first.",
+                    null
+                )
+                return
+            }
+        }
+
         val outputPath = derivedOutputPath(
             path,
             "_inpaint_${System.currentTimeMillis()}"
         )
 
-        var image: Bitmap? = null
-        var mask: Bitmap? = null
-        var output: Bitmap? = null
+        // Run heavy inference on background thread to avoid ANR
+        Thread {
+            var image: Bitmap? = null
+            var mask: Bitmap? = null
+            var output: Bitmap? = null
 
-        try {
-            image = decodeBitmap(path)
-                ?: return result.error(
-                    "DECODE_FAIL",
-                    "Unable to decode input image",
-                    null
-                )
+            try {
+                image = decodeBitmap(path)
+                    ?: run {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error(
+                                "DECODE_FAIL",
+                                "Unable to decode input image",
+                                null
+                            )
+                        }
+                        return@Thread
+                    }
 
-            mask = decodeBitmap(maskPath)
-                ?: return result.error(
-                    "MASK_DECODE_FAIL",
-                    "Unable to decode mask",
-                    null
-                )
+                mask = decodeBitmap(maskPath)
+                    ?: run {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error(
+                                "MASK_DECODE_FAIL",
+                                "Unable to decode mask",
+                                null
+                            )
+                        }
+                        return@Thread
+                    }
 
-            val decodedImage = image
-                ?: return result.error(
-                    "DECODE_FAIL",
-                    "Unable to decode input image",
-                    null
-                )
-            val decodedMask = mask
-                ?: return result.error(
-                    "MASK_DECODE_FAIL",
-                    "Unable to decode mask",
-                    null
-                )
-            if (decodedMask.width <= 0 || decodedMask.height <= 0) {
-                result.error("INVALID_MASK", "Mask dimensions are invalid", null)
-                return
-            }
+                val decodedImage = image
+                val decodedMask = mask
 
-            output = synchronized(lock) {
-                runLaMa(decodedImage, decodedMask)
-            }
+                if (decodedMask.width <= 0 || decodedMask.height <= 0) {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        result.error("INVALID_MASK", "Mask dimensions are invalid", null)
+                    }
+                    return@Thread
+                }
 
-            // NEVER return the original image when inference fails.
-            val inpainted = output
-            if (inpainted == null) {
-                result.error(
-                    "INFERENCE_FAIL",
-                    "LaMa inference failed",
-                    null
-                )
-                return
-            }
+                val inpainted = synchronized(lock) {
+                    runLaMa(decodedImage, decodedMask)
+                }
 
-            FileOutputStream(outputPath).use { stream ->
-                if (!inpainted.compress(
-                        Bitmap.CompressFormat.PNG,
-                        100,
-                        stream
+                // NEVER return the original image when inference fails.
+                if (inpainted == null) {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        result.error(
+                            "INFERENCE_FAIL",
+                            "LaMa inference failed - model may be corrupted or incompatible",
+                            null
+                        )
+                    }
+                    return@Thread
+                }
+
+                FileOutputStream(outputPath).use { stream ->
+                    if (!inpainted.compress(
+                            Bitmap.CompressFormat.PNG,
+                            100,
+                            stream
+                        )
+                    ) {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error(
+                                "EXPORT_FAIL",
+                                "Unable to write inpaint output",
+                                null
+                            )
+                        }
+                        return@Thread
+                    }
+                }
+
+                val outputFile = java.io.File(outputPath)
+
+                if (!outputFile.exists() || outputFile.length() <= 0L) {
+                    android.os.Handler(android.os.Looper.getMainLooper()).post {
+                        result.error(
+                            "EXPORT_FAIL",
+                            "Inpaint output was not created",
+                            null
+                        )
+                    }
+                    return@Thread
+                }
+
+                val finalWidth = inpainted.width
+                val finalHeight = inpainted.height
+
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    result.success(
+                        mapOf(
+                            "ok" to true,
+                            "outputPath" to outputPath,
+                            "width" to finalWidth,
+                            "height" to finalHeight
+                        )
                     )
-                ) {
+                }
+            } catch (e: Throwable) {
+                Log.e(TAG, "inpaint failed", e)
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
                     result.error(
-                        "EXPORT_FAIL",
-                        "Unable to write inpaint output",
+                        "INPAINT_ERROR",
+                        e.message ?: "Inpaint failed",
                         null
                     )
-                    return
                 }
+            } finally {
+                try { image?.recycle() } catch (_: Throwable) {}
+                try { mask?.recycle() } catch (_: Throwable) {}
+                try { output?.recycle() } catch (_: Throwable) {}
             }
-
-            val outputFile = java.io.File(outputPath)
-
-            if (!outputFile.exists() || outputFile.length() <= 0L) {
-                result.error(
-                    "EXPORT_FAIL",
-                    "Inpaint output was not created",
-                    null
-                )
-                return
-            }
-
-            result.success(
-                mapOf(
-                    "ok" to true,
-                    "outputPath" to outputPath,
-                    "width" to inpainted.width,
-                    "height" to inpainted.height
-                )
-            )
-        } catch (e: Throwable) {
-            Log.e(TAG, "inpaint failed", e)
-            result.error(
-                "INPAINT_ERROR",
-                e.message ?: "Inpaint failed",
-                null
-            )
-        } finally {
-            try { image?.recycle() } catch (_: Throwable) {}
-            try { mask?.recycle() } catch (_: Throwable) {}
-            try { output?.recycle() } catch (_: Throwable) {}
-        }
+        }.start()
     }
 
     private fun handleUpscale(call: MethodCall, result: MethodChannel.Result) {
@@ -305,33 +376,64 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
         if (path == null) {
             result.error("INVALID_ARGS", "path required", null); return
         }
+
+        // Check if Real-ESRGAN model is loaded before processing
+        synchronized(lock) {
+            if (esrganSession == null) {
+                result.error(
+                    "MODEL_NOT_LOADED",
+                    "Real-ESRGAN model is not loaded. Please download models from Settings > Models first.",
+                    null
+                )
+                return
+            }
+        }
+
         val outputPath =
             derivedOutputPath(path, "_${factor}x_${System.currentTimeMillis()}")
 
-        try {
-            val bmp = decodeBitmap(path)
-                ?: return result.error("DECODE_FAIL", "Cannot decode", null)
+        // Run heavy inference on background thread to avoid ANR
+        Thread {
+            try {
+                val bmp = decodeBitmap(path)
+                    ?: run {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error("DECODE_FAIL", "Cannot decode", null)
+                        }
+                        return@Thread
+                    }
 
-            if (esrganSession == null) {
-                return result.error("MODEL_NOT_LOADED", "Real-ESRGAN model not loaded", null)
-            }
-            val output = synchronized(lock) { runEsrgan(bmp, factor) }
-                ?: return result.error("INFERENCE_FAIL", "Real-ESRGAN inference failed", null)
-            FileOutputStream(outputPath).use {
-                output.compress(Bitmap.CompressFormat.PNG, 100, it)
-            }
+                val output = synchronized(lock) { runEsrgan(bmp, factor) }
+                    ?: run {
+                        android.os.Handler(android.os.Looper.getMainLooper()).post {
+                            result.error("INFERENCE_FAIL", "Real-ESRGAN inference failed", null)
+                        }
+                        return@Thread
+                    }
 
-            result.success(mapOf(
-                "ok" to true,
-                "outputPath" to outputPath,
-                "width" to output.width,
-                "height" to output.height,
-                "factor" to factor
-            ))
-        } catch (e: Throwable) {
-            Log.e(TAG, "upscale failed", e)
-            result.error("UPSCALE_ERROR", e.message, null)
-        }
+                FileOutputStream(outputPath).use {
+                    output.compress(Bitmap.CompressFormat.PNG, 100, it)
+                }
+
+                val finalWidth = output.width
+                val finalHeight = output.height
+
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    result.success(mapOf(
+                        "ok" to true,
+                        "outputPath" to outputPath,
+                        "width" to finalWidth,
+                        "height" to finalHeight,
+                        "factor" to factor
+                    ))
+                }
+            } catch (e: Throwable) {
+                Log.e(TAG, "upscale failed", e)
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    result.error("UPSCALE_ERROR", e.message, null)
+                }
+            }
+        }.start()
     }
 
     private fun handleLoadModel(call: MethodCall, result: MethodChannel.Result) {

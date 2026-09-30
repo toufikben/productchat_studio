@@ -32,14 +32,18 @@ class SeikaService {
       final loadError = await _ensureLamaLoaded();
       if (loadError != null) return loadError;
 
-      final out = await _channel
-          .invokeMapMethod<String, dynamic>('inpaint', {
+      final out = await _channel.invokeMapMethod<String, dynamic>('inpaint', {
         'path': imagePath,
         'maskPath': maskPath,
       });
       if (out == null || out['ok'] != true) {
-        return EditResult.failure(
-            out?['error']?.toString() ?? 'LaMa inpainting failed.');
+        final errorMsg = out?['error']?.toString() ?? 'LaMa inpainting failed.';
+        // Check for model not loaded error
+        if (errorMsg.contains('MODEL_NOT_LOADED')) {
+          return EditResult.failure(
+              'LaMa inpainting requires downloading the LaMa model first. Go to Settings > Models to download.');
+        }
+        return EditResult.failure(errorMsg);
       }
       final output = out['outputPath']?.toString();
       if (output == null || output.isEmpty) {
@@ -50,6 +54,11 @@ class SeikaService {
       return const EditResult.failure(
           'Seika native bridge is not implemented on this platform.');
     } on PlatformException catch (e) {
+      // Provide helpful message for model loading errors
+      if (e.code == 'MODEL_NOT_LOADED') {
+        return EditResult.failure(
+            'LaMa model is not loaded. Please go to Settings > Models to download it first.');
+      }
       return EditResult.failure('Seika inpaint failed: ${e.message ?? e.code}');
     }
   }
