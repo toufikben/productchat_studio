@@ -10,6 +10,25 @@ class NavItem {
       {required this.icon, required this.activeIcon, required this.label});
 }
 
+/// Publishes the bottom space the overlay [FloatingNavBar] claims, so the page
+/// underneath it can keep its last row clear. The same screens are also pushed
+/// as standalone routes with no bar over them, and there this reads 0.
+class NavBarClearance extends InheritedWidget {
+  final double value;
+  const NavBarClearance({
+    super.key,
+    required this.value,
+    required super.child,
+  });
+
+  static double of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<NavBarClearance>()?.value ?? 0;
+
+  @override
+  bool updateShouldNotify(NavBarClearance oldWidget) =>
+      value != oldWidget.value;
+}
+
 class FloatingNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;

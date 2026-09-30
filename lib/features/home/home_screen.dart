@@ -40,7 +40,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       backgroundColor: AppColors.bg,
       body: Stack(
         children: [
-          _buildPage(),
+          NavBarClearance(
+            value: FeatureFlags.floatingNavBar
+                ? FloatingNavBar.clearance(
+                    MediaQuery.viewPaddingOf(context).bottom)
+                : 0,
+            child: _buildPage(),
+          ),
           if (FeatureFlags.floatingNavBar)
             FloatingNavBar(
               currentIndex: _navIndex,
@@ -80,9 +86,7 @@ class _HomeDashboard extends ConsumerWidget {
     // The floating bar lifts itself by the system inset, so the scrollable
     // content has to make the same amount of room or the last row hides
     // behind it.
-    final navClearance = FeatureFlags.floatingNavBar
-        ? FloatingNavBar.clearance(MediaQuery.viewPaddingOf(context).bottom)
-        : 20.0;
+    final navClearance = 20.0 + NavBarClearance.of(context);
 
     return SafeArea(
       child: Padding(

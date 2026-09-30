@@ -14,7 +14,8 @@ class BatchScreen extends ConsumerWidget {
     if (!FeatureFlags.batchProcessing) {
       return Scaffold(
         appBar: AppBar(title: const Text('Batch processing')),
-        body: const Center(child: Text('Batch processing is under development')),
+        body:
+            const Center(child: Text('Batch processing is under development')),
       );
     }
     return Scaffold(
@@ -62,40 +63,48 @@ class BatchScreen extends ConsumerWidget {
                                     ),
                                     actions: [
                                       TextButton(
-                                        onPressed: () => Navigator.pop(dialogContext, false),
+                                        onPressed: () =>
+                                            Navigator.pop(dialogContext, false),
                                         child: const Text('Remove background'),
                                       ),
                                       FilledButton(
-                                        onPressed: () => Navigator.pop(dialogContext, true),
+                                        onPressed: () =>
+                                            Navigator.pop(dialogContext, true),
                                         child: const Text('Add shadow'),
                                       ),
                                     ],
                                   ),
                                 );
                                 if (addShadow != null) {
-                                  await service.processAll(paths, addShadow: addShadow);
+                                  await service.processAll(paths,
+                                      addShadow: addShadow);
                                 }
                               }
                             },
                       icon: const Icon(Icons.add_photo_alternate),
                       label: const Text('Select images')),
-                  const SizedBox(height: 16),
-                  LinearProgressIndicator(
-                      value: p.jobs.isEmpty ? 0 : p.fraction),
-                  const SizedBox(height: 8),
+                  if (p.jobs.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    LinearProgressIndicator(value: p.fraction),
+                    const SizedBox(height: 8),
+                  ],
                   if (p.error != null)
                     Text(
                       p.error!,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
+                      style:
+                          TextStyle(color: Theme.of(context).colorScheme.error),
                     ),
-                  Text('${p.completed} / ${p.jobs.length} completed'),
+                  if (p.jobs.isNotEmpty)
+                    Text('${p.completed} / ${p.jobs.length} completed'),
                   if (p.running)
                     Row(
                       children: [
                         Expanded(
                           child: OutlinedButton.icon(
-                            onPressed: p.paused ? service.resume : service.pause,
-                            icon: Icon(p.paused ? Icons.play_arrow : Icons.pause),
+                            onPressed:
+                                p.paused ? service.resume : service.pause,
+                            icon:
+                                Icon(p.paused ? Icons.play_arrow : Icons.pause),
                             label: Text(p.paused ? 'Resume' : 'Pause'),
                           ),
                         ),
@@ -130,7 +139,8 @@ class BatchScreen extends ConsumerWidget {
                                 subtitle: Text(
                                   j.error ?? j.output ?? j.status.name,
                                 ),
-                                trailing: !p.running && j.status.name == 'failed'
+                                trailing: !p.running &&
+                                        j.status.name == 'failed'
                                     ? IconButton(
                                         tooltip: 'Retry item',
                                         onPressed: () => service.retrySingle(i),

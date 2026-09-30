@@ -44,9 +44,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isPro = _billing.proService.isPro;
     final isLifetime = _billing.proService.isLifetime;
     final expiry = _billing.proService.expiry;
-    final navClearance = FeatureFlags.floatingNavBar
-        ? FloatingNavBar.clearance(MediaQuery.viewPaddingOf(context).bottom)
-        : 32.0;
+    final navClearance = 32.0 + NavBarClearance.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: SafeArea(

@@ -111,9 +111,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final navClearance = FeatureFlags.floatingNavBar
-        ? FloatingNavBar.clearance(MediaQuery.viewPaddingOf(context).bottom)
-        : 12.0;
+    final navClearance = 12.0 + NavBarClearance.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('ProductChat Studio'),
@@ -126,12 +124,17 @@ class _ChatScreenState extends State<ChatScreen> {
         ],
       ),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(24, 24, 24, navClearance),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
+              // A fixed preview height keeps the controls below it reachable:
+              // the Smart suggestions card grows with however many findings the
+              // analysis returns, and a flex-sized preview then pushed the last
+              // button off screen.
+              SizedBox(
+                height: MediaQuery.sizeOf(context).height * 0.28,
                 child: _imagePath == null
                     ? const Center(
                         child: Text(
