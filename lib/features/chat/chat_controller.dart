@@ -4,10 +4,9 @@ import 'package:speech_to_text/speech_to_text.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/constants.dart';
 import '../../models/edit_request.dart';
-import '../../services/ai_service.dart' hide ExportService;
+import '../../services/ai_service.dart';
 import '../../services/ai/relight_service.dart';
 import '../../services/ai/colorize_service.dart';
-import '../../services/compliance_service.dart';
 import '../../services/product_fidelity_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/storage_service.dart';
@@ -72,7 +71,7 @@ class ChatController extends StateNotifier<ChatState> {
   final BillingService _billing;
   final _border = BorderCutService();
   final _seika = SeikaService();
-  final _upscale = UpscaleService();
+  final _ai = AiService();
   final _shadow = ShadowService();
   final _relight = RelightService();
   final _colorize = ColorizeService();
@@ -313,7 +312,10 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.removeBg:
         return _border.removeBg(path);
       case EditOp.enhance:
-        return _upscale.upscale(path, factor: 4);
+        // One intent, one result. The chat used to call UpscaleService(factor:4)
+        // while AiService.apply used BasicEnhanceService, so "enhance" meant two
+        // different operations depending on which screen you tapped it from.
+        return _ai.apply(path, EditOp.enhance);
       case EditOp.shadow:
         return _shadow.addShadow(path,
             type: req.params['type'] as String? ?? 'natural');
@@ -323,8 +325,11 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.colorize:
         return _colorize.colorize(path);
       case EditOp.export:
-        final f = await _export.export(path, format: 'jpg', size: 2000);
-        return EditResult.success(outputPath: f.path, creditsUsed: 0);
+        // Same ExportService AiService uses (exportImage), so both paths
+        // flatten onto white rather than one of them emitting black-backed
+        // JPEGs from transparent cut-outs.
+        final f = await _export.exportImage(path, format: 'jpg', quality: 92);
+        return f;
       case EditOp.inpaint:
         final maskPath = req.params['maskPath'] as String?;
         if (maskPath == null || maskPath.isEmpty) {

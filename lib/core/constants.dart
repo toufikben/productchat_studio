@@ -18,6 +18,10 @@ class AppConstants {
   static const creditsPerExport = 0;
   static const freeHasWatermark = true;
   static const freeUsesPatchMatchOnly = true;
+
+  /// Legacy alias retained so existing call sites keep compiling. New code must
+  /// pick an explicit tier: the quality actually performed determines the cost
+  /// (fast 1 / balanced 2 / best 3), see `AiService.apply`.
   static const creditsPerBackground = creditsPerBackgroundFast;
 
   // ─── IAP Product IDs (must match Play Console exactly) ───
@@ -60,22 +64,33 @@ class AppConstants {
   // ─── Model URLs ───
   static const modelMiganUrl =
       'https://huggingface.co/Toufikben/productchat-models/resolve/main/migan.onnx';
-  static const modelLamaUrl =
-      'https://huggingface.co/Toufikben/productchat-models/resolve/main/lama_fp16.onnx';
   static const modelRealEsrganUrl =
       'https://huggingface.co/Toufikben/productchat-models/resolve/main/real_esrgan_x4.onnx';
   static const modelBiRefNetUrl =
       'https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model_fp16.onnx';
 
+  /// MODNet portrait/product matting — the low-tier cut-out path.
+  ///
+  /// 25.9MB instead of BiRefNet's 114.5MB so a 4GB device can still remove a
+  /// background, and fast enough to refresh while a slider is dragged.
+  ///
+  /// fp32 rather than fp16: this is the CPU path for devices without a usable
+  /// NNAPI/GPU delegate, and ONNX Runtime's CPU EP does not implement fp16
+  /// kernels, so an fp16 graph would fall back or fail outright.
+  static const modelModNetUrl =
+      'https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx';
+
   // ─── SHA-256 for committed Hugging Face artifacts ───
   static const modelMiganSha256 =
       '593eba0b7e04730f1b61c0a3cbca68d97d8d6a7ff5c6a44a7b9d7fcd880fc5ae';
-  static const modelLamaSha256 =
-      '37f2e4888eb27aa08841786b506fa094156c497de3d954ebf7a297c61a7fb4ea';
   static const modelRealEsrganSha256 =
       '5c586662929cbc686c1a5c38d9c060dbdb4ea5863a1f7672b8c0761e6b89c033';
   static const modelBiRefNetSha256 =
       'd39b897ceb16ae654c1731f3dba0cf9b368d9cae74b5a57459b455cc8bfec402';
+
+  /// Real checksum of `Xenova/modnet` `onnx/model.onnx` (25,888,640 B).
+  static const modelModNetSha256 =
+      '07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9';
   static const dreamLiteEnabled = false;
 
   // ─── Limits ───

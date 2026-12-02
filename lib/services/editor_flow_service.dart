@@ -1,9 +1,9 @@
-import 'dart:io';
+﻿import 'dart:io';
 
 import 'package:image/image.dart' as img;
 
 import '../models/edit_request.dart';
-import 'ai_service.dart' hide ExportService;
+import 'ai_service.dart';
 import 'compliance_service.dart';
 import 'export_verification_service.dart';
 import 'history_service.dart';
@@ -20,7 +20,7 @@ class EditorFlowService {
   final BorderCutService _border = BorderCutService();
   final ShadowCompositorService _shadow = ShadowCompositorService();
   final BasicEnhanceService _enhance = BasicEnhanceService();
-  final ExportService _export = ExportService();
+  final ComplianceExportService _export = ComplianceExportService();
   final HistoryService _history = HistoryService();
   final ExportVerificationService _verify = ExportVerificationService();
 

@@ -12,6 +12,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img;
 
+import '../core/constants.dart';
 import '../models/edit_request.dart';
 import 'output_paths.dart';
 import 'model_manager.dart';
@@ -514,16 +515,33 @@ class AiService {
 
     switch (op) {
       case EditOp.removeBg:
-        switch (removeBgQuality.toLowerCase()) {
+        // The three declared price tiers were dead: creditsPerBackgroundPro (2)
+        // and Ultra (3) had no reference anywhere, so every quality level was
+        // billed as `fast` (1). Price now tracks the work actually performed.
+        final String quality = removeBgQuality.toLowerCase();
+        final EditResult result;
+        final int cost;
+        switch (quality) {
           case 'fast':
-            return _border.removeBg(imagePath);
+            result = await _border.removeBg(imagePath);
+            cost = AppConstants.creditsPerBackgroundFast;
           case 'balanced':
+            result = await _birefnet.removeBg(imagePath);
+            cost = AppConstants.creditsPerBackgroundPro;
           case 'best':
-            return _birefnet.removeBg(imagePath);
+            result = await _birefnet.removeBg(imagePath);
+            cost = AppConstants.creditsPerBackgroundUltra;
           default:
             return const EditResult.failure(
                 'Unsupported background-removal quality');
         }
+        if (!result.ok) return result;
+        return EditResult(
+          ok: true,
+          outputPath: result.outputPath,
+          creditsUsed: cost,
+          duration: result.duration,
+        );
 
       case EditOp.inpaint:
         if (maskPath == null || maskPath.trim().isEmpty) {

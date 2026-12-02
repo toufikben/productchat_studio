@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'editor_controller.dart';
@@ -129,7 +129,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     final input = ref.read(editorProvider).imagePath;
     if (!mounted || options == null || input == null) return;
     try {
-      final output = await ExportService().export(
+      final output = await ComplianceExportService().export(
         input,
         format: options.format,
         size: options.size,

@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:typed_data';
 import 'dart:math' as math;
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -241,7 +241,7 @@ class ComplianceService {
 // ═══════════════════════════════════════════════════════════════
 // Export Service (Complete)
 // ═══════════════════════════════════════════════════════════════
-class ExportService {
+class ComplianceExportService {
   Future<File> export(
     String inputPath, {
     required String format,

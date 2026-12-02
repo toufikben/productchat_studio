@@ -82,15 +82,19 @@ class FeatureFlags {
     'miGan': FeatureFlag(
         key: 'miGan',
         tier: FeatureTier.beta,
-        betaMessage: 'First use requires ~80MB model download'),
+        betaMessage: 'First use requires a ~30MB model download'),
+    // `lamaInpaint` was beta, i.e. enabled, while docs/MODEL_INVENTORY.md
+    // records MI-GAN's runtime as "not pinned" and AI_HANDOFF.md says to keep
+    // it disabled until the commercial question is settled. LaMa is also the
+    // one model whose Places2 provenance is unresolved. Disabled, not beta.
     'lamaInpaint': FeatureFlag(
         key: 'lamaInpaint',
-        tier: FeatureTier.beta,
-        betaMessage: 'First use requires ~105MB model download'),
+        tier: FeatureTier.disabled,
+        betaMessage: 'Inpainting runs on MI-GAN; the LaMa path is retired'),
     'realEsrgan': FeatureFlag(
         key: 'realEsrgan',
         tier: FeatureTier.beta,
-        betaMessage: 'First use requires ~64MB model download'),
+        betaMessage: 'First use requires a ~67MB model download'),
     'batchProcessing': FeatureFlag(
         key: 'batchProcessing',
         tier: FeatureTier.beta,

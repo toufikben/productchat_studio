@@ -165,12 +165,32 @@ class HistoryService {
     }
   }
 
+  /// Whether [path] is a file this app created and may therefore delete.
+  ///
+  /// This is a safety gate, not a convenience: history entries can point at a
+  /// path the user picked, and deleting one of those would destroy an original
+  /// photograph. Two markers are trusted — the `batch_` prefix and the
+  /// free-watermark suffix — because nothing else in the app writes them.
+  ///
+  /// The directory hints are matched case-insensitively. They previously
+  /// included the literal `tmp`, which is correct on Linux/macOS (`/tmp`) but
+  /// never matches Windows (`%LOCALAPPDATA%\Temp`), so on Windows the file was
+  /// dropped from history while remaining on disk. Deleting the entry but
+  /// leaking the file is exactly the failure the user notices: storage grows and
+  /// "delete" appears not to work.
   static bool _isManagedOutput(String path) {
-    if (path.contains('_free_watermarked')) return true;
-    final fileName = path.split(Platform.pathSeparator).last;
+    final lower = path.toLowerCase();
+    if (lower.contains('_free_watermarked')) return true;
+    final fileName = path.split(RegExp(r'[/\\]')).last;
     if (!fileName.startsWith('batch_')) return false;
-    const appDirHints = ['com.productchat', 'Application Support', 'tmp', 'cache'];
-    return appDirHints.any((hint) => path.contains(hint));
+    const appDirHints = [
+      'com.productchat',
+      'application support',
+      'tmp',
+      'temp',
+      'cache',
+    ];
+    return appDirHints.any(lower.contains);
   }
 }
 

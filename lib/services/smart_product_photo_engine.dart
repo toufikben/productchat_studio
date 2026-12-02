@@ -1,10 +1,10 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:io';
 
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
 import '../models/platform_spec.dart';
-import 'ai_service.dart' hide ExportService;
+import 'ai_service.dart';
 import 'compliance_service.dart';
 import 'history_service.dart';
 import 'product_fidelity_service.dart';
@@ -121,7 +121,7 @@ class SmartProductPhotoEngine {
   SmartProductPhotoEngine({
     SmartAnalysisService? analysis,
     ProductFidelityService? fidelity,
-    ExportService? exporter,
+    ComplianceExportService? exporter,
     HistoryService? history,
     BorderCutService? backgroundRemover,
     BasicEnhanceService? enhancer,
@@ -130,7 +130,7 @@ class SmartProductPhotoEngine {
     SeikaService? inpainting,
   })  : _analysis = analysis ?? SmartAnalysisService(),
         _fidelity = fidelity ?? ProductFidelityService(),
-        _exporter = exporter ?? ExportService(),
+        _exporter = exporter ?? ComplianceExportService(),
         _history = history ?? historyService,
         _backgroundRemover = backgroundRemover ?? BorderCutService(),
         _enhancer = enhancer ?? BasicEnhanceService(),
@@ -140,7 +140,7 @@ class SmartProductPhotoEngine {
 
   final SmartAnalysisService _analysis;
   final ProductFidelityService _fidelity;
-  final ExportService _exporter;
+  final ComplianceExportService _exporter;
   final HistoryService _history;
   final BorderCutService _backgroundRemover;
   final BasicEnhanceService _enhancer;

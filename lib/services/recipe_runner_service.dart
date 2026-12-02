@@ -1,5 +1,5 @@
-import '../models/recipe.dart';
-import 'ai_service.dart' hide ExportService;
+﻿import '../models/recipe.dart';
+import 'ai_service.dart';
 import 'ai/relight_service.dart';
 import 'ai/colorize_service.dart';
 import 'compliance_service.dart';
@@ -12,7 +12,7 @@ class RecipeRunnerService {
   final _enhance = BasicEnhanceService();
   final _relight = RelightService();
   final _colorize = ColorizeService();
-  final _export = ExportService();
+  final _export = ComplianceExportService();
   final _watermark = WatermarkService();
 
   Future<RecipeResult> run(

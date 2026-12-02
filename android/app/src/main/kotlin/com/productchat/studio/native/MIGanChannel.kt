@@ -495,91 +495,105 @@ class MIGanChannel(
             return
         }
 
-        try {
-            val image =
-                decodeBitmap(imagePath)
-                    ?: throw IllegalStateException(
-                        "Unable to decode image"
-                    )
+        // Inference runs on a worker thread: ONNX at 512x512 on the
+        // MethodChannel thread blocked the platform UI thread and froze the
+        // app. Every result callback is posted back to the main looper.
+        Thread {
+            try {
+                val image =
+                    decodeBitmap(imagePath)
+                        ?: throw IllegalStateException(
+                            "Unable to decode image"
+                        )
 
-            val mask =
-                decodeBitmap(maskPath)
-                    ?: throw IllegalStateException(
-                        "Unable to decode mask"
-                    )
+                val mask =
+                    decodeBitmap(maskPath)
+                        ?: throw IllegalStateException(
+                            "Unable to decode mask"
+                        )
 
-            val output =
-                synchronized(lock) {
-                    runInference(
-                        image,
-                        mask,
-                    )
+                val output =
+                    synchronized(lock) {
+                        runInference(
+                            image,
+                            mask,
+                        )
+                    }
+
+                image.recycle()
+                mask.recycle()
+
+                if (output == null) {
+                    postError(result, "INFERENCE_FAIL", "MI-GAN inference failed")
+                    return@Thread
                 }
 
-            image.recycle()
-            mask.recycle()
+                val outputPath =
+                    derivedOutputPath(imagePath, "_migan")
 
-            if (output == null) {
-                result.error(
-                    "INFERENCE_FAIL",
-                    "MI-GAN inference failed",
-                    null,
-                )
-                return
-            }
+                FileOutputStream(
+                    outputPath
+                ).use { stream ->
+                    if (!output.compress(
+                            Bitmap.CompressFormat.PNG,
+                            100,
+                            stream,
+                        )
+                    ) {
+                        output.recycle()
 
-            val outputPath =
-                derivedOutputPath(imagePath, "_migan")
-
-            FileOutputStream(
-                outputPath
-            ).use { stream ->
-                if (!output.compress(
-                        Bitmap.CompressFormat.PNG,
-                        100,
-                        stream,
-                    )
-                ) {
-                    output.recycle()
-
-                    result.error(
-                        "EXPORT_FAIL",
-                        "Unable to write MI-GAN output",
-                        null,
-                    )
-                    return
+                        postError(
+                            result,
+                            "EXPORT_FAIL",
+                            "Unable to write MI-GAN output",
+                        )
+                        return@Thread
+                    }
                 }
-            }
 
-            val width =
-                output.width
+                val width =
+                    output.width
 
-            val height =
-                output.height
+                val height =
+                    output.height
 
-            output.recycle()
+                output.recycle()
 
-            result.success(
-                mapOf(
-                    "ok" to true,
-                    "outputPath" to outputPath,
-                    "width" to width,
-                    "height" to height,
-                    "mode" to "migan_inpaint",
+                postSuccess(
+                    result,
+                    mapOf(
+                        "ok" to true,
+                        "outputPath" to outputPath,
+                        "width" to width,
+                        "height" to height,
+                        "mode" to "migan_inpaint",
+                    ),
                 )
-            )
-        } catch (t: Throwable) {
-            Log.e(
-                TAG,
-                "MI-GAN inpaint failed",
-                t,
-            )
+            } catch (t: Throwable) {
+                Log.e(
+                    TAG,
+                    "MI-GAN inpaint failed",
+                    t,
+                )
 
-            result.error(
-                "PROCESSING_ERROR",
-                t.message ?: "MI-GAN processing failed",
-                null,
-            )
+                postError(
+                    result,
+                    "PROCESSING_ERROR",
+                    t.message ?: "MI-GAN processing failed",
+                )
+            }
+        }.start()
+    }
+
+    private fun postSuccess(result: MethodChannel.Result, value: Any?) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            result.success(value)
+        }
+    }
+
+    private fun postError(result: MethodChannel.Result, code: String, message: String?) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            result.error(code, message, null)
         }
     }
 

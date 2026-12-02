@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -216,12 +216,12 @@ void main() {
     )..pendingCompletePurchase = true;
 
     fake.emit([purchase]);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await _settle(() => fake.completed == 1);
     expect(billing.credits, 100);
     expect(fake.completed, 1);
 
     fake.emit([purchase]);
-    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await _settle(() => fake.completed == 2);
     expect(billing.credits, 100);
     expect(fake.completed, 2);
 
@@ -320,4 +320,19 @@ class FakePurchasePlatform extends InAppPurchasePlatform {
 
   @override
   Future<String> countryCode() async => 'US';
+}
+
+
+/// Polls [condition] until it holds, instead of guessing a fixed delay.
+///
+/// The previous fixed `50ms` sleep was enough on an idle machine and flaky on
+/// a loaded CI runner: a purchase event travels through a broadcast stream and
+/// several `await`s inside the ledger, so under contention the assertion read
+/// the balance before the grant landed. Waiting on the observable outcome makes
+/// the wait as long as the work actually takes and no longer.
+Future<void> _settle(bool Function() condition) async {
+  for (var i = 0; i < 400; i++) {
+    if (condition()) return;
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
 }

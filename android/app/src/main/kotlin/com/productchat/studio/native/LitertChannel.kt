@@ -1,0 +1,575 @@
+﻿package com.productchat.studio.native
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import com.google.ai.edge.litert.Accelerator
+import com.google.ai.edge.litert.CompiledModel
+import io.flutter.plugin.common.MethodCall
+import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.io.FileOutputStream
+import kotlin.math.roundToInt
+
+/**
+ * LitertChannel - one bridge for every `.tflite` model in the app.
+ *
+ * A single bridge rather than one per model, because a LiteRT `CompiledModel`
+ * exposes the same contract for all of them: float32 in, float32 out, shape
+ * fixed by the graph. What differs between NAFNet, EDSR, M-LSD, UniSal, depth
+ * and the OCR pair is the tensor shape and the meaning of the output, not the
+ * calling convention. Twelve near-identical Kotlin classes would be twelve
+ * places for a threading or recycle bug to hide.
+ *
+ * ## Why the caller declares the shapes
+ *
+ * `CompiledModel` can report a tensor's type only by name
+ * (`getInputTensorType(name)`), and neither it nor `TensorBuffer` exposes the
+ * input or output *names*. There is therefore no way to enumerate shapes from
+ * the graph alone. The Dart `LitertService` passes `inputShape`/`outputShape`
+ * from the same registry that knows the preprocessing, so the shape is declared
+ * once, next to the code that has to match it.
+ *
+ * ## Threading
+ *
+ * Inference runs on a worker thread and every result is posted back to the main
+ * looper. `CompiledModel.run` blocks for tens to hundreds of milliseconds;
+ * calling it on the MethodChannel thread froze the platform UI in every earlier
+ * ONNX bridge in this app, and that mistake is not repeated here.
+ *
+ * ## Accelerators
+ *
+ * GPU first, CPU as the fallback. A device whose driver cannot compile the
+ * graph must still produce a picture: CPU is slower, and a slow feature beats a
+ * broken one. NPU is only used when the caller asks, because a vendor NPU
+ * compiler that fails costs a long compile attempt before the same fallback.
+ */
+class LitertChannel : MethodChannel.MethodCallHandler {
+
+    companion object {
+        const val CHANNEL = "com.productchat/litert"
+        private const val TAG = "LitertChannel"
+    }
+
+    /** A compiled graph plus the buffers it was allocated for. */
+    private class Loaded(
+        val model: CompiledModel,
+        val inputShape: IntArray,
+        val outputShape: IntArray,
+    ) {
+        fun close() {
+            try {
+                model.close()
+            } catch (t: Throwable) {
+                Log.w(TAG, "close failed", t)
+            }
+        }
+    }
+
+    private val loaded = HashMap<String, Loaded>()
+    private val lock = Any()
+
+    override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
+        when (call.method) {
+            "loadModel" -> handleLoad(call, result)
+            "runImage" -> handleRunImage(call, result)
+            "unloadModel" -> handleUnload(call, result)
+            "isLoaded" -> {
+                val id = call.argument<String>("modelId")
+                synchronized(lock) {
+                    result.success(id != null && loaded.containsKey(id))
+                }
+            }
+            else -> result.notImplemented()
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Load
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private fun handleLoad(call: MethodCall, result: MethodChannel.Result) {
+        val modelId = call.argument<String>("modelId")
+        val path = call.argument<String>("path")
+        val accelerator = call.argument<String>("accelerator") ?: "gpu"
+        val precision = call.argument<String>("precision") ?: "auto"
+        val inputShape = call.argument<List<Int>>("inputShape")
+        val outputShape = call.argument<List<Int>>("outputShape")
+
+        if (modelId.isNullOrBlank() || path.isNullOrBlank()) {
+            result.error("INVALID_ARGS", "modelId and path are required", null)
+            return
+        }
+        if (inputShape.isNullOrEmpty() || outputShape.isNullOrEmpty()) {
+            result.error("INVALID_ARGS", "inputShape and outputShape are required", null)
+            return
+        }
+        val file = File(path)
+        if (!file.exists() || file.length() <= 0L) {
+            result.error("FILE_NOT_FOUND", "Model file does not exist", null)
+            return
+        }
+
+        val inShape = inputShape.toIntArray()
+        val outShape = outputShape.toIntArray()
+
+        Thread {
+            try {
+                synchronized(lock) {
+                    loaded.remove(modelId)?.close()
+                }
+
+                val model = compile(file, accelerator, precision)
+
+                synchronized(lock) {
+                    loaded[modelId] = Loaded(model, inShape, outShape)
+                }
+
+                post {
+                    result.success(
+                        mapOf(
+                            "ok" to true,
+                            "modelId" to modelId,
+                            "inputShape" to inShape.toList(),
+                            "outputShape" to outShape.toList(),
+                        ),
+                    )
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "loadModel $modelId failed", t)
+                post { result.error("LOAD_ERROR", t.message ?: "load failed", null) }
+            }
+        }.start()
+    }
+
+    /**
+     * Compiles [file] for the requested accelerator, falling back to CPU.
+     *
+     * `precision=accurate` forces FP32 compute. It is mandatory for graphs whose
+     * intermediate values exceed the FP16 range: the Mali delegate computes in
+     * FP16 regardless of the model's own dtype, so a FP16 graph with wide
+     * activations silently produces garbage rather than failing loudly.
+     */
+    private fun compile(
+        file: File,
+        accelerator: String,
+        precision: String,
+    ): CompiledModel {
+        fun optionsFor(accel: Accelerator): CompiledModel.Options {
+            val options = CompiledModel.Options(accel)
+            val gpuPrecision = when (precision.lowercase()) {
+                "accurate" -> CompiledModel.GpuOptions.Precision.FP32
+                "fast" -> CompiledModel.GpuOptions.Precision.FP16
+                else -> null
+            }
+            if (gpuPrecision != null) {
+                options.gpuOptions = CompiledModel.GpuOptions(precision = gpuPrecision)
+            }
+            return options
+        }
+
+        val requested = when (accelerator.lowercase()) {
+            "npu" -> Accelerator.NPU
+            "cpu" -> Accelerator.CPU
+            else -> Accelerator.GPU
+        }
+
+        return try {
+            CompiledModel.create(file.absolutePath, optionsFor(requested), null)
+        } catch (t: Throwable) {
+            if (requested == Accelerator.CPU) throw t
+            Log.w(TAG, "compile on $requested failed, retrying CPU", t)
+            CompiledModel.create(file.absolutePath, optionsFor(Accelerator.CPU), null)
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Run: image in, image (or mask) out
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private fun handleRunImage(call: MethodCall, result: MethodChannel.Result) {
+        val modelId = call.argument<String>("modelId")
+        val inputPath = call.argument<String>("path")
+        val outputPath = call.argument<String>("outputPath")
+        val inputLayout = call.argument<String>("inputLayout") ?: "nchw"
+        // How to map raw output floats to 8-bit pixels:
+        //   "unit"   - the graph already emits 0..1 (most LiteRT image models)
+        //   "signed" - the graph emits -1..1
+        //   "auto"   - normalise by the observed min/max
+        //   "alpha"  - single channel, keep it as a matte
+        val outputMode = call.argument<String>("outputMode") ?: "unit"
+        // Skip the resize back to source resolution for models whose output is a
+        // full-resolution replacement image (upscalers return a LARGER image).
+        val restoreSize = call.argument<Boolean>("restoreSize") ?: false
+        val alphaSuffix = call.argument<Boolean>("alphaFromLuma") ?: false
+
+        if (modelId.isNullOrBlank() || inputPath.isNullOrBlank() || outputPath.isNullOrBlank()) {
+            result.error("INVALID_ARGS", "modelId, path and outputPath are required", null)
+            return
+        }
+        val inputFile = File(inputPath)
+        if (!inputFile.exists() || inputFile.length() <= 0L) {
+            result.error("FILE_NOT_FOUND", "Input image does not exist", null)
+            return
+        }
+
+        Thread {
+            var source: Bitmap? = null
+            var scaled: Bitmap? = null
+            var produced: Bitmap? = null
+            var written: Bitmap? = null
+            try {
+                val entry = synchronized(lock) { loaded[modelId] }
+                    ?: run {
+                        post { result.error("MODEL_NOT_LOADED", "Load the model first", null) }
+                        return@Thread
+                    }
+
+                val inC = entry.inputShape.getOrNull(1) ?: 3
+                val h = entry.inputShape.getOrNull(2) ?: 0
+                val w = entry.inputShape.getOrNull(3) ?: 0
+                if (h <= 0 || w <= 0) {
+                    post {
+                        result.error(
+                            "BAD_SHAPE",
+                            "inputShape must be [1,C,H,W], got ${entry.inputShape.toList()}",
+                            null,
+                        )
+                    }
+                    return@Thread
+                }
+
+                // Decode no smaller than the graph input: decoding a 4000px photo
+                // to feed a 256px graph wastes time and memory, and decoding
+                // *below* the graph size then upscaling throws away the detail
+                // the model is meant to restore.
+                val bmp = decodeBitmap(inputPath, maxOf(w, h))
+                    ?: run {
+                        post { result.error("DECODE_FAIL", "Cannot decode image", null) }
+                        return@Thread
+                    }
+                source = bmp
+
+                // A fixed-shape graph needs an exact size. Resize with filtering
+                // so the resample does not add aliasing the model would then
+                // "restore" as false detail.
+                val resized = if (bmp.width == w && bmp.height == h) {
+                    bmp
+                } else {
+                    Bitmap.createScaledBitmap(bmp, w, h, true)
+                }
+                if (resized !== bmp) scaled = resized
+
+                val floats = toFloatArray(resized, w, h, inC, inputLayout)
+                val outFloats = runFloat(entry, floats)
+
+                val outC = entry.outputShape.getOrNull(1) ?: 3
+                val outH = entry.outputShape.getOrNull(2) ?: 0
+                val outW = entry.outputShape.getOrNull(3) ?: 0
+                if (outH <= 0 || outW <= 0) {
+                    post {
+                        result.error(
+                            "BAD_SHAPE",
+                            "outputShape must be [1,C,H,W], got ${entry.outputShape.toList()}",
+                            null,
+                        )
+                    }
+                    return@Thread
+                }
+                val expected = outC * outH * outW
+                if (outFloats.size < expected) {
+                    post {
+                        result.error(
+                            "SHAPE_MISMATCH",
+                            "Expected $expected floats, got ${outFloats.size}",
+                            null,
+                        )
+                    }
+                    return@Thread
+                }
+
+                produced = buildBitmap(outFloats, outC, outH, outW, outputMode)
+                if (produced == null) {
+                    post { result.error("OUTPUT_MODE", "Unknown outputMode $outputMode", null) }
+                    return@Thread
+                }
+
+                // A single-channel output is a matte. When the caller wants colour
+                // it is applied to the *source* resolution so the cut-out keeps its
+                // pixel count. A 1-channel output combined with restoreSize=false
+                // is returned as a greyscale mask for the caller to interpret.
+                written = when {
+                    outC == 1 && alphaSuffix -> applyMatteToSource(bmp, produced)
+                    restoreSize && (produced.width != bmp.width || produced.height != bmp.height) ->
+                        if (outC == 1) {
+                            applyMatteToSource(bmp, produced)
+                        } else {
+                            Bitmap.createScaledBitmap(
+                                produced, bmp.width, bmp.height, true,
+                            )
+                        }
+                    else -> produced
+                }
+
+                FileOutputStream(outputPath).use { stream ->
+                    if (!written.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
+                        post { result.error("EXPORT_FAIL", "Cannot write output", null) }
+                        return@Thread
+                    }
+                }
+
+                val outFile = File(outputPath)
+                if (!outFile.exists() || outFile.length() <= 0L) {
+                    post { result.error("EXPORT_FAIL", "Output was not created", null) }
+                    return@Thread
+                }
+
+                val fw = written.width
+                val fh = written.height
+                post {
+                    result.success(
+                        mapOf(
+                            "ok" to true,
+                            "outputPath" to outputPath,
+                            "width" to fw,
+                            "height" to fh,
+                        ),
+                    )
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "runImage $modelId failed", t)
+                post { result.error("INFERENCE_ERROR", t.message ?: "inference failed", null) }
+            } finally {
+                // Recycle only what this method created. `source` is re-read from
+                // disk per call, so it is ours; the guards keep a shared bitmap
+                // from being recycled twice.
+                if (written != null && written !== produced) written.recycleSafely()
+                if (produced != null) produced.recycleSafely()
+                if (scaled != null) scaled.recycleSafely()
+                if (source != null) source.recycleSafely()
+            }
+        }.start()
+    }
+
+    private fun handleUnload(call: MethodCall, result: MethodChannel.Result) {
+        val modelId = call.argument<String>("modelId")
+        try {
+            synchronized(lock) {
+                if (modelId.isNullOrBlank()) {
+                    loaded.values.forEach { it.close() }
+                    loaded.clear()
+                } else {
+                    loaded.remove(modelId)?.close()
+                }
+            }
+            result.success(true)
+        } catch (t: Throwable) {
+            result.error("UNLOAD_ERROR", t.message, null)
+        }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Tensor plumbing
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private fun runFloat(entry: Loaded, input: FloatArray): FloatArray {
+        val expected = entry.inputShape.fold(1) { a, b -> a * b }
+        if (input.size != expected) {
+            throw IllegalStateException(
+                "Input has ${input.size} floats, graph expects $expected",
+            )
+        }
+        val inputs = entry.model.createInputBuffers()
+        val outputs = entry.model.createOutputBuffers()
+        try {
+            inputs[0].writeFloat(input)
+            entry.model.run(inputs, outputs)
+            return outputs[0].readFloat()
+        } finally {
+            // Buffers are per-call: holding them across calls would pin a second
+            // copy of the graph's activations and double the peak memory.
+            inputs.forEach { runCatching { it.close() } }
+            outputs.forEach { runCatching { it.close() } }
+        }
+    }
+
+    private fun toFloatArray(
+        bmp: Bitmap,
+        w: Int,
+        h: Int,
+        channels: Int,
+        layout: String,
+    ): FloatArray {
+        val plane = w * h
+        val px = IntArray(plane)
+        bmp.getPixels(px, 0, w, 0, 0, w, h)
+        val out = FloatArray(channels * plane)
+        val nchw = layout.equals("nchw", ignoreCase = true)
+
+        // M-LSD takes a constant fourth "ones" channel, scaled the same way as
+        // RGB so it lands on the value the reference implementation uses.
+        val fourth = (1f / 127.5f) - 1f
+
+        for (i in 0 until plane) {
+            val p = px[i]
+            val r = ((p shr 16) and 0xFF) / 255f
+            val g = ((p shr 8) and 0xFF) / 255f
+            val b = (p and 0xFF) / 255f
+            if (nchw) {
+                out[i] = r
+                out[plane + i] = g
+                out[2 * plane + i] = b
+                if (channels > 3) out[3 * plane + i] = fourth
+            } else {
+                out[channels * i] = r
+                out[channels * i + 1] = g
+                out[channels * i + 2] = b
+                if (channels > 3) out[channels * i + 3] = fourth
+            }
+        }
+        return out
+    }
+
+    /**
+     * Turns raw graph output into a bitmap.
+     *
+     * A 1-channel output becomes a white image carrying the value in its alpha
+     * channel, so [applyMatteToSource] can reuse the same smoothing path as the
+     * ONNX matting bridges instead of inventing a second one.
+     */
+    private fun buildBitmap(
+        floats: FloatArray,
+        channels: Int,
+        h: Int,
+        w: Int,
+        mode: String,
+    ): Bitmap? {
+        val plane = h * w
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val px = IntArray(plane)
+
+        if (channels == 1) {
+            var lo = Float.MAX_VALUE
+            var hi = -Float.MAX_VALUE
+            for (i in 0 until plane) {
+                val v = floats[i]
+                if (v < lo) lo = v
+                if (v > hi) hi = v
+            }
+            val span = hi - lo
+            val useRange = mode == "auto" && span > 1e-6f
+            for (i in 0 until plane) {
+                val raw = floats[i]
+                val n = when {
+                    useRange -> (raw - lo) / span
+                    mode == "signed" -> (raw + 1f) / 2f
+                    else -> raw
+                }
+                val a = (n.coerceIn(0f, 1f) * 255f).roundToInt()
+                px[i] = (a shl 24) or 0x00FFFFFF
+            }
+            out.setPixels(px, 0, w, 0, 0, w, h)
+            return out
+        }
+
+        if (channels < 3) return null
+
+        // Colour output. Per-channel normalisation is deliberately avoided when
+        // the range is known ("unit", "signed"), because rescaling channels
+        // independently shifts white balance — a restored product photo would
+        // come back with a colour cast.
+        var globalMin = 0f
+        var globalMax = 1f
+        val useRange = mode == "auto"
+        if (useRange) {
+            globalMin = Float.MAX_VALUE
+            globalMax = -Float.MAX_VALUE
+            for (c in 0 until 3) {
+                for (i in 0 until plane) {
+                    val v = floats[c * plane + i]
+                    if (v < globalMin) globalMin = v
+                    if (v > globalMax) globalMax = v
+                }
+            }
+        }
+        val span = globalMax - globalMin
+
+        fun channel(c: Int, i: Int): Int {
+            val raw = floats[c * plane + i]
+            val n = when {
+                useRange && span > 1e-6f -> (raw - globalMin) / span
+                mode == "signed" -> (raw + 1f) / 2f
+                else -> raw
+            }
+            return (n.coerceIn(0f, 1f) * 255f).roundToInt()
+        }
+
+        for (i in 0 until plane) {
+            px[i] = (255 shl 24) or
+                (channel(0, i) shl 16) or
+                (channel(1, i) shl 8) or
+                channel(2, i)
+        }
+        out.setPixels(px, 0, w, 0, 0, w, h)
+        return out
+    }
+
+    /**
+     * Applies a single-channel matte, stored in [matte]'s alpha, to the
+     * full-resolution [source] and returns an RGBA bitmap.
+     */
+    private fun applyMatteToSource(source: Bitmap, matte: Bitmap): Bitmap {
+        val w = source.width
+        val h = source.height
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+
+        val canvas = Canvas(out)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        canvas.drawBitmap(source, 0f, 0f, paint)
+
+        val scaled = Bitmap.createScaledBitmap(matte, w, h, true)
+        paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+        canvas.drawBitmap(scaled, 0f, 0f, paint)
+        if (scaled !== matte) scaled.recycleSafely()
+
+        return out
+    }
+
+    private fun decodeBitmap(path: String, atLeast: Int): Bitmap? {
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(path, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+            var sample = 1
+            while (bounds.outWidth / (sample * 2) >= atLeast &&
+                bounds.outHeight / (sample * 2) >= atLeast
+            ) {
+                sample *= 2
+            }
+            val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+            BitmapFactory.decodeFile(path, opts)
+        } catch (t: Throwable) {
+            Log.e(TAG, "decodeBitmap failed", t)
+            null
+        }
+    }
+
+    private fun Bitmap.recycleSafely() {
+        try {
+            if (!isRecycled) recycle()
+        } catch (t: Throwable) {
+            Log.w(TAG, "recycle failed", t)
+        }
+    }
+
+    private fun post(block: () -> Unit) {
+        Handler(Looper.getMainLooper()).post(block)
+    }
+}

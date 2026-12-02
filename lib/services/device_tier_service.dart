@@ -123,13 +123,19 @@ class DeviceTierService {
     final tier = _cached?.tier ?? DeviceTier.medium;
     switch (tier) {
       case DeviceTier.high:
-        return 'migan'; // جودة أعلى
+        return 'birefnet'; // highest quality
       case DeviceTier.medium:
-        return 'migan'; // متوازن
+        return 'birefnet';
       case DeviceTier.low:
-        return 'modnet'; // أخف
+        return 'modnet'; // 26MB instead of 114MB
     }
   }
+
+  /// The model id a device with [ramMb] total memory should use for cut-out,
+  /// resolvable without a detected device. MODNet is the low-tier path and now
+  /// has a service behind it, so this id is loadable instead of a dead name.
+  static String backgroundModelForRam(int ramMb) =>
+      ramMb >= 4000 ? 'birefnet' : 'modnet';
 
   /// هل نحتاج تقليل جودة الصورة قبل المعالجة؟
   bool shouldReduceQuality() {

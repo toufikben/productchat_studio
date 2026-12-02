@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../../models/edit_request.dart';
+import '../model_manager.dart';
 
 /// MI-GAN ONNX Pipeline.
 ///
@@ -13,32 +13,20 @@ import '../../models/edit_request.dart';
 ///   - binary mask
 ///
 /// It is NOT a foreground/background matting model.
+///
+/// The model is resolved through [ModelManager] so it gets the same SHA-256
+/// verification, `.part` handling and readiness check as every other model.
+/// Reading `models/migan.onnx` off disk directly let a truncated or corrupted
+/// file reach the native session with no verification at all.
 class MIGanService {
   static const MethodChannel _channel =
       MethodChannel('com.productchat/migan');
 
-  Future<String?> _modelPath() async {
-    try {
-      final dir =
-          await getApplicationSupportDirectory();
+  final ModelManager _models;
 
-      final file = File(
-        '${dir.path}/models/migan.onnx',
-      );
+  MIGanService({ModelManager? models}) : _models = models ?? ModelManager();
 
-      if (!await file.exists()) {
-        return null;
-      }
-
-      if (await file.length() <= 0) {
-        return null;
-      }
-
-      return file.path;
-    } catch (_) {
-      return null;
-    }
-  }
+  Future<String?> _modelPath() => _models.readyPath(ModelManager.migan);
 
   Future<bool> isModelReady() async {
     final path = await _modelPath();

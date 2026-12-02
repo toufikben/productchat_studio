@@ -1,4 +1,4 @@
-package com.productchat.studio
+﻿package com.productchat.studio
 
 import android.content.Intent
 import android.util.Log
@@ -6,11 +6,11 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import com.productchat.studio.native.SeikaChannel
-import com.productchat.studio.native.MobileSAMChannel
 import com.productchat.studio.native.ModelComparisonChannel
 import com.productchat.studio.native.MODNetChannel
 import com.productchat.studio.native.MIGanChannel
 import com.productchat.studio.native.BiRefNetChannel
+import com.productchat.studio.native.LitertChannel
 import com.productchat.studio.native.QuickActionsChannel
 
 class MainActivity : FlutterActivity() {
@@ -30,8 +30,13 @@ class MainActivity : FlutterActivity() {
         registerSafely("migan") { register(flutterEngine, MIGanChannel.CHANNEL, MIGanChannel(this)) }
         registerSafely("birefnet") { register(flutterEngine, BiRefNetChannel.CHANNEL, BiRefNetChannel(this)) }
         registerSafely("modnet") { register(flutterEngine, MODNetChannel.CHANNEL, MODNetChannel(this)) }
+        // One bridge for every `.tflite` artifact. Registered once here rather
+        // than per model, matching the design of the channel itself.
+        registerSafely("litert") { register(flutterEngine, LitertChannel.CHANNEL, LitertChannel()) }
         registerSafely("comparison") { register(flutterEngine, ModelComparisonChannel.CHANNEL, ModelComparisonChannel(this)) }
-        registerSafely("mobilesam") { register(flutterEngine, MobileSAMChannel.CHANNEL, MobileSAMChannel(this)) }
+        // MobileSAM was registered but had zero Dart callers; the point-prompted
+        // cut-out it was meant to serve is owned by the interactive segmenter
+        // instead. Registering a dead bridge adds APK weight and attack surface.
         registerSafely("quick-actions") { register(flutterEngine, QuickActionsChannel.CHANNEL, QuickActionsChannel(applicationContext)) }
         registerSafely("shortcut-intent") { handleShortcutIntent(intent, flutterEngine) }
     }

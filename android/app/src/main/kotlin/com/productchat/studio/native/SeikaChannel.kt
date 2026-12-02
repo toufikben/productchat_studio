@@ -16,18 +16,23 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * SeikaChannel — Native bridge for on-device AI (LaMa + Real-ESRGAN).
+ * SeikaChannel — native bridge for the fast PatchMatch cut-out and Real-ESRGAN
+ * upscaling.
+ *
+ * Inpainting no longer lives here. LaMa was retired twice over: its Places2
+ * provenance is unresolved for commercial distribution, and MI-GAN does the
+ * same job at 16.3MB instead of 107.8MB under an MIT licence. Keeping a second
+ * inpaint implementation behind a dead `loadModel("lama")` branch meant two
+ * different results for the same mask depending on which screen asked.
  */
 class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandler {
 
     companion object {
         const val CHANNEL = "com.productchat/seika"
-        private const val LAMA_SIZE = 512
         private const val ESRGAN_MAX_DIM = 1024
         private const val TAG = "SeikaChannel"
     }
 
-    private var lamaSession: OrtSession? = null
     private var esrganSession: OrtSession? = null
     private val env: OrtEnvironment by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         OrtEnvironment.getEnvironment()
@@ -37,12 +42,11 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
             "removeBg"    -> handleRemoveBg(call, result)
-            "inpaint"     -> handleInpaint(call, result)
             "upscale"     -> handleUpscale(call, result)
             "loadModel"   -> handleLoadModel(call, result)
             "unloadModel" -> handleUnload(result)
             "isLoaded"    -> synchronized(lock) {
-                result.success(lamaSession != null || esrganSession != null)
+                result.success(esrganSession != null)
             }
             else -> result.notImplemented()
         }
@@ -63,7 +67,7 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             return
         }
 
-        // Seika handles the fast PatchMatch bridge and LaMa inpainting only.
+        // Seika handles the fast PatchMatch bridge and Real-ESRGAN only.
         // Balanced/Best background removal is owned by BiRefNetChannel.
         if (quality == "balanced" || quality == "best") {
             result.error(
@@ -188,177 +192,6 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
         }.start()
     }
 
-    private fun handleInpaint(
-        call: MethodCall,
-        result: MethodChannel.Result
-    ) {
-        val path = call.argument<String>("path")
-        val maskPath = call.argument<String>("maskPath")
-
-        if (path.isNullOrBlank() || maskPath.isNullOrBlank()) {
-            result.error(
-                "INVALID_ARGS",
-                "path and maskPath are required",
-                null
-            )
-            return
-        }
-
-        val imageFile = java.io.File(path)
-        val maskFile = java.io.File(maskPath)
-
-        if (!imageFile.exists() || imageFile.length() <= 0L) {
-            result.error(
-                "FILE_NOT_FOUND",
-                "Input image does not exist",
-                null
-            )
-            return
-        }
-
-        if (!maskFile.exists() || maskFile.length() <= 0L) {
-            result.error(
-                "MASK_NOT_FOUND",
-                "Mask image does not exist",
-                null
-            )
-            return
-        }
-
-        // Check if LaMa model is loaded before processing
-        synchronized(lock) {
-            if (lamaSession == null) {
-                result.error(
-                    "MODEL_NOT_LOADED",
-                    "LaMa model is not loaded. Please download models from Settings > Models first.",
-                    null
-                )
-                return
-            }
-        }
-
-        val outputPath = derivedOutputPath(
-            path,
-            "_inpaint_${System.currentTimeMillis()}"
-        )
-
-        // Run heavy inference on background thread to avoid ANR
-        Thread {
-            var image: Bitmap? = null
-            var mask: Bitmap? = null
-            var output: Bitmap? = null
-
-            try {
-                image = decodeBitmap(path)
-                    ?: run {
-                        android.os.Handler(android.os.Looper.getMainLooper()).post {
-                            result.error(
-                                "DECODE_FAIL",
-                                "Unable to decode input image",
-                                null
-                            )
-                        }
-                        return@Thread
-                    }
-
-                mask = decodeBitmap(maskPath)
-                    ?: run {
-                        android.os.Handler(android.os.Looper.getMainLooper()).post {
-                            result.error(
-                                "MASK_DECODE_FAIL",
-                                "Unable to decode mask",
-                                null
-                            )
-                        }
-                        return@Thread
-                    }
-
-                val decodedImage = image
-                val decodedMask = mask
-
-                if (decodedMask.width <= 0 || decodedMask.height <= 0) {
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        result.error("INVALID_MASK", "Mask dimensions are invalid", null)
-                    }
-                    return@Thread
-                }
-
-                val inpainted = synchronized(lock) {
-                    runLaMa(decodedImage, decodedMask)
-                }
-
-                // NEVER return the original image when inference fails.
-                if (inpainted == null) {
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        result.error(
-                            "INFERENCE_FAIL",
-                            "LaMa inference failed - model may be corrupted or incompatible",
-                            null
-                        )
-                    }
-                    return@Thread
-                }
-
-                FileOutputStream(outputPath).use { stream ->
-                    if (!inpainted.compress(
-                            Bitmap.CompressFormat.PNG,
-                            100,
-                            stream
-                        )
-                    ) {
-                        android.os.Handler(android.os.Looper.getMainLooper()).post {
-                            result.error(
-                                "EXPORT_FAIL",
-                                "Unable to write inpaint output",
-                                null
-                            )
-                        }
-                        return@Thread
-                    }
-                }
-
-                val outputFile = java.io.File(outputPath)
-
-                if (!outputFile.exists() || outputFile.length() <= 0L) {
-                    android.os.Handler(android.os.Looper.getMainLooper()).post {
-                        result.error(
-                            "EXPORT_FAIL",
-                            "Inpaint output was not created",
-                            null
-                        )
-                    }
-                    return@Thread
-                }
-
-                val finalWidth = inpainted.width
-                val finalHeight = inpainted.height
-
-                android.os.Handler(android.os.Looper.getMainLooper()).post {
-                    result.success(
-                        mapOf(
-                            "ok" to true,
-                            "outputPath" to outputPath,
-                            "width" to finalWidth,
-                            "height" to finalHeight
-                        )
-                    )
-                }
-            } catch (e: Throwable) {
-                Log.e(TAG, "inpaint failed", e)
-                android.os.Handler(android.os.Looper.getMainLooper()).post {
-                    result.error(
-                        "INPAINT_ERROR",
-                        e.message ?: "Inpaint failed",
-                        null
-                    )
-                }
-            } finally {
-                try { image?.recycle() } catch (_: Throwable) {}
-                try { mask?.recycle() } catch (_: Throwable) {}
-                try { output?.recycle() } catch (_: Throwable) {}
-            }
-        }.start()
-    }
 
     private fun handleUpscale(call: MethodCall, result: MethodChannel.Result) {
         val path = call.argument<String>("path")
@@ -458,16 +291,12 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
 
             synchronized(lock) {
                 when (modelType) {
-                    "lama" -> {
-                        lamaSession?.close()
-                        lamaSession = env.createSession(modelPath, opts)
-                    }
                     "esrgan" -> {
                         esrganSession?.close()
                         esrganSession = env.createSession(modelPath, opts)
                     }
                     else -> {
-                        result.error("UNKNOWN_MODEL", "modelType must be lama|esrgan", null)
+                        result.error("UNKNOWN_MODEL", "modelType must be esrgan", null)
                         return
                     }
                 }
@@ -482,7 +311,6 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
     private fun handleUnload(result: MethodChannel.Result) {
         try {
             synchronized(lock) {
-                lamaSession?.close(); lamaSession = null
                 esrganSession?.close(); esrganSession = null
             }
             result.success(true)
@@ -491,99 +319,6 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
         }
     }
 
-    private fun runLaMa(image: Bitmap, mask: Bitmap): Bitmap? {
-        val session = lamaSession ?: return null
-
-        var imgTensor: OnnxTensor? = null
-        var maskTensor: OnnxTensor? = null
-        var output: OrtSession.Result? = null
-
-        try {
-            val imgResized = safeResize(image, LAMA_SIZE, LAMA_SIZE)
-            val maskResized = safeResize(
-                mask,
-                LAMA_SIZE,
-                LAMA_SIZE
-            )
-
-            val imgPx = IntArray(LAMA_SIZE * LAMA_SIZE)
-            imgResized.getPixels(imgPx, 0, LAMA_SIZE, 0, 0, LAMA_SIZE, LAMA_SIZE)
-
-            val maskPx = IntArray(LAMA_SIZE * LAMA_SIZE)
-            maskResized.getPixels(maskPx, 0, LAMA_SIZE, 0, 0, LAMA_SIZE, LAMA_SIZE)
-
-            val plane = LAMA_SIZE * LAMA_SIZE
-            val imgArr = FloatArray(3 * plane)
-            val maskArr = FloatArray(plane)
-
-            for (i in 0 until plane) {
-                val p = imgPx[i]
-                imgArr[0 * plane + i] = ((p shr 16) and 0xFF) / 255f
-                imgArr[1 * plane + i] = ((p shr 8) and 0xFF) / 255f
-                imgArr[2 * plane + i] = (p and 0xFF) / 255f
-
-                val m = maskPx[i]
-                val lum = (((m shr 16) and 0xFF) + ((m shr 8) and 0xFF) + (m and 0xFF)) / 3
-                maskArr[i] = if (lum > 128) 1f else 0f
-            }
-
-            imgTensor = OnnxTensor.createTensor(
-                env, FloatBuffer.wrap(imgArr),
-                longArrayOf(1, 3, LAMA_SIZE.toLong(), LAMA_SIZE.toLong())
-            )
-            maskTensor = OnnxTensor.createTensor(
-                env, FloatBuffer.wrap(maskArr),
-                longArrayOf(1, 1, LAMA_SIZE.toLong(), LAMA_SIZE.toLong())
-            )
-
-            val inputNames = session.inputNames.toList()
-            val inputs = mutableMapOf<String, OnnxTensor>()
-            inputs[inputNames[0]] = imgTensor!!
-            if (inputNames.size >= 2) inputs[inputNames[1]] = maskTensor!!
-
-            output = session.run(inputs)
-            val outTensor = output[0] as OnnxTensor
-            val outBuf = outTensor.floatBuffer
-            val outShape = outTensor.info.shape
-
-            val outC = outShape[1].toInt()
-            val outH = outShape[2].toInt()
-            val outW = outShape[3].toInt()
-            val outPlane = outH * outW
-            val totalFloats = outC * outPlane
-
-            val floats = FloatArray(totalFloats)
-            outBuf.rewind()
-            outBuf.get(floats)
-
-            var minV = Float.MAX_VALUE
-            for (v in floats) if (v < minV) minV = v
-            val needsRescale = minV < -0.1f
-
-            val outBmp = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
-            val outPx = IntArray(outPlane)
-            for (i in 0 until outPlane) {
-                fun ch(c: Int): Int {
-                    val raw = floats[c * outPlane + i]
-                    val n = if (needsRescale) (raw + 1f) / 2f else raw
-                    return (n * 255f).toInt().coerceIn(0, 255)
-                }
-                val r = ch(0); val g = ch(1); val b = ch(2)
-                val a = if (outC >= 4) ch(3) else 255
-                outPx[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
-            }
-            outBmp.setPixels(outPx, 0, outW, 0, 0, outW, outH)
-
-            return Bitmap.createScaledBitmap(outBmp, image.width, image.height, true)
-        } catch (e: Throwable) {
-            Log.e(TAG, "runLaMa failed", e)
-            return null
-        } finally {
-            try { output?.close() } catch (_: Throwable) {}
-            try { maskTensor?.close() } catch (_: Throwable) {}
-            try { imgTensor?.close() } catch (_: Throwable) {}
-        }
-    }
 
     private fun runEsrgan(image: Bitmap, factor: Int): Bitmap? {
         val session = esrganSession ?: return null
@@ -649,7 +384,23 @@ class SeikaChannel(private val context: Context) : MethodChannel.MethodCallHandl
             }
             outBmp.setPixels(outPx, 0, outW, 0, 0, outW, outH)
 
-            return outBmp
+            // The session is a fixed x4 network. A caller that asked for x2
+            // used to receive a 4x image silently, so any memory budget or
+            // size check computed for x2 was wrong. Downsample to the factor
+            // that was actually requested and report the real size.
+            val requestedScale = if (factor == 4) 4 else 2
+            if (outW == w * requestedScale && outH == h * requestedScale) {
+                return outBmp
+            }
+            val targetW = w * requestedScale
+            val targetH = h * requestedScale
+            if (targetW <= 0 || targetH <= 0) {
+                outBmp.recycle()
+                return null
+            }
+            val scaled = Bitmap.createScaledBitmap(outBmp, targetW, targetH, true)
+            if (scaled !== outBmp) outBmp.recycle()
+            return scaled
         } catch (e: Throwable) {
             Log.e(TAG, "runEsrgan failed", e)
             return null
