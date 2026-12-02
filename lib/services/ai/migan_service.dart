@@ -19,8 +19,7 @@ import '../model_manager.dart';
 /// Reading `models/migan.onnx` off disk directly let a truncated or corrupted
 /// file reach the native session with no verification at all.
 class MIGanService {
-  static const MethodChannel _channel =
-      MethodChannel('com.productchat/migan');
+  static const MethodChannel _channel = MethodChannel('com.productchat/migan');
 
   final ModelManager _models;
 
@@ -36,8 +35,7 @@ class MIGanService {
     }
 
     try {
-      final response =
-          await _channel.invokeMapMethod<String, dynamic>(
+      final response = await _channel.invokeMapMethod<String, dynamic>(
         'loadModel',
         {
           'modelPath': path,
@@ -59,19 +57,16 @@ class MIGanService {
       );
     }
 
-    final response =
-        await _channel.invokeMapMethod<String, dynamic>(
+    final response = await _channel.invokeMapMethod<String, dynamic>(
       'loadModel',
       {
         'modelPath': path,
       },
     );
 
-    if (response == null ||
-        response['ok'] != true) {
+    if (response == null || response['ok'] != true) {
       throw StateError(
-        response?['error']?.toString() ??
-            'Unable to load MI-GAN model',
+        response?['error']?.toString() ?? 'Unable to load MI-GAN model',
       );
     }
   }
@@ -87,11 +82,9 @@ class MIGanService {
     }
   }
 
-  Future<Map<String, dynamic>?>
-      inspectContract() async {
+  Future<Map<String, dynamic>?> inspectContract() async {
     try {
-      return await _channel
-          .invokeMapMethod<String, dynamic>(
+      return await _channel.invokeMapMethod<String, dynamic>(
         'inspectContract',
       );
     } catch (_) {
@@ -106,11 +99,9 @@ class MIGanService {
     final sw = Stopwatch()..start();
 
     try {
-      final image =
-          File(imagePath);
+      final image = File(imagePath);
 
-      final mask =
-          File(maskPath);
+      final mask = File(maskPath);
 
       if (!await image.exists()) {
         return const EditResult.failure(
@@ -126,8 +117,7 @@ class MIGanService {
 
       await ensureLoaded();
 
-      final out =
-          await _channel.invokeMapMethod<String, dynamic>(
+      final out = await _channel.invokeMapMethod<String, dynamic>(
         'inpaint',
         {
           'imagePath': imagePath,
@@ -135,26 +125,22 @@ class MIGanService {
         },
       );
 
-      if (out == null ||
-          out['ok'] != true) {
+      if (out == null || out['ok'] != true) {
         return EditResult(
           ok: false,
-          error: out?['error']?.toString() ??
-              'MI-GAN inpainting failed',
+          error: out?['error']?.toString() ?? 'MI-GAN inpainting failed',
           duration: sw.elapsed,
         );
       }
 
-      final outputPath =
-          out['outputPath']?.toString();
+      final outputPath = out['outputPath']?.toString();
 
       if (outputPath == null ||
           outputPath.isEmpty ||
           !await File(outputPath).exists()) {
         return EditResult(
           ok: false,
-          error:
-              'MI-GAN output file was not created',
+          error: 'MI-GAN output file was not created',
           duration: sw.elapsed,
         );
       }

@@ -74,8 +74,9 @@ class ModelCenter extends StateNotifier<ModelCenterState> {
   Future<void> _scan() async {
     final states = <String, ModelState>{};
     for (final spec in ModelSpec.all) {
-      states[spec.fileName] =
-          await _models.isReady(spec) ? ModelState.ready : ModelState.notDownloaded;
+      states[spec.fileName] = await _models.isReady(spec)
+          ? ModelState.ready
+          : ModelState.notDownloaded;
     }
     if (_disposed) return;
     state = state.copyWith(states: states);
@@ -256,8 +257,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final all = ModelSpec.all.toList(growable: false);
-    final ready =
-        all.where((s) => state.stateOf(s) == ModelState.ready).length;
+    final ready = all.where((s) => state.stateOf(s) == ModelState.ready).length;
     final remaining = all
         .where((s) => state.stateOf(s) != ModelState.ready)
         .fold<int>(0, (sum, s) => sum + s.sizeBytes);

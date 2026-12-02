@@ -17,8 +17,7 @@ import '../model_manager.dart';
 /// hold the larger session and b) the sub-100ms updates needed while a brush or
 /// slider is being dragged.
 class ModNetService {
-  static const MethodChannel _channel =
-      MethodChannel('com.productchat/modnet');
+  static const MethodChannel _channel = MethodChannel('com.productchat/modnet');
 
   final ModelManager _models;
 

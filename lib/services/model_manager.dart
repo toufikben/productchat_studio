@@ -152,13 +152,13 @@ class ModelSpec {
   static Iterable<ModelSpec> get all => _byFileName.values;
 
   /// Every artifact in a pack, ordered core-first and then cheapest-first.
-  static List<ModelSpec> forPack(ModelPack pack) => all
-      .where((m) => m.pack == pack)
-      .toList(growable: false)
-    ..sort((a, b) {
-      if (a.corePack == b.corePack) return a.sizeBytes.compareTo(b.sizeBytes);
-      return a.corePack ? -1 : 1;
-    });
+  static List<ModelSpec> forPack(ModelPack pack) =>
+      all.where((m) => m.pack == pack).toList(growable: false)
+        ..sort((a, b) {
+          if (a.corePack == b.corePack)
+            return a.sizeBytes.compareTo(b.sizeBytes);
+          return a.corePack ? -1 : 1;
+        });
 
   /// The artifacts a feature depends on. Empty means the feature is
   /// deterministic and needs no download at all.
@@ -328,19 +328,18 @@ class ModelManager {
   Future<Map<String, bool>> cacheStatus() async =>
       {for (final n in _shaByName.keys) n: await isCached(n)};
 
-  Future<void> deleteModel(String name) async =>
-      delete(specFor(name) ??
-          ModelSpec(
-            id: name,
-            displayName: name,
-            url: '',
-            fileName: name,
-            sha256: '',
-            sizeBytes: 0,
-            runtime: ModelRuntime.onnx,
-            pack: ModelPack.cutAndClean,
-            featureIds: const [],
-          ));
+  Future<void> deleteModel(String name) async => delete(specFor(name) ??
+      ModelSpec(
+        id: name,
+        displayName: name,
+        url: '',
+        fileName: name,
+        sha256: '',
+        sizeBytes: 0,
+        runtime: ModelRuntime.onnx,
+        pack: ModelPack.cutAndClean,
+        featureIds: const [],
+      ));
 
   Future<void> delete(ModelSpec model) async {
     final dir = await _modelsDir();
@@ -356,9 +355,8 @@ class ModelManager {
   }
 
   Future<String?> readyPath(Object modelKey) async {
-    final name = modelKey is ModelSpec
-        ? modelKey.fileName
-        : modelKey.toString();
+    final name =
+        modelKey is ModelSpec ? modelKey.fileName : modelKey.toString();
 
     final file = File(
       '${(await _modelsDir()).path}/$name',
@@ -428,9 +426,7 @@ class ModelManager {
       }
       await download(
         spec.fileName,
-        onProgress: onProgress == null
-            ? null
-            : (p) => onProgress(spec, p),
+        onProgress: onProgress == null ? null : (p) => onProgress(spec, p),
       );
       ready.add(spec);
     }

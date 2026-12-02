@@ -35,7 +35,8 @@ class HistoryEntry {
   final String status;
 
   Map<String, Object?> toJson() => {
-        'id': id.isEmpty ? '${createdAt.microsecondsSinceEpoch}:$operation' : id,
+        'id':
+            id.isEmpty ? '${createdAt.microsecondsSinceEpoch}:$operation' : id,
         'path': path,
         'operation': operation,
         'createdAt': createdAt.toIso8601String(),
@@ -55,7 +56,10 @@ class HistoryEntry {
     final path = value['path'];
     final operation = value['operation'];
     final createdAt = value['createdAt'];
-    if (path is! String || path.isEmpty || operation is! String || createdAt is! String) return null;
+    if (path is! String ||
+        path.isEmpty ||
+        operation is! String ||
+        createdAt is! String) return null;
     final parsed = DateTime.tryParse(createdAt);
     if (parsed == null) return null;
     final ops = value['operations'];
@@ -66,23 +70,34 @@ class HistoryEntry {
       path: path,
       operation: operation,
       createdAt: parsed,
-      originalPath: value['originalPath'] is String ? value['originalPath'] as String : null,
-      operations: ops is List ? ops.whereType<String>().toList(growable: false) : const [],
+      originalPath: value['originalPath'] is String
+          ? value['originalPath'] as String
+          : null,
+      operations: ops is List
+          ? ops.whereType<String>().toList(growable: false)
+          : const [],
       parameters: params is Map ? Map<String, dynamic>.from(params) : const {},
       modelVersions: models is Map
-          ? models.map((key, value) => MapEntry(key.toString(), value.toString()))
+          ? models
+              .map((key, value) => MapEntry(key.toString(), value.toString()))
           : const {},
-      fidelityStatus: value['fidelityStatus'] is String ? value['fidelityStatus'] as String : null,
-      exportFormat: value['exportFormat'] is String ? value['exportFormat'] as String : null,
+      fidelityStatus: value['fidelityStatus'] is String
+          ? value['fidelityStatus'] as String
+          : null,
+      exportFormat: value['exportFormat'] is String
+          ? value['exportFormat'] as String
+          : null,
       width: (value['width'] as num?)?.toInt(),
       height: (value['height'] as num?)?.toInt(),
-      status: value['status'] is String ? value['status'] as String : 'completed',
+      status:
+          value['status'] is String ? value['status'] as String : 'completed',
     );
   }
 }
 
 class HistoryService {
-  HistoryService({StorageService? storage}) : _storage = storage ?? storageService;
+  HistoryService({StorageService? storage})
+      : _storage = storage ?? storageService;
 
   static const key = 'history.entries.v1';
   static const freeVisibleLimit = 5;
@@ -94,12 +109,17 @@ class HistoryService {
     final raw = versioned == null ? _storage.getString(key) : null;
     final value = versioned?['entries'] ?? (raw == null ? null : _decode(raw));
     if (value is! List) return const [];
-    return value.map(HistoryEntry.fromJson).whereType<HistoryEntry>().toList(growable: false);
+    return value
+        .map(HistoryEntry.fromJson)
+        .whereType<HistoryEntry>()
+        .toList(growable: false);
   }
 
   List<HistoryEntry> visible({required bool isPro}) {
     final entries = all();
-    return isPro ? entries : entries.take(freeVisibleLimit).toList(growable: false);
+    return isPro
+        ? entries
+        : entries.take(freeVisibleLimit).toList(growable: false);
   }
 
   Future<void> record({
@@ -139,11 +159,17 @@ class HistoryService {
 
   Future<bool> delete(HistoryEntry entry) async {
     final entries = all();
-    final removed = entries.where((item) => item.path != entry.path || item.createdAt != entry.createdAt).toList();
+    final removed = entries
+        .where((item) =>
+            item.path != entry.path || item.createdAt != entry.createdAt)
+        .toList();
     if (removed.length == entries.length) return false;
     final file = File(entry.path);
-    if (_isManagedOutput(entry.path) && await file.exists()) await file.delete();
-    await _storage.setVersionedJson(key, {'entries': removed.map((item) => item.toJson()).toList(growable: false)});
+    if (_isManagedOutput(entry.path) && await file.exists())
+      await file.delete();
+    await _storage.setVersionedJson(key, {
+      'entries': removed.map((item) => item.toJson()).toList(growable: false)
+    });
     return true;
   }
 
@@ -151,7 +177,8 @@ class HistoryService {
     if (deleteFiles) {
       for (final entry in all()) {
         final file = File(entry.path);
-        if (_isManagedOutput(entry.path) && await file.exists()) await file.delete();
+        if (_isManagedOutput(entry.path) && await file.exists())
+          await file.delete();
       }
     }
     await _storage.remove(key);

@@ -98,7 +98,8 @@ void main() {
       final root = await Directory.systemTemp.createTemp('pc-model-center');
       addTearDown(() => root.delete(recursive: true));
 
-      final center = ModelCenter(models: ModelManager(directoryProvider: () async => root));
+      final center = ModelCenter(
+          models: ModelManager(directoryProvider: () async => root));
       addTearDown(center.dispose);
 
       // _scan() is fired from the constructor; give it a turn to finish.
