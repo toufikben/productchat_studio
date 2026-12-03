@@ -57,6 +57,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionExport => 'تصدير';
 
   @override
+  String get actionPortraitBlur => 'تمويه الخلفية';
+
+  @override
+  String get actionDeblur => 'إزالة التمويه';
+
+  @override
+  String get actionLowLight => 'إضاءة منخفضة';
+
+  @override
+  String get actionUpscaleFaithful => 'تكبير أمين';
+
+  @override
+  String get actionUpscaleCrisp => 'تكبير حاد';
+
+  @override
+  String get actionModelPacks => 'حزم النماذج';
+
+  @override
+  String get homePickHint => 'اختر صورة وسيُنفَّذ الإجراء عليها.';
+
+  @override
+  String get homeWorking => 'جارٍ العمل…';
+
+  @override
   String get homeWelcome => 'مرحباً';
 
   @override

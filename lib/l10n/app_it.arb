@@ -176,5 +176,13 @@
   "confirmDelete": "Eliminare?",
   "confirmDeleteMessage": "Questa azione non può essere annullata.",
   "confirmClear": "Cancellare?",
-  "confirmClearMessage": "Tutti gli elementi saranno rimossi."
+  "confirmClearMessage": "Tutti gli elementi saranno rimossi.",
+  "actionPortraitBlur": "Sfocatura ritratto",
+  "actionDeblur": "Nitidezza",
+  "actionLowLight": "Poca luce",
+  "actionUpscaleFaithful": "Ingrandisci fedele",
+  "actionUpscaleCrisp": "Ingrandisci nitido",
+  "actionModelPacks": "Pacchetti modelli",
+  "homePickHint": "Scegli una foto e l’azione verrà applicata.",
+  "homeWorking": "In corso…"
 }

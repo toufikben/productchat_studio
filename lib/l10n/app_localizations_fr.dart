@@ -57,6 +57,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionExport => 'Exporter';
 
   @override
+  String get actionPortraitBlur => 'Flou portrait';
+
+  @override
+  String get actionDeblur => 'Netteté';
+
+  @override
+  String get actionLowLight => 'Faible lumière';
+
+  @override
+  String get actionUpscaleFaithful => 'Agrandir fidèle';
+
+  @override
+  String get actionUpscaleCrisp => 'Agrandir net';
+
+  @override
+  String get actionModelPacks => 'Packs de modèles';
+
+  @override
+  String get homePickHint => 'Choisissez une photo, l’action s’y applique.';
+
+  @override
+  String get homeWorking => 'En cours…';
+
+  @override
   String get homeWelcome => 'Bienvenue';
 
   @override

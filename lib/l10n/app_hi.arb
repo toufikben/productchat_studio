@@ -176,5 +176,13 @@
   "confirmDelete": "हटाएं?",
   "confirmDeleteMessage": "यह क्रिया पूर्ववत नहीं की जा सकती।",
   "confirmClear": "साफ़ करें?",
-  "confirmClearMessage": "सभी आइटम हटा दिए जाएंगे।"
+  "confirmClearMessage": "सभी आइटम हटा दिए जाएंगे।",
+  "actionPortraitBlur": "पोर्ट्रेट ब्लर",
+  "actionDeblur": "धुंधलापन हटाएँ",
+  "actionLowLight": "कम रोशनी",
+  "actionUpscaleFaithful": "सटीक बड़ा करें",
+  "actionUpscaleCrisp": "तीखा बड़ा करें",
+  "actionModelPacks": "मॉडल पैक",
+  "homePickHint": "फ़ोटो चुनें और क्रिया उस पर चलेगी।",
+  "homeWorking": "काम जारी है…"
 }

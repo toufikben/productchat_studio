@@ -176,5 +176,13 @@
   "confirmDelete": "Silinsin mi?",
   "confirmDeleteMessage": "Bu işlem geri alınamaz.",
   "confirmClear": "Temizlensin mi?",
-  "confirmClearMessage": "Tüm öğeler kaldırılacak."
+  "confirmClearMessage": "Tüm öğeler kaldırılacak.",
+  "actionPortraitBlur": "Portre bulanıklığı",
+  "actionDeblur": "Netleştir",
+  "actionLowLight": "Az ışık",
+  "actionUpscaleFaithful": "Sadık büyüt",
+  "actionUpscaleCrisp": "Keskin büyüt",
+  "actionModelPacks": "Model paketleri",
+  "homePickHint": "Bir fotoğraf seçin, işlem ona uygulanır.",
+  "homeWorking": "İşleniyor…"
 }

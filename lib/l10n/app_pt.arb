@@ -176,5 +176,13 @@
   "confirmDelete": "Excluir?",
   "confirmDeleteMessage": "Esta ação não pode ser desfeita.",
   "confirmClear": "Limpar?",
-  "confirmClearMessage": "Todos os itens serão removidos."
+  "confirmClearMessage": "Todos os itens serão removidos.",
+  "actionPortraitBlur": "Desfoque retrato",
+  "actionDeblur": "Nitidez",
+  "actionLowLight": "Pouca luz",
+  "actionUpscaleFaithful": "Ampliar fiel",
+  "actionUpscaleCrisp": "Ampliar nítido",
+  "actionModelPacks": "Pacotes de modelos",
+  "homePickHint": "Escolha uma foto e a ação será aplicada a ela.",
+  "homeWorking": "Processando…"
 }

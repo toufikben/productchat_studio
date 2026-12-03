@@ -176,5 +176,13 @@
   "confirmDelete": "حذف کریں؟",
   "confirmDeleteMessage": "یہ عمل واپس نہیں کیا جا سکتا۔",
   "confirmClear": "صاف کریں؟",
-  "confirmClearMessage": "تمام اشیاء ہٹا دی جائیں گی۔"
+  "confirmClearMessage": "تمام اشیاء ہٹا دی جائیں گی۔",
+  "actionPortraitBlur": "پورٹریٹ دھندلاہٹ",
+  "actionDeblur": "دھندلاہٹ ہٹائیں",
+  "actionLowLight": "کم روشنی",
+  "actionUpscaleFaithful": "درست بڑا کریں",
+  "actionUpscaleCrisp": "تیز بڑا کریں",
+  "actionModelPacks": "ماڈل پیک",
+  "homePickHint": "تصویر منتخب کریں، عمل اُس پر چلے گا۔",
+  "homeWorking": "کام جاری ہے…"
 }

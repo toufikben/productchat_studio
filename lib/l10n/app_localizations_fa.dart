@@ -57,6 +57,30 @@ class AppLocalizationsFa extends AppLocalizations {
   String get actionExport => 'خروجی';
 
   @override
+  String get actionPortraitBlur => 'محو پس‌زمینه';
+
+  @override
+  String get actionDeblur => 'رفع تاری';
+
+  @override
+  String get actionLowLight => 'نور کم';
+
+  @override
+  String get actionUpscaleFaithful => 'بزرگ‌نمایی دقیق';
+
+  @override
+  String get actionUpscaleCrisp => 'بزرگ‌نمایی واضح';
+
+  @override
+  String get actionModelPacks => 'بسته‌های مدل';
+
+  @override
+  String get homePickHint => 'یک عکس انتخاب کنید تا عملیات روی آن اجرا شود.';
+
+  @override
+  String get homeWorking => 'در حال کار…';
+
+  @override
   String get homeWelcome => 'خوش آمدید';
 
   @override

@@ -57,6 +57,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionExport => '导出';
 
   @override
+  String get actionPortraitBlur => '人像虚化';
+
+  @override
+  String get actionDeblur => '去模糊';
+
+  @override
+  String get actionLowLight => '弱光增强';
+
+  @override
+  String get actionUpscaleFaithful => '忠实放大';
+
+  @override
+  String get actionUpscaleCrisp => '锐利放大';
+
+  @override
+  String get actionModelPacks => '模型包';
+
+  @override
+  String get homePickHint => '选择一张照片，操作将直接应用到它。';
+
+  @override
+  String get homeWorking => '处理中…';
+
+  @override
   String get homeWelcome => '欢迎';
 
   @override

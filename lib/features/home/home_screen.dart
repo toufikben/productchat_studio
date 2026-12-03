@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/theme.dart';
 import '../../core/feature_flags.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/edit_request.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../chat/chat_screen.dart';
@@ -142,11 +143,11 @@ class _HomeDashboard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 28),
-            Text('Quick Actions',
+            Text(AppLocalizations.of(context).homeQuickActions,
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Pick a photo and the action runs on it.',
+              AppLocalizations.of(context).homePickHint,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textTertiary,
                   ),
@@ -166,43 +167,43 @@ class _HomeDashboard extends ConsumerWidget {
               children: [
                 _QuickActionTile(
                   icon: Icons.content_cut,
-                  label: 'Remove BG',
+                  label: AppLocalizations.of(context).actionRemoveBg,
                   color: AppColors.primary,
                   onTap: () => _run(context, ref, EditOp.removeBg),
                 ),
                 _QuickActionTile(
                   icon: Icons.auto_awesome,
-                  label: 'Enhance',
+                  label: AppLocalizations.of(context).actionEnhance,
                   color: AppColors.success,
                   onTap: () => _run(context, ref, EditOp.enhance),
                 ),
                 _QuickActionTile(
                   icon: Icons.blur_on,
-                  label: 'Portrait blur',
+                  label: AppLocalizations.of(context).actionPortraitBlur,
                   color: AppColors.primaryGlow,
                   onTap: () => _run(context, ref, EditOp.portraitBlur),
                 ),
                 _QuickActionTile(
                   icon: Icons.brightness_4,
-                  label: 'Shadow',
+                  label: AppLocalizations.of(context).actionShadow,
                   color: AppColors.warning,
                   onTap: () => _run(context, ref, EditOp.shadow),
                 ),
                 _QuickActionTile(
                   icon: Icons.light_mode,
-                  label: 'Relight',
+                  label: AppLocalizations.of(context).actionRelight,
                   color: AppColors.warning,
                   onTap: () => _run(context, ref, EditOp.relight),
                 ),
                 _QuickActionTile(
                   icon: Icons.palette_outlined,
-                  label: 'Colourise',
+                  label: AppLocalizations.of(context).actionColorize,
                   color: AppColors.primary,
                   onTap: () => _run(context, ref, EditOp.colorize),
                 ),
                 _QuickActionTile(
                   icon: Icons.memory,
-                  label: 'Model packs',
+                  label: AppLocalizations.of(context).actionModelPacks,
                   color: AppColors.textSecondary,
                   onTap: () => context.push('/models'),
                 ),
@@ -212,10 +213,11 @@ class _HomeDashboard extends ConsumerWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Recent', style: Theme.of(context).textTheme.titleLarge),
+                Text(AppLocalizations.of(context).homeRecent,
+                    style: Theme.of(context).textTheme.titleLarge),
                 TextButton(
                     onPressed: () => context.push('/history'),
-                    child: const Text('See all')),
+                    child: Text(AppLocalizations.of(context).homeSeeAll)),
               ],
             ),
             const SizedBox(height: 12),
@@ -296,24 +298,25 @@ class _HomeDashboard extends ConsumerWidget {
     final navigator = GoRouter.of(context);
 
     // Inline progress: the graph compile plus inference can take seconds on a
-    // mid-range phone, and a frozen screen reads as a crash.
+    // mid-range phone, and a frozen screen reads as a crash. Not `const`,
+    // because the label comes from the localisation lookup.
     final progress = showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const Center(
+      builder: (_) => Center(
         child: Card(
           child: Padding(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
+                const SizedBox(
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                SizedBox(width: 14),
-                Text('Working…'),
+                const SizedBox(width: 14),
+                Text(AppLocalizations.of(context).homeWorking),
               ],
             ),
           ),

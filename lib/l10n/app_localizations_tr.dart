@@ -57,6 +57,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionExport => 'Dışa aktar';
 
   @override
+  String get actionPortraitBlur => 'Portre bulanıklığı';
+
+  @override
+  String get actionDeblur => 'Netleştir';
+
+  @override
+  String get actionLowLight => 'Az ışık';
+
+  @override
+  String get actionUpscaleFaithful => 'Sadık büyüt';
+
+  @override
+  String get actionUpscaleCrisp => 'Keskin büyüt';
+
+  @override
+  String get actionModelPacks => 'Model paketleri';
+
+  @override
+  String get homePickHint => 'Bir fotoğraf seçin, işlem ona uygulanır.';
+
+  @override
+  String get homeWorking => 'İşleniyor…';
+
+  @override
   String get homeWelcome => 'Hoş geldiniz';
 
   @override

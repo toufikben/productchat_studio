@@ -176,5 +176,13 @@
   "confirmDelete": "Hapus?",
   "confirmDeleteMessage": "Tindakan ini tidak dapat dibatalkan.",
   "confirmClear": "Bersihkan?",
-  "confirmClearMessage": "Semua item akan dihapus."
+  "confirmClearMessage": "Semua item akan dihapus.",
+  "actionPortraitBlur": "Blur potret",
+  "actionDeblur": "Pertajam",
+  "actionLowLight": "Cahaya redup",
+  "actionUpscaleFaithful": "Perbesar akurat",
+  "actionUpscaleCrisp": "Perbesar tajam",
+  "actionModelPacks": "Paket model",
+  "homePickHint": "Pilih foto dan aksi akan dijalankan padanya.",
+  "homeWorking": "Memproses…"
 }

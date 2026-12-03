@@ -176,5 +176,13 @@
   "confirmDelete": "削除しますか？",
   "confirmDeleteMessage": "この操作は元に戻せません。",
   "confirmClear": "クリアしますか？",
-  "confirmClearMessage": "すべての項目が削除されます。"
+  "confirmClearMessage": "すべての項目が削除されます。",
+  "actionPortraitBlur": "背景ぼかし",
+  "actionDeblur": "ブレ補正",
+  "actionLowLight": "暗所補正",
+  "actionUpscaleFaithful": "忠実に拡大",
+  "actionUpscaleCrisp": "くっきり拡大",
+  "actionModelPacks": "モデルパック",
+  "homePickHint": "写真を選ぶと、その写真に処理が実行されます。",
+  "homeWorking": "処理中…"
 }

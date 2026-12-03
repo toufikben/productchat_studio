@@ -57,6 +57,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get actionExport => 'Exportieren';
 
   @override
+  String get actionPortraitBlur => 'Porträt-Unschärfe';
+
+  @override
+  String get actionDeblur => 'Schärfen';
+
+  @override
+  String get actionLowLight => 'Schwaches Licht';
+
+  @override
+  String get actionUpscaleFaithful => 'Treu hochskal.';
+
+  @override
+  String get actionUpscaleCrisp => 'Scharf hochskal.';
+
+  @override
+  String get actionModelPacks => 'Modellpakete';
+
+  @override
+  String get homePickHint => 'Bild wählen – die Aktion wird darauf ausgeführt.';
+
+  @override
+  String get homeWorking => 'Arbeitet…';
+
+  @override
   String get homeWelcome => 'Willkommen';
 
   @override

@@ -57,6 +57,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionExport => 'Ekspor';
 
   @override
+  String get actionPortraitBlur => 'Blur potret';
+
+  @override
+  String get actionDeblur => 'Pertajam';
+
+  @override
+  String get actionLowLight => 'Cahaya redup';
+
+  @override
+  String get actionUpscaleFaithful => 'Perbesar akurat';
+
+  @override
+  String get actionUpscaleCrisp => 'Perbesar tajam';
+
+  @override
+  String get actionModelPacks => 'Paket model';
+
+  @override
+  String get homePickHint => 'Pilih foto dan aksi akan dijalankan padanya.';
+
+  @override
+  String get homeWorking => 'Memproses…';
+
+  @override
   String get homeWelcome => 'Selamat datang';
 
   @override

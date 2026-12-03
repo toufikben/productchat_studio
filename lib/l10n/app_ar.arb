@@ -2,13 +2,11 @@
   "@@locale": "ar",
   "appName": "استوديو المنتجات",
   "appTagline": "ذكاء اصطناعي محادثي لصور المنتجات",
-
   "navHome": "الرئيسية",
   "navChat": "المحادثة",
   "navEditor": "المحرر",
   "navBatch": "الدفعات",
   "navSettings": "الإعدادات",
-
   "actionRemoveBg": "إزالة الخلفية",
   "actionEnhance": "تحسين",
   "actionShadow": "ظل",
@@ -18,7 +16,6 @@
   "actionColorize": "تلوين",
   "actionInpaint": "إزالة عنصر",
   "actionExport": "تصدير",
-
   "homeWelcome": "مرحباً",
   "homeQuickActions": "إجراءات سريعة",
   "homeRecent": "الأحدث",
@@ -26,7 +23,6 @@
   "homeRemoveBg": "إزالة خلفية",
   "homeEnhance": "تحسين",
   "homeShadow": "ظل",
-
   "emptyChat": "ارفع صورة منتج للبدء",
   "emptyChatHint": "أو اكتب أمرك مباشرة",
   "uploadImage": "رفع صورة",
@@ -38,7 +34,6 @@
   "chatStudioTitle": "استوديو المحادثة",
   "chatStudioWelcome": "مرحباً! ارفع صورة واكتب أمرك.",
   "chatStudioType": "اكتب أمرك...",
-
   "processing": "جارٍ المعالجة...",
   "done": "تم!",
   "success": "نجاح",
@@ -61,14 +56,12 @@
   "next": "التالي",
   "skip": "تخطّي",
   "start": "ابدأ الآن",
-
   "outOfCredits": "نفدت أرصدتك. اضغط للترقية.",
   "featureProOnly": "هذه الميزة تتطلب Pro. اضغط للترقية.",
   "featureDisabled": "هذه الميزة قيد التطوير",
   "modelNotReady": "النموذج غير محمّل. حمّله من الإعدادات.",
   "downloadModel": "تحميل النموذج",
   "creditsRefunded": "تم استرجاع الرصيد",
-
   "voiceTitle": "الأوامر الصوتية",
   "voiceStart": "بدء الاستماع",
   "voiceStop": "إيقاف الاستماع",
@@ -83,7 +76,6 @@
   "voicePitch": "نبرة الصوت",
   "voicePresets": "أوامر صوتية محفوظة",
   "voiceSearch": "بحث صوتي",
-
   "modelsTitle": "نماذج AI",
   "modelsReadyCount": "{ready} من {total} جاهز",
   "modelsDownloadHint": "حمّل ما تحتاجه فقط",
@@ -94,13 +86,11 @@
   "modelsFailed": "فشل",
   "modelsDownloading": "جارٍ التحميل...",
   "modelsVerifying": "جارٍ التحقق...",
-
   "maskPainterTitle": "رسم قناع",
   "maskPainterApply": "تطبيق",
   "maskPainterClear": "مسح",
   "maskPainterUndo": "تراجع",
   "maskPainterBrushSize": "حجم الفرشاة",
-
   "settingsAccount": "الحساب",
   "settingsPro": "الترقية إلى Pro",
   "settingsProSub": "من $4.99/شهر",
@@ -138,7 +128,6 @@
   "settingsUpdate": "التحقق من التحديثات",
   "settingsAnalytics": "الإحصاءات",
   "settingsRoadmap": "خارطة الطريق",
-
   "billingTitle": "الترقية",
   "billingUnlock": "افتح كل الميزات",
   "billingSubtitle": "صور غير محدودة • كل النماذج • بدون علامة مائية",
@@ -157,23 +146,19 @@
   "billingPaymentHistory": "سجل المدفوعات",
   "billingNoPayments": "لا توجد مدفوعات",
   "billingCancel": "إلغاء الاشتراك",
-
   "batchTitle": "معالجة دفعات",
   "batchSelect": "اختر",
   "batchProcess": "معالجة الكل",
   "batchProgress": "تم {done}/{total}",
   "batchProOnly": "معالجة الدفعات تتطلب Pro",
-
   "complianceTitle": "فحص التوافق",
   "complianceSelectPlatform": "اختر المنصة",
   "complianceCheck": "فحص",
   "compliancePassed": "ناجح",
   "complianceIssues": "مشاكل موجودة",
-
   "historyTitle": "السجل",
   "historyEmpty": "لا يوجد سجل بعد",
   "historyEmptySub": "ستظهر عملياتك هنا",
-
   "brandTitle": "هوية العلامة",
   "brandLogo": "شعارك",
   "brandColor": "لون العلامة",
@@ -182,16 +167,22 @@
   "brandWatermark": "إظهار العلامة المائية",
   "brandPreview": "معاينة",
   "brandSave": "حفظ الهوية",
-
   "errorNetwork": "لا يوجد اتصال بالإنترنت",
   "errorGeneric": "حدث خطأ",
   "errorDecode": "فشل فك الصورة",
   "errorModelMissing": "النموذج غير محمّل",
   "errorPermissionDenied": "تم رفض الإذن",
   "errorStorageFull": "المساحة ممتلئة",
-
   "confirmDelete": "حذف؟",
   "confirmDeleteMessage": "لا يمكن التراجع عن هذا الإجراء.",
   "confirmClear": "مسح؟",
-  "confirmClearMessage": "سيتم إزالة كل العناصر."
+  "confirmClearMessage": "سيتم إزالة كل العناصر.",
+  "actionPortraitBlur": "تمويه الخلفية",
+  "actionDeblur": "إزالة التمويه",
+  "actionLowLight": "إضاءة منخفضة",
+  "actionUpscaleFaithful": "تكبير أمين",
+  "actionUpscaleCrisp": "تكبير حاد",
+  "actionModelPacks": "حزم النماذج",
+  "homePickHint": "اختر صورة وسيُنفَّذ الإجراء عليها.",
+  "homeWorking": "جارٍ العمل…"
 }

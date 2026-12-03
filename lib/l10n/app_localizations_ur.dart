@@ -57,6 +57,30 @@ class AppLocalizationsUr extends AppLocalizations {
   String get actionExport => 'برآمد';
 
   @override
+  String get actionPortraitBlur => 'پورٹریٹ دھندلاہٹ';
+
+  @override
+  String get actionDeblur => 'دھندلاہٹ ہٹائیں';
+
+  @override
+  String get actionLowLight => 'کم روشنی';
+
+  @override
+  String get actionUpscaleFaithful => 'درست بڑا کریں';
+
+  @override
+  String get actionUpscaleCrisp => 'تیز بڑا کریں';
+
+  @override
+  String get actionModelPacks => 'ماڈل پیک';
+
+  @override
+  String get homePickHint => 'تصویر منتخب کریں، عمل اُس پر چلے گا۔';
+
+  @override
+  String get homeWorking => 'کام جاری ہے…';
+
+  @override
   String get homeWelcome => 'خوش آمدید';
 
   @override

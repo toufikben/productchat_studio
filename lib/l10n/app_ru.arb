@@ -176,5 +176,13 @@
   "confirmDelete": "Удалить?",
   "confirmDeleteMessage": "Это действие нельзя отменить.",
   "confirmClear": "Очистить?",
-  "confirmClearMessage": "Все элементы будут удалены."
+  "confirmClearMessage": "Все элементы будут удалены.",
+  "actionPortraitBlur": "Размытие фона",
+  "actionDeblur": "Убрать смаз",
+  "actionLowLight": "Мало света",
+  "actionUpscaleFaithful": "Точное увеличение",
+  "actionUpscaleCrisp": "Резкое увеличение",
+  "actionModelPacks": "Пакеты моделей",
+  "homePickHint": "Выберите фото — действие применится к нему.",
+  "homeWorking": "Обработка…"
 }

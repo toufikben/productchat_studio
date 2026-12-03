@@ -176,5 +176,13 @@
   "confirmDelete": "Löschen?",
   "confirmDeleteMessage": "Diese Aktion kann nicht rückgängig gemacht werden.",
   "confirmClear": "Leeren?",
-  "confirmClearMessage": "Alle Elemente werden entfernt."
+  "confirmClearMessage": "Alle Elemente werden entfernt.",
+  "actionPortraitBlur": "Porträt-Unschärfe",
+  "actionDeblur": "Schärfen",
+  "actionLowLight": "Schwaches Licht",
+  "actionUpscaleFaithful": "Treu hochskal.",
+  "actionUpscaleCrisp": "Scharf hochskal.",
+  "actionModelPacks": "Modellpakete",
+  "homePickHint": "Bild wählen – die Aktion wird darauf ausgeführt.",
+  "homeWorking": "Arbeitet…"
 }

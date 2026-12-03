@@ -57,6 +57,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionExport => 'エクスポート';
 
   @override
+  String get actionPortraitBlur => '背景ぼかし';
+
+  @override
+  String get actionDeblur => 'ブレ補正';
+
+  @override
+  String get actionLowLight => '暗所補正';
+
+  @override
+  String get actionUpscaleFaithful => '忠実に拡大';
+
+  @override
+  String get actionUpscaleCrisp => 'くっきり拡大';
+
+  @override
+  String get actionModelPacks => 'モデルパック';
+
+  @override
+  String get homePickHint => '写真を選ぶと、その写真に処理が実行されます。';
+
+  @override
+  String get homeWorking => '処理中…';
+
+  @override
   String get homeWelcome => 'ようこそ';
 
   @override

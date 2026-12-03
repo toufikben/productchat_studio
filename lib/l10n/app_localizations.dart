@@ -222,6 +222,54 @@ abstract class AppLocalizations {
   /// **'Export'**
   String get actionExport;
 
+  /// No description provided for @actionPortraitBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait blur'**
+  String get actionPortraitBlur;
+
+  /// No description provided for @actionDeblur.
+  ///
+  /// In en, this message translates to:
+  /// **'Deblur'**
+  String get actionDeblur;
+
+  /// No description provided for @actionLowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Low light'**
+  String get actionLowLight;
+
+  /// No description provided for @actionUpscaleFaithful.
+  ///
+  /// In en, this message translates to:
+  /// **'Upscale true'**
+  String get actionUpscaleFaithful;
+
+  /// No description provided for @actionUpscaleCrisp.
+  ///
+  /// In en, this message translates to:
+  /// **'Upscale crisp'**
+  String get actionUpscaleCrisp;
+
+  /// No description provided for @actionModelPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Model packs'**
+  String get actionModelPacks;
+
+  /// No description provided for @homePickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a photo and the action runs on it.'**
+  String get homePickHint;
+
+  /// No description provided for @homeWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working…'**
+  String get homeWorking;
+
   /// No description provided for @homeWelcome.
   ///
   /// In en, this message translates to:

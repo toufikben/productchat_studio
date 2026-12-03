@@ -57,6 +57,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String get actionExport => 'निर्यात';
 
   @override
+  String get actionPortraitBlur => 'पोर्ट्रेट ब्लर';
+
+  @override
+  String get actionDeblur => 'धुंधलापन हटाएँ';
+
+  @override
+  String get actionLowLight => 'कम रोशनी';
+
+  @override
+  String get actionUpscaleFaithful => 'सटीक बड़ा करें';
+
+  @override
+  String get actionUpscaleCrisp => 'तीखा बड़ा करें';
+
+  @override
+  String get actionModelPacks => 'मॉडल पैक';
+
+  @override
+  String get homePickHint => 'फ़ोटो चुनें और क्रिया उस पर चलेगी।';
+
+  @override
+  String get homeWorking => 'काम जारी है…';
+
+  @override
   String get homeWelcome => 'स्वागत है';
 
   @override

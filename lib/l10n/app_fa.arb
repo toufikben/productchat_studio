@@ -176,5 +176,13 @@
   "confirmDelete": "حذف؟",
   "confirmDeleteMessage": "این عمل قابل بازگشت نیست.",
   "confirmClear": "پاک کردن؟",
-  "confirmClearMessage": "همه موارد حذف خواهند شد."
+  "confirmClearMessage": "همه موارد حذف خواهند شد.",
+  "actionPortraitBlur": "محو پس‌زمینه",
+  "actionDeblur": "رفع تاری",
+  "actionLowLight": "نور کم",
+  "actionUpscaleFaithful": "بزرگ‌نمایی دقیق",
+  "actionUpscaleCrisp": "بزرگ‌نمایی واضح",
+  "actionModelPacks": "بسته‌های مدل",
+  "homePickHint": "یک عکس انتخاب کنید تا عملیات روی آن اجرا شود.",
+  "homeWorking": "در حال کار…"
 }

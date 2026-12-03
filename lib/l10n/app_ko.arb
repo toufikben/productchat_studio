@@ -176,5 +176,13 @@
   "confirmDelete": "삭제하시겠습니까?",
   "confirmDeleteMessage": "이 작업은 되돌릴 수 없습니다.",
   "confirmClear": "지우시겠습니까?",
-  "confirmClearMessage": "모든 항목이 제거됩니다."
+  "confirmClearMessage": "모든 항목이 제거됩니다.",
+  "actionPortraitBlur": "인물 흐림",
+  "actionDeblur": "선명하게",
+  "actionLowLight": "저조도 보정",
+  "actionUpscaleFaithful": "충실한 확대",
+  "actionUpscaleCrisp": "선명한 확대",
+  "actionModelPacks": "모델 팩",
+  "homePickHint": "사진을 선택하면 해당 사진에 작업이 실행됩니다.",
+  "homeWorking": "처리 중…"
 }

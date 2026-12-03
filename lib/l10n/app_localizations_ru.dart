@@ -57,6 +57,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionExport => 'Экспорт';
 
   @override
+  String get actionPortraitBlur => 'Размытие фона';
+
+  @override
+  String get actionDeblur => 'Убрать смаз';
+
+  @override
+  String get actionLowLight => 'Мало света';
+
+  @override
+  String get actionUpscaleFaithful => 'Точное увеличение';
+
+  @override
+  String get actionUpscaleCrisp => 'Резкое увеличение';
+
+  @override
+  String get actionModelPacks => 'Пакеты моделей';
+
+  @override
+  String get homePickHint => 'Выберите фото — действие применится к нему.';
+
+  @override
+  String get homeWorking => 'Обработка…';
+
+  @override
   String get homeWelcome => 'Добро пожаловать';
 
   @override

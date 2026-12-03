@@ -57,6 +57,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionExport => '내보내기';
 
   @override
+  String get actionPortraitBlur => '인물 흐림';
+
+  @override
+  String get actionDeblur => '선명하게';
+
+  @override
+  String get actionLowLight => '저조도 보정';
+
+  @override
+  String get actionUpscaleFaithful => '충실한 확대';
+
+  @override
+  String get actionUpscaleCrisp => '선명한 확대';
+
+  @override
+  String get actionModelPacks => '모델 팩';
+
+  @override
+  String get homePickHint => '사진을 선택하면 해당 사진에 작업이 실행됩니다.';
+
+  @override
+  String get homeWorking => '처리 중…';
+
+  @override
   String get homeWelcome => '환영합니다';
 
   @override

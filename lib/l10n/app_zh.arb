@@ -176,5 +176,13 @@
   "confirmDelete": "删除？",
   "confirmDeleteMessage": "此操作无法撤销。",
   "confirmClear": "清除？",
-  "confirmClearMessage": "所有项目将被移除。"
+  "confirmClearMessage": "所有项目将被移除。",
+  "actionPortraitBlur": "人像虚化",
+  "actionDeblur": "去模糊",
+  "actionLowLight": "弱光增强",
+  "actionUpscaleFaithful": "忠实放大",
+  "actionUpscaleCrisp": "锐利放大",
+  "actionModelPacks": "模型包",
+  "homePickHint": "选择一张照片，操作将直接应用到它。",
+  "homeWorking": "处理中…"
 }
