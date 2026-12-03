@@ -51,7 +51,8 @@ class DepthEngine {
 
   final LitertService _litert;
 
-  DepthEngine({LitertService? litert}) : _litert = litert ?? LitertService();
+  DepthEngine({LitertService? litert})
+      : _litert = litert ?? LitertService.shared;
 
   /// The depth graph. `requireFp32` is not optional: the model card states that
   /// reduced-precision GPU execution produces substantially incorrect depth

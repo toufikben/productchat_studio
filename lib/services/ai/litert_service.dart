@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -92,14 +93,53 @@ class LitertGraph {
 /// One channel serves every `.tflite` artifact. A model is loaded on first use
 /// and kept loaded, because compiling a graph costs far more than running it —
 /// reloading per call would make a 30ms inference take seconds.
+///
+/// ## One instance, shared
+///
+/// Every service used to construct its own [LitertService], so the process held
+/// several independent caches that each believed a graph was loaded, and each
+/// would load it again into a native session keyed by the same id — the second
+/// load replacing the first without the first cache noticing. A single shared
+/// instance is the only arrangement where "is this loaded" has one answer.
 class LitertService {
   static const MethodChannel _channel = MethodChannel('com.productchat/litert');
+
+  /// The instance every service uses unless a test passes its own.
+  static final LitertService shared = LitertService();
+
+  /// How long a loaded graph is kept after its last use.
+  ///
+  /// Compiling NAFNet or BiRefNet takes seconds, so dropping a graph straight
+  /// after one edit punishes a user who is making several. Keeping it until the
+  /// app is backgrounded punishes the next app that needs the memory. A minute
+  /// of idle is the point where both costs are small: a user who pauses that
+  /// long is unlikely to run the same graph again immediately, and the phone
+  /// has had time to need the RAM back.
+  static const idleRelease = Duration(seconds: 60);
 
   final ModelManager _models;
 
   /// Ids this process has asked the native side to load, so the model file is
   /// only verified once per session instead of on every call.
   final Set<String> _loaded = <String>{};
+
+  /// Fires [idleRelease] after the last inference, then releases everything.
+  ///
+  /// Held per instance rather than per graph: only one timer is needed, and a
+  /// timer per graph would keep a 38MB graph alive because a *different* graph
+  /// ran recently.
+  Timer? _idleTimer;
+
+  /// How many inferences are executing right now.
+  ///
+  /// The idle timer must not unload a graph that another call is in the middle
+  /// of using. That is not hypothetical: a tiled restoration runs one inference
+  /// per tile in sequence, and the timer is re-armed per inference, so a long
+  /// tile loop on a slow phone could otherwise have its session destroyed
+  /// between two tiles — the run would fail with a native error that looks like
+  /// a corrupt model. The counter makes "nothing is running" a fact rather than
+  /// an assumption.
+  int _inFlight = 0;
 
   LitertService({ModelManager? models}) : _models = models ?? ModelManager();
 
@@ -154,8 +194,13 @@ class LitertService {
       return const EditResult.failure('Input image does not exist');
     }
 
+    // Claimed for the whole call, compile included, so the idle release cannot
+    // fire between compiling a graph and running it.
+    _inFlight++;
+
     final loadError = await _ensureLoaded(graph);
     if (loadError != null) {
+      _releaseInFlight();
       return EditResult(ok: false, error: loadError, duration: sw.elapsed);
     }
 
@@ -224,7 +269,30 @@ class LitertService {
         error: 'INFERENCE_FAILED: $e',
         duration: sw.elapsed,
       );
+    } finally {
+      _releaseInFlight();
     }
+  }
+
+  /// Records that one inference finished, and starts the idle countdown only
+  /// when none are left.
+  ///
+  /// Re-arming while another call is still running would schedule an unload
+  /// that the running call cannot see; waiting for the count to reach zero
+  /// means the countdown starts from the last actual completion.
+  void _releaseInFlight() {
+    if (_inFlight > 0) _inFlight--;
+    if (_inFlight == 0) _armIdleRelease();
+  }
+
+  /// Starts (or restarts) the countdown to releasing every graph.
+  void _armIdleRelease() {
+    _idleTimer?.cancel();
+    _idleTimer = Timer(idleRelease, () {
+      // Nothing is running: the timer only fires when no `run` has completed for
+      // the whole window, and `run` restarts it on entry to inference.
+      unawaited(unloadAll());
+    });
   }
 
   /// Runs a graph whose output is a mask, returning the matte path.
@@ -240,7 +308,16 @@ class LitertService {
 
   /// Releases every loaded graph. Call when the editor closes: a 38MB graph
   /// pinned in a background isolate is memory the next photo does not get.
+  ///
+  /// Does nothing while an inference is in flight. The idle timer only fires
+  /// when the count is zero, but the lifecycle hook can fire at any moment —
+  /// a user backgrounding the app mid-tile would otherwise destroy the session
+  /// the tile loop is about to use, on the one path where a partial result is
+  /// most confusing.
   Future<void> unloadAll() async {
+    _idleTimer?.cancel();
+    _idleTimer = null;
+    if (_inFlight > 0) return;
     _loaded.clear();
     try {
       await _channel.invokeMethod('unloadModel');

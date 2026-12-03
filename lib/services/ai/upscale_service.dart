@@ -47,7 +47,8 @@ import 'litert_service.dart';
 class UpscaleService {
   final LitertService _litert;
 
-  UpscaleService({LitertService? litert}) : _litert = litert ?? LitertService();
+  UpscaleService({LitertService? litert})
+      : _litert = litert ?? LitertService.shared;
 
   /// The graph's fixed input, from the model card.
   static const _tile = 128;

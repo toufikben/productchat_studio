@@ -40,7 +40,7 @@ class RestorationService {
   final LitertService _litert;
 
   RestorationService({LitertService? litert})
-      : _litert = litert ?? LitertService();
+      : _litert = litert ?? LitertService.shared;
 
   /// The graph's fixed contract, from the model card.
   static const _tile = 256;
@@ -147,7 +147,6 @@ class RestorationService {
 
       scratch = await Directory.systemTemp.createTemp('pc_restore_');
 
-      var tilesRun = 0;
       for (final oy in ys) {
         for (final ox in xs) {
           final crop = img.copyCrop(
@@ -182,7 +181,6 @@ class RestorationService {
               duration: sw.elapsed,
             );
           }
-          tilesRun++;
 
           for (var y = 0; y < _tile; y++) {
             final wy = window[y];
