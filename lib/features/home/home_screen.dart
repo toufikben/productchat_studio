@@ -3,13 +3,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../core/theme.dart';
 import '../../core/feature_flags.dart';
+import '../../models/edit_request.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../chat/chat_screen.dart';
 import '../editor/editor_screen.dart';
 import '../batch/batch_screen.dart';
 import '../settings/settings_screen.dart';
+import '../../services/ai_service.dart';
 import '../../services/history_service.dart';
 import '../../services/billing_service.dart';
 
@@ -141,34 +144,67 @@ class _HomeDashboard extends ConsumerWidget {
             const SizedBox(height: 28),
             Text('Quick Actions',
                 style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 4),
+            Text(
+              'Pick a photo and the action runs on it.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textTertiary,
+                  ),
+            ),
             const SizedBox(height: 12),
-            Row(
+            // Every action here used to be a plain navigation to `/editor` or
+            // `/chat` with no image and no operation attached. Tapping "Shadow"
+            // opened the editor, which then said "Upload an image from chat
+            // first" — a dead end with no way to load a photo from it. The
+            // label promised a result and delivered a screen.
+            //
+            // Each action now picks its own photo and performs its own
+            // operation, so the label is a description of what will happen.
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
               children: [
-                Expanded(
-                  child: _QuickAction(
-                    icon: Icons.content_cut,
-                    label: 'Remove BG',
-                    color: AppColors.primary,
-                    onTap: () => context.push('/chat'),
-                  ),
+                _QuickActionTile(
+                  icon: Icons.content_cut,
+                  label: 'Remove BG',
+                  color: AppColors.primary,
+                  onTap: () => _run(context, ref, EditOp.removeBg),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _QuickAction(
-                    icon: Icons.auto_awesome,
-                    label: 'Enhance',
-                    color: AppColors.success,
-                    onTap: () => context.push('/editor'),
-                  ),
+                _QuickActionTile(
+                  icon: Icons.auto_awesome,
+                  label: 'Enhance',
+                  color: AppColors.success,
+                  onTap: () => _run(context, ref, EditOp.enhance),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _QuickAction(
-                    icon: Icons.brightness_4,
-                    label: 'Shadow',
-                    color: AppColors.warning,
-                    onTap: () => context.push('/editor'),
-                  ),
+                _QuickActionTile(
+                  icon: Icons.blur_on,
+                  label: 'Portrait blur',
+                  color: AppColors.primaryGlow,
+                  onTap: () => _run(context, ref, EditOp.portraitBlur),
+                ),
+                _QuickActionTile(
+                  icon: Icons.brightness_4,
+                  label: 'Shadow',
+                  color: AppColors.warning,
+                  onTap: () => _run(context, ref, EditOp.shadow),
+                ),
+                _QuickActionTile(
+                  icon: Icons.light_mode,
+                  label: 'Relight',
+                  color: AppColors.warning,
+                  onTap: () => _run(context, ref, EditOp.relight),
+                ),
+                _QuickActionTile(
+                  icon: Icons.palette_outlined,
+                  label: 'Colourise',
+                  color: AppColors.primary,
+                  onTap: () => _run(context, ref, EditOp.colorize),
+                ),
+                _QuickActionTile(
+                  icon: Icons.memory,
+                  label: 'Model packs',
+                  color: AppColors.textSecondary,
+                  onTap: () => context.push('/models'),
                 ),
               ],
             ),
@@ -210,8 +246,7 @@ class _HomeDashboard extends ConsumerWidget {
                       itemBuilder: (_, i) {
                         final entry = history[i];
                         final path = entry.path;
-                        final validPath =
-                            path != null && File(path).existsSync();
+                        final validPath = File(path).existsSync();
                         return InkWell(
                           onTap: !validPath
                               ? null
@@ -238,15 +273,79 @@ class _HomeDashboard extends ConsumerWidget {
       ),
     );
   }
+
+  /// Picks a photo, runs [op] on it, and opens the editor on the result.
+  ///
+  /// The failure path matters as much as the success path: every native AI
+  /// service returns an `EditResult` with `ok == false` rather than throwing,
+  /// so a caller that only checks for an exception reports success on a
+  /// no-op. This shows the service's own message instead.
+  Future<void> _run(
+    BuildContext context,
+    WidgetRef ref,
+    EditOp op,
+  ) async {
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 95,
+    );
+    if (picked == null) return;
+    if (!context.mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = GoRouter.of(context);
+
+    // Inline progress: the graph compile plus inference can take seconds on a
+    // mid-range phone, and a frozen screen reads as a crash.
+    final progress = showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => const Center(
+        child: Card(
+          child: Padding(
+            padding: EdgeInsets.all(20),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                SizedBox(width: 14),
+                Text('Working…'),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final result = await AiService().apply(picked.path, op);
+
+    // Close the progress dialog by its own route, not the router: the dialog is
+    // pushed on the Navigator, and calling `GoRouter.pop` here would pop the
+    // page underneath it instead.
+    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+    await progress;
+
+    if (!result.ok || result.outputPath == null) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(result.error ?? 'That did not work.')),
+      );
+      return;
+    }
+    navigator.push('/editor', extra: result.outputPath);
+  }
 }
 
-class _QuickAction extends StatelessWidget {
+class _QuickActionTile extends StatelessWidget {
   final IconData icon;
   final String label;
   final Color color;
   final VoidCallback onTap;
 
-  const _QuickAction({
+  const _QuickActionTile({
     required this.icon,
     required this.label,
     required this.color,
@@ -255,34 +354,48 @@ class _QuickAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
+    // Three per row, computed from the available width so the tiles stay square
+    // on a tablet and readable on a small phone. A fixed width would clip the
+    // longer labels ("Portrait blur") at 320dp.
+    final width = (MediaQuery.sizeOf(context).width - 40 - 24) / 3;
+    final side = width.clamp(88.0, 132.0);
+
+    return SizedBox(
+      width: side,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Column(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: color, size: 20),
               ),
-              child: Icon(icon, color: color, size: 20),
-            ),
-            const SizedBox(height: 8),
-            Text(label,
+              const SizedBox(height: 8),
+              Text(
+                label,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 11,
                   color: AppColors.textPrimary,
-                )),
-          ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
