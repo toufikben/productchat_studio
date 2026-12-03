@@ -5,6 +5,7 @@ import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
 import '../models/platform_spec.dart';
 import 'ai_service.dart';
+import 'ai/lighting_engine.dart';
 import 'compliance_service.dart';
 import 'history_service.dart';
 import 'product_fidelity_service.dart';
@@ -126,8 +127,7 @@ class SmartProductPhotoEngine {
     HistoryService? history,
     BorderCutService? backgroundRemover,
     BasicEnhanceService? enhancer,
-    ShadowService? shadow,
-    RelightService? relight,
+    LightingEngine? lighting,
     SeikaService? inpainting,
   })  : _analysis = analysis ?? SmartAnalysisService(),
         _fidelity = fidelity ?? ProductFidelityService(),
@@ -135,8 +135,7 @@ class SmartProductPhotoEngine {
         _history = history ?? historyService,
         _backgroundRemover = backgroundRemover ?? BorderCutService(),
         _enhancer = enhancer ?? BasicEnhanceService(),
-        _shadow = shadow ?? ShadowService(),
-        _relight = relight ?? RelightService(),
+        _lighting = lighting ?? LightingEngine(),
         _inpainting = inpainting ?? SeikaService();
 
   final SmartAnalysisService _analysis;
@@ -145,8 +144,7 @@ class SmartProductPhotoEngine {
   final HistoryService _history;
   final BorderCutService _backgroundRemover;
   final BasicEnhanceService _enhancer;
-  final ShadowService _shadow;
-  final RelightService _relight;
+  final LightingEngine _lighting;
   final SeikaService _inpainting;
 
   Future<SmartPlanResult> plan(String inputPath) async {
@@ -261,12 +259,12 @@ class SmartProductPhotoEngine {
     }
     if (processingPlan.relight) {
       final failure =
-          await step('Correcting lighting', () => _relight.relight(current));
+          await step('Correcting lighting', () => _lighting.relight(current));
       if (failure != null) return failure;
     }
     if (processingPlan.generateShadow) {
       final failure = await step(
-          'Creating product shadow', () => _shadow.addShadow(current));
+          'Creating product shadow', () => _lighting.shadow(current));
       if (failure != null) return failure;
     }
     if (processingPlan.crop) {

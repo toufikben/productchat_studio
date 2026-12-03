@@ -151,7 +151,16 @@ class LitertService {
 
     final spec = graph.spec;
     final path = await _models.readyPath(spec);
-    if (path == null) return 'MODEL_NOT_READY';
+    if (path == null) {
+      // Naming the pack, not just the failure. `MODEL_NOT_READY` was shown to
+      // the user verbatim on a first run — every tool that needs a graph failed
+      // with a string that looks like a crash and says nothing about what to do
+      // next. The pack is the unit the user can actually download, so it is the
+      // unit the message names.
+      final pack = ModelSpec.packForFeature(spec.featureIds.first);
+      final packName = pack?.title ?? 'the model packs';
+      return 'MODEL_NOT_READY: download $packName in Settings → Model packs';
+    }
 
     try {
       final result = await _channel.invokeMapMethod<String, dynamic>(

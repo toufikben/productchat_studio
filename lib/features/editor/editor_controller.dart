@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/constants.dart';
+import '../../services/error_messages.dart';
 import '../../services/history_service.dart';
 import '../../services/operation_gate.dart';
 import '../../models/edit_request.dart';
@@ -107,8 +108,9 @@ class EditorController extends StateNotifier<EditorState> {
       if (result.ok && result.outputPath != null) {
         await _push(result.outputPath!, op.name);
       } else {
-        state =
-            state.copyWith(error: result.error ?? 'Image operation failed.');
+        state = state.copyWith(
+            error: friendlyError(result.error,
+                fallback: 'Image operation failed.'));
       }
     } finally {
       if (mounted) state = state.copyWith(busy: false);

@@ -2,17 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:uuid/uuid.dart';
-import '../../core/constants.dart';
 import '../../models/edit_request.dart';
+import '../../services/ai/lighting_engine.dart';
 import '../../services/ai_service.dart';
-import '../../services/ai/relight_service.dart';
-import '../../services/ai/colorize_service.dart';
-import '../../services/product_fidelity_service.dart';
-import '../../services/smart_analysis_service.dart';
-import '../../services/storage_service.dart';
-import '../../services/seika_service.dart';
 import '../../services/billing_service.dart';
 import '../../services/operation_gate.dart';
+import '../../services/product_fidelity_service.dart';
+import '../../services/seika_service.dart';
+import '../../services/smart_analysis_service.dart';
+import '../../services/storage_service.dart';
 
 class ChatMessage {
   final String id, role, text;
@@ -74,8 +72,7 @@ class ChatController extends StateNotifier<ChatState> {
   final _border = BorderCutService();
   final _seika = SeikaService();
   final _ai = AiService();
-  final _shadow = ShadowService();
-  final _relight = RelightService();
+  final _lighting = LightingEngine();
   final _colorize = ColorizeService();
   final _fidelity = ProductFidelityService();
   final _export = ExportService();
@@ -334,10 +331,10 @@ class ChatController extends StateNotifier<ChatState> {
         // different operations depending on which screen you tapped it from.
         return _ai.apply(path, EditOp.enhance);
       case EditOp.shadow:
-        return _shadow.addShadow(path,
+        return _lighting.shadow(path,
             type: req.params['type'] as String? ?? 'natural');
       case EditOp.relight:
-        return _relight.relight(path,
+        return _lighting.relight(path,
             style: req.params['style'] as String? ?? 'studio');
       case EditOp.colorize:
         return _colorize.colorize(path);

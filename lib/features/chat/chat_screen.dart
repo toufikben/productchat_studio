@@ -8,6 +8,7 @@ import '../../core/feature_flags.dart';
 import '../../widgets/beta_badge.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../../services/billing_service.dart';
+import '../../services/error_messages.dart';
 import '../../services/permission_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/smart_product_photo_engine.dart';
@@ -104,7 +105,8 @@ class _ChatScreenState extends State<ChatScreen> {
         _analysisResult = null;
         _error = null;
       } else {
-        _error = result.error ?? 'Smart Product Photo failed.';
+        _error = friendlyError(result.error,
+            fallback: 'Smart Product Photo failed.');
       }
     });
   }

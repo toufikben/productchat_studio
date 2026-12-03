@@ -42,7 +42,10 @@ class ModNetService {
 
     final modelPath = await _models.readyPath(ModelManager.modnet);
     if (modelPath == null) {
-      return const EditResult.failure('MODEL_NOT_READY');
+      return EditResult.failure(
+        'MODEL_NOT_READY: download ${ModelPack.cutAndClean.title} '
+        'in Settings → Model packs',
+      );
     }
 
     try {

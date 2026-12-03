@@ -171,13 +171,6 @@ final modelCenterProvider =
 /// The user is never shown a file, a runtime or a checksum: they choose what the
 /// app *does*, and the app decides which graphs that needs.
 extension ModelPackCopy on ModelPack {
-  String get title => switch (this) {
-        ModelPack.cutAndClean => 'Cut & Clean',
-        ModelPack.lightAndDepth => 'Light & Shape',
-        ModelPack.detail => 'Detail & Sharpness',
-        ModelPack.text => 'Text & Detection',
-      };
-
   String get subtitle => switch (this) {
         ModelPack.cutAndClean =>
           'Background removal, object erasing, and selecting any product by touch',

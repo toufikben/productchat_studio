@@ -485,7 +485,22 @@ enum ModelRuntime {
 
 /// A user-visible bundle of models. The UI groups by pack; the user never sees
 /// a file name, a runtime or a SHA-256.
-enum ModelPack { cutAndClean, lightAndDepth, detail, text }
+enum ModelPack {
+  cutAndClean('Cut & Clean'),
+  lightAndDepth('Light & Shape'),
+  detail('Detail & Sharpness'),
+  text('Text & Detection');
+
+  const ModelPack(this.title);
+
+  /// What the pack is called wherever the user has to choose or be told about
+  /// one — the Models screen, and a failure that needs a download.
+  ///
+  /// On the enum rather than in the screen because the error path needs it too:
+  /// telling a user "MODEL_NOT_READY" and telling them "download Light & Shape"
+  /// are the same event, and two copies of the name would eventually disagree.
+  final String title;
+}
 
 class ModelManager {
   // Aliases for the catalogue, which lives on [ModelSpec]. Kept so existing

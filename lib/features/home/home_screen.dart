@@ -14,6 +14,7 @@ import '../editor/editor_screen.dart';
 import '../batch/batch_screen.dart';
 import '../settings/settings_screen.dart';
 import '../../services/operation_gate.dart';
+import '../../services/error_messages.dart';
 import '../../services/history_service.dart';
 import '../../services/billing_service.dart';
 
@@ -338,7 +339,9 @@ class _HomeDashboard extends ConsumerWidget {
 
     if (!result.ok || result.outputPath == null) {
       messenger.showSnackBar(
-        SnackBar(content: Text(result.error ?? 'That did not work.')),
+        SnackBar(
+            content: Text(
+                friendlyError(result.error, fallback: 'That did not work.'))),
       );
       return;
     }

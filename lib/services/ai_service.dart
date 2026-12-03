@@ -3,7 +3,6 @@
 // يصدّر الخدمات المساعدة للاستخدام خارج هذا الملف.
 export 'ai/migan_service.dart';
 export 'ai/birefnet_service.dart';
-export 'ai/relight_service.dart';
 export 'ai/colorize_service.dart';
 export 'model_manager.dart';
 
@@ -19,8 +18,8 @@ import 'model_manager.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
 import 'ai/depth_engine.dart';
+import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
-import 'ai/relight_service.dart';
 import 'ai/restoration_service.dart';
 import 'ai/upscale_service.dart';
 
@@ -210,135 +209,6 @@ class BasicEnhanceService {
   }
 }
 
-class ShadowService {
-  Future<EditResult> addShadow(
-    String inputPath, {
-    String type = 'natural',
-    double intensity = 0.35,
-  }) async {
-    try {
-      final bytes = await File(inputPath).readAsBytes();
-      final src = img.decodeImage(bytes);
-      if (src == null) {
-        return const EditResult.failure('Unable to decode image');
-      }
-      final clampedIntensity = intensity.clamp(0.0, 1.0);
-      final blurRadius = switch (type) {
-        'hard' => 3,
-        'natural' => 18,
-        _ => 12,
-      };
-      final dx = switch (type) {
-        'hard' => 6,
-        'natural' => 10,
-        _ => 6,
-      };
-      final dy = switch (type) {
-        'hard' => 6,
-        'natural' => 14,
-        _ => 8,
-      };
-      final alpha = _extractAlpha(src);
-      final shifted = _shift(alpha, src.width, src.height, dx, dy);
-      final blurred = _blur(shifted, src.width, src.height, blurRadius);
-      final out =
-          img.Image(width: src.width, height: src.height, numChannels: 4);
-
-      // Fix M2: الصياغة السابقة كانت تُحسب finalAlpha بطريقة تُفقد شفافية
-      // المنتج عند دمج الظل. الصحيح: نضع الظل فقط في المناطق الشفافة
-      // (sourceAlpha منخفض)، والمنتج يبقى فوقه كاملاً.
-      for (var y = 0; y < src.height; y++) {
-        for (var x = 0; x < src.width; x++) {
-          final p = src.getPixel(x, y);
-          final srcA = p.a.toInt().clamp(0, 255) / 255.0;
-          // الظل يظهر فقط خلف المنتج (حيث srcA منخفض).
-          final rawShadow =
-              blurred[y * src.width + x] * clampedIntensity / 255.0;
-          final shadowContrib = rawShadow * (1.0 - srcA);
-          // اللون النهائي: مزج المنتج فوق الظل الأسود.
-          final outA = srcA + shadowContrib;
-          if (outA <= 0) {
-            out.setPixelRgba(x, y, 0, 0, 0, 0);
-          } else {
-            // ألوان المنتج تبقى كما هي؛ الظل أسود شفاف تحته.
-            final blendR = (p.r * srcA + 0 * shadowContrib) / outA;
-            final blendG = (p.g * srcA + 0 * shadowContrib) / outA;
-            final blendB = (p.b * srcA + 0 * shadowContrib) / outA;
-            out.setPixelRgba(
-              x,
-              y,
-              blendR.round().clamp(0, 255),
-              blendG.round().clamp(0, 255),
-              blendB.round().clamp(0, 255),
-              (outA * 255).round().clamp(0, 255),
-            );
-          }
-        }
-      }
-      final path = _outputPath(inputPath, '_shadow');
-      await File(path).writeAsBytes(img.encodePng(out));
-      return EditResult(ok: true, outputPath: path, creditsUsed: 1);
-    } catch (e) {
-      return EditResult(ok: false, error: '$e');
-    }
-  }
-
-  List<int> _extractAlpha(img.Image image) {
-    final result = List<int>.filled(image.width * image.height, 0);
-    for (var y = 0; y < image.height; y++) {
-      for (var x = 0; x < image.width; x++) {
-        result[y * image.width + x] = image.getPixel(x, y).a.toInt();
-      }
-    }
-    return result;
-  }
-
-  List<int> _shift(List<int> src, int width, int height, int dx, int dy) {
-    final out = List<int>.filled(width * height, 0);
-    for (var y = 0; y < height; y++) {
-      for (var x = 0; x < width; x++) {
-        final sx = x - dx;
-        final sy = y - dy;
-        if (sx >= 0 && sx < width && sy >= 0 && sy < height) {
-          out[y * width + x] = src[sy * width + sx];
-        }
-      }
-    }
-    return out;
-  }
-
-  List<int> _blur(List<int> src, int width, int height, int radius) {
-    if (radius <= 0) return src;
-    var current = src;
-    for (var i = 0; i < 3; i++) {
-      current = _boxBlur(current, width, height, radius);
-    }
-    return current;
-  }
-
-  List<int> _boxBlur(List<int> src, int width, int height, int radius) {
-    final out = List<int>.filled(width * height, 0);
-    for (var y = 0; y < height; y++) {
-      for (var x = 0; x < width; x++) {
-        var sum = 0;
-        var count = 0;
-        for (var dy = -radius; dy <= radius; dy++) {
-          for (var dx = -radius; dx <= radius; dx++) {
-            final nx = x + dx;
-            final ny = y + dy;
-            if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-              sum += src[ny * width + nx];
-              count++;
-            }
-          }
-        }
-        out[y * width + x] = (sum / count).round().clamp(0, 255);
-      }
-    }
-    return out;
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // ExportService — Fix C1/C2:
 // EditOp.export كان يقع في default ويُرجع فشلاً صامتاً. الآن يُعالَج
@@ -397,8 +267,7 @@ String _outputPath(String input, String suffix, {String ext = 'png'}) =>
 class AiService {
   final BorderCutService _border = BorderCutService();
   final BasicEnhanceService _enhance = BasicEnhanceService();
-  final ShadowService _shadow = ShadowService();
-  final RelightService _relight = RelightService();
+  final LightingEngine _lighting = LightingEngine();
   final _InternalInpaintBridge _inpaintBridge = _InternalInpaintBridge();
   final MIGanService _migan = MIGanService();
   final BiRefNetService _birefnet = BiRefNetService();
@@ -482,10 +351,18 @@ class AiService {
         return _enhance.enhance(imagePath, factor: 2);
 
       case EditOp.shadow:
-        return _shadow.addShadow(imagePath);
+        return _lighting.shadow(
+          imagePath,
+          type: (params['type'] as String?) ?? 'natural',
+          intensity: (params['intensity'] as num?)?.toDouble() ?? 0.35,
+        );
 
       case EditOp.relight:
-        return _relight.relight(imagePath);
+        return _lighting.relight(
+          imagePath,
+          style: (params['style'] as String?) ?? 'studio',
+          intensity: (params['intensity'] as num?)?.toDouble() ?? 1.0,
+        );
 
       case EditOp.colorize:
         return _colorize.colorize(imagePath);
