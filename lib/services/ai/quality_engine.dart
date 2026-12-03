@@ -164,8 +164,20 @@ class QualityEngine {
     }
 
     try {
+      // Written as PNG, not copied. The scores travel in PNG `iTXt` chunks, and
+      // a JPEG copy has no chunk to write into: `withText` would insert bytes
+      // before the last twelve of a JPEG's stream and corrupt it, while the
+      // operation reported success. Re-encoding also guarantees the file is
+      // something `PngMetadata` can extend.
+      final bytes = await File(inputPath).readAsBytes();
+      final decoded = img.decodeImage(bytes);
+      if (decoded == null) {
+        return EditResult(
+            ok: false, error: 'Decode failed', duration: sw.elapsed);
+      }
+
       final out = nextOutputPath(inputPath, '_quality');
-      await File(inputPath).copy(out);
+      await File(out).writeAsBytes(img.encodePng(decoded), flush: true);
       return EditResult(
         ok: true,
         outputPath: out,
