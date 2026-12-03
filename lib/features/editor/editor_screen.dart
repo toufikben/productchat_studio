@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'editor_controller.dart';
@@ -7,7 +7,6 @@ import 'text_panel.dart';
 import 'export_dialog.dart';
 import '../../core/theme.dart';
 import '../../widgets/floating_nav_bar.dart';
-import '../../services/billing_service.dart';
 import '../../services/compliance_service.dart';
 
 class EditorScreen extends ConsumerStatefulWidget {
@@ -90,6 +89,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             ),
           if (s.showLayers) const LayerPanel(),
           if (s.selectedTextIndex != null) const TextPanel(),
+          if (s.readText != null) _readTextPanel(s.readText!),
           Padding(
               padding: EdgeInsets.fromLTRB(10, 10, 10, 10 + navClearance),
               child: Row(children: [
@@ -105,30 +105,59 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         ])));
   }
 
+  /// Shows what the label says, selectable so it can be copied.
+  ///
+  /// The alternative — a snack bar — is the wrong surface for text a user may
+  /// need to read carefully or copy into a listing. This stays until the next
+  /// operation replaces it.
+  Widget _readTextPanel(String text) {
+    return Container(
+      constraints: const BoxConstraints(maxHeight: 180),
+      margin: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Theme.of(context).dividerColor),
+      ),
+      child: SingleChildScrollView(
+        child: SelectableText(
+          text.trim().isEmpty ? 'No text was found in this photo.' : text,
+          style: const TextStyle(fontSize: 14, height: 1.4),
+        ),
+      ),
+    );
+  }
+
   Widget _tools(EditorController c) {
-    final isPro = billingService.proService.isPro;
     return Container(
         height: 64,
         color: AppColors.surface,
         child: ListView(scrollDirection: Axis.horizontal, children: [
           _tool('BG', c.removeBg),
-          _tool('Shadow${isPro ? '' : ' (Pro)'}', c.addShadow),
-          _tool('Enhance${isPro ? '' : ' (Pro)'}', c.enhance),
+          // No "(Pro)" here. These tools are not Pro-only: the gate limits Free
+          // users by a monthly allowance of operations, not by tool. The labels
+          // used to say (Pro) on seven of them, which told a Free user those
+          // tools were unavailable when they were not — the opposite of the
+          // "lots of features" the app is trying to show.
+          _tool('Shadow', c.addShadow),
+          _tool('Enhance', c.enhance),
           _tool('Text', c.addText),
           _tool('Layers', c.toggleLayers),
-          _tool('Relight${isPro ? '' : ' (Pro)'}', c.relight),
+          _tool('Relight', c.relight),
           // Restore first in reading order after the basics: a blurred or dark
           // photo should be fixed before the other operations amplify its
           // defects. They are ordered as the pipeline should run.
-          _tool('Deblur${isPro ? '' : ' (Pro)'}', c.deblur),
-          _tool('Low light${isPro ? '' : ' (Pro)'}', c.lowLight),
-          _tool('Portrait blur${isPro ? '' : ' (Pro)'}', c.portraitBlur),
+          _tool('Deblur', c.deblur),
+          _tool('Low light', c.lowLight),
+          _tool('Portrait blur', c.portraitBlur),
           // Two upscalers, labelled by what they promise rather than by their
           // architecture: one keeps the product honest, one makes it look
           // sharper than it is. The seller picks, because a marketplace may
           // only accept the first.
-          _tool('Upscale true${isPro ? '' : ' (Pro)'}', c.upscaleFaithful),
-          _tool('Upscale crisp${isPro ? '' : ' (Pro)'}', c.upscaleCrisp),
+          _tool('Upscale true', c.upscaleFaithful),
+          _tool('Upscale crisp', c.upscaleCrisp),
+          _tool('Read label', c.readLabel),
         ]));
   }
 

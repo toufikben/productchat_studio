@@ -5,6 +5,7 @@ import '../models/edit_request.dart';
 import 'ai_service.dart';
 import 'billing_service.dart';
 import 'free_watermark_service.dart';
+import 'png_metadata.dart';
 
 /// The one place an operation is charged for.
 ///
@@ -76,6 +77,13 @@ class OperationGate {
         EditOp.lowLight => AppConstants.creditsPerShadow,
         EditOp.upscaleFaithful => AppConstants.creditsPerEnhance * 2,
         EditOp.upscaleCrisp => AppConstants.creditsPerEnhance * 2,
+        // Reading is cheap — one detector pass, or one recogniser pass per
+        // detected line. Erasing is priced with inpainting because that is what
+        // it does. Searchable export costs what a read costs, because that is
+        // all it adds to the file.
+        EditOp.readLabel => AppConstants.creditsPerShadow,
+        EditOp.removeText => AppConstants.creditsPerInpaint,
+        EditOp.searchableExport => AppConstants.creditsPerShadow,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.
@@ -123,12 +131,28 @@ class OperationGate {
 
     var outputPath = result.outputPath!;
 
-    if (!isPro) {
+    // A Free user's picture is watermarked; a Free user's *text* is not.
+    //
+    // The watermark decodes its input as an image. A read-label result is a
+    // `.txt` file, so the watermark returned null and the gate reported
+    // "Unable to apply the Free watermark" — which meant reading text simply
+    // did not work on the Free tier, for a tool whose entire output is text.
+    // Watermarking text makes no sense either: the words are the output, and
+    // there is nowhere in them to hide a brand.
+    if (!isPro && op.canWatermark) {
       final watermarked = await _watermark.apply(outputPath);
       if (watermarked == null) {
         return const EditResult.failure('Unable to apply the Free watermark.');
       }
       outputPath = watermarked;
+
+      // The watermark re-encoded the picture, so any text the operation had
+      // embedded is gone. Put it back: a searchable export whose words were
+      // dropped by the branding step is a correctly-branded useless file.
+      if (result.metadata.isNotEmpty) {
+        final restored = await _reembed(outputPath, result.metadata);
+        if (restored != null) outputPath = restored;
+      }
     }
 
     // Charge only now, with the amount the service actually reports.
@@ -160,6 +184,36 @@ class OperationGate {
       outputPath: outputPath,
       creditsUsed: isPro ? result.creditsUsed : 0,
       duration: result.duration,
+      metadata: result.metadata,
     );
+  }
+
+  /// Re-embeds [metadata] into the PNG at [path].
+  ///
+  /// Returns the same path on success, so the caller can use the result
+  /// uniformly. Returns null when the file cannot be rewritten, leaving the
+  /// watermark in place: branding the file and losing its text is a worse
+  /// outcome than branding it and reporting success, and refusing the whole
+  /// operation because a chunk could not be written would be worse still.
+  Future<String?> _reembed(String path, Map<String, String> metadata) async {
+    try {
+      final file = File(path);
+      if (!await file.exists()) return null;
+      final text = PngMetadata.readText(await file.readAsBytes());
+      // Already present: a Pro result never reaches here, but an operation that
+      // wrote its own chunk and needed no watermark would, and rewriting it
+      // would duplicate every keyword.
+      if (metadata.entries.every((e) => text[e.key] == e.value)) return path;
+
+      final bytes = await file.readAsBytes();
+      var out = bytes;
+      for (final entry in metadata.entries) {
+        out = PngMetadata.withText(out, entry.key, entry.value);
+      }
+      await file.writeAsBytes(out, flush: true);
+      return path;
+    } catch (_) {
+      return null;
+    }
   }
 }

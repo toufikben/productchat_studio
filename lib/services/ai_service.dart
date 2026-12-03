@@ -14,12 +14,12 @@ import 'package:image/image.dart' as img;
 import '../core/constants.dart';
 import '../models/edit_request.dart';
 import 'output_paths.dart';
-import 'model_manager.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
 import 'ai/depth_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
+import 'ai/ocr_engine.dart';
 import 'ai/restoration_service.dart';
 import 'ai/upscale_service.dart';
 
@@ -276,6 +276,7 @@ class AiService {
   final DepthEngine _depth = DepthEngine();
   final RestorationService _restoration = RestorationService();
   final UpscaleService _upscale = UpscaleService();
+  final OcrEngine _ocr = OcrEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -394,6 +395,18 @@ class AiService {
         return _upscale.upscaleFaithful(imagePath);
       case EditOp.upscaleCrisp:
         return _upscale.upscaleCrisp(imagePath);
+
+      // Text. Three different products from one pair of graphs, which is why
+      // they are three ops and not one with a flag: one reads, one erases, one
+      // makes the photo findable. `readLabel` needs only the detector's boxes
+      // to be useful, while `removeText` needs the recogniser too — see
+      // OcrEngine, which decides that per call rather than per op.
+      case EditOp.readLabel:
+        return _ocr.readText(imagePath);
+      case EditOp.removeText:
+        return _ocr.removeText(imagePath);
+      case EditOp.searchableExport:
+        return _ocr.searchableExport(imagePath);
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
       case EditOp.export:

@@ -79,6 +79,7 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         when (call.method) {
             "loadModel" -> handleLoad(call, result)
             "runImage" -> handleRunImage(call, result)
+            "runTensor" -> handleRunTensor(call, result)
             "unloadModel" -> handleUnload(call, result)
             "isLoaded" -> {
                 val id = call.argument<String>("modelId")
@@ -374,6 +375,102 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                 // from being recycled twice.
                 if (written != null && written !== produced) written.recycleSafely()
                 if (produced != null) produced.recycleSafely()
+                if (scaled != null) scaled.recycleSafely()
+                if (source != null) source.recycleSafely()
+            }
+        }.start()
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Run: image in, raw float tensor out
+    // ─────────────────────────────────────────────────────────────────────────
+
+    /**
+     * Runs an image through a graph and returns the raw output tensor.
+     *
+     * [handleRunImage] exists to turn a graph's output back into a picture. Some
+     * graphs do not produce a picture at all: a text recogniser emits a
+     * probability distribution over an alphabet for each of a sequence of
+     * columns, and squashing that into a bitmap would throw away the only thing
+     * it says. The alternative was a second channel per model family, which
+     * would have put the OCR decoding rules in Kotlin and split the shape
+     * knowledge this bridge already owns across two languages.
+     *
+     * The tensor is returned as a flat `FloatArray` plus its shape; the caller
+     * interprets it. Nothing here knows what a character is.
+     */
+    private fun handleRunTensor(call: MethodCall, result: MethodChannel.Result) {
+        val modelId = call.argument<String>("modelId")
+        val inputPath = call.argument<String>("path")
+        val inputLayout = call.argument<String>("inputLayout") ?: "nchw"
+        val inputMean = call.argument<List<Double>>("inputMean")
+        val inputStd = call.argument<List<Double>>("inputStd")
+        // Optional exact output geometry. A CTC recogniser's width depends on
+        // the input's aspect ratio, so the caller computes the resize and states
+        // it rather than letting the graph's declared shape decide.
+        val overrideHeight = call.argument<Int>("height")
+        val overrideWidth = call.argument<Int>("width")
+
+        if (modelId.isNullOrBlank() || inputPath.isNullOrBlank()) {
+            result.error("INVALID_ARGS", "modelId and path are required", null)
+            return
+        }
+        val inputFile = File(inputPath)
+        if (!inputFile.exists() || inputFile.length() <= 0L) {
+            result.error("FILE_NOT_FOUND", "Input image does not exist", null)
+            return
+        }
+
+        Thread {
+            var source: Bitmap? = null
+            var scaled: Bitmap? = null
+            try {
+                val entry = synchronized(lock) { loaded[modelId] }
+                    ?: run {
+                        post { result.error("MODEL_NOT_LOADED", "Load the model first", null) }
+                        return@Thread
+                    }
+
+                val inC = entry.inputShape.getOrNull(1) ?: 3
+                val h = overrideHeight ?: entry.inputShape.getOrNull(2) ?: 0
+                val w = overrideWidth ?: entry.inputShape.getOrNull(3) ?: 0
+                if (h <= 0 || w <= 0) {
+                    post {
+                        result.error("BAD_SHAPE", "Cannot determine input size", null)
+                    }
+                    return@Thread
+                }
+
+                val bmp = decodeBitmap(inputPath, maxOf(w, h))
+                    ?: run {
+                        post { result.error("DECODE_FAIL", "Cannot decode image", null) }
+                        return@Thread
+                    }
+                source = bmp
+
+                val resized = if (bmp.width == w && bmp.height == h) {
+                    bmp
+                } else {
+                    Bitmap.createScaledBitmap(bmp, w, h, true)
+                }
+                if (resized !== bmp) scaled = resized
+
+                val floats = toFloatArray(resized, w, h, inC, inputLayout, inputMean, inputStd)
+                val outFloats = runFloat(entry, floats)
+
+                post {
+                    result.success(
+                        mapOf(
+                            "ok" to true,
+                            "data" to outFloats,
+                            "shape" to entry.outputShape.toList(),
+                        ),
+                    )
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "runTensor $modelId failed", t)
+                post { result.error("INFERENCE_ERROR", t.message ?: "inference failed", null) }
+            } finally {
                 if (scaled != null) scaled.recycleSafely()
                 if (source != null) source.recycleSafely()
             }

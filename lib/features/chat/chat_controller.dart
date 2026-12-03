@@ -371,6 +371,9 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.lowLight:
       case EditOp.upscaleFaithful:
       case EditOp.upscaleCrisp:
+      case EditOp.readLabel:
+      case EditOp.removeText:
+      case EditOp.searchableExport:
         return _ai.apply(path, req.op, params: req.params);
     }
   }

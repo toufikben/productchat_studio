@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/constants.dart';
+import 'dart:io';
+
 import '../../services/error_messages.dart';
 import '../../services/history_service.dart';
 import '../../services/operation_gate.dart';
@@ -43,6 +44,15 @@ class EditorState {
   final List<EditorText> texts;
   final int? selectedTextIndex;
   final bool showLayers, showBefore, busy;
+
+  /// The text read from the photo, when the user asked what the label says.
+  ///
+  /// Held on the state rather than returned, because the editor is the surface
+  /// that shows it and the operation is asynchronous: a returned value would
+  /// have to be awaited by the widget that tapped the button, and that widget
+  /// is a stateless toolbar item.
+  final String? readText;
+
   const EditorState(
       {this.imagePath,
       this.originalPath,
@@ -53,6 +63,7 @@ class EditorState {
       this.showLayers = false,
       this.showBefore = false,
       this.busy = false,
+      this.readText,
       this.error});
   bool get canUndo => historyIndex > 0;
   bool get canRedo => historyIndex >= 0 && historyIndex < history.length - 1;
@@ -67,7 +78,9 @@ class EditorState {
           bool clearSelection = false,
           bool? showLayers,
           bool? showBefore,
-          bool? busy}) =>
+          bool? busy,
+          String? readText,
+          bool clearReadText = false}) =>
       EditorState(
           imagePath: imagePath ?? this.imagePath,
           originalPath: originalPath ?? this.originalPath,
@@ -80,7 +93,8 @@ class EditorState {
               : (selectedTextIndex ?? this.selectedTextIndex),
           showLayers: showLayers ?? this.showLayers,
           showBefore: showBefore ?? this.showBefore,
-          busy: busy ?? this.busy);
+          busy: busy ?? this.busy,
+          readText: clearReadText ? null : (readText ?? this.readText));
 }
 
 class EditorController extends StateNotifier<EditorState> {
@@ -132,6 +146,42 @@ class EditorController extends StateNotifier<EditorState> {
       _apply(EditOp.portraitBlur, params: const {'strength': 18});
   Future<void> deblur() => _apply(EditOp.deblur);
   Future<void> lowLight() => _apply(EditOp.lowLight);
+
+  /// Reads the text in the photo and shows it to the user.
+  ///
+  /// Handled here rather than through [_apply] because the result is a text
+  /// file, not a picture: there is nothing to push onto the undo stack, and the
+  /// editor must not replace the image being edited with a `.txt`.
+  Future<void> readLabel() async {
+    final path = state.imagePath;
+    if (path == null) return;
+
+    final block = _gate.blockReason(EditOp.readLabel);
+    if (block != null) {
+      state = state.copyWith(error: block);
+      return;
+    }
+
+    state = state.copyWith(busy: true);
+    try {
+      final result = await _gate.run(path, EditOp.readLabel);
+      if (!result.ok || result.outputPath == null) {
+        state = state.copyWith(
+            error:
+                friendlyError(result.error, fallback: 'Could not read text.'));
+        return;
+      }
+      // The text itself, not the path: the user asked what the label says, and
+      // a file path is not an answer. The file is still written and can be
+      // shared from the history screen.
+      state = state.copyWith(
+        readText: await File(result.outputPath!).readAsString(),
+      );
+    } finally {
+      if (mounted) state = state.copyWith(busy: false);
+    }
+  }
+
   Future<void> upscaleFaithful() => _apply(EditOp.upscaleFaithful);
   Future<void> upscaleCrisp() => _apply(EditOp.upscaleCrisp);
   void undo() {

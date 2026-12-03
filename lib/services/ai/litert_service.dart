@@ -1,11 +1,29 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 
 import '../../models/edit_request.dart';
 import '../model_manager.dart';
 import '../output_paths.dart';
+
+/// A graph's output as raw floats.
+///
+/// [length] is measured and always right. [shape] is whatever the caller
+/// declared at load time and can be wrong on a dynamic axis — see
+/// `LitertService.runTensor`.
+class LitertTensor {
+  final Float32List data;
+  final List<int> shape;
+
+  const LitertTensor({required this.data, required this.shape});
+
+  int get length => data.length;
+
+  @override
+  String toString() => 'LitertTensor($shape, ${data.length} values)';
+}
 
 /// How the raw float output of a graph should be read.
 enum LitertOutput {
@@ -302,6 +320,116 @@ class LitertService {
       // the whole window, and `run` restarts it on entry to inference.
       unawaited(unloadAll());
     });
+  }
+
+  /// Loads [graph] if needed, returning null on success or a reason on failure.
+  ///
+  /// Public because a caller that is about to run several inferences — a
+  /// recogniser over twenty crops — should be able to pay the compile once and
+  /// report the missing pack before doing any of the per-crop work, rather than
+  /// discovering it on the first crop with the other nineteen already parsed.
+  Future<String?> ensureLoaded(LitertGraph graph) => _ensureLoaded(graph);
+
+  /// Runs [graph] over [inputPath] and returns the output as floats.
+  ///
+  /// ## Why this is not [run]
+  ///
+  /// [run] turns a graph's output back into pixels. A recogniser emits, for each
+  /// of a run of columns, a score for every character in an alphabet; there is
+  /// no colour to give those numbers, and mapping them to a bitmap would discard
+  /// the only information the graph produces. So this path hands back the raw
+  /// tensor and lets the caller — which is the only party that knows what an
+  /// alphabet is — decode it.
+  ///
+  /// ## Why the shape can be wrong
+  ///
+  /// `CompiledModel` exposes no way to enumerate its output tensors: no names, no
+  /// real shape. The shape returned here is the one the caller declared when it
+  /// loaded the graph, and for a CTC recogniser the sequence length is a function
+  /// of the input's aspect ratio, so the declaration cannot know it. The float
+  /// count is measured and is therefore always right; a caller whose sequence
+  /// axis is dynamic must derive it from [LitertTensor.length] rather than trust
+  /// [LitertTensor.shape].
+  Future<({bool ok, String? error, LitertTensor? tensor})> runTensor(
+    LitertGraph graph,
+    String inputPath, {
+    List<double>? mean,
+    List<double>? std,
+    int? height,
+    int? width,
+  }) async {
+    if (inputPath.trim().isEmpty) {
+      return (ok: false, error: 'Invalid image path', tensor: null);
+    }
+    final input = File(inputPath);
+    if (!await input.exists() || await input.length() <= 0) {
+      return (ok: false, error: 'Input image does not exist', tensor: null);
+    }
+
+    _inFlight++;
+    final loadError = await _ensureLoaded(graph);
+    if (loadError != null) {
+      _releaseInFlight();
+      return (ok: false, error: loadError, tensor: null);
+    }
+
+    try {
+      final result = await _channel.invokeMapMethod<String, dynamic>(
+        'runTensor',
+        {
+          'modelId': graph.id,
+          'path': inputPath,
+          'inputLayout': graph.inputLayout,
+          'inputMean': mean ?? graph.inputMean,
+          'inputStd': std ?? graph.inputStd,
+          'height': height ?? graph.inputShape[2],
+          'width': width ?? graph.inputShape[3],
+        },
+      );
+
+      if (result == null || result['ok'] != true) {
+        return (
+          ok: false,
+          error: result?['error']?.toString() ?? 'INFERENCE_FAILED',
+          tensor: null,
+        );
+      }
+
+      final raw = result['data'];
+      if (raw is! List || raw.isEmpty) {
+        return (ok: false, error: 'OUTPUT_INVALID', tensor: null);
+      }
+      final data = raw is Float32List
+          ? raw
+          : Float32List.fromList(
+              List<double>.generate(
+                  raw.length, (i) => (raw[i] as num).toDouble()),
+            );
+      if (data.isEmpty) {
+        return (ok: false, error: 'OUTPUT_INVALID', tensor: null);
+      }
+
+      final shape =
+          (result['shape'] as List?)?.map((e) => (e as num).toInt()).toList() ??
+              const <int>[];
+      return (
+        ok: true,
+        error: null,
+        tensor: LitertTensor(data: data, shape: shape),
+      );
+    } on PlatformException catch (e) {
+      _loaded.remove(graph.id);
+      return (
+        ok: false,
+        error: '${e.code}: ${e.message ?? 'inference failed'}',
+        tensor: null,
+      );
+    } catch (e) {
+      _loaded.remove(graph.id);
+      return (ok: false, error: 'INFERENCE_FAILED: $e', tensor: null);
+    } finally {
+      _releaseInFlight();
+    }
   }
 
   /// Runs a graph whose output is a mask, returning the matte path.

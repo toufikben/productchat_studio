@@ -410,6 +410,26 @@ class ModelSpec {
     corePack: true,
   );
 
+  /// The recogniser's alphabet, fetched beside it.
+  ///
+  /// Modelled as a catalogue entry rather than a Flutter asset for one reason:
+  /// it must be able to change without shipping a new app. The recogniser emits
+  /// indices into this file, so the two are version-locked, and a dictionary
+  /// shipped in the APK would silently decode a future graph's indices into the
+  /// wrong characters. Its size is its download cost: 74KB.
+  static const ocrDict = ModelSpec(
+    id: 'ocr_dict',
+    displayName: 'Text alphabet',
+    url: AppConstants.modelOcrDictUrl,
+    fileName: 'ppocrv5_dict.txt',
+    sha256: AppConstants.modelOcrDictSha256,
+    sizeBytes: 74012,
+    runtime: ModelRuntime.data,
+    pack: ModelPack.text,
+    featureIds: ['readLabel', 'searchableExport'],
+    corePack: true,
+  );
+
   /// Portrait layer separation: hair, skin, clothing, background as distinct
   /// classes rather than one foreground mask. This is what lets the app
   /// brighten a face without touching the shirt.
@@ -481,6 +501,13 @@ enum ModelRuntime {
   /// Kept distinct from [litertTflite] because it is unpacked rather than
   /// compiled directly.
   litertTask,
+
+  /// A file the runtime reads rather than executes — a vocabulary, a label map.
+  ///
+  /// It belongs in the catalogue because it has the same three properties that
+  /// matter to a download: a URL, a size the user pays for, and a checksum that
+  /// decides whether it is usable. It is not a graph, so nothing compiles it.
+  data,
 }
 
 /// A user-visible bundle of models. The UI groups by pack; the user never sees

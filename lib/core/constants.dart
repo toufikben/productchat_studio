@@ -172,6 +172,19 @@ class AppConstants {
   static const modelOcrRecSha256 =
       'ef7bb5aba20a1717101f0f112dd8cb1ed8b043ebaf96af05a395c6905ca66456';
 
+  /// The recogniser's alphabet.
+  ///
+  /// Not an optional extra: the recogniser emits indices into this file, so a
+  /// missing dictionary means indices without characters. It is also version
+  /// locked to the graph — 18385 logits per column is blank + 18383 entries +
+  /// space — so a different dictionary does not decode to different text, it
+  /// decodes to the wrong characters. Hence a checksum like every other
+  /// artifact.
+  static const modelOcrDictUrl =
+      'https://huggingface.co/litert-community/PP-OCRv5-LiteRT/resolve/main/ppocrv5_dict.txt';
+  static const modelOcrDictSha256 =
+      'd1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b';
+
   static const modelSelfieMulticlassUrl =
       'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/main/selfie_multiclass_256x256.tflite';
   static const modelSelfieMulticlassSha256 =
