@@ -95,58 +95,6 @@ class BorderCutService {
   }
 }
 
-// Fix C3: الكلاس الداخلية للـ inpaint عبر قناة com.productchat/seika.
-// لا تُستخدم خارج هذا الملف؛ أي استخدام خارجي يجب أن يعبر seika_service.dart.
-class _InternalInpaintBridge {
-  static const MethodChannel _channel = MethodChannel('com.productchat/seika');
-
-  Future<EditResult> inpaint(String imagePath, String maskPath) async {
-    final sw = Stopwatch()..start();
-    if (imagePath.trim().isEmpty || maskPath.trim().isEmpty) {
-      return const EditResult.failure('A real mask is required for inpainting');
-    }
-    if (!await File(imagePath).exists()) {
-      return const EditResult.failure('Input image does not exist');
-    }
-    if (!await File(maskPath).exists()) {
-      return const EditResult.failure('Mask file does not exist');
-    }
-    try {
-      final out = await _channel.invokeMapMethod<String, dynamic>('inpaint', {
-        'path': imagePath,
-        'maskPath': maskPath,
-      });
-      if (out == null || out['ok'] != true) {
-        return EditResult(
-          ok: false,
-          error: out?['error']?.toString() ?? 'LaMa inpainting failed',
-          duration: sw.elapsed,
-        );
-      }
-      final outputPath = out['outputPath']?.toString();
-      if (outputPath == null ||
-          outputPath.isEmpty ||
-          !await File(outputPath).exists()) {
-        return EditResult(
-          ok: false,
-          error: 'LaMa output was not created',
-          duration: sw.elapsed,
-        );
-      }
-      return EditResult(
-          ok: true,
-          outputPath: outputPath,
-          creditsUsed: 3,
-          duration: sw.elapsed);
-    } on PlatformException catch (e) {
-      return EditResult(
-          ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
-    } catch (e) {
-      return EditResult(ok: false, error: '$e', duration: sw.elapsed);
-    }
-  }
-}
-
 class BasicEnhanceService {
   Future<EditResult> enhance(
     String inputPath, {
@@ -271,7 +219,6 @@ class AiService {
   final BorderCutService _border = BorderCutService();
   final BasicEnhanceService _enhance = BasicEnhanceService();
   final LightingEngine _lighting = LightingEngine();
-  final _InternalInpaintBridge _inpaintBridge = _InternalInpaintBridge();
   final MIGanService _migan = MIGanService();
   final BiRefNetService _birefnet = BiRefNetService();
   final ColorizeService _colorize = ColorizeService();
@@ -340,7 +287,11 @@ class AiService {
           return const EditResult.failure(
               'Mask file was not found for inpainting');
         }
-        return _inpaintBridge.inpaint(imagePath, maskPath);
+        // MI-GAN, not the old LaMa bridge. LaMa was retired from the catalogue
+        // and its Kotlin handler removed with it, but this branch still called
+        // a channel method that no longer exists - so every mask-based erase
+        // failed with "notImplemented" while the UI offered the tool.
+        return _migan.inpaint(imagePath, maskPath);
 
       case EditOp.conversational:
         if (maskPath == null || maskPath.trim().isEmpty) {
