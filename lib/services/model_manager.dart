@@ -94,6 +94,7 @@ class ModelSpec {
     // Pack D
     'ppocr_det_fp16.tflite': ModelSpec.ocrDet,
     'ppocr_rec_fp16.tflite': ModelSpec.ocrRec,
+    'ppocrv5_dict.txt': ModelSpec.ocrDict,
     'selfie_multiclass_256x256.tflite': ModelSpec.selfieMulticlass,
   };
 

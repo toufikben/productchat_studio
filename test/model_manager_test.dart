@@ -186,6 +186,51 @@ void main() {
         expect(ModelSpec.packForFeature(feature), isNotNull, reason: feature);
       }
     });
+
+    test('every declared artifact is reachable through the download index', () {
+      // The catalogue has two sources of truth: the `ModelSpec` constants and
+      // the `_byFileName` map that `all`, `forPack` and `specFor` read. A spec
+      // declared but missing from that map is invisible to the downloader - it
+      // never appears in a pack, never gets its bytes counted, and `readyPath`
+      // can only fail. That is exactly what happened to the OCR dictionary: the
+      // const existed, the pack size undercounted it, and every text read failed
+      // with MODEL_NOT_READY after a successful "download".
+      const declared = <ModelSpec>[
+        ModelSpec.birefnet,
+        ModelSpec.migan,
+        ModelSpec.modnet,
+        ModelSpec.magicTouch,
+        ModelSpec.unisal,
+        ModelSpec.depthAnything,
+        ModelSpec.mlsd,
+        ModelSpec.cpgaLowLight,
+        ModelSpec.yuNet,
+        ModelSpec.hairSegmenter,
+        ModelSpec.nimaAesthetic,
+        ModelSpec.nimaTechnical,
+        ModelSpec.nafNet,
+        ModelSpec.edsr,
+        ModelSpec.esrganX4v3,
+        ModelSpec.ocrDet,
+        ModelSpec.ocrRec,
+        ModelSpec.ocrDict,
+        ModelSpec.selfieMulticlass,
+      ];
+
+      final indexed = ModelSpec.all.toSet();
+      for (final spec in declared) {
+        expect(indexed.contains(spec), isTrue,
+            reason: '${spec.id} (${spec.fileName}) is declared but not '
+                'downloadable - add it to _byFileName');
+        expect(ModelSpec.specFor(spec.fileName), isNotNull,
+            reason: '${spec.fileName} cannot be looked up by file name');
+      }
+
+      // The other direction: nothing in the index is absent from the list above,
+      // so adding an artifact forces a conscious update here.
+      expect(indexed.length, declared.length,
+          reason: 'the index and this list disagree - one of them is stale');
+    });
   });
 
   group('pack remaining bytes', () {
