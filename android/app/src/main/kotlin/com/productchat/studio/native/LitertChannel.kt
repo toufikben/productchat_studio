@@ -181,11 +181,11 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         }
 
         return try {
-            CompiledModel.create(file.absolutePath, optionsFor(requested), null)
+            CompiledModel.create(file.absolutePath, optionsFor(requested))
         } catch (t: Throwable) {
             if (requested == Accelerator.CPU) throw t
             Log.w(TAG, "compile on $requested failed, retrying CPU", t)
-            CompiledModel.create(file.absolutePath, optionsFor(Accelerator.CPU), null)
+            CompiledModel.create(file.absolutePath, optionsFor(Accelerator.CPU))
         }
     }
 
