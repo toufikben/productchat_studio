@@ -20,6 +20,7 @@ enum EditOp {
   autoStraighten,
   perspectiveFix,
   qualityCheck,
+  autoFrame,
 }
 
 class EditRequest {

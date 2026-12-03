@@ -58,6 +58,12 @@ String friendlyError(String? raw, {String fallback = 'That did not work.'}) {
     'ALREADY_LEVEL': 'This photo is already straight.',
     'NO_QUADRILATERAL': 'Could not find four corners in this photo. '
         'Frame the whole sheet or box and try again.',
+    // Saliency refusals. A map with no attention anywhere is a blank or
+    // near-blank frame; cropping it would invent a composition.
+    'SALIENCY_FAILED': 'Could not work out where the subject is in this photo.',
+    'SALIENCY_UNREADABLE': 'Could not read where the subject is. Try again.',
+    'NO_SALIENT_REGION': 'This photo has nothing standing out to frame. '
+        'Try a photo with a clear subject.',
   };
 
   for (final entry in families.entries) {

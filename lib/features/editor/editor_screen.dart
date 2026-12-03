@@ -165,6 +165,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           // The only tool that judges instead of changing: it tells the seller
           // whether the photo is worth listing before they spend time editing.
           _tool('Quality', c.qualityCheck),
+          // Crops where a buyer looks, not where the seller pointed.
+          _tool('Auto frame', c.autoFrame),
           _tool('Read label', c.readLabel),
         ]));
   }

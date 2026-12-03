@@ -92,6 +92,8 @@ class OperationGate {
         // Two 224px MobileNet passes, no resampling of the output - the
         // cheapest operation here, priced with shadow.
         EditOp.qualityCheck => AppConstants.creditsPerShadow,
+        // One 256px pass plus a crop - same cost as shadow.
+        EditOp.autoFrame => AppConstants.creditsPerShadow,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

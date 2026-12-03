@@ -164,6 +164,16 @@ class EditorController extends StateNotifier<EditorState> {
   /// with the file, and that belongs on the undo stack like any other result.
   Future<void> qualityCheck() => _apply(EditOp.qualityCheck);
 
+  /// Crops around where a buyer would look.
+  ///
+  /// The square default is what marketplace grids ask for; the share of 0.8
+  /// keeps some breathing room around the subject instead of cropping to its
+  /// bounding box, which reads as cramped on a listing.
+  Future<void> autoFrame() => _apply(
+        EditOp.autoFrame,
+        params: const {'attentionShare': 0.80, 'targetAspect': 1.0},
+      );
+
   /// Reads the text in the photo and shows it to the user.
   ///
   /// Handled here rather than through [_apply] because the result is a text

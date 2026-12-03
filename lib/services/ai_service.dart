@@ -17,6 +17,7 @@ import 'output_paths.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
 import 'ai/depth_engine.dart';
+import 'ai/frame_engine.dart';
 import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
@@ -281,6 +282,7 @@ class AiService {
   final OcrEngine _ocr = OcrEngine();
   final GeometryEngine _geometry = GeometryEngine();
   final QualityEngine _quality = const QualityEngine();
+  final FrameEngine _frame = FrameEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -424,6 +426,13 @@ class AiService {
         );
       case EditOp.qualityCheck:
         return _quality.checkAndAnnotate(imagePath);
+      case EditOp.autoFrame:
+        return _frame.autoFrame(
+          imagePath,
+          attentionShare:
+              (params['attentionShare'] as num?)?.toDouble() ?? 0.80,
+          targetAspect: (params['targetAspect'] as num?)?.toDouble() ?? 1.0,
+        );
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
       case EditOp.export:
