@@ -127,6 +127,65 @@ void main() {
         expect(spec.sizeBytes, greaterThan(0), reason: spec.id);
       }
     });
+
+    test('every checksum is a well-formed lowercase SHA-256', () {
+      // A truncated or hex-uppercase digest does not fail loudly: the digest
+      // comparison just never matches, so the artifact downloads, verifies
+      // false, and is deleted — for every user, forever, with no error.
+      final hex = RegExp(r'^[0-9a-f]{64}$');
+      for (final spec in ModelSpec.all) {
+        expect(hex.hasMatch(spec.sha256), isTrue,
+            reason: '${spec.id} checksum is not 64 lowercase hex chars: '
+                '${spec.sha256}');
+      }
+    });
+
+    test('no two artifacts share a checksum', () {
+      // Two files with one digest means one of the two was invented: they were
+      // written from the same template and the second was never replaced with
+      // its real value. The download then succeeds for whichever arrived first
+      // and silently fails verification for the other, which looks like a
+      // network problem and is nearly impossible to diagnose from a bug report.
+      final seen = <String, String>{};
+      for (final spec in ModelSpec.all) {
+        final clash = seen[spec.sha256];
+        expect(clash, isNull,
+            reason: '${spec.id} and $clash share the same checksum, so at '
+                'least one is wrong');
+        seen[spec.sha256] = spec.id;
+      }
+    });
+
+    test('every artifact downloads over https', () {
+      // Plain http would make the artifact interceptable in transit. The
+      // checksum still gates what reaches a native session, but a swapped file
+      // is a wasted download for the user and a courtesy we should not extend.
+      // A local name may legitimately differ from the upstream path (BiRefNet
+      // and MODNet are both fetched as `model*.onnx` and stored under a
+      // descriptive name), so the file name is not required to appear in the
+      // URL.
+      for (final spec in ModelSpec.all) {
+        final uri = Uri.parse(spec.url);
+        expect(uri.scheme, 'https', reason: spec.id);
+        expect(uri.host, isNotEmpty, reason: spec.id);
+        expect(uri.pathSegments.isEmpty, isFalse, reason: spec.id);
+      }
+    });
+
+    test('the catalogue covers every pack', () {
+      // A pack with no artifacts renders as an empty section in the Models
+      // screen — a download button that installs nothing.
+      for (final pack in ModelPack.values) {
+        expect(ModelSpec.forPack(pack), isNotEmpty, reason: pack.name);
+      }
+    });
+
+    test('every advertised feature resolves to at least one artifact', () {
+      for (final feature in ModelSpec.allFeatureIds) {
+        expect(ModelSpec.forFeature(feature), isNotEmpty, reason: feature);
+        expect(ModelSpec.packForFeature(feature), isNotNull, reason: feature);
+      }
+    });
   });
 
   group('pack remaining bytes', () {

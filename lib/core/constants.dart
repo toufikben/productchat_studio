@@ -93,6 +93,94 @@ class AppConstants {
       '07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9';
   static const dreamLiteEnabled = false;
 
+  // ─── LiteRT artifacts (all served straight from litert-community) ───
+  //
+  // Every entry below is fetched from the model's own upstream repository
+  // rather than re-hosted. Re-hosting was only ever necessary for the ONNX
+  // files, whose publishers did not ship a stable resolve URL. These do, and
+  // each one is still gated by its SHA-256 before it is accepted, so a moved
+  // or silently re-exported upstream file fails closed instead of becoming a
+  // corrupt graph that crashes mid-inference.
+  //
+  // Pack A — cut & clean extras.
+  static const modelMagicTouchUrl =
+      'https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task';
+  static const modelMagicTouchSha256 =
+      '38431bc66b883404e8397f74c3579404315b9b52b04a46c6346fe906a7309b03';
+
+  static const modelUniSalUrl =
+      'https://huggingface.co/litert-community/UniSal-Saliency-LiteRT/resolve/main/unisal_fp16.tflite';
+  static const modelUniSalSha256 =
+      '60121fd9701d474e130f7ac6c2a45bdf48390c6157f640ff5ac01f22f7a0fe65';
+
+  // Pack B — light, depth and framing.
+  static const modelDepthAnythingUrl =
+      'https://huggingface.co/litert-community/depth-anything-v2-small/resolve/main/tflite/depth_anything_v2_small_wi8_afp32.tflite';
+  static const modelDepthAnythingSha256 =
+      'f74509422e4a9270a354b249a9193abdd4903354be63701262238a7f4b869611';
+
+  static const modelMlsdUrl =
+      'https://huggingface.co/litert-community/M-LSD-tiny-LiteRT/resolve/main/mlsd_fp16.tflite';
+  static const modelMlsdSha256 =
+      'e5da930ae4a0dacd7725b0126a1d1481eaac3b3f537000f7f981461d1b1305f2';
+
+  static const modelCpgaLowLightUrl =
+      'https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT/resolve/main/cpga_fp16.tflite';
+  static const modelCpgaLowLightSha256 =
+      '8b125569618cbc342b3c0a095f712dfc899ac739e896208baf13cb1769c4c319';
+
+  static const modelYuNetUrl =
+      'https://huggingface.co/litert-community/YuNet-Face-LiteRT/resolve/main/yunet_fp16.tflite';
+  static const modelYuNetSha256 =
+      'ced5f52bef6e76ad4a66d1055b2b404336ceafbae8eeac8fed6aa9c7b2e4d776';
+
+  static const modelHairSegmenterUrl =
+      'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Hair/resolve/main/hair_segmenter.tflite';
+  static const modelHairSegmenterSha256 =
+      '2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84';
+
+  static const modelNimaAestheticUrl =
+      'https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_aesthetic_fp16.tflite';
+  static const modelNimaAestheticSha256 =
+      'a5051a0fcced735682735e3e0fd58ee54c83ed664282a003f52235b3dbcb9320';
+
+  static const modelNimaTechnicalUrl =
+      'https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_technical_fp16.tflite';
+  static const modelNimaTechnicalSha256 =
+      '34fe245d9b6ae14f48cc1b0e276b93d18b905083dafe24f502e862dd8b81f0fa';
+
+  // Pack C — detail recovery.
+  static const modelNafNetUrl =
+      'https://huggingface.co/litert-community/NAFNet-GoPro-width32-LiteRT/resolve/main/nafnet_fp16.tflite';
+  static const modelNafNetSha256 =
+      '8e749782f7c8a6e462ba7b457724edd089216fa3a25f9d5f83d0caaae7158507';
+
+  static const modelEdsrUrl =
+      'https://huggingface.co/litert-community/EDSR-x4-LiteRT/resolve/main/edsr.tflite';
+  static const modelEdsrSha256 =
+      '77fdb8655436844e94187ce6675f5c8c73ed5bf3080327d8ebe96e15da829bde';
+
+  static const modelEsrganX4v3Url =
+      'https://huggingface.co/litert-community/real-esrgan-x4v3-litert/resolve/main/realesr_general_x4v3.tflite';
+  static const modelEsrganX4v3Sha256 =
+      '6d597b46d812ada42bdde641ec6e78c0ef0b78ff5a825fcfd74b9a1b3bcbe9a4';
+
+  // Pack D — text and portrait.
+  static const modelOcrDetUrl =
+      'https://huggingface.co/litert-community/PP-OCRv5-LiteRT/resolve/main/ppocr_det_fp16.tflite';
+  static const modelOcrDetSha256 =
+      'b635b1d7f0e171a19beda7e8f386a62d4f0a3a1c46ed42a09603a902f2059ccc';
+
+  static const modelOcrRecUrl =
+      'https://huggingface.co/litert-community/PP-OCRv5-LiteRT/resolve/main/ppocr_rec_fp16.tflite';
+  static const modelOcrRecSha256 =
+      'ef7bb5aba20a1717101f0f112dd8cb1ed8b043ebaf96af05a395c6905ca66456';
+
+  static const modelSelfieMulticlassUrl =
+      'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/main/selfie_multiclass_256x256.tflite';
+  static const modelSelfieMulticlassSha256 =
+      'c6748b1253a99067ef71f7e26ca71096cd449baefa8f101900ea23016507e0e0';
+
   // ─── Limits ───
   static const maxBatchImages = 100;
   static const maxHistoryItems = 100;
