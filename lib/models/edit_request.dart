@@ -17,6 +17,8 @@ enum EditOp {
   readLabel,
   removeText,
   searchableExport,
+  autoStraighten,
+  perspectiveFix,
 }
 
 class EditRequest {

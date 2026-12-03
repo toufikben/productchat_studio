@@ -157,6 +157,11 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           // only accept the first.
           _tool('Upscale true', c.upscaleFaithful),
           _tool('Upscale crisp', c.upscaleCrisp),
+          // Geometry. Grouped after the pixel tools because they change the
+          // frame, not the surface: a seller squares the photo first, then
+          // fixes how the product looks inside it.
+          _tool('Straighten', c.autoStraighten),
+          _tool('Fix angle', c.perspectiveFix),
           _tool('Read label', c.readLabel),
         ]));
   }

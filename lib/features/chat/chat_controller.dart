@@ -374,6 +374,8 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.readLabel:
       case EditOp.removeText:
       case EditOp.searchableExport:
+      case EditOp.autoStraighten:
+      case EditOp.perspectiveFix:
         return _ai.apply(path, req.op, params: req.params);
     }
   }

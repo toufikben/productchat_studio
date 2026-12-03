@@ -84,6 +84,11 @@ class OperationGate {
         EditOp.readLabel => AppConstants.creditsPerShadow,
         EditOp.removeText => AppConstants.creditsPerInpaint,
         EditOp.searchableExport => AppConstants.creditsPerShadow,
+        // Geometry is one detector pass plus a resample - the cheapest pair of
+        // operations here, and priced with shadow for the same reason: the work
+        // is a single pass over the picture, not a reconstruction.
+        EditOp.autoStraighten => AppConstants.creditsPerShadow,
+        EditOp.perspectiveFix => AppConstants.creditsPerRelight,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

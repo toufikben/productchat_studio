@@ -147,6 +147,16 @@ class EditorController extends StateNotifier<EditorState> {
   Future<void> deblur() => _apply(EditOp.deblur);
   Future<void> lowLight() => _apply(EditOp.lowLight);
 
+  /// Levels the photo against the straight lines in it.
+  Future<void> autoStraighten() => _apply(EditOp.autoStraighten);
+
+  /// Warps the detected quadrilateral onto a rectangle.
+  ///
+  /// `aspectRatio` is left unset: the engine derives the shape from the
+  /// measured corners, which is the object's own proportion. Forcing a fixed
+  /// ratio would stretch every product that is not that shape.
+  Future<void> perspectiveFix() => _apply(EditOp.perspectiveFix);
+
   /// Reads the text in the photo and shows it to the user.
   ///
   /// Handled here rather than through [_apply] because the result is a text

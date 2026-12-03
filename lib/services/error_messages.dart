@@ -50,6 +50,14 @@ String friendlyError(String? raw, {String fallback = 'That did not work.'}) {
     'RESTORE_OUTPUT_UNREADABLE': 'The repaired image could not be opened.',
     'DECODE_FAILED': 'This image format could not be opened.',
     'ENCODE_FAILED': 'The result could not be saved.',
+    // Geometry refusals. These are not failures: the tool measured the photo,
+    // found no reliable straight structure, and declined to guess. Saying so is
+    // the correct behaviour, but "NO_QUADRILATERAL" is not saying so.
+    'NO_STRAIGHT_LINES': 'This photo has no clear straight edges to line up. '
+        'Try a photo with a table, wall or paper edge in it.',
+    'ALREADY_LEVEL': 'This photo is already straight.',
+    'NO_QUADRILATERAL': 'Could not find four corners in this photo. '
+        'Frame the whole sheet or box and try again.',
   };
 
   for (final entry in families.entries) {

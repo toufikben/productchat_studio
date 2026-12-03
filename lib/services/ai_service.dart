@@ -17,6 +17,7 @@ import 'output_paths.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
 import 'ai/depth_engine.dart';
+import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
@@ -277,6 +278,7 @@ class AiService {
   final RestorationService _restoration = RestorationService();
   final UpscaleService _upscale = UpscaleService();
   final OcrEngine _ocr = OcrEngine();
+  final GeometryEngine _geometry = GeometryEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -407,6 +409,17 @@ class AiService {
         return _ocr.removeText(imagePath);
       case EditOp.searchableExport:
         return _ocr.searchableExport(imagePath);
+
+      // Geometry. Both features come from one line-detection pass, so they are
+      // two ops on one model rather than two models. A photo whose lines do not
+      // agree is reported as such instead of being rotated on a guess.
+      case EditOp.autoStraighten:
+        return _geometry.autoStraighten(imagePath);
+      case EditOp.perspectiveFix:
+        return _geometry.perspectiveFix(
+          imagePath,
+          aspectRatio: (params['aspectRatio'] as num?)?.toDouble(),
+        );
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
       case EditOp.export:
