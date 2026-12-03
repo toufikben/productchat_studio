@@ -162,6 +162,9 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           // fixes how the product looks inside it.
           _tool('Straighten', c.autoStraighten),
           _tool('Fix angle', c.perspectiveFix),
+          // The only tool that judges instead of changing: it tells the seller
+          // whether the photo is worth listing before they spend time editing.
+          _tool('Quality', c.qualityCheck),
           _tool('Read label', c.readLabel),
         ]));
   }

@@ -157,6 +157,13 @@ class EditorController extends StateNotifier<EditorState> {
   /// ratio would stretch every product that is not that shape.
   Future<void> perspectiveFix() => _apply(EditOp.perspectiveFix);
 
+  /// Scores the photo and writes the verdict into an annotated copy.
+  ///
+  /// Through [_apply] because the result is a picture, not text: the engine
+  /// writes the scores into a copy's PNG text chunks so the verdict travels
+  /// with the file, and that belongs on the undo stack like any other result.
+  Future<void> qualityCheck() => _apply(EditOp.qualityCheck);
+
   /// Reads the text in the photo and shows it to the user.
   ///
   /// Handled here rather than through [_apply] because the result is a text

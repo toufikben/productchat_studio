@@ -101,6 +101,9 @@ class LitertChannel : MethodChannel.MethodCallHandler {
          * tensor".
          */
         fun outputGeometry(floatCount: Int): Triple<Int, Int, Int> {
+            // A two-axis declaration `[1,N]` is not an image at all - it is a
+            // vector (a classifier's distribution). Zero height tells the caller
+            // to read it as numbers, and the caller already has the float count.
             if (outputShape.size < 3) return Triple(1, 0, 0)
             if (outputShape.size == 3) {
                 // `[1,H,W]`: a single-channel map.

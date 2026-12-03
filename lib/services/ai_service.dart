@@ -21,6 +21,7 @@ import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
+import 'ai/quality_engine.dart';
 import 'ai/restoration_service.dart';
 import 'ai/upscale_service.dart';
 
@@ -279,6 +280,7 @@ class AiService {
   final UpscaleService _upscale = UpscaleService();
   final OcrEngine _ocr = OcrEngine();
   final GeometryEngine _geometry = GeometryEngine();
+  final QualityEngine _quality = const QualityEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -420,6 +422,8 @@ class AiService {
           imagePath,
           aspectRatio: (params['aspectRatio'] as num?)?.toDouble(),
         );
+      case EditOp.qualityCheck:
+        return _quality.checkAndAnnotate(imagePath);
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
       case EditOp.export:

@@ -19,6 +19,7 @@ enum EditOp {
   searchableExport,
   autoStraighten,
   perspectiveFix,
+  qualityCheck,
 }
 
 class EditRequest {
