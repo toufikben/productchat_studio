@@ -1,0 +1,363 @@
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:image/image.dart' as img;
+
+import '../../models/edit_request.dart';
+import '../model_manager.dart';
+import '../output_paths.dart';
+import 'litert_service.dart';
+
+/// Single-image restoration: motion deblur, denoise, and low-light rescue.
+///
+/// ## Why these two graphs are tiled rather than run whole
+///
+/// NAFNet and CPGA are both exported at a fixed `[1,3,256,256]`. The native
+/// bridge resizes whatever it is handed to that exact size, runs, then — only
+/// when `restoreSize` is set — scales the result back to the source dimensions.
+/// For a segmeter that is fine, because the output is a mask that gets resampled
+/// anyway. For a restoration graph it is not: a 12MP photo would be squeezed
+/// into 256x256, restored from the detail that survives that squeeze, and then
+/// blown back up to 12MP. The result looks smoothed and slightly softer than the
+/// original — deblur that removes detail. There is no parameter that fixes it,
+/// because the information was discarded before the model ever saw it.
+///
+/// So the graph is applied to overlapping 256x256 tiles at native resolution and
+/// the tiles are blended back with a feathered window. Each output pixel is a
+/// weighted average of the tiles that covered it, with weight falling to near
+/// zero at each tile's border. Without the feather, every tile seam is a visible
+/// line — the classic tiled-upscaler artifact.
+///
+/// ## The resolution cap
+///
+/// Accumulating a 12MP float image costs ~150MB, which is more than a mid-range
+/// phone will give a single photo operation. The working copy is therefore
+/// capped at [maxLongEdge] on its longest side. 1600px is the size the major
+/// marketplaces ask for, so the cap costs nothing that a product listing needs,
+/// and it keeps the tile count (and the memory) bounded.
+class RestorationService {
+  final LitertService _litert;
+
+  RestorationService({LitertService? litert})
+      : _litert = litert ?? LitertService();
+
+  /// The graph's fixed contract, from the model card.
+  static const _tile = 256;
+
+  /// How much neighbouring tiles share. Small enough that most of the image is
+  /// computed once, large enough that the feather has room to reach full weight
+  /// before the next seam.
+  static const _overlap = 32;
+
+  /// Longest side of the working copy, in pixels.
+  static const maxLongEdge = 1600;
+
+  /// Motion deblur and denoise.
+  ///
+  /// `requireFp32` is mandatory. The model card records that the reduced
+  /// precision delegate produces a grid pattern instead of an error, because
+  /// NAFNet's residual stream carries values well outside FP16's range.
+  ///
+  /// `restoreSize` is deliberately false: tiles are already the size the graph
+  /// wants, so any resizing here would shrink each tile before it was blended.
+  static const nafNetGraph = LitertGraph(
+    id: 'nafnet',
+    spec: ModelSpec.nafNet,
+    inputShape: [1, 3, _tile, _tile],
+    outputShape: [1, 3, _tile, _tile],
+    inputLayout: 'nchw',
+    output: LitertOutput.unit,
+    requireFp32: true,
+  );
+
+  /// Low-light rescue. 94KB, and unlike NAFNet it is stable in reduced
+  /// precision — it is small enough that its activations stay in range.
+  static const lowLightGraph = LitertGraph(
+    id: 'cpga_lowlight',
+    spec: ModelSpec.cpgaLowLight,
+    inputShape: [1, 3, _tile, _tile],
+    outputShape: [1, 3, _tile, _tile],
+    inputLayout: 'nchw',
+    output: LitertOutput.unit,
+  );
+
+  /// Removes motion blur and compression noise.
+  Future<EditResult> deblur(String inputPath) =>
+      _runTiled(nafNetGraph, inputPath, '_sharp');
+
+  /// Lifts a photo taken in a room too dark for the sensor.
+  Future<EditResult> lowLight(String inputPath) =>
+      _runTiled(lowLightGraph, inputPath, '_lit');
+
+  /// Applies [graph] tile by tile and writes one blended image.
+  Future<EditResult> _runTiled(
+    LitertGraph graph,
+    String inputPath,
+    String suffix,
+  ) async {
+    final sw = Stopwatch()..start();
+
+    if (inputPath.trim().isEmpty) {
+      return const EditResult.failure('Invalid image path');
+    }
+    final source = File(inputPath);
+    if (!await source.exists() || await source.length() <= 0) {
+      return const EditResult.failure('Image file was not found');
+    }
+
+    Directory? scratch;
+    try {
+      final decoded = img.decodeImage(await source.readAsBytes());
+      if (decoded == null) {
+        return EditResult(
+          ok: false,
+          error: 'Decode failed',
+          duration: sw.elapsed,
+        );
+      }
+
+      // Work at a bounded size. Downscaling first is also what makes the tile
+      // count predictable: without it a 48MP capture would need over a thousand
+      // round trips through the bridge.
+      final working = _bounded(decoded, maxLongEdge);
+
+      // Pad (by repeating the edge pixel) up to a whole number of tiles. Every
+      // crop is then exactly 256x256, so no tile is ever stretched — a stretched
+      // tile would be blended back into the wrong geometry and show as a smear.
+      final padded = _padToTile(working);
+
+      final xs = _origins(padded.width);
+      final ys = _origins(padded.height);
+
+      final plane = padded.width * padded.height;
+      final accR = Float32List(plane);
+      final accG = Float32List(plane);
+      final accB = Float32List(plane);
+      final accW = Float32List(plane);
+
+      // Separable feather: near zero at a tile's border, 1 in its middle. The
+      // floor keeps the outer border of the whole image from being divided by a
+      // weight of almost zero, which would amplify rounding into noise.
+      final window = Float64List(_tile);
+      for (var i = 0; i < _tile; i++) {
+        final s = math.sin(math.pi * (i + 0.5) / _tile);
+        window[i] = 0.08 + 0.92 * s * s;
+      }
+
+      scratch = await Directory.systemTemp.createTemp('pc_restore_');
+
+      var tilesRun = 0;
+      for (final oy in ys) {
+        for (final ox in xs) {
+          final crop = img.copyCrop(
+            padded,
+            x: ox,
+            y: oy,
+            width: _tile,
+            height: _tile,
+          );
+
+          final tileIn = '${scratch.path}${Platform.pathSeparator}'
+              'in_${ox}_$oy.png';
+          await File(tileIn).writeAsBytes(img.encodePng(crop));
+
+          // `run` writes its output beside the tile it was given, so the tile
+          // path is the handle; nothing about the user's photo is touched.
+          final ran = await _litert.run(graph, tileIn, suffix: '_out');
+          if (!ran.ok || ran.outputPath == null) {
+            return EditResult(
+              ok: false,
+              error: ran.error ?? 'RESTORE_FAILED',
+              duration: sw.elapsed,
+            );
+          }
+
+          final restoredBytes = await File(ran.outputPath!).readAsBytes();
+          final restored = img.decodeImage(restoredBytes);
+          if (restored == null) {
+            return EditResult(
+              ok: false,
+              error: 'RESTORE_OUTPUT_UNREADABLE',
+              duration: sw.elapsed,
+            );
+          }
+          tilesRun++;
+
+          for (var y = 0; y < _tile; y++) {
+            final wy = window[y];
+            final rowBase = (oy + y) * padded.width;
+            for (var x = 0; x < _tile; x++) {
+              final w = wy * window[x];
+              final p = restored.getPixel(x, y);
+              final i = rowBase + ox + x;
+              accR[i] += p.r * w;
+              accG[i] += p.g * w;
+              accB[i] += p.b * w;
+              accW[i] += w;
+            }
+          }
+
+          // Tiles are scratch space; deleting each one keeps the scratch
+          // directory from holding the whole image twice on a full storage.
+          try {
+            await File(tileIn).delete();
+            await File(ran.outputPath!).delete();
+          } catch (_) {
+            // Best effort — the directory is removed below regardless.
+          }
+        }
+      }
+
+      // Assemble, then crop the padding back off so the result is the geometry
+      // the working copy had.
+      final out = img.Image(
+        width: padded.width,
+        height: padded.height,
+        numChannels: 4,
+      );
+      for (var y = 0; y < padded.height; y++) {
+        for (var x = 0; x < padded.width; x++) {
+          final i = y * padded.width + x;
+          final w = accW[i];
+          if (w <= 0) {
+            final p = padded.getPixel(x, y);
+            out.setPixelRgba(x, y, p.r, p.g, p.b, p.a);
+            continue;
+          }
+          final src = padded.getPixel(x, y);
+          out.setPixelRgba(
+            x,
+            y,
+            (accR[i] / w).round().clamp(0, 255),
+            (accG[i] / w).round().clamp(0, 255),
+            (accB[i] / w).round().clamp(0, 255),
+            src.a.round().clamp(0, 255),
+          );
+        }
+      }
+
+      final cropped = img.copyCrop(
+        out,
+        x: 0,
+        y: 0,
+        width: working.width,
+        height: working.height,
+      );
+
+      // The working copy may itself have been downscaled from a bigger photo.
+      // Bring the result back to the original dimensions so the caller is not
+      // silently handed a smaller image than it passed in.
+      final finished =
+          cropped.width == decoded.width && cropped.height == decoded.height
+              ? cropped
+              : img.copyResize(
+                  cropped,
+                  width: decoded.width,
+                  height: decoded.height,
+                  interpolation: img.Interpolation.cubic,
+                );
+
+      final path = nextOutputPath(inputPath, suffix);
+      await File(path).writeAsBytes(img.encodePng(finished));
+
+      return EditResult(
+        ok: true,
+        outputPath: path,
+        creditsUsed: 1,
+        duration: sw.elapsed,
+      );
+    } catch (e) {
+      return EditResult(
+        ok: false,
+        error: 'RESTORE_FAILED: $e',
+        duration: sw.elapsed,
+      );
+    } finally {
+      if (scratch != null) {
+        try {
+          await scratch.delete(recursive: true);
+        } catch (_) {
+          // The OS clears the temp directory; a leftover folder is not worth
+          // turning a successful restoration into a reported failure.
+        }
+      }
+    }
+  }
+
+  /// Every tile origin along one axis, ending flush with the far edge.
+  static List<int> _origins(int length) {
+    if (length <= _tile) return const [0];
+    final stride = _tile - _overlap;
+    final out = <int>[];
+    for (var p = 0; p + _tile < length; p += stride) {
+      if (out.isEmpty || p > out.last) out.add(p);
+    }
+    final last = length - _tile;
+    if (out.isEmpty || last > out.last) out.add(last);
+    return out;
+  }
+
+  /// Longest side capped at [maxEdge], aspect preserved.
+  static img.Image _bounded(img.Image src, int maxEdge) {
+    final longest = math.max(src.width, src.height);
+    if (longest <= maxEdge) return src;
+    final scale = maxEdge / longest;
+    return img.copyResize(
+      src,
+      width: math.max(1, (src.width * scale).round()),
+      height: math.max(1, (src.height * scale).round()),
+      interpolation: img.Interpolation.average,
+    );
+  }
+
+  /// Grows the image to a whole number of tiles by repeating the edge pixels.
+  ///
+  /// Zero-padding would put a black band along two edges, and the graph would
+  /// treat that band as picture — pulling the restoration toward black near the
+  /// border. Replication leaves the border detail intact.
+  static img.Image _padToTile(img.Image src) {
+    final w = src.width < _tile ? _tile : src.width;
+    final h = src.height < _tile ? _tile : src.height;
+    if (w == src.width && h == src.height) {
+      return src.numChannels == 4 ? src : _withAlpha(src);
+    }
+    final out = img.Image(width: w, height: h, numChannels: 4);
+    for (var y = 0; y < h; y++) {
+      final sy = y.clamp(0, src.height - 1);
+      for (var x = 0; x < w; x++) {
+        final sx = x.clamp(0, src.width - 1);
+        final p = src.getPixel(sx, sy);
+        out.setPixelRgba(
+          x,
+          y,
+          p.r.round().clamp(0, 255),
+          p.g.round().clamp(0, 255),
+          p.b.round().clamp(0, 255),
+          p.a.round().clamp(0, 255),
+        );
+      }
+    }
+    return out;
+  }
+
+  /// Copies an RGB image into an RGBA one so the accumulation buffer can carry
+  /// alpha uniformly. Opaque input becomes alpha 255.
+  static img.Image _withAlpha(img.Image src) {
+    final out = img.Image(width: src.width, height: src.height, numChannels: 4);
+    for (var y = 0; y < src.height; y++) {
+      for (var x = 0; x < src.width; x++) {
+        final p = src.getPixel(x, y);
+        out.setPixelRgba(
+          x,
+          y,
+          p.r.round().clamp(0, 255),
+          p.g.round().clamp(0, 255),
+          p.b.round().clamp(0, 255),
+          255,
+        );
+      }
+    }
+    return out;
+  }
+}

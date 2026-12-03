@@ -280,6 +280,12 @@ class ChatController extends StateNotifier<ChatState> {
         EditOp.recipe => AppConstants.creditsPerConversational,
         EditOp.batch => AppConstants.creditsPerShadow,
         EditOp.portraitBlur => AppConstants.creditsPerRelight,
+        // Restoration is cheap in wall-clock time but expensive in work: the
+        // graph runs once per tile at full resolution.
+        EditOp.deblur => AppConstants.creditsPerEnhance,
+        EditOp.lowLight => AppConstants.creditsPerShadow,
+        EditOp.upscaleFaithful => AppConstants.creditsPerEnhance * 2,
+        EditOp.upscaleCrisp => AppConstants.creditsPerEnhance * 2,
       };
 
   static const _proOnlyOps = {
@@ -352,6 +358,13 @@ class ChatController extends StateNotifier<ChatState> {
           EditOp.portraitBlur,
           params: req.params,
         );
+      // The remaining pixel operations all go through AiService for the same
+      // reason: one dispatcher, one implementation of each operation.
+      case EditOp.deblur:
+      case EditOp.lowLight:
+      case EditOp.upscaleFaithful:
+      case EditOp.upscaleCrisp:
+        return _ai.apply(path, req.op, params: req.params);
     }
   }
 

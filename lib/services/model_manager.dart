@@ -75,7 +75,6 @@ class ModelSpec {
   static const Map<String, ModelSpec> _byFileName = {
     'birefnet_lite_fp16.onnx': ModelSpec.birefnet,
     'migan.onnx': ModelSpec.migan,
-    'real_esrgan_x4.onnx': ModelSpec.realEsrgan,
     'modnet.onnx': ModelSpec.modnet,
     // Pack A extras
     'interactive_segmentation.task': ModelSpec.magicTouch,
@@ -137,19 +136,6 @@ class ModelSpec {
       'extendCanvas',
     ],
     corePack: true,
-  );
-
-  /// Faithful-but-detailed upscaling.
-  static const realEsrgan = ModelSpec(
-    id: 'real_esrgan',
-    displayName: 'Detail upscale',
-    url: AppConstants.modelRealEsrganUrl,
-    fileName: 'real_esrgan_x4.onnx',
-    sha256: AppConstants.modelRealEsrganSha256,
-    sizeBytes: 67051616,
-    runtime: ModelRuntime.onnx,
-    pack: ModelPack.detail,
-    featureIds: ['upscaleDetailed', 'autoEnhance'],
   );
 
   /// Low-tier matting. 25.9MB instead of 114.5MB, so a device that cannot hold
@@ -506,7 +492,6 @@ class ModelManager {
   // call sites (`ModelManager.migan`, `ModelManager.forFeature`) keep working.
   static const birefnet = ModelSpec.birefnet;
   static const migan = ModelSpec.migan;
-  static const realEsrgan = ModelSpec.realEsrgan;
   static const modnet = ModelSpec.modnet;
   static const magicTouch = ModelSpec.magicTouch;
   static const unisal = ModelSpec.unisal;

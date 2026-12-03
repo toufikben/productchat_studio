@@ -21,6 +21,8 @@ import 'ai/colorize_service.dart';
 import 'ai/depth_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/relight_service.dart';
+import 'ai/restoration_service.dart';
+import 'ai/upscale_service.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Fix C3: كانت هذه الكلاس تحمل اسم SeikaService، مما أنشأ تعارضاً مع
@@ -337,101 +339,6 @@ class ShadowService {
   }
 }
 
-class UpscaleService {
-  static const MethodChannel _channel = MethodChannel('com.productchat/seika');
-  final ModelManager _models;
-
-  /// Path currently loaded into the native Real-ESRGAN session, so the ONNX
-  /// session is not recreated on every upscale call.
-  String? _loadedEsrganPath;
-
-  UpscaleService({ModelManager? models}) : _models = models ?? ModelManager();
-
-  Future<EditResult> upscale(String inputPath, {int factor = 2}) async {
-    final sw = Stopwatch()..start();
-    if (factor != 2 && factor != 4) {
-      return const EditResult.failure('Upscale factor must be 2 or 4');
-    }
-    try {
-      final loadError = await _ensureEsrganLoaded();
-      if (loadError != null) return loadError;
-
-      final out = await _channel.invokeMapMethod<String, dynamic>('upscale', {
-        'path': inputPath,
-        'factor': factor,
-      });
-      if (out == null || out['ok'] != true) {
-        final errorMsg = out?['error']?.toString() ?? 'Upscale failed';
-        // Check for model not loaded error
-        if (errorMsg.contains('MODEL_NOT_LOADED')) {
-          return EditResult(
-              ok: false,
-              error:
-                  'Real-ESRGAN model is not loaded. Please go to Settings > Models to download it first.',
-              duration: sw.elapsed);
-        }
-        return EditResult(ok: false, error: errorMsg, duration: sw.elapsed);
-      }
-      final outputPath = out['outputPath']?.toString();
-      if (outputPath == null ||
-          outputPath.isEmpty ||
-          !await File(outputPath).exists()) {
-        return EditResult(
-            ok: false,
-            error: 'Upscale output was not created',
-            duration: sw.elapsed);
-      }
-      return EditResult(
-          ok: true,
-          outputPath: outputPath,
-          creditsUsed: 2,
-          duration: sw.elapsed);
-    } on PlatformException catch (e) {
-      // Provide helpful message for model loading errors
-      if (e.code == 'MODEL_NOT_LOADED') {
-        return EditResult(
-            ok: false,
-            error:
-                'Real-ESRGAN model is not loaded. Please go to Settings > Models to download it first.',
-            duration: sw.elapsed);
-      }
-      return EditResult(
-          ok: false, error: '${e.code}: ${e.message}', duration: sw.elapsed);
-    } catch (e) {
-      return EditResult(ok: false, error: '$e', duration: sw.elapsed);
-    }
-  }
-
-  /// Downloads/verifies the Real-ESRGAN model and loads it into the native
-  /// session once per instance. Returns null on success or a failure result.
-  Future<EditResult?> _ensureEsrganLoaded() async {
-    final modelPath = await _models.readyPath(ModelManager.realEsrgan);
-    if (modelPath == null) {
-      return const EditResult.failure(
-          'Real-ESRGAN model is not downloaded or failed SHA-256 verification.');
-    }
-    if (_loadedEsrganPath == modelPath) return null;
-    try {
-      final out = await _channel.invokeMapMethod<String, dynamic>(
-        'loadModel',
-        {'modelType': 'esrgan', 'modelPath': modelPath},
-      );
-      if (out == null || out['ok'] != true) {
-        return EditResult.failure(out?['error']?.toString() ??
-            'Failed to load the Real-ESRGAN model.');
-      }
-      _loadedEsrganPath = modelPath;
-      return null;
-    } on MissingPluginException {
-      return const EditResult.failure(
-          'Seika native bridge is not implemented on this platform.');
-    } on PlatformException catch (e) {
-      return EditResult.failure(
-          'Failed to load Real-ESRGAN model: ${e.message ?? e.code}');
-    }
-  }
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // ExportService — Fix C1/C2:
 // EditOp.export كان يقع في default ويُرجع فشلاً صامتاً. الآن يُعالَج
@@ -498,6 +405,8 @@ class AiService {
   final ColorizeService _colorize = ColorizeService();
   final ExportService _export = ExportService();
   final DepthEngine _depth = DepthEngine();
+  final RestorationService _restoration = RestorationService();
+  final UpscaleService _upscale = UpscaleService();
 
   Future<EditResult> apply(
     String imagePath,
@@ -593,6 +502,21 @@ class AiService {
           strength: strength,
           focusShift: focusShift,
         );
+
+      // Restoration runs before anything else should touch the pixels: every
+      // later stage amplifies whatever noise and blur it is given.
+      case EditOp.deblur:
+        return _restoration.deblur(imagePath);
+      case EditOp.lowLight:
+        return _restoration.lowLight(imagePath);
+
+      // Two separate ops on purpose. They make different promises about the
+      // product's real surface: EDSR reconstructs, ESRGAN invents. Only the
+      // seller knows which claim their marketplace allows.
+      case EditOp.upscaleFaithful:
+        return _upscale.upscaleFaithful(imagePath);
+      case EditOp.upscaleCrisp:
+        return _upscale.upscaleCrisp(imagePath);
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
       case EditOp.export:

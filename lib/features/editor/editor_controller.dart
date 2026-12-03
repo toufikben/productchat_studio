@@ -172,6 +172,12 @@ class EditorController extends StateNotifier<EditorState> {
         return AppConstants.creditsPerConversational;
       case EditOp.portraitBlur:
         return AppConstants.creditsPerRelight;
+      case EditOp.deblur:
+      case EditOp.upscaleFaithful:
+      case EditOp.upscaleCrisp:
+        return AppConstants.creditsPerEnhance * 2;
+      case EditOp.lowLight:
+        return AppConstants.creditsPerShadow;
     }
   }
 

@@ -10,6 +10,10 @@ enum EditOp {
   conversational,
   inpaint,
   portraitBlur,
+  deblur,
+  lowLight,
+  upscaleFaithful,
+  upscaleCrisp,
 }
 
 class EditRequest {
