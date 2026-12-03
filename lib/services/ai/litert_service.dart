@@ -20,6 +20,9 @@ enum LitertOutput {
 
   /// Single channel; keep it as a matte and apply it to the source resolution.
   alpha,
+
+  /// Single channel kept in RGB as a readable greyscale map (depth, heat).
+  gray,
 }
 
 /// One `.tflite` artifact's calling convention.
@@ -61,6 +64,15 @@ class LitertGraph {
   /// error. NAFNet needs this (its residual stream reaches ~175).
   final bool requireFp32;
 
+  /// Per-channel normalisation applied after the 0..1 rescale.
+  ///
+  /// Depth-Anything and the PP-OCR graphs are trained on ImageNet statistics.
+  /// Feeding them raw 0..1 values still runs — the graph returns a smooth,
+  /// plausible-looking map that is simply wrong — so this is a correctness
+  /// field, not a tuning knob.
+  final List<double>? inputMean;
+  final List<double>? inputStd;
+
   const LitertGraph({
     required this.id,
     required this.spec,
@@ -70,6 +82,8 @@ class LitertGraph {
     this.output = LitertOutput.unit,
     this.restoreSize = false,
     this.requireFp32 = false,
+    this.inputMean,
+    this.inputStd,
   });
 }
 
@@ -158,6 +172,8 @@ class LitertService {
           'outputMode': _modeName(graph.output),
           'restoreSize': graph.restoreSize,
           'alphaFromLuma': graph.output == LitertOutput.alpha,
+          'inputMean': graph.inputMean,
+          'inputStd': graph.inputStd,
         },
       );
 
@@ -248,5 +264,6 @@ class LitertService {
         LitertOutput.signed => 'signed',
         LitertOutput.auto => 'auto',
         LitertOutput.alpha => 'alpha',
+        LitertOutput.gray => 'gray',
       };
 }

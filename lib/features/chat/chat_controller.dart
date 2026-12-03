@@ -279,6 +279,7 @@ class ChatController extends StateNotifier<ChatState> {
         EditOp.export => AppConstants.creditsPerExport,
         EditOp.recipe => AppConstants.creditsPerConversational,
         EditOp.batch => AppConstants.creditsPerShadow,
+        EditOp.portraitBlur => AppConstants.creditsPerRelight,
       };
 
   static const _proOnlyOps = {
@@ -343,6 +344,14 @@ class ChatController extends StateNotifier<ChatState> {
         );
       case EditOp.batch:
         return EditResult.failure('Batch processing not supported here');
+      case EditOp.portraitBlur:
+        // Routed through AiService so the chat cannot drift into a second
+        // blur implementation; the depth engine is the only one there is.
+        return _ai.apply(
+          path,
+          EditOp.portraitBlur,
+          params: req.params,
+        );
     }
   }
 

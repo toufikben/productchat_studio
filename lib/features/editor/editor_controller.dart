@@ -89,7 +89,8 @@ class EditorController extends StateNotifier<EditorState> {
   final _ai = AiService();
   void loadImage(String path) => state = state.copyWith(
       imagePath: path, originalPath: path, history: [path], historyIndex: 0);
-  Future<void> _apply(EditOp op) async {
+  Future<void> _apply(EditOp op,
+      {Map<String, dynamic> params = const {}}) async {
     final path = state.imagePath;
     if (path == null) return;
     final cost = _costFor(op);
@@ -114,7 +115,7 @@ class EditorController extends StateNotifier<EditorState> {
     }
     state = state.copyWith(busy: true);
     try {
-      final result = await _ai.apply(path, op);
+      final result = await _ai.apply(path, op, params: params);
       if (result.ok && result.outputPath != null) {
         var outputPath = result.outputPath!;
         if (!isPro && op == EditOp.removeBg) {
@@ -169,6 +170,8 @@ class EditorController extends StateNotifier<EditorState> {
       case EditOp.recipe:
       case EditOp.conversational:
         return AppConstants.creditsPerConversational;
+      case EditOp.portraitBlur:
+        return AppConstants.creditsPerRelight;
     }
   }
 
@@ -183,6 +186,8 @@ class EditorController extends StateNotifier<EditorState> {
   Future<void> addShadow() => _apply(EditOp.shadow);
   Future<void> enhance() => _apply(EditOp.enhance);
   Future<void> relight() => _apply(EditOp.relight);
+  Future<void> portraitBlur() =>
+      _apply(EditOp.portraitBlur, params: const {'strength': 18});
   void undo() {
     if (state.canUndo) {
       state = state.copyWith(

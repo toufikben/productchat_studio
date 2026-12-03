@@ -9,6 +9,7 @@ enum EditOp {
   recipe,
   conversational,
   inpaint,
+  portraitBlur,
 }
 
 class EditRequest {

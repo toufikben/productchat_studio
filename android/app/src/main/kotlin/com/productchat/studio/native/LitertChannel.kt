@@ -208,6 +208,13 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         // full-resolution replacement image (upscalers return a LARGER image).
         val restoreSize = call.argument<Boolean>("restoreSize") ?: false
         val alphaSuffix = call.argument<Boolean>("alphaFromLuma") ?: false
+        // Per-channel normalisation applied after the 0..1 rescale. Depth and
+        // the OCR graphs are trained on ImageNet statistics, so feeding them
+        // raw 0..1 values shifts every activation; the graph still runs and
+        // returns a plausible-looking but wrong map, which is worse than an
+        // error because nothing flags it.
+        val inputMean = call.argument<List<Double>>("inputMean")
+        val inputStd = call.argument<List<Double>>("inputStd")
 
         if (modelId.isNullOrBlank() || inputPath.isNullOrBlank() || outputPath.isNullOrBlank()) {
             result.error("INVALID_ARGS", "modelId, path and outputPath are required", null)
@@ -266,17 +273,33 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                 }
                 if (resized !== bmp) scaled = resized
 
-                val floats = toFloatArray(resized, w, h, inC, inputLayout)
+                val floats = toFloatArray(resized, w, h, inC, inputLayout, inputMean, inputStd)
                 val outFloats = runFloat(entry, floats)
 
-                val outC = entry.outputShape.getOrNull(1) ?: 3
-                val outH = entry.outputShape.getOrNull(2) ?: 0
-                val outW = entry.outputShape.getOrNull(3) ?: 0
+                // A 3-D output shape is a single-channel map: depth, saliency and
+                // every segmenter emit `[1,H,W]`, so the batch is the only
+                // leading dimension and treating index 1 as a channel would
+                // read the height as the channel count.
+                val shapeLen = entry.outputShape.size
+                val isSingleChannel = shapeLen == 3
+                val outC: Int
+                val outH: Int
+                val outW: Int
+                if (isSingleChannel) {
+                    outC = 1
+                    outH = entry.outputShape[1]
+                    outW = entry.outputShape[2]
+                } else {
+                    outC = entry.outputShape.getOrNull(1) ?: 3
+                    outH = entry.outputShape.getOrNull(2) ?: 0
+                    outW = entry.outputShape.getOrNull(3) ?: 0
+                }
                 if (outH <= 0 || outW <= 0) {
                     post {
                         result.error(
                             "BAD_SHAPE",
-                            "outputShape must be [1,C,H,W], got ${entry.outputShape.toList()}",
+                            "outputShape must be [1,C,H,W] or [1,H,W], " +
+                                "got ${entry.outputShape.toList()}",
                             null,
                         )
                     }
@@ -405,6 +428,8 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         h: Int,
         channels: Int,
         layout: String,
+        mean: List<Double>?,
+        std: List<Double>?,
     ): FloatArray {
         val plane = w * h
         val px = IntArray(plane)
@@ -416,11 +441,29 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         // RGB so it lands on the value the reference implementation uses.
         val fourth = (1f / 127.5f) - 1f
 
+        // When mean/std are supplied the graph expects ImageNet-style
+        // normalisation: rescale to 0..1, then (v - mean) / std per channel.
+        // When they are absent the graph expects raw 0..1 (NAFNet, EDSR, the
+        // MediaPipe models).
+        val normalise = mean != null && std != null && mean.size >= 3 &&
+            std.size >= 3
+        val m0 = mean?.getOrNull(0)?.toFloat() ?: 0f
+        val m1 = mean?.getOrNull(1)?.toFloat() ?: 0f
+        val m2 = mean?.getOrNull(2)?.toFloat() ?: 0f
+        val s0 = std?.getOrNull(0)?.toFloat()?.takeIf { it != 0f } ?: 1f
+        val s1 = std?.getOrNull(1)?.toFloat()?.takeIf { it != 0f } ?: 1f
+        val s2 = std?.getOrNull(2)?.toFloat()?.takeIf { it != 0f } ?: 1f
+
         for (i in 0 until plane) {
             val p = px[i]
-            val r = ((p shr 16) and 0xFF) / 255f
-            val g = ((p shr 8) and 0xFF) / 255f
-            val b = (p and 0xFF) / 255f
+            var r = ((p shr 16) and 0xFF) / 255f
+            var g = ((p shr 8) and 0xFF) / 255f
+            var b = (p and 0xFF) / 255f
+            if (normalise) {
+                r = (r - m0) / s0
+                g = (g - m1) / s1
+                b = (b - m2) / s2
+            }
             if (nchw) {
                 out[i] = r
                 out[plane + i] = g
@@ -464,6 +507,9 @@ class LitertChannel : MethodChannel.MethodCallHandler {
             }
             val span = hi - lo
             val useRange = mode == "auto" && span > 1e-6f
+            // "gray" keeps the value in RGB so the PNG is a readable depth map
+            // and any consumer can sample it as a normal greyscale image.
+            val asGray = mode == "gray"
             for (i in 0 until plane) {
                 val raw = floats[i]
                 val n = when {
@@ -471,8 +517,12 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                     mode == "signed" -> (raw + 1f) / 2f
                     else -> raw
                 }
-                val a = (n.coerceIn(0f, 1f) * 255f).roundToInt()
-                px[i] = (a shl 24) or 0x00FFFFFF
+                val v = (n.coerceIn(0f, 1f) * 255f).roundToInt()
+                px[i] = if (asGray) {
+                    (255 shl 24) or (v shl 16) or (v shl 8) or v
+                } else {
+                    (v shl 24) or 0x00FFFFFF
+                }
             }
             out.setPixels(px, 0, w, 0, 0, w, h)
             return out

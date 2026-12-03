@@ -18,6 +18,7 @@ import 'output_paths.dart';
 import 'model_manager.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/colorize_service.dart';
+import 'ai/depth_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/relight_service.dart';
 
@@ -496,6 +497,7 @@ class AiService {
   final BiRefNetService _birefnet = BiRefNetService();
   final ColorizeService _colorize = ColorizeService();
   final ExportService _export = ExportService();
+  final DepthEngine _depth = DepthEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -504,6 +506,7 @@ class AiService {
     String removeBgQuality = 'fast',
     String exportFormat = 'jpg',
     int exportQuality = 90,
+    Map<String, dynamic> params = const {},
   }) async {
     if (imagePath.trim().isEmpty) {
       return const EditResult.failure('Invalid image path');
@@ -577,6 +580,19 @@ class AiService {
 
       case EditOp.colorize:
         return _colorize.colorize(imagePath);
+
+      // Depth-driven background blur. Routed here rather than kept inside a
+      // separate service because it reuses the same depth map the shadow and
+      // relight passes need, and a second entry point would let the three
+      // disagree about the scene's geometry.
+      case EditOp.portraitBlur:
+        final strength = (params['strength'] as num?)?.toInt() ?? 18;
+        final focusShift = (params['focusShift'] as num?)?.toDouble() ?? 0.0;
+        return _depth.portraitBlur(
+          imagePath,
+          strength: strength,
+          focusShift: focusShift,
+        );
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
       case EditOp.export:
