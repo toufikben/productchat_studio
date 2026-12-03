@@ -190,6 +190,10 @@ class LitertService {
           'precision': graph.requireFp32 ? 'accurate' : 'auto',
           'inputShape': graph.inputShape,
           'outputShape': graph.outputShape,
+          // The bridge needs the layout at load time: it derives the input
+          // geometry from the shape, and `[1,128,128,3]` means 3 channels only
+          // when you know it is NHWC. Passing it per call was too late.
+          'inputLayout': graph.inputLayout,
         },
       );
       if (result == null || result['ok'] != true) {

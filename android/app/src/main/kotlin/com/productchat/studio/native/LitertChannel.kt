@@ -62,7 +62,69 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         val model: CompiledModel,
         val inputShape: IntArray,
         val outputShape: IntArray,
+        /** `nchw` or `nhwc` - which axis of [inputShape] holds the channels. */
+        val inputLayout: String,
     ) {
+        val nchw: Boolean
+            get() = !inputLayout.equals("nhwc", ignoreCase = true)
+
+        /**
+         * Input geometry, read from whichever axis the layout says.
+         *
+         * This used to be read as `[1,C,H,W]` unconditionally, which is correct
+         * for every LiteRT-converted graph and wrong for the TFLite-native ones.
+         * Real-ESRGAN is declared `[1,128,128,3]` NHWC, so the bridge resized the
+         * photo to 3x128 and fed the graph 128 "channels" of nonsense - a 128px
+         * sliver of the photo stretched into the model's input. It failed, but
+         * it could as easily have produced a plausible wrong image, and that is
+         * worse.
+         */
+        val inputChannels: Int
+            get() = (if (nchw) inputShape.getOrNull(1) else inputShape.getOrNull(3)) ?: 3
+
+        val inputHeight: Int
+            get() = (if (nchw) inputShape.getOrNull(2) else inputShape.getOrNull(1)) ?: 0
+
+        val inputWidth: Int
+            get() = (if (nchw) inputShape.getOrNull(3) else inputShape.getOrNull(2)) ?: 0
+
+        /**
+         * Output geometry as (channels, height, width), decided by the measured
+         * float count rather than by assumption.
+         *
+         * The output layout is independent of the input's: Real-ESRGAN takes
+         * NHWC and returns NCHW, so a session cannot carry one layout for both.
+         * The truth is also knowable - the buffer has a fixed number of floats -
+         * so both readings are tried and the one that matches is kept. A graph
+         * whose output is not an image at all (`[10]`, a CTC sequence) reports
+         * zero height and zero width, which the caller treats as "read it as a
+         * tensor".
+         */
+        fun outputGeometry(floatCount: Int): Triple<Int, Int, Int> {
+            if (outputShape.size < 3) return Triple(1, 0, 0)
+            if (outputShape.size == 3) {
+                // `[1,H,W]`: a single-channel map.
+                return Triple(1, outputShape[1], outputShape[2])
+            }
+            // Only planar placements are accepted: [buildBitmap] reads channel
+            // c at offset c*plane, so an interleaved output would be decoded as
+            // three ghost images rather than rejected. Every artifact in this
+            // app returns NCHW or [1,H,W]; a future NHWC-output model must add
+            // interleaved decoding here rather than silently pass this check.
+            val candidates = listOf(
+                Triple(outputShape[1], outputShape[2], outputShape[3]),
+                Triple(outputShape[1], outputShape[2] * outputShape[3], 1),
+            )
+            for ((c, h, w) in candidates) {
+                if (c > 0 && h > 0 && w > 0 && c.toLong() * h * w == floatCount.toLong()) {
+                    return Triple(c, h, w)
+                }
+            }
+            // Nothing fits: fall back to the declared NCHW reading so the caller
+            // gets a size mismatch error rather than a silently wrong picture.
+            return Triple(outputShape[1], outputShape[2], outputShape[3])
+        }
+
         fun close() {
             try {
                 model.close()
@@ -119,6 +181,10 @@ class LitertChannel : MethodChannel.MethodCallHandler {
 
         val inShape = inputShape.toIntArray()
         val outShape = outputShape.toIntArray()
+        // The layout decides how the shape is read, so it has to be stored with
+        // the session rather than passed per call: the two call sites would
+        // otherwise each have to know it, and one of them would drift.
+        val layout = call.argument<String>("inputLayout") ?: "nchw"
 
         Thread {
             try {
@@ -129,7 +195,7 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                 val model = compile(file, accelerator, precision)
 
                 synchronized(lock) {
-                    loaded[modelId] = Loaded(model, inShape, outShape)
+                    loaded[modelId] = Loaded(model, inShape, outShape, layout)
                 }
 
                 post {
@@ -239,14 +305,15 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                         return@Thread
                     }
 
-                val inC = entry.inputShape.getOrNull(1) ?: 3
-                val h = entry.inputShape.getOrNull(2) ?: 0
-                val w = entry.inputShape.getOrNull(3) ?: 0
+                val inC = entry.inputChannels
+                val h = entry.inputHeight
+                val w = entry.inputWidth
                 if (h <= 0 || w <= 0) {
                     post {
                         result.error(
                             "BAD_SHAPE",
-                            "inputShape must be [1,C,H,W], got ${entry.inputShape.toList()}",
+                            "inputShape must be [1,C,H,W] or [1,H,W,C], " +
+                                "got ${entry.inputShape.toList()}",
                             null,
                         )
                     }
@@ -277,24 +344,9 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                 val floats = toFloatArray(resized, w, h, inC, inputLayout, inputMean, inputStd)
                 val outFloats = runFloat(entry, floats)
 
-                // A 3-D output shape is a single-channel map: depth, saliency and
-                // every segmenter emit `[1,H,W]`, so the batch is the only
-                // leading dimension and treating index 1 as a channel would
-                // read the height as the channel count.
-                val shapeLen = entry.outputShape.size
-                val isSingleChannel = shapeLen == 3
-                val outC: Int
-                val outH: Int
-                val outW: Int
-                if (isSingleChannel) {
-                    outC = 1
-                    outH = entry.outputShape[1]
-                    outW = entry.outputShape[2]
-                } else {
-                    outC = entry.outputShape.getOrNull(1) ?: 3
-                    outH = entry.outputShape.getOrNull(2) ?: 0
-                    outW = entry.outputShape.getOrNull(3) ?: 0
-                }
+                // The output layout is decided by the buffer's real size, not by
+                // the input's: Real-ESRGAN takes NHWC and returns NCHW.
+                val (outC, outH, outW) = entry.outputGeometry(outFloats.size)
                 if (outH <= 0 || outW <= 0) {
                     post {
                         result.error(
@@ -431,9 +483,9 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                         return@Thread
                     }
 
-                val inC = entry.inputShape.getOrNull(1) ?: 3
-                val h = overrideHeight ?: entry.inputShape.getOrNull(2) ?: 0
-                val w = overrideWidth ?: entry.inputShape.getOrNull(3) ?: 0
+                val inC = entry.inputChannels
+                val h = overrideHeight ?: entry.inputHeight
+                val w = overrideWidth ?: entry.inputWidth
                 if (h <= 0 || w <= 0) {
                     post {
                         result.error("BAD_SHAPE", "Cannot determine input size", null)
