@@ -12,6 +12,7 @@ import '../../services/smart_analysis_service.dart';
 import '../../services/storage_service.dart';
 import '../../services/seika_service.dart';
 import '../../services/billing_service.dart';
+import '../../services/operation_gate.dart';
 
 class ChatMessage {
   final String id, role, text;
@@ -69,6 +70,7 @@ class ChatController extends StateNotifier<ChatState> {
   }
 
   final BillingService _billing;
+  final _gate = OperationGate();
   final _border = BorderCutService();
   final _seika = SeikaService();
   final _ai = AiService();
@@ -150,12 +152,17 @@ class ChatController extends StateNotifier<ChatState> {
     }
 
     final req = _parse(text);
-    final cost = _creditCost(req.op);
 
-    if (!_canUseFeature(req.op, cost)) {
+    // Same gate the editor and the dashboard use. Previously the chat checked
+    // `credits`, which a free user never has, so its gate silently never fired
+    // on the free path and the failure surfaced later as "credits changed
+    // before the operation completed" — a message about a race that never
+    // happened.
+    final block = _gate.blockReason(req.op);
+    if (block != null) {
       state = state.copyWith(messages: [
         ...state.messages,
-        ChatMessage(role: 'assistant', text: _gateMessage(req.op, cost)),
+        ChatMessage(role: 'assistant', text: block),
       ]);
       return;
     }
@@ -163,17 +170,37 @@ class ChatController extends StateNotifier<ChatState> {
     state = state.copyWith(busy: true, lastError: null);
     final isPro = _isPro;
     var charged = false;
-    if (!isPro && cost > 0) {
-      charged = await _billing.spend(cost);
-      state = state.copyWith(credits: _billing.credits);
-      if (!charged) {
+    var chargedFree = false;
+    var cost = 0;
+    if (isPro) {
+      cost = OperationGate.costOf(req.op);
+      if (cost > 0) {
+        charged = await _billing.spend(cost);
+        state = state.copyWith(credits: _billing.credits);
+        if (!charged) {
+          state = state.copyWith(
+            busy: false,
+            messages: [
+              ...state.messages,
+              ChatMessage(
+                  role: 'assistant',
+                  text: 'Need $cost credits. You have ${_billing.credits}.'),
+            ],
+          );
+          return;
+        }
+      }
+    } else {
+      chargedFree = await _billing.freeQuota.consume();
+      if (!chargedFree) {
         state = state.copyWith(
           busy: false,
           messages: [
             ...state.messages,
             ChatMessage(
                 role: 'assistant',
-                text: 'Need $cost credits. You have ${_billing.credits}.'),
+                text: 'Free monthly quota is exhausted. '
+                    'Upgrade to Pro to continue.'),
           ],
         );
         return;
@@ -210,7 +237,12 @@ class ChatController extends StateNotifier<ChatState> {
           ],
         );
       } else {
-        if (charged) await _billing.grantCredits(cost);
+        await _refund(
+          isPro: isPro,
+          charged: charged,
+          cost: cost,
+          chargedFree: chargedFree,
+        );
         state = state.copyWith(
           credits: _billing.credits,
           lastError: res.error,
@@ -223,13 +255,36 @@ class ChatController extends StateNotifier<ChatState> {
         );
       }
     } catch (e) {
-      if (charged) await _billing.grantCredits(cost);
+      await _refund(
+        isPro: isPro,
+        charged: charged,
+        cost: cost,
+        chargedFree: chargedFree,
+      );
       state = state.copyWith(
         lastError: '$e',
         credits: _billing.credits,
       );
     } finally {
       state = state.copyWith(busy: false);
+    }
+  }
+
+  /// Returns whatever was charged for an operation that then failed.
+  ///
+  /// Both currencies have to come back, not just credits: a free user's failed
+  /// edit used to consume one of their three monthly operations for no result.
+  Future<void> _refund({
+    required bool isPro,
+    required bool charged,
+    required int cost,
+    required bool chargedFree,
+  }) async {
+    if (isPro && charged && cost > 0) {
+      await _billing.grantCredits(cost);
+    }
+    if (chargedFree) {
+      await _billing.freeQuota.refundOne();
     }
   }
 
@@ -266,51 +321,6 @@ class ChatController extends StateNotifier<ChatState> {
       return const EditRequest(op: EditOp.export);
     }
     return EditRequest(op: EditOp.conversational, prompt: t);
-  }
-
-  int _creditCost(EditOp op) => switch (op) {
-        EditOp.removeBg => AppConstants.creditsPerBackgroundFast,
-        EditOp.enhance => AppConstants.creditsPerEnhance,
-        EditOp.shadow => AppConstants.creditsPerShadow,
-        EditOp.relight => AppConstants.creditsPerRelight,
-        EditOp.colorize => AppConstants.creditsPerColorize,
-        EditOp.conversational => AppConstants.creditsPerConversational,
-        EditOp.inpaint => AppConstants.creditsPerInpaint,
-        EditOp.export => AppConstants.creditsPerExport,
-        EditOp.recipe => AppConstants.creditsPerConversational,
-        EditOp.batch => AppConstants.creditsPerShadow,
-        EditOp.portraitBlur => AppConstants.creditsPerRelight,
-        // Restoration is cheap in wall-clock time but expensive in work: the
-        // graph runs once per tile at full resolution.
-        EditOp.deblur => AppConstants.creditsPerEnhance,
-        EditOp.lowLight => AppConstants.creditsPerShadow,
-        EditOp.upscaleFaithful => AppConstants.creditsPerEnhance * 2,
-        EditOp.upscaleCrisp => AppConstants.creditsPerEnhance * 2,
-      };
-
-  static const _proOnlyOps = {
-    EditOp.conversational,
-    EditOp.inpaint,
-    EditOp.relight,
-    EditOp.colorize,
-  };
-
-  bool _canUseFeature(EditOp op, int cost) {
-    if (_isPro) return true;
-    if (_proOnlyOps.contains(op)) return false;
-    return _billing.credits >= cost;
-  }
-
-  String _gateMessage(EditOp op, int cost) {
-    if (!_isPro) {
-      if (_proOnlyOps.contains(op)) {
-        return 'This feature requires Pro. Tap the pill to upgrade.';
-      }
-      if (_billing.credits < cost) {
-        return 'Need $cost credits. You have ${_billing.credits}.';
-      }
-    }
-    return 'Cannot perform operation.';
   }
 
   Future<EditResult> _dispatch(EditRequest req) async {

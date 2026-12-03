@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../services/ai_service.dart';
 import '../../core/constants.dart';
-import '../../services/billing_service.dart';
-import '../../services/free_watermark_service.dart';
 import '../../services/history_service.dart';
+import '../../services/operation_gate.dart';
 import '../../models/edit_request.dart';
 
 class EditorText {
@@ -86,98 +84,34 @@ class EditorState {
 
 class EditorController extends StateNotifier<EditorState> {
   EditorController() : super(const EditorState());
-  final _ai = AiService();
+  final _gate = OperationGate();
   void loadImage(String path) => state = state.copyWith(
       imagePath: path, originalPath: path, history: [path], historyIndex: 0);
   Future<void> _apply(EditOp op,
       {Map<String, dynamic> params = const {}}) async {
     final path = state.imagePath;
     if (path == null) return;
-    final cost = _costFor(op);
-    final isPro = billingService.proService.isPro;
-    if (!isPro && op != EditOp.removeBg) {
-      state = state.copyWith(
-        error: 'Free tier supports PatchMatch background removal only; '
-            'conversational edits require a mask and Pro.',
-      );
+
+    // Gate, run, and charge all happen in one place now. The editor used to
+    // own its own copy of that logic, which disagreed with the chat's copy on
+    // both the currency and the eligibility rule; see [OperationGate].
+    final block = _gate.blockReason(op);
+    if (block != null) {
+      state = state.copyWith(error: block);
       return;
     }
-    if (!isPro && !billingService.freeQuota.canUse()) {
-      state = state.copyWith(
-        error: 'Free monthly quota is exhausted. Upgrade to Pro to continue.',
-      );
-      return;
-    }
-    if (isPro && !billingService.canSpend(cost)) {
-      state = state.copyWith(
-          error: 'Not enough credits. Please open the Credits screen.');
-      return;
-    }
+
     state = state.copyWith(busy: true);
     try {
-      final result = await _ai.apply(path, op, params: params);
+      final result = await _gate.run(path, op, params: params);
       if (result.ok && result.outputPath != null) {
-        var outputPath = result.outputPath!;
-        if (!isPro && op == EditOp.removeBg) {
-          final watermarked = await freeWatermarkService.apply(outputPath);
-          if (watermarked == null) {
-            state =
-                state.copyWith(error: 'Unable to apply the Free watermark.');
-            return;
-          }
-          outputPath = watermarked;
-        }
-        final spent = !isPro && op == EditOp.removeBg
-            ? await billingService.freeQuota.consume()
-            : await billingService.spend(result.creditsUsed);
-        if (spent) {
-          await _push(outputPath, op.name);
-        } else {
-          state = state.copyWith(
-              error: !isPro && op == EditOp.removeBg
-                  ? 'Free monthly quota is exhausted. Upgrade to Pro to continue.'
-                  : 'Credits changed before the operation completed.');
-        }
+        await _push(result.outputPath!, op.name);
       } else {
         state =
             state.copyWith(error: result.error ?? 'Image operation failed.');
       }
     } finally {
       if (mounted) state = state.copyWith(busy: false);
-    }
-  }
-
-  int _costFor(EditOp op) {
-    // Pre-check amounts only; the actual charge is result.creditsUsed from
-    // the executing service. These values match the services' reported costs
-    // and AppConstants (audit: relight was pre-checked as 3 but charged 2).
-    switch (op) {
-      case EditOp.removeBg:
-      case EditOp.shadow:
-        return AppConstants.creditsPerShadow;
-      case EditOp.enhance:
-        return AppConstants.creditsPerEnhance;
-      case EditOp.export:
-        return AppConstants.creditsPerExport;
-      case EditOp.inpaint:
-        return AppConstants.creditsPerInpaint;
-      case EditOp.relight:
-        return AppConstants.creditsPerRelight;
-      case EditOp.colorize:
-        return AppConstants.creditsPerColorize;
-      case EditOp.batch:
-        return AppConstants.creditsPerShadow;
-      case EditOp.recipe:
-      case EditOp.conversational:
-        return AppConstants.creditsPerConversational;
-      case EditOp.portraitBlur:
-        return AppConstants.creditsPerRelight;
-      case EditOp.deblur:
-      case EditOp.upscaleFaithful:
-      case EditOp.upscaleCrisp:
-        return AppConstants.creditsPerEnhance * 2;
-      case EditOp.lowLight:
-        return AppConstants.creditsPerShadow;
     }
   }
 
@@ -194,6 +128,10 @@ class EditorController extends StateNotifier<EditorState> {
   Future<void> relight() => _apply(EditOp.relight);
   Future<void> portraitBlur() =>
       _apply(EditOp.portraitBlur, params: const {'strength': 18});
+  Future<void> deblur() => _apply(EditOp.deblur);
+  Future<void> lowLight() => _apply(EditOp.lowLight);
+  Future<void> upscaleFaithful() => _apply(EditOp.upscaleFaithful);
+  Future<void> upscaleCrisp() => _apply(EditOp.upscaleCrisp);
   void undo() {
     if (state.canUndo) {
       state = state.copyWith(

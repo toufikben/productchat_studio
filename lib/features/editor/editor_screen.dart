@@ -116,7 +116,19 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           _tool('Enhance${isPro ? '' : ' (Pro)'}', c.enhance),
           _tool('Text', c.addText),
           _tool('Layers', c.toggleLayers),
-          _tool('Relight${isPro ? '' : ' (Pro)'}', c.relight)
+          _tool('Relight${isPro ? '' : ' (Pro)'}', c.relight),
+          // Restore first in reading order after the basics: a blurred or dark
+          // photo should be fixed before the other operations amplify its
+          // defects. They are ordered as the pipeline should run.
+          _tool('Deblur${isPro ? '' : ' (Pro)'}', c.deblur),
+          _tool('Low light${isPro ? '' : ' (Pro)'}', c.lowLight),
+          _tool('Portrait blur${isPro ? '' : ' (Pro)'}', c.portraitBlur),
+          // Two upscalers, labelled by what they promise rather than by their
+          // architecture: one keeps the product honest, one makes it look
+          // sharper than it is. The seller picks, because a marketplace may
+          // only accept the first.
+          _tool('Upscale true${isPro ? '' : ' (Pro)'}', c.upscaleFaithful),
+          _tool('Upscale crisp${isPro ? '' : ' (Pro)'}', c.upscaleCrisp),
         ]));
   }
 

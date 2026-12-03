@@ -1,0 +1,165 @@
+import 'dart:io';
+
+import '../core/constants.dart';
+import '../models/edit_request.dart';
+import 'ai_service.dart';
+import 'billing_service.dart';
+import 'free_watermark_service.dart';
+
+/// The one place an operation is charged for.
+///
+/// ## Why this exists
+///
+/// The editor and the chat each had their own copy of the pricing rules, and
+/// they disagreed. The chat let a free user spend *credits* it does not have,
+/// so its gate never fired and the operation failed later with "credits changed
+/// before the operation completed". The editor required Pro for everything
+/// except background removal, which contradicted the "3 free images this month"
+/// counter the paywall and the subscription screen both display. And the
+/// dashboard's seven actions charged nothing at all, because they called
+/// [AiService.apply] directly.
+///
+/// Three implementations of one rule, each wrong in a different direction. This
+/// is the single implementation: decide whether the operation is allowed, run
+/// it, then charge exactly once in the currency the tier uses — the monthly
+/// allowance for Free, credits for Pro.
+///
+/// ## Charging after, not before
+///
+/// The amount charged is the service's own `creditsUsed`, not an estimate.
+/// Pre-charging an estimate and refunding the difference is how a failed
+/// operation ends up costing the user: the refund path runs after an exception
+/// it does not expect. Here a failed operation is never charged, because the
+/// charge is only reached when the result reports success.
+class OperationGate {
+  final BillingService _billing;
+  final FreeWatermarkService _watermark;
+  final AiService _ai;
+
+  OperationGate({
+    BillingService? billing,
+    FreeWatermarkService? watermark,
+    AiService? ai,
+  })  : _billing = billing ?? billingService,
+        _watermark = watermark ?? freeWatermarkService,
+        _ai = ai ?? AiService();
+
+  /// Operations the Free tier cannot reach at all.
+  ///
+  /// These are not "expensive"; they are the ones whose output a free user
+  /// cannot act on meaningfully — a mask-driven edit needs a mask the free tier
+  /// has no tool to draw, and the conversational path is unavailable offline.
+  /// Everything else is limited by the monthly allowance instead.
+  static const proOnlyOps = <EditOp>{
+    EditOp.conversational,
+    EditOp.inpaint,
+  };
+
+  /// What [op] costs in credits for a Pro user.
+  ///
+  /// Kept next to the gate rather than in each screen so a price change cannot
+  /// reach one surface and miss another. Mirrors the services' reported
+  /// `creditsUsed`.
+  static int costOf(EditOp op) => switch (op) {
+        EditOp.removeBg => AppConstants.creditsPerBackgroundFast,
+        EditOp.shadow => AppConstants.creditsPerShadow,
+        EditOp.enhance => AppConstants.creditsPerEnhance,
+        EditOp.relight => AppConstants.creditsPerRelight,
+        EditOp.colorize => AppConstants.creditsPerColorize,
+        EditOp.inpaint => AppConstants.creditsPerInpaint,
+        EditOp.export => AppConstants.creditsPerExport,
+        EditOp.conversational => AppConstants.creditsPerConversational,
+        EditOp.recipe => AppConstants.creditsPerConversational,
+        EditOp.batch => AppConstants.creditsPerShadow,
+        EditOp.portraitBlur => AppConstants.creditsPerRelight,
+        EditOp.deblur => AppConstants.creditsPerEnhance,
+        EditOp.lowLight => AppConstants.creditsPerShadow,
+        EditOp.upscaleFaithful => AppConstants.creditsPerEnhance * 2,
+        EditOp.upscaleCrisp => AppConstants.creditsPerEnhance * 2,
+      };
+
+  /// The reason [op] is unavailable right now, or null when it is allowed.
+  ///
+  /// Returning a message rather than a bool keeps the caller from inventing its
+  /// own wording: the previous split had the editor and the chat telling users
+  /// different things about the same limit.
+  String? blockReason(EditOp op) {
+    final isPro = _billing.proService.isPro;
+
+    if (!isPro && proOnlyOps.contains(op)) {
+      return 'This tool needs Pro. Tap the pill to upgrade.';
+    }
+    if (!isPro) {
+      if (!_billing.freeQuota.canUse()) {
+        return 'Your ${AppConstants.freeMonthlyQuota} free images this month '
+            'are used up. Upgrade to Pro to keep editing.';
+      }
+      return null;
+    }
+    final cost = costOf(op);
+    if (!_billing.canSpend(cost)) {
+      return 'Not enough credits for this tool. Open the Credits screen.';
+    }
+    return null;
+  }
+
+  /// Runs [op] if it is allowed, charges for it once, and returns the result.
+  ///
+  /// A Free user's output is watermarked before it is returned, for every
+  /// operation and not just background removal — a free watermark that only
+  /// applies to one tool is not a watermark, it is a reason to use the others.
+  Future<EditResult> run(
+    String imagePath,
+    EditOp op, {
+    Map<String, dynamic> params = const {},
+  }) async {
+    final block = blockReason(op);
+    if (block != null) return EditResult.failure(block);
+
+    final isPro = _billing.proService.isPro;
+
+    final result = await _ai.apply(imagePath, op, params: params);
+    if (!result.ok || result.outputPath == null) return result;
+
+    var outputPath = result.outputPath!;
+
+    if (!isPro) {
+      final watermarked = await _watermark.apply(outputPath);
+      if (watermarked == null) {
+        return const EditResult.failure('Unable to apply the Free watermark.');
+      }
+      outputPath = watermarked;
+    }
+
+    // Charge only now, with the amount the service actually reports.
+    final charged = isPro
+        ? await _billing.spend(result.creditsUsed)
+        : await _billing.freeQuota.consume();
+    if (!charged) {
+      return EditResult.failure(
+        isPro
+            ? 'Credits changed before the operation completed.'
+            : 'Free monthly quota is exhausted. Upgrade to Pro to continue.',
+      );
+    }
+
+    // The watermarked copy replaced the raw output; the raw one is an
+    // intermediate the user never sees, and leaving it behind doubles the disk
+    // cost of every free operation.
+    if (outputPath != result.outputPath) {
+      try {
+        await File(result.outputPath!).delete();
+      } catch (_) {
+        // Best effort. A leftover intermediate is not worth failing a
+        // successful edit over.
+      }
+    }
+
+    return EditResult(
+      ok: true,
+      outputPath: outputPath,
+      creditsUsed: isPro ? result.creditsUsed : 0,
+      duration: result.duration,
+    );
+  }
+}

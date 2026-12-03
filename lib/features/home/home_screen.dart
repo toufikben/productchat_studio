@@ -12,7 +12,7 @@ import '../chat/chat_screen.dart';
 import '../editor/editor_screen.dart';
 import '../batch/batch_screen.dart';
 import '../settings/settings_screen.dart';
-import '../../services/ai_service.dart';
+import '../../services/operation_gate.dart';
 import '../../services/history_service.dart';
 import '../../services/billing_service.dart';
 
@@ -321,7 +321,11 @@ class _HomeDashboard extends ConsumerWidget {
       ),
     );
 
-    final result = await AiService().apply(picked.path, op);
+    // Routed through the gate, not straight to AiService: the dashboard actions
+    // bypassed billing entirely, so every one of them was free for every user
+    // while the same operation from the editor charged. Same operation, two
+    // prices, depending on which button was pressed.
+    final result = await OperationGate().run(picked.path, op);
 
     // Close the progress dialog by its own route, not the router: the dialog is
     // pushed on the Navigator, and calling `GoRouter.pop` here would pop the
