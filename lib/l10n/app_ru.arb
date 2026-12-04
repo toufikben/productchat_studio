@@ -14,6 +14,7 @@
   "actionCheck": "Проверить",
   "actionRelight": "Освещение",
   "actionWhiteBalance": "Баланс белого",
+  "actionFaceBrighten": "Осветлить лицо",
   "actionInpaint": "Удалить объект",
   "actionExport": "Экспорт",
   "homeWelcome": "Добро пожаловать",

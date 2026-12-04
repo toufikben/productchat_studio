@@ -14,6 +14,7 @@
   "actionCheck": "检查",
   "actionRelight": "调整光照",
   "actionWhiteBalance": "白平衡",
+  "actionFaceBrighten": "提亮面部",
   "actionInpaint": "移除对象",
   "actionExport": "导出",
   "homeWelcome": "欢迎",

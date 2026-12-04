@@ -16,6 +16,7 @@
   "actionCheck": "Check",
   "actionRelight": "Relight",
   "actionWhiteBalance": "White balance",
+  "actionFaceBrighten": "Brighten face",
   "actionInpaint": "Remove Object",
   "actionExport": "Export",
   "actionPortraitBlur": "Portrait blur",

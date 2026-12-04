@@ -51,6 +51,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionWhiteBalance => 'Keseimbangan putih';
 
   @override
+  String get actionFaceBrighten => 'Cerahkan wajah';
+
+  @override
   String get actionInpaint => 'Hapus objek';
 
   @override

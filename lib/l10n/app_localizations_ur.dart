@@ -51,6 +51,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get actionWhiteBalance => 'سفید توازن';
 
   @override
+  String get actionFaceBrighten => 'چہرہ روشن کریں';
+
+  @override
   String get actionInpaint => 'آبجیکٹ ہٹائیں';
 
   @override

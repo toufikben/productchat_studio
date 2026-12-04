@@ -51,6 +51,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get actionWhiteBalance => '화이트 밸런스';
 
   @override
+  String get actionFaceBrighten => '얼굴 밝게';
+
+  @override
   String get actionInpaint => '개체 제거';
 
   @override

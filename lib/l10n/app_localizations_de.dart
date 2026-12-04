@@ -51,6 +51,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get actionWhiteBalance => 'Weißabgleich';
 
   @override
+  String get actionFaceBrighten => 'Gesicht aufhellen';
+
+  @override
   String get actionInpaint => 'Objekt entfernen';
 
   @override

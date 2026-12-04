@@ -51,6 +51,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionWhiteBalance => 'Баланс белого';
 
   @override
+  String get actionFaceBrighten => 'Осветлить лицо';
+
+  @override
   String get actionInpaint => 'Удалить объект';
 
   @override

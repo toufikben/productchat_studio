@@ -210,6 +210,12 @@ abstract class AppLocalizations {
   /// **'White balance'**
   String get actionWhiteBalance;
 
+  /// No description provided for @actionFaceBrighten.
+  ///
+  /// In en, this message translates to:
+  /// **'Brighten face'**
+  String get actionFaceBrighten;
+
   /// No description provided for @actionInpaint.
   ///
   /// In en, this message translates to:

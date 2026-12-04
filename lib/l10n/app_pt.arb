@@ -14,6 +14,7 @@
   "actionCheck": "Verificar",
   "actionRelight": "Iluminar",
   "actionWhiteBalance": "Balanço de branco",
+  "actionFaceBrighten": "Iluminar rosto",
   "actionInpaint": "Remover objeto",
   "actionExport": "Exportar",
   "homeWelcome": "Bem-vindo",

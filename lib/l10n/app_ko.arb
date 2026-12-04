@@ -14,6 +14,7 @@
   "actionCheck": "확인",
   "actionRelight": "조명 조정",
   "actionWhiteBalance": "화이트 밸런스",
+  "actionFaceBrighten": "얼굴 밝게",
   "actionInpaint": "개체 제거",
   "actionExport": "내보내기",
   "homeWelcome": "환영합니다",

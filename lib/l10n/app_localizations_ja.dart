@@ -51,6 +51,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionWhiteBalance => 'ホワイトバランス';
 
   @override
+  String get actionFaceBrighten => '顔を明るく';
+
+  @override
   String get actionInpaint => 'オブジェクト削除';
 
   @override
