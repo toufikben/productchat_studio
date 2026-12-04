@@ -92,6 +92,19 @@ class LitertGraph {
   final List<double>? inputMean;
   final List<double>? inputStd;
 
+  /// Channel order the graph expects: `'rgb'` (default) or `'bgr'`.
+  ///
+  /// YuNet was trained on BGR byte values. Handing it RGB does not error — it
+  /// returns confident boxes around the wrong places — so this is a correctness
+  /// field like [inputMean], not a preference.
+  final String inputColor;
+
+  /// Multiplier applied to the 0..255 byte before mean/std.
+  ///
+  /// 1/255 for a graph expecting 0..1 (all of them except YuNet), 1 for one
+  /// expecting raw bytes.
+  final double inputScale;
+
   const LitertGraph({
     required this.id,
     required this.spec,
@@ -103,6 +116,8 @@ class LitertGraph {
     this.requireFp32 = false,
     this.inputMean,
     this.inputStd,
+    this.inputColor = 'rgb',
+    this.inputScale = 1 / 255,
   });
 }
 
@@ -250,6 +265,8 @@ class LitertService {
           'alphaFromLuma': graph.output == LitertOutput.alpha,
           'inputMean': graph.inputMean,
           'inputStd': graph.inputStd,
+          'inputColor': graph.inputColor,
+          'inputScale': graph.inputScale,
         },
       );
 
@@ -386,6 +403,8 @@ class LitertService {
           'inputLayout': graph.inputLayout,
           'inputMean': mean ?? graph.inputMean,
           'inputStd': std ?? graph.inputStd,
+          'inputColor': graph.inputColor,
+          'inputScale': graph.inputScale,
           'height': height ?? graph.inputShape[2],
           'width': width ?? graph.inputShape[3],
         },

@@ -285,6 +285,18 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         // error because nothing flags it.
         val inputMean = call.argument<List<Double>>("inputMean")
         val inputStd = call.argument<List<Double>>("inputStd")
+        // Channel order and input range, both of which differ per model.
+        //
+        // Everything in the catalogue until now was RGB on 0..1, so the bridge
+        // hardcoded both. YuNet is not: it was trained on BGR byte values, and
+        // feeding it RGB 0..1 does not error - it produces confident but wrong
+        // face boxes, which is the worst failure mode because nothing flags it.
+        //
+        // `inputColor` is "rgb" or "bgr"; `inputScale` is the multiplier applied
+        // to the 0..255 byte before any mean/std, so 1/255 for a 0..1 graph (the
+        // default) and 1 for one that expects raw bytes.
+        val inputColor = (call.argument<String>("inputColor") ?: "rgb").lowercase()
+        val inputScale = call.argument<Double>("inputScale") ?: (1.0 / 255.0)
 
         if (modelId.isNullOrBlank() || inputPath.isNullOrBlank() || outputPath.isNullOrBlank()) {
             result.error("INVALID_ARGS", "modelId, path and outputPath are required", null)
@@ -344,7 +356,10 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                 }
                 if (resized !== bmp) scaled = resized
 
-                val floats = toFloatArray(resized, w, h, inC, inputLayout, inputMean, inputStd)
+                val floats = toFloatArray(
+                    resized, w, h, inC, inputLayout, inputMean, inputStd,
+                    inputColor, inputScale.toFloat(),
+                )
                 val outFloats = runFloat(entry, floats)
 
                 // The output layout is decided by the buffer's real size, not by
@@ -460,6 +475,11 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         val inputLayout = call.argument<String>("inputLayout") ?: "nchw"
         val inputMean = call.argument<List<Double>>("inputMean")
         val inputStd = call.argument<List<Double>>("inputStd")
+        // Same two knobs as `runTensor`. Both paths must honour them: a model
+        // run through this one would otherwise silently receive RGB 0..1 when it
+        // expects BGR bytes, and produce confident, wrong numbers.
+        val inputColor = (call.argument<String>("inputColor") ?: "rgb").lowercase()
+        val inputScale = call.argument<Double>("inputScale") ?: (1.0 / 255.0)
         // Optional exact output geometry. A CTC recogniser's width depends on
         // the input's aspect ratio, so the caller computes the resize and states
         // it rather than letting the graph's declared shape decide.
@@ -510,7 +530,10 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                 }
                 if (resized !== bmp) scaled = resized
 
-                val floats = toFloatArray(resized, w, h, inC, inputLayout, inputMean, inputStd)
+                val floats = toFloatArray(
+                    resized, w, h, inC, inputLayout, inputMean, inputStd,
+                    inputColor, inputScale.toFloat(),
+                )
                 val outFloats = runFloat(entry, floats)
 
                 post {
@@ -582,16 +605,21 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         layout: String,
         mean: List<Double>?,
         std: List<Double>?,
+        color: String = "rgb",
+        scale: Float = 1f / 255f,
     ): FloatArray {
         val plane = w * h
         val px = IntArray(plane)
         bmp.getPixels(px, 0, w, 0, 0, w, h)
         val out = FloatArray(channels * plane)
         val nchw = layout.equals("nchw", ignoreCase = true)
+        val bgr = color.equals("bgr", ignoreCase = true)
 
         // M-LSD takes a constant fourth "ones" channel, scaled the same way as
-        // RGB so it lands on the value the reference implementation uses.
-        val fourth = (1f / 127.5f) - 1f
+        // RGB so it lands on the value the reference implementation uses. It is
+        // derived from `scale` rather than hardcoded: a graph expecting raw
+        // bytes needs 1 here, not (1/127.5)-1.
+        val fourth = (scale * 255f / 127.5f) - 1f
 
         // When mean/std are supplied the graph expects ImageNet-style
         // normalisation: rescale to 0..1, then (v - mean) / std per channel.
@@ -608,13 +636,24 @@ class LitertChannel : MethodChannel.MethodCallHandler {
 
         for (i in 0 until plane) {
             val p = px[i]
-            var r = ((p shr 16) and 0xFF) / 255f
-            var g = ((p shr 8) and 0xFF) / 255f
-            var b = (p and 0xFF) / 255f
+            // Bytes first, then `scale`. Splitting it this way means a graph
+            // that expects raw 0..255 (YuNet) and one that expects 0..1 (every
+            // other model here) use the same code path with a different scale,
+            // rather than a boolean that changes the arithmetic.
+            var r = ((p shr 16) and 0xFF) * scale
+            var g = ((p shr 8) and 0xFF) * scale
+            var b = (p and 0xFF) * scale
             if (normalise) {
                 r = (r - m0) / s0
                 g = (g - m1) / s1
                 b = (b - m2) / s2
+            }
+            // BGR graphs read channel 0 as blue. Swapping the values rather than
+            // the write order keeps the branch out of the inner loop's hot part.
+            if (bgr) {
+                val t = r
+                r = b
+                b = t
             }
             if (nchw) {
                 out[i] = r
