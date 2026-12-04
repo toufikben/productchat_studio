@@ -885,4 +885,66 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'Добавить тень';
+
+  @override
+  String get paywallTitle => 'Открыть ProductChat Studio';
+
+  @override
+  String get paywallAvailableCredits => 'Доступные кредиты';
+
+  @override
+  String get paywallFreeMonthly => 'Бесплатные фото в месяц';
+
+  @override
+  String get paywallFreeAnyTool => 'Все инструменты, с водяным знаком';
+
+  @override
+  String get paywallTrialTitle => 'Попробуйте Pro 7 дней бесплатно';
+
+  @override
+  String get paywallTrialSub => 'Без банковской карты';
+
+  @override
+  String get paywallStart => 'Начать';
+
+  @override
+  String get paywallHavePromo => 'Есть промокод?';
+
+  @override
+  String get paywallSectionLifetime => 'Навсегда';
+
+  @override
+  String get paywallSectionSubscriptions => 'Подписки';
+
+  @override
+  String get paywallSectionCredits => 'Кредиты';
+
+  @override
+  String get paywallNotConfigured => 'Товары пока недоступны в Google Play.';
+
+  @override
+  String get paywallRetryPlay => 'Повторить подключение к Google Play';
+
+  @override
+  String get paywallFinePrint =>
+      'Цены Google Play показываются, когда доступны. Кредиты не начисляются за ожидающие, неудачные или восстановленные покупки. Для доступа к Pro нужен подтверждённый статус.';
+
+  @override
+  String get paywallLifetimeTitle => 'Pro навсегда';
+
+  @override
+  String get paywallLifetimeSub => 'Все функции Pro навсегда';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — подписка Pro';
+  }
+
+  @override
+  String get paywallSubSub => 'Доступ Pro; подтверждается отдельно';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count кредитов';
+  }
 }

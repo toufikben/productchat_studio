@@ -1847,6 +1847,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add shadow'**
   String get batchAddShadow;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock ProductChat Studio'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallAvailableCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Available credits'**
+  String get paywallAvailableCredits;
+
+  /// No description provided for @paywallFreeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Free monthly images'**
+  String get paywallFreeMonthly;
+
+  /// No description provided for @paywallFreeAnyTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Any tool, with a Free watermark'**
+  String get paywallFreeAnyTool;
+
+  /// No description provided for @paywallTrialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Pro free for 7 days'**
+  String get paywallTrialTitle;
+
+  /// No description provided for @paywallTrialSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No credit card required'**
+  String get paywallTrialSub;
+
+  /// No description provided for @paywallStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get paywallStart;
+
+  /// No description provided for @paywallHavePromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a promo code?'**
+  String get paywallHavePromo;
+
+  /// No description provided for @paywallSectionLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime'**
+  String get paywallSectionLifetime;
+
+  /// No description provided for @paywallSectionSubscriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get paywallSectionSubscriptions;
+
+  /// No description provided for @paywallSectionCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits'**
+  String get paywallSectionCredits;
+
+  /// No description provided for @paywallNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Products are not available in Google Play yet.'**
+  String get paywallNotConfigured;
+
+  /// No description provided for @paywallRetryPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Google Play connection'**
+  String get paywallRetryPlay;
+
+  /// No description provided for @paywallFinePrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play prices are shown when available. Credits are not added for pending, failed or restored consumable purchases. Pro access requires a verified entitlement.'**
+  String get paywallFinePrint;
+
+  /// No description provided for @paywallLifetimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Pro'**
+  String get paywallLifetimeTitle;
+
+  /// No description provided for @paywallLifetimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Pro feature, forever'**
+  String get paywallLifetimeSub;
+
+  /// Subscription product name, then the plan kind.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} — Pro subscription'**
+  String paywallSubTitle(String name);
+
+  /// No description provided for @paywallSubSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro access; verified separately'**
+  String get paywallSubSub;
+
+  /// How many credits a top-up pack contains.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} credits'**
+  String paywallCreditsCount(int count);
 }
 
 class _AppLocalizationsDelegate

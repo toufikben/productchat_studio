@@ -49,8 +49,8 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        child: MaterialApp(
-          home: PaywallScreen(billing: billing, initializeBilling: false),
+        child: localizedApp(
+          PaywallScreen(billing: billing, initializeBilling: false),
         ),
       ),
     );

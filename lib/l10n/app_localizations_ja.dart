@@ -880,4 +880,66 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get batchAddShadow => '影を追加';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio を解放';
+
+  @override
+  String get paywallAvailableCredits => '利用可能なクレジット';
+
+  @override
+  String get paywallFreeMonthly => '毎月の無料枚数';
+
+  @override
+  String get paywallFreeAnyTool => '全ツール、透かし入り';
+
+  @override
+  String get paywallTrialTitle => 'Pro を7日間無料で試す';
+
+  @override
+  String get paywallTrialSub => 'クレジットカード不要';
+
+  @override
+  String get paywallStart => '開始';
+
+  @override
+  String get paywallHavePromo => 'プロモコードをお持ちですか？';
+
+  @override
+  String get paywallSectionLifetime => '買い切り';
+
+  @override
+  String get paywallSectionSubscriptions => 'サブスクリプション';
+
+  @override
+  String get paywallSectionCredits => 'クレジット';
+
+  @override
+  String get paywallNotConfigured => '商品はまだ Google Play で利用できません。';
+
+  @override
+  String get paywallRetryPlay => 'Google Play 接続を再試行';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play の価格は取得でき次第表示されます。保留中・失敗・復元された消費型購入にはクレジットは追加されません。Pro の利用には検証済みの購入権が必要です。';
+
+  @override
+  String get paywallLifetimeTitle => '買い切り Pro';
+
+  @override
+  String get paywallLifetimeSub => 'すべての Pro 機能を永久に';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — Pro サブスクリプション';
+  }
+
+  @override
+  String get paywallSubSub => 'Pro アクセス。別途検証されます';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count クレジット';
+  }
 }

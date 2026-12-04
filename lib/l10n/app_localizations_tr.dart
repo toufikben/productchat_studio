@@ -884,4 +884,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'Gölge ekle';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio\'nun kilidini aç';
+
+  @override
+  String get paywallAvailableCredits => 'Kullanılabilir kredi';
+
+  @override
+  String get paywallFreeMonthly => 'Aylık ücretsiz görsel';
+
+  @override
+  String get paywallFreeAnyTool => 'Tüm araçlar, filigranlı';
+
+  @override
+  String get paywallTrialTitle => 'Pro\'yu 7 gün ücretsiz dene';
+
+  @override
+  String get paywallTrialSub => 'Kredi kartı gerekmez';
+
+  @override
+  String get paywallStart => 'Başla';
+
+  @override
+  String get paywallHavePromo => 'Promosyon kodunuz var mı?';
+
+  @override
+  String get paywallSectionLifetime => 'Ömürlük';
+
+  @override
+  String get paywallSectionSubscriptions => 'Abonelikler';
+
+  @override
+  String get paywallSectionCredits => 'Kredi';
+
+  @override
+  String get paywallNotConfigured =>
+      'Ürünler henüz Google Play\'de mevcut değil.';
+
+  @override
+  String get paywallRetryPlay => 'Google Play bağlantısını yeniden dene';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play fiyatları mevcut olduğunda gösterilir. Bekleyen, başarısız veya geri yüklenen tüketilebilir alımlar için kredi eklenmez. Pro erişimi doğrulanmış bir hak gerektirir.';
+
+  @override
+  String get paywallLifetimeTitle => 'Ömürlük Pro';
+
+  @override
+  String get paywallLifetimeSub => 'Tüm Pro özellikleri, sonsuza dek';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — Pro aboneliği';
+  }
+
+  @override
+  String get paywallSubSub => 'Pro erişimi; ayrıca doğrulanır';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count kredi';
+  }
 }

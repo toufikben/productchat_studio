@@ -880,4 +880,66 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get batchAddShadow => '그림자 추가';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio 잠금 해제';
+
+  @override
+  String get paywallAvailableCredits => '사용 가능한 크레딧';
+
+  @override
+  String get paywallFreeMonthly => '월 무료 이미지';
+
+  @override
+  String get paywallFreeAnyTool => '모든 도구, 워터마크 포함';
+
+  @override
+  String get paywallTrialTitle => 'Pro 7일 무료 체험';
+
+  @override
+  String get paywallTrialSub => '신용카드 필요 없음';
+
+  @override
+  String get paywallStart => '시작';
+
+  @override
+  String get paywallHavePromo => '프로모션 코드가 있으신가요?';
+
+  @override
+  String get paywallSectionLifetime => '평생 이용';
+
+  @override
+  String get paywallSectionSubscriptions => '구독';
+
+  @override
+  String get paywallSectionCredits => '크레딧';
+
+  @override
+  String get paywallNotConfigured => '상품이 아직 Google Play에 없습니다.';
+
+  @override
+  String get paywallRetryPlay => 'Google Play 연결 다시 시도';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play 가격은 확인되는 대로 표시됩니다. 대기 중이거나 실패했거나 복원된 소모성 구매에는 크레딧이 추가되지 않습니다. Pro 이용에는 확인된 구매 권한이 필요합니다.';
+
+  @override
+  String get paywallLifetimeTitle => '평생 Pro';
+
+  @override
+  String get paywallLifetimeSub => '모든 Pro 기능을 영구히';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — Pro 구독';
+  }
+
+  @override
+  String get paywallSubSub => 'Pro 이용; 별도로 확인됩니다';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '크레딧 $count개';
+  }
 }

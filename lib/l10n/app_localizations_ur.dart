@@ -885,4 +885,67 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'سایہ شامل کریں';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio کھولیں';
+
+  @override
+  String get paywallAvailableCredits => 'دستیاب کریڈٹس';
+
+  @override
+  String get paywallFreeMonthly => 'ماہانہ مفت تصاویر';
+
+  @override
+  String get paywallFreeAnyTool => 'تمام اوزار، واٹر مارک کے ساتھ';
+
+  @override
+  String get paywallTrialTitle => 'Pro 7 دن مفت آزمائیں';
+
+  @override
+  String get paywallTrialSub => 'کریڈٹ کارڈ کی ضرورت نہیں';
+
+  @override
+  String get paywallStart => 'شروع کریں';
+
+  @override
+  String get paywallHavePromo => 'پرومو کوڈ ہے؟';
+
+  @override
+  String get paywallSectionLifetime => 'لائف ٹائم';
+
+  @override
+  String get paywallSectionSubscriptions => 'سبسکرپشنز';
+
+  @override
+  String get paywallSectionCredits => 'کریڈٹس';
+
+  @override
+  String get paywallNotConfigured =>
+      'مصنوعات ابھی Google Play میں دستیاب نہیں۔';
+
+  @override
+  String get paywallRetryPlay => 'Google Play کنکشن دوبارہ آزمائیں';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play کی قیمتیں دستیاب ہونے پر دکھائی جاتی ہیں۔ زیرِ التوا، ناکام یا بحال شدہ خریداری پر کریڈٹس شامل نہیں ہوتے۔ پرو رسائی کے لیے تصدیق شدہ حق درکار ہے۔';
+
+  @override
+  String get paywallLifetimeTitle => 'لائف ٹائم پرو';
+
+  @override
+  String get paywallLifetimeSub => 'تمام پرو خصوصیات، ہمیشہ کے لیے';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — پرو سبسکرپشن';
+  }
+
+  @override
+  String get paywallSubSub => 'پرو رسائی؛ الگ سے تصدیق ہوتی ہے';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count کریڈٹس';
+  }
 }

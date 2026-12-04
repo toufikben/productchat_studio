@@ -323,5 +323,32 @@
   },
   "batchPause": "Pause",
   "batchResume": "Resume",
-  "batchAddShadow": "Add shadow"
+  "batchAddShadow": "Add shadow",
+  "paywallTitle": "Unlock ProductChat Studio",
+  "paywallAvailableCredits": "Available credits",
+  "paywallFreeMonthly": "Free monthly images",
+  "paywallFreeAnyTool": "Any tool, with a Free watermark",
+  "paywallTrialTitle": "Try Pro free for 7 days",
+  "paywallTrialSub": "No credit card required",
+  "paywallStart": "Start",
+  "paywallHavePromo": "Have a promo code?",
+  "paywallSectionLifetime": "Lifetime",
+  "paywallSectionSubscriptions": "Subscriptions",
+  "paywallSectionCredits": "Credits",
+  "paywallNotConfigured": "Products are not available in Google Play yet.",
+  "paywallRetryPlay": "Retry Google Play connection",
+  "paywallFinePrint": "Google Play prices are shown when available. Credits are not added for pending, failed or restored consumable purchases. Pro access requires a verified entitlement.",
+  "paywallLifetimeTitle": "Lifetime Pro",
+  "paywallLifetimeSub": "Every Pro feature, forever",
+  "paywallSubTitle": "{name} — Pro subscription",
+  "paywallSubSub": "Pro access; verified separately",
+  "paywallCreditsCount": "{count} credits",
+  "@paywallSubTitle": {
+    "description": "Subscription product name, then the plan kind.",
+    "placeholders": {"name":{"type":"String"}}
+  },
+  "@paywallCreditsCount": {
+    "description": "How many credits a top-up pack contains.",
+    "placeholders": {"count":{"type":"int"}}
+  }
 }

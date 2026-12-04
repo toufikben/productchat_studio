@@ -884,4 +884,66 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'Tambah bayangan';
+
+  @override
+  String get paywallTitle => 'Buka ProductChat Studio';
+
+  @override
+  String get paywallAvailableCredits => 'Kredit tersedia';
+
+  @override
+  String get paywallFreeMonthly => 'Gambar gratis per bulan';
+
+  @override
+  String get paywallFreeAnyTool => 'Semua alat, dengan tanda air';
+
+  @override
+  String get paywallTrialTitle => 'Coba Pro gratis 7 hari';
+
+  @override
+  String get paywallTrialSub => 'Tanpa kartu kredit';
+
+  @override
+  String get paywallStart => 'Mulai';
+
+  @override
+  String get paywallHavePromo => 'Punya kode promo?';
+
+  @override
+  String get paywallSectionLifetime => 'Seumur hidup';
+
+  @override
+  String get paywallSectionSubscriptions => 'Langganan';
+
+  @override
+  String get paywallSectionCredits => 'Kredit';
+
+  @override
+  String get paywallNotConfigured => 'Produk belum tersedia di Google Play.';
+
+  @override
+  String get paywallRetryPlay => 'Coba lagi koneksi Google Play';
+
+  @override
+  String get paywallFinePrint =>
+      'Harga Google Play ditampilkan bila tersedia. Kredit tidak ditambahkan untuk pembelian tertunda, gagal, atau dipulihkan. Akses Pro memerlukan hak yang terverifikasi.';
+
+  @override
+  String get paywallLifetimeTitle => 'Pro seumur hidup';
+
+  @override
+  String get paywallLifetimeSub => 'Semua fitur Pro, selamanya';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — langganan Pro';
+  }
+
+  @override
+  String get paywallSubSub => 'Akses Pro; diverifikasi terpisah';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count kredit';
+  }
 }

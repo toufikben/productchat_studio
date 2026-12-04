@@ -883,4 +883,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'Add shadow';
+
+  @override
+  String get paywallTitle => 'Unlock ProductChat Studio';
+
+  @override
+  String get paywallAvailableCredits => 'Available credits';
+
+  @override
+  String get paywallFreeMonthly => 'Free monthly images';
+
+  @override
+  String get paywallFreeAnyTool => 'Any tool, with a Free watermark';
+
+  @override
+  String get paywallTrialTitle => 'Try Pro free for 7 days';
+
+  @override
+  String get paywallTrialSub => 'No credit card required';
+
+  @override
+  String get paywallStart => 'Start';
+
+  @override
+  String get paywallHavePromo => 'Have a promo code?';
+
+  @override
+  String get paywallSectionLifetime => 'Lifetime';
+
+  @override
+  String get paywallSectionSubscriptions => 'Subscriptions';
+
+  @override
+  String get paywallSectionCredits => 'Credits';
+
+  @override
+  String get paywallNotConfigured =>
+      'Products are not available in Google Play yet.';
+
+  @override
+  String get paywallRetryPlay => 'Retry Google Play connection';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play prices are shown when available. Credits are not added for pending, failed or restored consumable purchases. Pro access requires a verified entitlement.';
+
+  @override
+  String get paywallLifetimeTitle => 'Lifetime Pro';
+
+  @override
+  String get paywallLifetimeSub => 'Every Pro feature, forever';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — Pro subscription';
+  }
+
+  @override
+  String get paywallSubSub => 'Pro access; verified separately';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count credits';
+  }
 }

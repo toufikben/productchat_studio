@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/billing_service.dart';
 import '../../services/trial_service.dart';
 
@@ -45,9 +46,10 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     ref.listen<TrialState>(trialProvider, (_, __) => _refresh());
     return Scaffold(
-        appBar: AppBar(title: const Text('Unlock ProductChat Studio')),
+        appBar: AppBar(title: Text(t.paywallTitle)),
         body: SafeArea(
           child: RefreshIndicator(
             onRefresh: _billing.retry,
@@ -62,7 +64,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.bolt),
-                    title: const Text('Available credits'),
+                    title: Text(t.paywallAvailableCredits),
                     trailing: Text(
                       '${_billing.credits}',
                       style: const TextStyle(
@@ -77,10 +79,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.photo_outlined),
-                      title: const Text('Free monthly images'),
-                      subtitle: const Text(
-                        'Any tool, with a Free watermark',
-                      ),
+                      title: Text(t.paywallFreeMonthly),
+                      subtitle: Text(t.paywallFreeAnyTool),
                       trailing: Text(
                         '${_billing.freeQuota.remaining}/${AppConstants.freeMonthlyQuota}',
                         style: const TextStyle(
@@ -106,19 +106,27 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                       children: [
                         const Icon(Icons.timer, color: Colors.white, size: 32),
                         const SizedBox(width: 14),
-                        const Expanded(
-                          child: Text(
-                              'Try Pro Free for 7 Days\nNo credit card required',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600)),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(t.paywallTrialTitle,
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600)),
+                              const SizedBox(height: 2),
+                              Text(t.paywallTrialSub,
+                                  style: const TextStyle(
+                                      color: Colors.white, fontSize: 12)),
+                            ],
+                          ),
                         ),
                         FilledButton(
                           onPressed: () async {
                             await _trial.startTrial();
                             if (mounted) setState(() {});
                           },
-                          child: const Text('Start'),
+                          child: Text(t.paywallStart),
                         ),
                       ],
                     ),
@@ -126,20 +134,20 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 TextButton.icon(
                   onPressed: () => context.push('/promo-code'),
                   icon: const Icon(Icons.card_giftcard, size: 18),
-                  label: const Text('Have a promo code?'),
+                  label: Text(t.paywallHavePromo),
                 ),
                 const SizedBox(height: 20),
-                const _SectionTitle('Lifetime'),
-                _productSection(CreditProducts.lifetime),
+                _SectionTitle(t.paywallSectionLifetime),
+                _productSection(CreditProducts.lifetime, t),
                 const SizedBox(height: 12),
-                const _SectionTitle('Subscriptions'),
-                _productSection(CreditProducts.monthly),
-                _productSection(CreditProducts.yearly),
+                _SectionTitle(t.paywallSectionSubscriptions),
+                _productSection(CreditProducts.monthly, t),
+                _productSection(CreditProducts.yearly, t),
                 const SizedBox(height: 12),
-                const _SectionTitle('Credits'),
-                _productSection(CreditProducts.starter),
-                _productSection(CreditProducts.standard),
-                _productSection(CreditProducts.largePack),
+                _SectionTitle(t.paywallSectionCredits),
+                _productSection(CreditProducts.starter, t),
+                _productSection(CreditProducts.standard, t),
+                _productSection(CreditProducts.largePack, t),
                 if (!_billing.available && _billing.error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
@@ -151,28 +159,25 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   ),
                 if (_billing.loading) const LinearProgressIndicator(),
                 if (_billing.available && _billing.products.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 12),
-                    child:
-                        Text('Products are not configured in Google Play yet.'),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(t.paywallNotConfigured),
                   ),
                 if (!_billing.available && !_billing.loading)
                   OutlinedButton.icon(
                     onPressed: _billing.retry,
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Retry Google Play connection'),
+                    label: Text(t.paywallRetryPlay),
                   ),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
                   onPressed:
                       _billing.available ? _billing.restorePurchases : null,
                   icon: const Icon(Icons.restore),
-                  label: const Text('Restore purchases'),
+                  label: Text(t.settingsRestorePurchases),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Google Play prices are shown when available. Credits are not added for pending, failed, or restored consumable purchases. Pro access requires verified entitlement.',
-                ),
+                Text(t.paywallFinePrint),
               ],
             ),
           ),
@@ -180,16 +185,16 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
     );
   }
 
-  Widget _productSection(String productId) {
+  Widget _productSection(String productId, AppLocalizations t) {
     final matches = _billing.products.where((p) => p.id == productId);
     if (matches.isEmpty) return const SizedBox.shrink();
-    return _productTile(matches.first);
+    return _productTile(matches.first, t);
   }
 
-  Widget _productTile(ProductDetails product) => Card(
+  Widget _productTile(ProductDetails product, AppLocalizations t) => Card(
         child: ListTile(
-          title: Text(_titleFor(product)),
-          subtitle: Text(_subtitleFor(product)),
+          title: Text(_titleFor(product, t)),
+          subtitle: Text(_subtitleFor(product, t)),
           trailing: FilledButton(
             onPressed: _billing.loading ? null : () => _billing.buy(product),
             child: Text(product.price),
@@ -197,22 +202,22 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         ),
       );
 
-  String _titleFor(ProductDetails product) {
-    if (product.id == CreditProducts.lifetime) return 'Lifetime Pro';
+  String _titleFor(ProductDetails product, AppLocalizations t) {
+    if (product.id == CreditProducts.lifetime) return t.paywallLifetimeTitle;
     if (CreditProducts.isSubscription(product.id)) {
-      return '${product.title} — Pro subscription';
+      return t.paywallSubTitle(product.title);
     }
     return product.title;
   }
 
-  String _subtitleFor(ProductDetails product) {
+  String _subtitleFor(ProductDetails product, AppLocalizations t) {
     if (product.id == CreditProducts.lifetime) {
-      return 'All available Pro features forever';
+      return t.paywallLifetimeSub;
     }
     if (CreditProducts.isSubscription(product.id)) {
-      return 'Pro entitlement; verified separately';
+      return t.paywallSubSub;
     }
-    return '${CreditProducts.amounts[product.id] ?? 0} credits';
+    return t.paywallCreditsCount(CreditProducts.amounts[product.id] ?? 0);
   }
 }
 
@@ -230,3 +235,4 @@ class _SectionTitle extends StatelessWidget {
         ),
       );
 }
+

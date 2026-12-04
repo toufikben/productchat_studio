@@ -884,4 +884,67 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'افزودن سایه';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio را باز کنید';
+
+  @override
+  String get paywallAvailableCredits => 'اعتبار موجود';
+
+  @override
+  String get paywallFreeMonthly => 'عکس‌های رایگان ماهانه';
+
+  @override
+  String get paywallFreeAnyTool => 'همه ابزارها، با واترمارک';
+
+  @override
+  String get paywallTrialTitle => 'نسخه حرفه‌ای را ۷ روز رایگان امتحان کنید';
+
+  @override
+  String get paywallTrialSub => 'به کارت بانکی نیازی نیست';
+
+  @override
+  String get paywallStart => 'شروع';
+
+  @override
+  String get paywallHavePromo => 'کد تخفیف دارید؟';
+
+  @override
+  String get paywallSectionLifetime => 'مادام‌العمر';
+
+  @override
+  String get paywallSectionSubscriptions => 'اشتراک‌ها';
+
+  @override
+  String get paywallSectionCredits => 'اعتبار';
+
+  @override
+  String get paywallNotConfigured =>
+      'محصولات هنوز در Google Play موجود نیستند.';
+
+  @override
+  String get paywallRetryPlay => 'اتصال به Google Play را دوباره امتحان کنید';
+
+  @override
+  String get paywallFinePrint =>
+      'قیمت‌های Google Play در صورت وجود نمایش داده می‌شوند. برای خریدهای در انتظار، ناموفق یا بازیابی‌شده اعتبار اضافه نمی‌شود. دسترسی حرفه‌ای نیازمند تأیید مالکیت است.';
+
+  @override
+  String get paywallLifetimeTitle => 'حرفه‌ای مادام‌العمر';
+
+  @override
+  String get paywallLifetimeSub => 'همه ویژگی‌های حرفه‌ای، برای همیشه';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — اشتراک حرفه‌ای';
+  }
+
+  @override
+  String get paywallSubSub => 'دسترسی حرفه‌ای؛ جداگانه تأیید می‌شود';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count اعتبار';
+  }
 }

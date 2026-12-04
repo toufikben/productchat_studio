@@ -895,4 +895,67 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'Schatten hinzufügen';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio freischalten';
+
+  @override
+  String get paywallAvailableCredits => 'Verfügbare Credits';
+
+  @override
+  String get paywallFreeMonthly => 'Kostenlose Bilder pro Monat';
+
+  @override
+  String get paywallFreeAnyTool => 'Alle Werkzeuge, mit Wasserzeichen';
+
+  @override
+  String get paywallTrialTitle => 'Pro 7 Tage kostenlos testen';
+
+  @override
+  String get paywallTrialSub => 'Keine Kreditkarte nötig';
+
+  @override
+  String get paywallStart => 'Starten';
+
+  @override
+  String get paywallHavePromo => 'Gutscheincode vorhanden?';
+
+  @override
+  String get paywallSectionLifetime => 'Lebenslang';
+
+  @override
+  String get paywallSectionSubscriptions => 'Abonnements';
+
+  @override
+  String get paywallSectionCredits => 'Credits';
+
+  @override
+  String get paywallNotConfigured =>
+      'Produkte sind noch nicht in Google Play verfügbar.';
+
+  @override
+  String get paywallRetryPlay => 'Google Play-Verbindung wiederholen';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play-Preise werden angezeigt, sobald verfügbar. Credits werden für ausstehende, fehlgeschlagene oder wiederhergestellte Verbrauchskäufe nicht gutgeschrieben. Pro-Zugang erfordert eine bestätigte Berechtigung.';
+
+  @override
+  String get paywallLifetimeTitle => 'Pro lebenslang';
+
+  @override
+  String get paywallLifetimeSub => 'Alle Pro-Funktionen, für immer';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — Pro-Abo';
+  }
+
+  @override
+  String get paywallSubSub => 'Pro-Zugang; separat bestätigt';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count Credits';
+  }
 }

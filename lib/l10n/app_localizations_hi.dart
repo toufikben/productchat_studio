@@ -883,4 +883,67 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'छाया जोड़ें';
+
+  @override
+  String get paywallTitle => 'ProductChat Studio अनलॉक करें';
+
+  @override
+  String get paywallAvailableCredits => 'उपलब्ध क्रेडिट';
+
+  @override
+  String get paywallFreeMonthly => 'मुफ़्त मासिक तस्वीरें';
+
+  @override
+  String get paywallFreeAnyTool => 'सभी टूल, वॉटरमार्क के साथ';
+
+  @override
+  String get paywallTrialTitle => 'Pro को 7 दिन मुफ़्त आज़माएँ';
+
+  @override
+  String get paywallTrialSub => 'क्रेडिट कार्ड की ज़रूरत नहीं';
+
+  @override
+  String get paywallStart => 'शुरू करें';
+
+  @override
+  String get paywallHavePromo => 'प्रोमो कोड है?';
+
+  @override
+  String get paywallSectionLifetime => 'लाइफ़टाइम';
+
+  @override
+  String get paywallSectionSubscriptions => 'सदस्यताएँ';
+
+  @override
+  String get paywallSectionCredits => 'क्रेडिट';
+
+  @override
+  String get paywallNotConfigured =>
+      'उत्पाद अभी Google Play में उपलब्ध नहीं हैं।';
+
+  @override
+  String get paywallRetryPlay => 'Google Play कनेक्शन दोबारा आज़माएँ';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play की कीमतें उपलब्ध होने पर दिखती हैं। लंबित, विफल या बहाल खरीद पर क्रेडिट नहीं जुड़ते। प्रो एक्सेस के लिए सत्यापित पात्रता ज़रूरी है।';
+
+  @override
+  String get paywallLifetimeTitle => 'लाइफ़टाइम प्रो';
+
+  @override
+  String get paywallLifetimeSub => 'सभी प्रो सुविधाएँ, हमेशा के लिए';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — प्रो सदस्यता';
+  }
+
+  @override
+  String get paywallSubSub => 'प्रो एक्सेस; अलग से सत्यापित';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count क्रेडिट';
+  }
 }

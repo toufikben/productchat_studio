@@ -880,4 +880,66 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get batchAddShadow => '添加阴影';
+
+  @override
+  String get paywallTitle => '解锁 ProductChat Studio';
+
+  @override
+  String get paywallAvailableCredits => '可用额度';
+
+  @override
+  String get paywallFreeMonthly => '每月免费张数';
+
+  @override
+  String get paywallFreeAnyTool => '全部工具，含水印';
+
+  @override
+  String get paywallTrialTitle => '免费试用专业版 7 天';
+
+  @override
+  String get paywallTrialSub => '无需信用卡';
+
+  @override
+  String get paywallStart => '开始';
+
+  @override
+  String get paywallHavePromo => '有优惠码吗？';
+
+  @override
+  String get paywallSectionLifetime => '终身版';
+
+  @override
+  String get paywallSectionSubscriptions => '订阅';
+
+  @override
+  String get paywallSectionCredits => '额度';
+
+  @override
+  String get paywallNotConfigured => '商品暂未在 Google Play 上架。';
+
+  @override
+  String get paywallRetryPlay => '重试 Google Play 连接';
+
+  @override
+  String get paywallFinePrint =>
+      'Google Play 价格在可获取时显示。待处理、失败或已恢复的消耗型购买不会增加额度。专业版访问需要经过验证的购买凭证。';
+
+  @override
+  String get paywallLifetimeTitle => '终身专业版';
+
+  @override
+  String get paywallLifetimeSub => '永久使用全部专业版功能';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — 专业版订阅';
+  }
+
+  @override
+  String get paywallSubSub => '专业版权限；单独验证';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count 额度';
+  }
 }

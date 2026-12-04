@@ -882,4 +882,66 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get batchAddShadow => 'أضف ظلاً';
+
+  @override
+  String get paywallTitle => 'افتح ProductChat Studio';
+
+  @override
+  String get paywallAvailableCredits => 'الأرصدة المتاحة';
+
+  @override
+  String get paywallFreeMonthly => 'صور مجانية شهرياً';
+
+  @override
+  String get paywallFreeAnyTool => 'كل الأدوات، مع علامة مائية';
+
+  @override
+  String get paywallTrialTitle => 'جرّب النسخة الاحترافية مجاناً 7 أيام';
+
+  @override
+  String get paywallTrialSub => 'لا حاجة لبطاقة ائتمان';
+
+  @override
+  String get paywallStart => 'ابدأ';
+
+  @override
+  String get paywallHavePromo => 'لديك رمز خصم؟';
+
+  @override
+  String get paywallSectionLifetime => 'مدى الحياة';
+
+  @override
+  String get paywallSectionSubscriptions => 'الاشتراكات';
+
+  @override
+  String get paywallSectionCredits => 'الأرصدة';
+
+  @override
+  String get paywallNotConfigured => 'المنتجات غير متاحة في Google Play بعد.';
+
+  @override
+  String get paywallRetryPlay => 'أعد محاولة الاتصال بـ Google Play';
+
+  @override
+  String get paywallFinePrint =>
+      'تُعرض أسعار Google Play عند توفرها. لا تُضاف الأرصدة للمشتريات المعلّقة أو الفاشلة أو المستعادة. الوصول إلى الاحترافية يتطلب تحققاً من الاستحقاق.';
+
+  @override
+  String get paywallLifetimeTitle => 'الاحترافية مدى الحياة';
+
+  @override
+  String get paywallLifetimeSub => 'كل ميزات الاحترافية، للأبد';
+
+  @override
+  String paywallSubTitle(String name) {
+    return '$name — اشتراك احترافي';
+  }
+
+  @override
+  String get paywallSubSub => 'وصول احترافي؛ يُتحقق منه بشكل منفصل';
+
+  @override
+  String paywallCreditsCount(int count) {
+    return '$count رصيد';
+  }
 }
