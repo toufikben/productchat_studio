@@ -791,4 +791,56 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'یہ تصویر کھولنا ناکام رہا۔';
+
+  @override
+  String get suggestDarkTitle => 'تصویر تاریک ہے';
+
+  @override
+  String get suggestDarkBody => 'روشنی کم ہے۔ روشنی بہتر کریں؟';
+
+  @override
+  String get suggestBrightTitle => 'تصویر زیادہ روشن ہے';
+
+  @override
+  String get suggestBrightBody => 'بہت روشن۔ چمک کم کریں؟';
+
+  @override
+  String get suggestLowResTitle => 'کم ریزولوشن';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height۔ تصویر بڑی کریں؟';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'پیچیدہ پس منظر';
+
+  @override
+  String get suggestBusyBgBody => 'صاف ستھری شکل کے لیے پس منظر ہٹائیں؟';
+
+  @override
+  String get suggestFlatBgTitle => 'سادہ پس منظر';
+
+  @override
+  String get suggestFlatBgBody => 'اس تصویر کے لیے صاف کٹ آؤٹ دستیاب ہے';
+
+  @override
+  String get suggestNoShadowTitle => 'کوئی سایہ نہیں';
+
+  @override
+  String get suggestNoShadowBody => 'گہرائی کے لیے حقیقی سایہ شامل کریں؟';
+
+  @override
+  String get suggestSmallTitle => 'مصنوعات چھوٹی لگتی ہے';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'مصنوعات فریم کا $percent% بھرتی ہے۔ قریب سے کراپ کریں؟';
+  }
+
+  @override
+  String get suggestAspectTitle => 'مربع نہیں';
+
+  @override
+  String get suggestAspectBody => 'مارکیٹ پلیسز 1:1 پسند کرتے ہیں';
 }

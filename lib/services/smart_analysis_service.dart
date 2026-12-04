@@ -10,6 +10,18 @@ class AnalysisSuggestion {
   final String action; // 'removeBg', 'enhance', 'shadow', 'crop', 'export'
   final int priority;
 
+  /// The measurements a translated sentence needs.
+  ///
+  /// Two of these suggestions quote a number: the photo's pixel size and how
+  /// much of the frame the product covers. Those numbers cannot be baked into
+  /// the English sentence and then translated, because every language puts them
+  /// somewhere else in the clause - Turkish even writes the percent sign before
+  /// the number. So the service reports the numbers and the UI passes them to
+  /// the localised message, which places them correctly per language.
+  final int? imageWidth;
+  final int? imageHeight;
+  final int? percent;
+
   const AnalysisSuggestion({
     required this.id,
     required this.title,
@@ -17,6 +29,9 @@ class AnalysisSuggestion {
     required this.iconName,
     required this.action,
     required this.priority,
+    this.imageWidth,
+    this.imageHeight,
+    this.percent,
   });
 }
 
@@ -76,6 +91,8 @@ class SmartAnalysisService {
           iconName: 'high_quality',
           action: 'enhance',
           priority: 95,
+          imageWidth: im.width,
+          imageHeight: im.height,
         ));
       }
 
@@ -123,6 +140,7 @@ class SmartAnalysisService {
           iconName: 'crop',
           action: 'crop',
           priority: 65,
+          percent: (coverage * 100).round(),
         ));
       }
 

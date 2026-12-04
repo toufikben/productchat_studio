@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "在此设备上生成智能商品图",
   "chatBgFailed": "移除背景失败。",
   "chatSmartFailed": "智能商品图生成失败。",
-  "chatPickFailed": "无法打开这张图片。"
+  "chatPickFailed": "无法打开这张图片。",
+  "suggestDarkTitle": "图片偏暗",
+  "suggestDarkBody": "亮度偏低，要提亮吗？",
+  "suggestBrightTitle": "图片过曝",
+  "suggestBrightBody": "太亮了，要压低高光吗？",
+  "suggestLowResTitle": "分辨率偏低",
+  "suggestLowResBody": "{width}×{height}，要放大吗？",
+  "suggestBusyBgTitle": "背景杂乱",
+  "suggestBusyBgBody": "要移除背景让画面更干净吗？",
+  "suggestFlatBgTitle": "背景单一",
+  "suggestFlatBgBody": "这张照片可以干净地抠图",
+  "suggestNoShadowTitle": "没有阴影",
+  "suggestNoShadowBody": "要加一层真实阴影增加立体感吗？",
+  "suggestSmallTitle": "商品显得偏小",
+  "suggestSmallBody": "商品只占画面的 {percent}%，要拉近裁切吗？",
+  "suggestAspectTitle": "不是正方形",
+  "suggestAspectBody": "电商平台更偏好 1:1 方图"
 }

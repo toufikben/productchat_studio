@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "Создать умное фото товара на этом устройстве",
   "chatBgFailed": "Не удалось убрать фон.",
   "chatSmartFailed": "Не удалось создать умное фото товара.",
-  "chatPickFailed": "Не удалось открыть это изображение."
+  "chatPickFailed": "Не удалось открыть это изображение.",
+  "suggestDarkTitle": "Фото слишком тёмное",
+  "suggestDarkBody": "Яркость низкая. Улучшить освещение?",
+  "suggestBrightTitle": "Фото пересвечено",
+  "suggestBrightBody": "Слишком ярко. Уменьшить светлые участки?",
+  "suggestLowResTitle": "Низкое разрешение",
+  "suggestLowResBody": "{width}×{height}. Увеличить фото?",
+  "suggestBusyBgTitle": "Пёстрый фон",
+  "suggestBusyBgBody": "Убрать фон, чтобы было чище?",
+  "suggestFlatBgTitle": "Однотонный фон",
+  "suggestFlatBgBody": "Это фото можно чисто вырезать",
+  "suggestNoShadowTitle": "Нет тени",
+  "suggestNoShadowBody": "Добавить реалистичную тень для объёма?",
+  "suggestSmallTitle": "Товар выглядит мелко",
+  "suggestSmallBody": "Товар занимает {percent}% кадра. Обрезать ближе?",
+  "suggestAspectTitle": "Не квадрат",
+  "suggestAspectBody": "Маркетплейсы предпочитают 1:1"
 }

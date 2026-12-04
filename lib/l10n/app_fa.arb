@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "ساخت عکس هوشمند محصول روی این دستگاه",
   "chatBgFailed": "حذف پس‌زمینه انجام نشد.",
   "chatSmartFailed": "ساخت عکس هوشمند محصول انجام نشد.",
-  "chatPickFailed": "این تصویر باز نشد."
+  "chatPickFailed": "این تصویر باز نشد.",
+  "suggestDarkTitle": "تصویر تاریک است",
+  "suggestDarkBody": "روشنایی کم است. نورپردازی بهتر شود؟",
+  "suggestBrightTitle": "تصویر بیش از حد روشن است",
+  "suggestBrightBody": "بیش از حد روشن. نورهای بالا کم شوند؟",
+  "suggestLowResTitle": "وضوح پایین",
+  "suggestLowResBody": "{width}×{height}. بزرگ‌تر شود؟",
+  "suggestBusyBgTitle": "پس‌زمینه شلوغ",
+  "suggestBusyBgBody": "برای نمای تمیزتر پس‌زمینه حذف شود؟",
+  "suggestFlatBgTitle": "پس‌زمینه ساده",
+  "suggestFlatBgBody": "برش تمیز برای این عکس ممکن است",
+  "suggestNoShadowTitle": "بدون سایه",
+  "suggestNoShadowBody": "برای عمق، سایه واقعی اضافه شود؟",
+  "suggestSmallTitle": "محصول کوچک به نظر می‌رسد",
+  "suggestSmallBody": "محصول {percent}% کادر را پر می‌کند. نزدیک‌تر برش بزنیم؟",
+  "suggestAspectTitle": "مربعی نیست",
+  "suggestAspectBody": "بازارها نسبت ۱:۱ را ترجیح می‌دهند"
 }

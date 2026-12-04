@@ -789,4 +789,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'Unable to open that image.';
+
+  @override
+  String get suggestDarkTitle => 'Image is dark';
+
+  @override
+  String get suggestDarkBody => 'Brightness is low. Improve the lighting?';
+
+  @override
+  String get suggestBrightTitle => 'Image is overexposed';
+
+  @override
+  String get suggestBrightBody => 'Too bright. Reduce the highlights?';
+
+  @override
+  String get suggestLowResTitle => 'Low resolution';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. Enlarge it?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'Complex background';
+
+  @override
+  String get suggestBusyBgBody => 'Remove the background for a cleaner look?';
+
+  @override
+  String get suggestFlatBgTitle => 'Plain background';
+
+  @override
+  String get suggestFlatBgBody => 'Clean cut-out available for this photo';
+
+  @override
+  String get suggestNoShadowTitle => 'No shadow';
+
+  @override
+  String get suggestNoShadowBody => 'Add a realistic shadow for depth?';
+
+  @override
+  String get suggestSmallTitle => 'Product looks small';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'Product fills $percent% of the frame. Crop closer?';
+  }
+
+  @override
+  String get suggestAspectTitle => 'Not square';
+
+  @override
+  String get suggestAspectBody => 'Marketplaces prefer a 1:1 square';
 }

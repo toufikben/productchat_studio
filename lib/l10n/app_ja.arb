@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "この端末でスマート商品写真を作成",
   "chatBgFailed": "背景を削除できませんでした。",
   "chatSmartFailed": "スマート商品写真を作成できませんでした。",
-  "chatPickFailed": "この画像を開けませんでした。"
+  "chatPickFailed": "この画像を開けませんでした。",
+  "suggestDarkTitle": "画像が暗い",
+  "suggestDarkBody": "明るさが不足しています。明るくしますか？",
+  "suggestBrightTitle": "画像が明るすぎる",
+  "suggestBrightBody": "明るすぎます。ハイライトを抑えますか？",
+  "suggestLowResTitle": "解像度が低い",
+  "suggestLowResBody": "{width}×{height}。拡大しますか？",
+  "suggestBusyBgTitle": "背景がごちゃごちゃ",
+  "suggestBusyBgBody": "背景を削除してすっきりさせますか？",
+  "suggestFlatBgTitle": "背景が均一",
+  "suggestFlatBgBody": "この写真はきれいに切り抜けます",
+  "suggestNoShadowTitle": "影がない",
+  "suggestNoShadowBody": "立体感を出すため影を追加しますか？",
+  "suggestSmallTitle": "商品が小さく見える",
+  "suggestSmallBody": "商品が画面の{percent}%を占めています。もっと寄ってトリミングしますか？",
+  "suggestAspectTitle": "正方形ではない",
+  "suggestAspectBody": "マーケットプレイスは1:1が主流です"
 }

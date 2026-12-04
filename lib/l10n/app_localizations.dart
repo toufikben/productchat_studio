@@ -1673,6 +1673,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unable to open that image.'**
   String get chatPickFailed;
+
+  /// No description provided for @suggestDarkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image is dark'**
+  String get suggestDarkTitle;
+
+  /// No description provided for @suggestDarkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness is low. Improve the lighting?'**
+  String get suggestDarkBody;
+
+  /// No description provided for @suggestBrightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image is overexposed'**
+  String get suggestBrightTitle;
+
+  /// No description provided for @suggestBrightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Too bright. Reduce the highlights?'**
+  String get suggestBrightBody;
+
+  /// No description provided for @suggestLowResTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low resolution'**
+  String get suggestLowResTitle;
+
+  /// Pixel size of the photo, followed by an offer to enlarge it.
+  ///
+  /// In en, this message translates to:
+  /// **'{width}×{height}. Enlarge it?'**
+  String suggestLowResBody(int width, int height);
+
+  /// No description provided for @suggestBusyBgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complex background'**
+  String get suggestBusyBgTitle;
+
+  /// No description provided for @suggestBusyBgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the background for a cleaner look?'**
+  String get suggestBusyBgBody;
+
+  /// No description provided for @suggestFlatBgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain background'**
+  String get suggestFlatBgTitle;
+
+  /// No description provided for @suggestFlatBgBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean cut-out available for this photo'**
+  String get suggestFlatBgBody;
+
+  /// No description provided for @suggestNoShadowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No shadow'**
+  String get suggestNoShadowTitle;
+
+  /// No description provided for @suggestNoShadowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a realistic shadow for depth?'**
+  String get suggestNoShadowBody;
+
+  /// No description provided for @suggestSmallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product looks small'**
+  String get suggestSmallTitle;
+
+  /// How much of the frame the product covers, as a whole percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Product fills {percent}% of the frame. Crop closer?'**
+  String suggestSmallBody(String percent);
+
+  /// No description provided for @suggestAspectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not square'**
+  String get suggestAspectTitle;
+
+  /// No description provided for @suggestAspectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplaces prefer a 1:1 square'**
+  String get suggestAspectBody;
 }
 
 class _AppLocalizationsDelegate

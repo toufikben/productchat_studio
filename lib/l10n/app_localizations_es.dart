@@ -792,4 +792,58 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'No se pudo abrir esa imagen.';
+
+  @override
+  String get suggestDarkTitle => 'La imagen está oscura';
+
+  @override
+  String get suggestDarkBody => 'El brillo es bajo. ¿Mejorar la iluminación?';
+
+  @override
+  String get suggestBrightTitle => 'La imagen está sobreexpuesta';
+
+  @override
+  String get suggestBrightBody => 'Demasiado brillo. ¿Reducir las luces altas?';
+
+  @override
+  String get suggestLowResTitle => 'Resolución baja';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. ¿Ampliar la imagen?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'Fondo complejo';
+
+  @override
+  String get suggestBusyBgBody =>
+      '¿Quitar el fondo para un aspecto más limpio?';
+
+  @override
+  String get suggestFlatBgTitle => 'Fondo liso';
+
+  @override
+  String get suggestFlatBgBody => 'Recorte limpio disponible para esta foto';
+
+  @override
+  String get suggestNoShadowTitle => 'Sin sombra';
+
+  @override
+  String get suggestNoShadowBody =>
+      '¿Añadir una sombra realista para dar profundidad?';
+
+  @override
+  String get suggestSmallTitle => 'El producto se ve pequeño';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'El producto ocupa el $percent% del encuadre. ¿Recortar más cerca?';
+  }
+
+  @override
+  String get suggestAspectTitle => 'No es cuadrada';
+
+  @override
+  String get suggestAspectBody => 'Los marketplaces prefieren 1:1';
 }

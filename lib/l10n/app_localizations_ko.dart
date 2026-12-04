@@ -787,4 +787,56 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chatPickFailed => '이 이미지를 열 수 없습니다.';
+
+  @override
+  String get suggestDarkTitle => '이미지가 어둡습니다';
+
+  @override
+  String get suggestDarkBody => '밝기가 낮습니다. 밝게 할까요?';
+
+  @override
+  String get suggestBrightTitle => '이미지가 너무 밝습니다';
+
+  @override
+  String get suggestBrightBody => '너무 밝습니다. 하이라이트를 줄일까요?';
+
+  @override
+  String get suggestLowResTitle => '해상도가 낮습니다';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. 확대할까요?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => '배경이 복잡합니다';
+
+  @override
+  String get suggestBusyBgBody => '배경을 제거해 깔끔하게 만들까요?';
+
+  @override
+  String get suggestFlatBgTitle => '단색 배경';
+
+  @override
+  String get suggestFlatBgBody => '이 사진은 깔끔하게 오려낼 수 있습니다';
+
+  @override
+  String get suggestNoShadowTitle => '그림자 없음';
+
+  @override
+  String get suggestNoShadowBody => '입체감을 위해 사실적인 그림자를 넣을까요?';
+
+  @override
+  String get suggestSmallTitle => '제품이 작아 보입니다';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return '제품이 화면의 $percent%를 차지합니다. 더 가깝게 자를까요?';
+  }
+
+  @override
+  String get suggestAspectTitle => '정사각형이 아닙니다';
+
+  @override
+  String get suggestAspectBody => '마켓플레이스는 1:1을 선호합니다';
 }

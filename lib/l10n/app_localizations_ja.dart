@@ -787,4 +787,56 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'この画像を開けませんでした。';
+
+  @override
+  String get suggestDarkTitle => '画像が暗い';
+
+  @override
+  String get suggestDarkBody => '明るさが不足しています。明るくしますか？';
+
+  @override
+  String get suggestBrightTitle => '画像が明るすぎる';
+
+  @override
+  String get suggestBrightBody => '明るすぎます。ハイライトを抑えますか？';
+
+  @override
+  String get suggestLowResTitle => '解像度が低い';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height。拡大しますか？';
+  }
+
+  @override
+  String get suggestBusyBgTitle => '背景がごちゃごちゃ';
+
+  @override
+  String get suggestBusyBgBody => '背景を削除してすっきりさせますか？';
+
+  @override
+  String get suggestFlatBgTitle => '背景が均一';
+
+  @override
+  String get suggestFlatBgBody => 'この写真はきれいに切り抜けます';
+
+  @override
+  String get suggestNoShadowTitle => '影がない';
+
+  @override
+  String get suggestNoShadowBody => '立体感を出すため影を追加しますか？';
+
+  @override
+  String get suggestSmallTitle => '商品が小さく見える';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return '商品が画面の$percent%を占めています。もっと寄ってトリミングしますか？';
+  }
+
+  @override
+  String get suggestAspectTitle => '正方形ではない';
+
+  @override
+  String get suggestAspectBody => 'マーケットプレイスは1:1が主流です';
 }

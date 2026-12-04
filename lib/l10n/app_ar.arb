@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "أنشئ صورة منتج ذكية على هذا الجهاز",
   "chatBgFailed": "تعذّرت إزالة الخلفية.",
   "chatSmartFailed": "تعذّر إنشاء صورة المنتج الذكية.",
-  "chatPickFailed": "تعذّر فتح هذه الصورة."
+  "chatPickFailed": "تعذّر فتح هذه الصورة.",
+  "suggestDarkTitle": "الصورة داكنة",
+  "suggestDarkBody": "الإضاءة منخفضة. تحسين الإضاءة؟",
+  "suggestBrightTitle": "الصورة مفرطة الإضاءة",
+  "suggestBrightBody": "الإضاءة زائدة. تقليل الإضاءة العالية؟",
+  "suggestLowResTitle": "دقة منخفضة",
+  "suggestLowResBody": "{width}×{height}. تكبير الصورة؟",
+  "suggestBusyBgTitle": "خلفية معقّدة",
+  "suggestBusyBgBody": "إزالة الخلفية لمظهر أنظف؟",
+  "suggestFlatBgTitle": "خلفية سادة",
+  "suggestFlatBgBody": "قصّ نظيف متاح لهذه الصورة",
+  "suggestNoShadowTitle": "لا يوجد ظل",
+  "suggestNoShadowBody": "إضافة ظل واقعي لإبراز العمق؟",
+  "suggestSmallTitle": "المنتج يبدو صغيراً",
+  "suggestSmallBody": "المنتج يشغل {percent}% من الإطار. تقريب القص؟",
+  "suggestAspectTitle": "ليست مربعة",
+  "suggestAspectBody": "المتاجر تفضّل مربعاً 1:1"
 }

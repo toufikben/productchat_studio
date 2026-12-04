@@ -791,4 +791,56 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'Не удалось открыть это изображение.';
+
+  @override
+  String get suggestDarkTitle => 'Фото слишком тёмное';
+
+  @override
+  String get suggestDarkBody => 'Яркость низкая. Улучшить освещение?';
+
+  @override
+  String get suggestBrightTitle => 'Фото пересвечено';
+
+  @override
+  String get suggestBrightBody => 'Слишком ярко. Уменьшить светлые участки?';
+
+  @override
+  String get suggestLowResTitle => 'Низкое разрешение';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. Увеличить фото?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'Пёстрый фон';
+
+  @override
+  String get suggestBusyBgBody => 'Убрать фон, чтобы было чище?';
+
+  @override
+  String get suggestFlatBgTitle => 'Однотонный фон';
+
+  @override
+  String get suggestFlatBgBody => 'Это фото можно чисто вырезать';
+
+  @override
+  String get suggestNoShadowTitle => 'Нет тени';
+
+  @override
+  String get suggestNoShadowBody => 'Добавить реалистичную тень для объёма?';
+
+  @override
+  String get suggestSmallTitle => 'Товар выглядит мелко';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'Товар занимает $percent% кадра. Обрезать ближе?';
+  }
+
+  @override
+  String get suggestAspectTitle => 'Не квадрат';
+
+  @override
+  String get suggestAspectBody => 'Маркетплейсы предпочитают 1:1';
 }

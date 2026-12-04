@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "Bu cihazda akıllı ürün fotoğrafı oluştur",
   "chatBgFailed": "Arka plan kaldırılamadı.",
   "chatSmartFailed": "Akıllı ürün fotoğrafı başarısız oldu.",
-  "chatPickFailed": "Bu görsel açılamadı."
+  "chatPickFailed": "Bu görsel açılamadı.",
+  "suggestDarkTitle": "Görsel karanlık",
+  "suggestDarkBody": "Parlaklık düşük. Işık iyileştirilsin mi?",
+  "suggestBrightTitle": "Görsel aşırı parlak",
+  "suggestBrightBody": "Çok parlak. Parlak alanlar azaltılsın mı?",
+  "suggestLowResTitle": "Düşük çözünürlük",
+  "suggestLowResBody": "{width}×{height}. Görsel büyütülsün mü?",
+  "suggestBusyBgTitle": "Karmaşık arka plan",
+  "suggestBusyBgBody": "Daha temiz görünüm için arka plan kaldırılsın mı?",
+  "suggestFlatBgTitle": "Düz arka plan",
+  "suggestFlatBgBody": "Bu fotoğraf için temiz kesim yapılabilir",
+  "suggestNoShadowTitle": "Gölge yok",
+  "suggestNoShadowBody": "Derinlik için gerçekçi gölge eklensin mi?",
+  "suggestSmallTitle": "Ürün küçük görünüyor",
+  "suggestSmallBody": "Ürün karenin %{percent} kadarını dolduruyor. Daha yakın kırpılsın mı?",
+  "suggestAspectTitle": "Kare değil",
+  "suggestAspectBody": "Pazaryerleri 1:1 tercih eder"
 }

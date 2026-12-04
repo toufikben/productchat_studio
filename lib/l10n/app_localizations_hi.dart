@@ -789,4 +789,56 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'वह तस्वीर खोलना विफल रहा।';
+
+  @override
+  String get suggestDarkTitle => 'तस्वीर गहरी है';
+
+  @override
+  String get suggestDarkBody => 'चमक कम है। रोशनी सुधारें?';
+
+  @override
+  String get suggestBrightTitle => 'तस्वीर ज़्यादा चमकीली है';
+
+  @override
+  String get suggestBrightBody => 'ज़्यादा चमकीला। हाइलाइट कम करें?';
+
+  @override
+  String get suggestLowResTitle => 'कम रिज़ॉल्यूशन';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height। बड़ा करें?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'पेचीदा पृष्ठभूमि';
+
+  @override
+  String get suggestBusyBgBody => 'साफ़ लुक के लिए पृष्ठभूमि हटाएँ?';
+
+  @override
+  String get suggestFlatBgTitle => 'सादा पृष्ठभूमि';
+
+  @override
+  String get suggestFlatBgBody => 'इस तस्वीर के लिए साफ़ कट-आउट उपलब्ध';
+
+  @override
+  String get suggestNoShadowTitle => 'कोई छाया नहीं';
+
+  @override
+  String get suggestNoShadowBody => 'गहराई के लिए वास्तविक छाया जोड़ें?';
+
+  @override
+  String get suggestSmallTitle => 'उत्पाद छोटा दिखता है';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'उत्पाद फ़्रेम का $percent% भरता है। और पास से क्रॉप करें?';
+  }
+
+  @override
+  String get suggestAspectTitle => 'वर्गाकार नहीं';
+
+  @override
+  String get suggestAspectBody => 'मार्केटप्लेस 1:1 पसंद करते हैं';
 }

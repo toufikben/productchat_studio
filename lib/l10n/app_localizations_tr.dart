@@ -789,4 +789,57 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'Bu görsel açılamadı.';
+
+  @override
+  String get suggestDarkTitle => 'Görsel karanlık';
+
+  @override
+  String get suggestDarkBody => 'Parlaklık düşük. Işık iyileştirilsin mi?';
+
+  @override
+  String get suggestBrightTitle => 'Görsel aşırı parlak';
+
+  @override
+  String get suggestBrightBody => 'Çok parlak. Parlak alanlar azaltılsın mı?';
+
+  @override
+  String get suggestLowResTitle => 'Düşük çözünürlük';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. Görsel büyütülsün mü?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'Karmaşık arka plan';
+
+  @override
+  String get suggestBusyBgBody =>
+      'Daha temiz görünüm için arka plan kaldırılsın mı?';
+
+  @override
+  String get suggestFlatBgTitle => 'Düz arka plan';
+
+  @override
+  String get suggestFlatBgBody => 'Bu fotoğraf için temiz kesim yapılabilir';
+
+  @override
+  String get suggestNoShadowTitle => 'Gölge yok';
+
+  @override
+  String get suggestNoShadowBody => 'Derinlik için gerçekçi gölge eklensin mi?';
+
+  @override
+  String get suggestSmallTitle => 'Ürün küçük görünüyor';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'Ürün karenin %$percent kadarını dolduruyor. Daha yakın kırpılsın mı?';
+  }
+
+  @override
+  String get suggestAspectTitle => 'Kare değil';
+
+  @override
+  String get suggestAspectBody => 'Pazaryerleri 1:1 tercih eder';
 }

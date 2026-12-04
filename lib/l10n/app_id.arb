@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "Buat foto produk pintar di perangkat ini",
   "chatBgFailed": "Gagal menghapus latar.",
   "chatSmartFailed": "Foto produk pintar gagal.",
-  "chatPickFailed": "Gagal membuka gambar itu."
+  "chatPickFailed": "Gagal membuka gambar itu.",
+  "suggestDarkTitle": "Gambar terlalu gelap",
+  "suggestDarkBody": "Kecerahan rendah. Perbaiki pencahayaan?",
+  "suggestBrightTitle": "Gambar terlalu terang",
+  "suggestBrightBody": "Terlalu terang. Kurangi sorotan?",
+  "suggestLowResTitle": "Resolusi rendah",
+  "suggestLowResBody": "{width}×{height}. Perbesar gambar?",
+  "suggestBusyBgTitle": "Latar terlalu ramai",
+  "suggestBusyBgBody": "Hapus latar agar lebih bersih?",
+  "suggestFlatBgTitle": "Latar polos",
+  "suggestFlatBgBody": "Potongan bersih tersedia untuk foto ini",
+  "suggestNoShadowTitle": "Tanpa bayangan",
+  "suggestNoShadowBody": "Tambahkan bayangan nyata untuk kedalaman?",
+  "suggestSmallTitle": "Produk terlihat kecil",
+  "suggestSmallBody": "Produk mengisi {percent}% bingkai. Pangkas lebih dekat?",
+  "suggestAspectTitle": "Tidak persegi",
+  "suggestAspectBody": "Marketplace lebih suka 1:1"
 }

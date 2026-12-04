@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "Crea una foto prodotto intelligente su questo dispositivo",
   "chatBgFailed": "Rimozione dello sfondo non riuscita.",
   "chatSmartFailed": "Foto prodotto intelligente non riuscita.",
-  "chatPickFailed": "Impossibile aprire questa immagine."
+  "chatPickFailed": "Impossibile aprire questa immagine.",
+  "suggestDarkTitle": "L'immagine è scura",
+  "suggestDarkBody": "La luminosità è bassa. Migliorare l'illuminazione?",
+  "suggestBrightTitle": "L'immagine è sovraesposta",
+  "suggestBrightBody": "Troppo luminosa. Ridurre le alte luci?",
+  "suggestLowResTitle": "Risoluzione bassa",
+  "suggestLowResBody": "{width}×{height}. Ingrandire l'immagine?",
+  "suggestBusyBgTitle": "Sfondo complesso",
+  "suggestBusyBgBody": "Rimuovere lo sfondo per un aspetto più pulito?",
+  "suggestFlatBgTitle": "Sfondo uniforme",
+  "suggestFlatBgBody": "Ritaglio pulito disponibile per questa foto",
+  "suggestNoShadowTitle": "Nessuna ombra",
+  "suggestNoShadowBody": "Aggiungere un'ombra realistica per la profondità?",
+  "suggestSmallTitle": "Il prodotto sembra piccolo",
+  "suggestSmallBody": "Il prodotto occupa il {percent}% dell'inquadratura. Ritagliare più vicino?",
+  "suggestAspectTitle": "Non quadrata",
+  "suggestAspectBody": "I marketplace preferiscono 1:1"
 }

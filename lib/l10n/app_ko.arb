@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "이 기기에서 스마트 제품 사진 만들기",
   "chatBgFailed": "배경 제거에 실패했습니다.",
   "chatSmartFailed": "스마트 제품 사진 생성에 실패했습니다.",
-  "chatPickFailed": "이 이미지를 열 수 없습니다."
+  "chatPickFailed": "이 이미지를 열 수 없습니다.",
+  "suggestDarkTitle": "이미지가 어둡습니다",
+  "suggestDarkBody": "밝기가 낮습니다. 밝게 할까요?",
+  "suggestBrightTitle": "이미지가 너무 밝습니다",
+  "suggestBrightBody": "너무 밝습니다. 하이라이트를 줄일까요?",
+  "suggestLowResTitle": "해상도가 낮습니다",
+  "suggestLowResBody": "{width}×{height}. 확대할까요?",
+  "suggestBusyBgTitle": "배경이 복잡합니다",
+  "suggestBusyBgBody": "배경을 제거해 깔끔하게 만들까요?",
+  "suggestFlatBgTitle": "단색 배경",
+  "suggestFlatBgBody": "이 사진은 깔끔하게 오려낼 수 있습니다",
+  "suggestNoShadowTitle": "그림자 없음",
+  "suggestNoShadowBody": "입체감을 위해 사실적인 그림자를 넣을까요?",
+  "suggestSmallTitle": "제품이 작아 보입니다",
+  "suggestSmallBody": "제품이 화면의 {percent}%를 차지합니다. 더 가깝게 자를까요?",
+  "suggestAspectTitle": "정사각형이 아닙니다",
+  "suggestAspectBody": "마켓플레이스는 1:1을 선호합니다"
 }

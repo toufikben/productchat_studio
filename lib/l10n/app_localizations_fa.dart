@@ -789,4 +789,56 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'این تصویر باز نشد.';
+
+  @override
+  String get suggestDarkTitle => 'تصویر تاریک است';
+
+  @override
+  String get suggestDarkBody => 'روشنایی کم است. نورپردازی بهتر شود؟';
+
+  @override
+  String get suggestBrightTitle => 'تصویر بیش از حد روشن است';
+
+  @override
+  String get suggestBrightBody => 'بیش از حد روشن. نورهای بالا کم شوند؟';
+
+  @override
+  String get suggestLowResTitle => 'وضوح پایین';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. بزرگ‌تر شود؟';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'پس‌زمینه شلوغ';
+
+  @override
+  String get suggestBusyBgBody => 'برای نمای تمیزتر پس‌زمینه حذف شود؟';
+
+  @override
+  String get suggestFlatBgTitle => 'پس‌زمینه ساده';
+
+  @override
+  String get suggestFlatBgBody => 'برش تمیز برای این عکس ممکن است';
+
+  @override
+  String get suggestNoShadowTitle => 'بدون سایه';
+
+  @override
+  String get suggestNoShadowBody => 'برای عمق، سایه واقعی اضافه شود؟';
+
+  @override
+  String get suggestSmallTitle => 'محصول کوچک به نظر می‌رسد';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'محصول $percent% کادر را پر می‌کند. نزدیک‌تر برش بزنیم؟';
+  }
+
+  @override
+  String get suggestAspectTitle => 'مربعی نیست';
+
+  @override
+  String get suggestAspectBody => 'بازارها نسبت ۱:۱ را ترجیح می‌دهند';
 }

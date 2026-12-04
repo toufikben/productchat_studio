@@ -790,4 +790,56 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'Gagal membuka gambar itu.';
+
+  @override
+  String get suggestDarkTitle => 'Gambar terlalu gelap';
+
+  @override
+  String get suggestDarkBody => 'Kecerahan rendah. Perbaiki pencahayaan?';
+
+  @override
+  String get suggestBrightTitle => 'Gambar terlalu terang';
+
+  @override
+  String get suggestBrightBody => 'Terlalu terang. Kurangi sorotan?';
+
+  @override
+  String get suggestLowResTitle => 'Resolusi rendah';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. Perbesar gambar?';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'Latar terlalu ramai';
+
+  @override
+  String get suggestBusyBgBody => 'Hapus latar agar lebih bersih?';
+
+  @override
+  String get suggestFlatBgTitle => 'Latar polos';
+
+  @override
+  String get suggestFlatBgBody => 'Potongan bersih tersedia untuk foto ini';
+
+  @override
+  String get suggestNoShadowTitle => 'Tanpa bayangan';
+
+  @override
+  String get suggestNoShadowBody => 'Tambahkan bayangan nyata untuk kedalaman?';
+
+  @override
+  String get suggestSmallTitle => 'Produk terlihat kecil';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'Produk mengisi $percent% bingkai. Pangkas lebih dekat?';
+  }
+
+  @override
+  String get suggestAspectTitle => 'Tidak persegi';
+
+  @override
+  String get suggestAspectBody => 'Marketplace lebih suka 1:1';
 }

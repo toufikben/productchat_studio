@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "Intelligentes Produktfoto auf diesem Gerät erstellen",
   "chatBgFailed": "Hintergrund konnte nicht entfernt werden.",
   "chatSmartFailed": "Intelligentes Produktfoto fehlgeschlagen.",
-  "chatPickFailed": "Dieses Bild konnte nicht geöffnet werden."
+  "chatPickFailed": "Dieses Bild konnte nicht geöffnet werden.",
+  "suggestDarkTitle": "Bild ist zu dunkel",
+  "suggestDarkBody": "Die Helligkeit ist niedrig. Beleuchtung verbessern?",
+  "suggestBrightTitle": "Bild ist überbelichtet",
+  "suggestBrightBody": "Zu hell. Lichter reduzieren?",
+  "suggestLowResTitle": "Geringe Auflösung",
+  "suggestLowResBody": "{width}×{height}. Vergrößern?",
+  "suggestBusyBgTitle": "Unruhiger Hintergrund",
+  "suggestBusyBgBody": "Hintergrund entfernen für einen klareren Look?",
+  "suggestFlatBgTitle": "Einfarbiger Hintergrund",
+  "suggestFlatBgBody": "Sauberes Freistellen für dieses Foto möglich",
+  "suggestNoShadowTitle": "Kein Schatten",
+  "suggestNoShadowBody": "Realistischen Schatten für Tiefe hinzufügen?",
+  "suggestSmallTitle": "Produkt wirkt klein",
+  "suggestSmallBody": "Produkt füllt {percent}% des Bildes. Näher zuschneiden?",
+  "suggestAspectTitle": "Nicht quadratisch",
+  "suggestAspectBody": "Marktplätze bevorzugen 1:1"
 }

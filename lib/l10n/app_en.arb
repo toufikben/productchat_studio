@@ -278,5 +278,29 @@
   "chatSmartPhotoHint": "Create a smart product photo on this device",
   "chatBgFailed": "Background removal failed.",
   "chatSmartFailed": "Smart Product Photo failed.",
-  "chatPickFailed": "Unable to open that image."
+  "chatPickFailed": "Unable to open that image.",
+  "suggestDarkTitle": "Image is dark",
+  "suggestDarkBody": "Brightness is low. Improve the lighting?",
+  "suggestBrightTitle": "Image is overexposed",
+  "suggestBrightBody": "Too bright. Reduce the highlights?",
+  "suggestLowResTitle": "Low resolution",
+  "suggestLowResBody": "{width}×{height}. Enlarge it?",
+  "suggestBusyBgTitle": "Complex background",
+  "suggestBusyBgBody": "Remove the background for a cleaner look?",
+  "suggestFlatBgTitle": "Plain background",
+  "suggestFlatBgBody": "Clean cut-out available for this photo",
+  "suggestNoShadowTitle": "No shadow",
+  "suggestNoShadowBody": "Add a realistic shadow for depth?",
+  "suggestSmallTitle": "Product looks small",
+  "suggestSmallBody": "Product fills {percent}% of the frame. Crop closer?",
+  "suggestAspectTitle": "Not square",
+  "suggestAspectBody": "Marketplaces prefer a 1:1 square",
+  "@suggestLowResBody": {
+    "description": "Pixel size of the photo, followed by an offer to enlarge it.",
+    "placeholders": {"width":{"type":"int"},"height":{"type":"int"}}
+  },
+  "@suggestSmallBody": {
+    "description": "How much of the frame the product covers, as a whole percentage.",
+    "placeholders": {"percent":{"type":"String"}}
+  }
 }

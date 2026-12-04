@@ -15,6 +15,7 @@ import '../../services/operation_gate.dart';
 import '../../services/permission_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/smart_product_photo_engine.dart';
+import 'suggestion_l10n.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -196,7 +197,9 @@ class _ChatScreenState extends State<ChatScreen> {
                                   const TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 4),
                           for (final s in _analysisResult!.suggestions)
-                            Text('• ${s.title}: ${s.description}',
+                            Text(
+                                '• ${s.titleFor(t)}: '
+                                '${s.descriptionFor(t)}',
                                 style: const TextStyle(fontSize: 12)),
                         ],
                       ),

@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "اسی ڈیوائس پر ہوشیار مصنوعات کی تصویر بنائیں",
   "chatBgFailed": "پس منظر ہٹانا ناکام رہا۔",
   "chatSmartFailed": "ہوشیار مصنوعات کی تصویر ناکام رہی۔",
-  "chatPickFailed": "یہ تصویر کھولنا ناکام رہا۔"
+  "chatPickFailed": "یہ تصویر کھولنا ناکام رہا۔",
+  "suggestDarkTitle": "تصویر تاریک ہے",
+  "suggestDarkBody": "روشنی کم ہے۔ روشنی بہتر کریں؟",
+  "suggestBrightTitle": "تصویر زیادہ روشن ہے",
+  "suggestBrightBody": "بہت روشن۔ چمک کم کریں؟",
+  "suggestLowResTitle": "کم ریزولوشن",
+  "suggestLowResBody": "{width}×{height}۔ تصویر بڑی کریں؟",
+  "suggestBusyBgTitle": "پیچیدہ پس منظر",
+  "suggestBusyBgBody": "صاف ستھری شکل کے لیے پس منظر ہٹائیں؟",
+  "suggestFlatBgTitle": "سادہ پس منظر",
+  "suggestFlatBgBody": "اس تصویر کے لیے صاف کٹ آؤٹ دستیاب ہے",
+  "suggestNoShadowTitle": "کوئی سایہ نہیں",
+  "suggestNoShadowBody": "گہرائی کے لیے حقیقی سایہ شامل کریں؟",
+  "suggestSmallTitle": "مصنوعات چھوٹی لگتی ہے",
+  "suggestSmallBody": "مصنوعات فریم کا {percent}% بھرتی ہے۔ قریب سے کراپ کریں؟",
+  "suggestAspectTitle": "مربع نہیں",
+  "suggestAspectBody": "مارکیٹ پلیسز 1:1 پسند کرتے ہیں"
 }

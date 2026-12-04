@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "इस डिवाइस पर स्मार्ट उत्पाद फ़ोटो बनाएँ",
   "chatBgFailed": "पृष्ठभूमि हटाना विफल रहा।",
   "chatSmartFailed": "स्मार्ट उत्पाद फ़ोटो विफल रही।",
-  "chatPickFailed": "वह तस्वीर खोलना विफल रहा।"
+  "chatPickFailed": "वह तस्वीर खोलना विफल रहा।",
+  "suggestDarkTitle": "तस्वीर गहरी है",
+  "suggestDarkBody": "चमक कम है। रोशनी सुधारें?",
+  "suggestBrightTitle": "तस्वीर ज़्यादा चमकीली है",
+  "suggestBrightBody": "ज़्यादा चमकीला। हाइलाइट कम करें?",
+  "suggestLowResTitle": "कम रिज़ॉल्यूशन",
+  "suggestLowResBody": "{width}×{height}। बड़ा करें?",
+  "suggestBusyBgTitle": "पेचीदा पृष्ठभूमि",
+  "suggestBusyBgBody": "साफ़ लुक के लिए पृष्ठभूमि हटाएँ?",
+  "suggestFlatBgTitle": "सादा पृष्ठभूमि",
+  "suggestFlatBgBody": "इस तस्वीर के लिए साफ़ कट-आउट उपलब्ध",
+  "suggestNoShadowTitle": "कोई छाया नहीं",
+  "suggestNoShadowBody": "गहराई के लिए वास्तविक छाया जोड़ें?",
+  "suggestSmallTitle": "उत्पाद छोटा दिखता है",
+  "suggestSmallBody": "उत्पाद फ़्रेम का {percent}% भरता है। और पास से क्रॉप करें?",
+  "suggestAspectTitle": "वर्गाकार नहीं",
+  "suggestAspectBody": "मार्केटप्लेस 1:1 पसंद करते हैं"
 }

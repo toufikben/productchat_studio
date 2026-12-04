@@ -257,5 +257,21 @@
   "chatSmartPhotoHint": "Créer une photo produit intelligente sur cet appareil",
   "chatBgFailed": "La suppression du fond a échoué.",
   "chatSmartFailed": "La photo produit intelligente a échoué.",
-  "chatPickFailed": "Impossible d'ouvrir cette image."
+  "chatPickFailed": "Impossible d'ouvrir cette image.",
+  "suggestDarkTitle": "L'image est sombre",
+  "suggestDarkBody": "La luminosité est faible. Améliorer l'éclairage ?",
+  "suggestBrightTitle": "L'image est surexposée",
+  "suggestBrightBody": "Trop lumineux. Réduire les hautes lumières ?",
+  "suggestLowResTitle": "Basse résolution",
+  "suggestLowResBody": "{width}×{height}. Agrandir l'image ?",
+  "suggestBusyBgTitle": "Fond chargé",
+  "suggestBusyBgBody": "Supprimer le fond pour un rendu plus net ?",
+  "suggestFlatBgTitle": "Fond uni",
+  "suggestFlatBgBody": "Détourage net possible pour cette photo",
+  "suggestNoShadowTitle": "Aucune ombre",
+  "suggestNoShadowBody": "Ajouter une ombre réaliste pour la profondeur ?",
+  "suggestSmallTitle": "Le produit paraît petit",
+  "suggestSmallBody": "Le produit occupe {percent} % du cadre. Recadrer de plus près ?",
+  "suggestAspectTitle": "Pas carrée",
+  "suggestAspectBody": "Les places de marché préfèrent le format 1:1"
 }

@@ -788,4 +788,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatPickFailed => 'تعذّر فتح هذه الصورة.';
+
+  @override
+  String get suggestDarkTitle => 'الصورة داكنة';
+
+  @override
+  String get suggestDarkBody => 'الإضاءة منخفضة. تحسين الإضاءة؟';
+
+  @override
+  String get suggestBrightTitle => 'الصورة مفرطة الإضاءة';
+
+  @override
+  String get suggestBrightBody => 'الإضاءة زائدة. تقليل الإضاءة العالية؟';
+
+  @override
+  String get suggestLowResTitle => 'دقة منخفضة';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height. تكبير الصورة؟';
+  }
+
+  @override
+  String get suggestBusyBgTitle => 'خلفية معقّدة';
+
+  @override
+  String get suggestBusyBgBody => 'إزالة الخلفية لمظهر أنظف؟';
+
+  @override
+  String get suggestFlatBgTitle => 'خلفية سادة';
+
+  @override
+  String get suggestFlatBgBody => 'قصّ نظيف متاح لهذه الصورة';
+
+  @override
+  String get suggestNoShadowTitle => 'لا يوجد ظل';
+
+  @override
+  String get suggestNoShadowBody => 'إضافة ظل واقعي لإبراز العمق؟';
+
+  @override
+  String get suggestSmallTitle => 'المنتج يبدو صغيراً';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return 'المنتج يشغل $percent% من الإطار. تقريب القص؟';
+  }
+
+  @override
+  String get suggestAspectTitle => 'ليست مربعة';
+
+  @override
+  String get suggestAspectBody => 'المتاجر تفضّل مربعاً 1:1';
 }

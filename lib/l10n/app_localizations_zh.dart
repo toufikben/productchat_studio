@@ -787,4 +787,56 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatPickFailed => '无法打开这张图片。';
+
+  @override
+  String get suggestDarkTitle => '图片偏暗';
+
+  @override
+  String get suggestDarkBody => '亮度偏低，要提亮吗？';
+
+  @override
+  String get suggestBrightTitle => '图片过曝';
+
+  @override
+  String get suggestBrightBody => '太亮了，要压低高光吗？';
+
+  @override
+  String get suggestLowResTitle => '分辨率偏低';
+
+  @override
+  String suggestLowResBody(int width, int height) {
+    return '$width×$height，要放大吗？';
+  }
+
+  @override
+  String get suggestBusyBgTitle => '背景杂乱';
+
+  @override
+  String get suggestBusyBgBody => '要移除背景让画面更干净吗？';
+
+  @override
+  String get suggestFlatBgTitle => '背景单一';
+
+  @override
+  String get suggestFlatBgBody => '这张照片可以干净地抠图';
+
+  @override
+  String get suggestNoShadowTitle => '没有阴影';
+
+  @override
+  String get suggestNoShadowBody => '要加一层真实阴影增加立体感吗？';
+
+  @override
+  String get suggestSmallTitle => '商品显得偏小';
+
+  @override
+  String suggestSmallBody(String percent) {
+    return '商品只占画面的 $percent%，要拉近裁切吗？';
+  }
+
+  @override
+  String get suggestAspectTitle => '不是正方形';
+
+  @override
+  String get suggestAspectBody => '电商平台更偏好 1:1 方图';
 }
