@@ -1152,4 +1152,149 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'ترمیم مکمل ہونے سے پہلے مفت تصاویر ختم ہو گئیں۔ پرو لیں۔';
+
+  @override
+  String get chatHistoryTitle => 'چیٹ ہسٹری';
+
+  @override
+  String get chatHistoryClearTitle => 'ہسٹری صاف کریں؟';
+
+  @override
+  String get chatHistoryClearBody => 'اسے واپس نہیں لایا جا سکتا';
+
+  @override
+  String get chatHistoryEmptyTitle => 'ابھی کوئی ہسٹری نہیں';
+
+  @override
+  String get chatHistoryEmptySub => 'آپ کی ترامیم یہاں ظاہر ہوں گی';
+
+  @override
+  String get historyOpRemoveBg => 'پس منظر ہٹایا گیا';
+
+  @override
+  String get historyOpEnhance => 'بہتر بنایا گیا';
+
+  @override
+  String get historyOpShadow => 'سایہ شامل کیا گیا';
+
+  @override
+  String get historyOpRelight => 'روشنی تبدیل کی گئی';
+
+  @override
+  String get historyOpWhiteBalance => 'رنگ متوازن کیا گیا';
+
+  @override
+  String get historyOpInpaint => 'آبجیکٹ ہٹایا گیا';
+
+  @override
+  String get historyOpDeblur => 'واضح بنایا گیا';
+
+  @override
+  String get historyOpLowLight => 'روشن بنایا گیا';
+
+  @override
+  String get historyOpUpscale => 'بڑا کیا گیا';
+
+  @override
+  String get historyOpPortraitBlur => 'پس منظر دھندلا کیا گیا';
+
+  @override
+  String get historyOpFaceBrighten => 'چہرہ روشن کیا گیا';
+
+  @override
+  String get historyOpStraighten => 'سیدھا کیا گیا';
+
+  @override
+  String get historyOpPerspectiveFix => 'پرسپیکٹو درست کیا گیا';
+
+  @override
+  String get historyOpAiEdit => 'AI ترمیم';
+
+  @override
+  String get timeJustNow => 'ابھی';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count منٹ پہلے';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count گھنٹے پہلے';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count دن پہلے';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'اسمارٹ تجزیہ';
+
+  @override
+  String get ratingTitle => 'ProductChat پسند آ رہا ہے؟';
+
+  @override
+  String get ratingRateNow => 'ابھی درجہ دیں';
+
+  @override
+  String get errorBoundaryTitle => 'کچھ غلط ہو گیا';
+
+  @override
+  String get errorBoundaryBody =>
+      'ہم نے خرابی درج کر لی ہے۔ دوبارہ کوشش کریں یا ایپ دوبارہ کھولیں۔';
+
+  @override
+  String get betaGotIt => 'سمجھ گیا';
+
+  @override
+  String get later => 'بعد میں';
+
+  @override
+  String get ratingBody =>
+      'آپ کی درجہ بندی ہمیں بہتر بننے اور زیادہ فروخت کنندگان تک پہنچنے میں مدد دیتی ہے۔';
+
+  @override
+  String get errorDetails => 'خرابی کی تفصیل';
+
+  @override
+  String get debugDetails => 'تفصیل';
+
+  @override
+  String get errorUnknown => 'نامعلوم';
+
+  @override
+  String get errorNoStack => 'کوئی اسٹیک ٹریس نہیں';
+
+  @override
+  String get betaBadge => 'بیٹا';
+
+  @override
+  String get soonBadge => 'جلد';
+
+  @override
+  String get betaFeatureTitle => 'بیٹا خصوصیت';
+
+  @override
+  String get betaFeatureBody =>
+      'یہ خصوصیت بیٹا میں ہے۔ آپ کی رائے ہمیں بہتر بنانے میں مدد دیتی ہے۔';
+
+  @override
+  String get betaMiGan => 'پہلی بار استعمال میں ~30MB ماڈل ڈاؤن لوڈ ہوگا';
+
+  @override
+  String get betaRealEsrgan => 'پہلی بار استعمال میں ~67MB ماڈل ڈاؤن لوڈ ہوگا';
+
+  @override
+  String get betaBatch =>
+      'بیٹا: زیادہ سے زیادہ 50 تصاویر کے بیچ تجویز کیے جاتے ہیں';
+
+  @override
+  String get betaBrand => 'بیٹا — آپ کی رائے بہتری میں مدد دیتی ہے';
+
+  @override
+  String get betaRecipes => 'ایک ٹیپ کی ترکیبیں — بیٹا معیار';
+
+  @override
+  String get betaRelight => 'جدید روشنی — آپ کی رائے کا خیرمقدم ہے';
 }

@@ -1151,4 +1151,148 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'Ücretsiz görseller işlem bitmeden bitti. Pro\'ya geçin.';
+
+  @override
+  String get chatHistoryTitle => 'Sohbet Geçmişi';
+
+  @override
+  String get chatHistoryClearTitle => 'Geçmiş temizlensin mi?';
+
+  @override
+  String get chatHistoryClearBody => 'Geri alınamaz';
+
+  @override
+  String get chatHistoryEmptyTitle => 'Henüz geçmiş yok';
+
+  @override
+  String get chatHistoryEmptySub => 'Düzenlemeleriniz burada görünecek';
+
+  @override
+  String get historyOpRemoveBg => 'Arka plan kaldırıldı';
+
+  @override
+  String get historyOpEnhance => 'İyileştirildi';
+
+  @override
+  String get historyOpShadow => 'Gölge eklendi';
+
+  @override
+  String get historyOpRelight => 'Işık değiştirildi';
+
+  @override
+  String get historyOpWhiteBalance => 'Renk dengelendi';
+
+  @override
+  String get historyOpInpaint => 'Nesne kaldırıldı';
+
+  @override
+  String get historyOpDeblur => 'Keskinleştirildi';
+
+  @override
+  String get historyOpLowLight => 'Aydınlatıldı';
+
+  @override
+  String get historyOpUpscale => 'Büyütüldü';
+
+  @override
+  String get historyOpPortraitBlur => 'Arka plan bulanıklaştırıldı';
+
+  @override
+  String get historyOpFaceBrighten => 'Yüz aydınlatıldı';
+
+  @override
+  String get historyOpStraighten => 'Düzleştirildi';
+
+  @override
+  String get historyOpPerspectiveFix => 'Perspektif düzeltildi';
+
+  @override
+  String get historyOpAiEdit => 'AI düzenleme';
+
+  @override
+  String get timeJustNow => 'Az önce';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count dk önce';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count sa önce';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count gün önce';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'Akıllı Analiz';
+
+  @override
+  String get ratingTitle => 'ProductChat hoşuna gidiyor mu?';
+
+  @override
+  String get ratingRateNow => 'Şimdi puanla';
+
+  @override
+  String get errorBoundaryTitle => 'Bir şeyler ters gitti';
+
+  @override
+  String get errorBoundaryBody =>
+      'Hatayı kaydettik. Tekrar deneyin veya uygulamayı yeniden başlatın.';
+
+  @override
+  String get betaGotIt => 'Anladım';
+
+  @override
+  String get later => 'Sonra';
+
+  @override
+  String get ratingBody =>
+      'Değerlendirmeniz daha iyi olmamıza ve daha çok satıcıya ulaşmamıza yardımcı olur.';
+
+  @override
+  String get errorDetails => 'Hata Ayrıntıları';
+
+  @override
+  String get debugDetails => 'Ayrıntılar';
+
+  @override
+  String get errorUnknown => 'Bilinmiyor';
+
+  @override
+  String get errorNoStack => 'Yığın izi yok';
+
+  @override
+  String get betaBadge => 'BETA';
+
+  @override
+  String get soonBadge => 'YAKINDA';
+
+  @override
+  String get betaFeatureTitle => 'Beta Özellik';
+
+  @override
+  String get betaFeatureBody =>
+      'Bu özellik beta aşamasında. Geri bildiriminiz geliştirmemize yardımcı olur.';
+
+  @override
+  String get betaMiGan => 'İlk kullanımda ~30MB model indirilir';
+
+  @override
+  String get betaRealEsrgan => 'İlk kullanımda ~67MB model indirilir';
+
+  @override
+  String get betaBatch => 'Beta: 50 görsele kadar parti önerilir';
+
+  @override
+  String get betaBrand => 'Beta — geri bildiriminiz gelişmemize yardımcı olur';
+
+  @override
+  String get betaRecipes => 'Tek dokunuşla tarifler — beta kalitesi';
+
+  @override
+  String get betaRelight => 'Gelişmiş ışıklandırma — geri bildiriminiz değerli';
 }

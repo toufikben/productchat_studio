@@ -1152,4 +1152,148 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'Your free images ran out before the edit finished. Upgrade to Pro to continue.';
+
+  @override
+  String get chatHistoryTitle => 'Chat History';
+
+  @override
+  String get chatHistoryClearTitle => 'Clear history?';
+
+  @override
+  String get chatHistoryClearBody => 'Cannot be undone';
+
+  @override
+  String get chatHistoryEmptyTitle => 'No history yet';
+
+  @override
+  String get chatHistoryEmptySub => 'Your edits will appear here';
+
+  @override
+  String get historyOpRemoveBg => 'Background removed';
+
+  @override
+  String get historyOpEnhance => 'Enhanced';
+
+  @override
+  String get historyOpShadow => 'Shadow added';
+
+  @override
+  String get historyOpRelight => 'Lighting changed';
+
+  @override
+  String get historyOpWhiteBalance => 'Colour balanced';
+
+  @override
+  String get historyOpInpaint => 'Object removed';
+
+  @override
+  String get historyOpDeblur => 'Sharpened';
+
+  @override
+  String get historyOpLowLight => 'Brightened';
+
+  @override
+  String get historyOpUpscale => 'Enlarged';
+
+  @override
+  String get historyOpPortraitBlur => 'Background blurred';
+
+  @override
+  String get historyOpFaceBrighten => 'Face brightened';
+
+  @override
+  String get historyOpStraighten => 'Straightened';
+
+  @override
+  String get historyOpPerspectiveFix => 'Perspective fixed';
+
+  @override
+  String get historyOpAiEdit => 'AI edit';
+
+  @override
+  String get timeJustNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '${count}m ago';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '${count}h ago';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '${count}d ago';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'Smart Analysis';
+
+  @override
+  String get ratingTitle => 'Enjoying ProductChat?';
+
+  @override
+  String get ratingRateNow => 'Rate Now';
+
+  @override
+  String get errorBoundaryTitle => 'Something went wrong';
+
+  @override
+  String get errorBoundaryBody =>
+      'We recorded the error. You can try again or restart the app.';
+
+  @override
+  String get betaGotIt => 'Got it';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get ratingBody =>
+      'Your rating helps us improve and reach more sellers.';
+
+  @override
+  String get errorDetails => 'Error Details';
+
+  @override
+  String get debugDetails => 'Details';
+
+  @override
+  String get errorUnknown => 'Unknown';
+
+  @override
+  String get errorNoStack => 'No stack trace';
+
+  @override
+  String get betaBadge => 'BETA';
+
+  @override
+  String get soonBadge => 'SOON';
+
+  @override
+  String get betaFeatureTitle => 'Beta Feature';
+
+  @override
+  String get betaFeatureBody =>
+      'This feature is in beta. Your feedback helps us improve it.';
+
+  @override
+  String get betaMiGan => 'First use requires a ~30MB model download';
+
+  @override
+  String get betaRealEsrgan => 'First use requires a ~67MB model download';
+
+  @override
+  String get betaBatch => 'Beta: batches up to 50 images recommended';
+
+  @override
+  String get betaBrand => 'Beta — your feedback helps us improve';
+
+  @override
+  String get betaRecipes => 'One-tap recipes — beta quality';
+
+  @override
+  String get betaRelight => 'Advanced lighting — feedback appreciated';
 }

@@ -1146,4 +1146,150 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'نفدت صورك المجانية قبل انتهاء التحرير. رقِّ إلى الاحترافية للمتابعة.';
+
+  @override
+  String get chatHistoryTitle => 'سجل المحادثات';
+
+  @override
+  String get chatHistoryClearTitle => 'مسح السجل؟';
+
+  @override
+  String get chatHistoryClearBody => 'لا يمكن التراجع عن هذا';
+
+  @override
+  String get chatHistoryEmptyTitle => 'لا يوجد سجل بعد';
+
+  @override
+  String get chatHistoryEmptySub => 'ستظهر تعديلاتك هنا';
+
+  @override
+  String get historyOpRemoveBg => 'أُزيلت الخلفية';
+
+  @override
+  String get historyOpEnhance => 'حُسّنت';
+
+  @override
+  String get historyOpShadow => 'أُضيف ظل';
+
+  @override
+  String get historyOpRelight => 'غُيّرت الإضاءة';
+
+  @override
+  String get historyOpWhiteBalance => 'وُوزن اللون';
+
+  @override
+  String get historyOpInpaint => 'أُزيل العنصر';
+
+  @override
+  String get historyOpDeblur => 'حُدّدت';
+
+  @override
+  String get historyOpLowLight => 'فُتّحت';
+
+  @override
+  String get historyOpUpscale => 'كُبّرت';
+
+  @override
+  String get historyOpPortraitBlur => 'ضُبّبت الخلفية';
+
+  @override
+  String get historyOpFaceBrighten => 'فُتّح الوجه';
+
+  @override
+  String get historyOpStraighten => 'عُدّلت';
+
+  @override
+  String get historyOpPerspectiveFix => 'صُحّح المنظور';
+
+  @override
+  String get historyOpAiEdit => 'تعديل بالذكاء الاصطناعي';
+
+  @override
+  String get timeJustNow => 'الآن';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return 'قبل $count دقيقة';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return 'قبل $count ساعة';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return 'قبل $count يوم';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'التحليل الذكي';
+
+  @override
+  String get ratingTitle => 'هل تستمتع بـ ProductChat؟';
+
+  @override
+  String get ratingRateNow => 'قيّم الآن';
+
+  @override
+  String get errorBoundaryTitle => 'حدث خطأ ما';
+
+  @override
+  String get errorBoundaryBody =>
+      'سجّلنا الخطأ. يمكنك المحاولة مجدداً أو إعادة تشغيل التطبيق.';
+
+  @override
+  String get betaGotIt => 'فهمت';
+
+  @override
+  String get later => 'لاحقاً';
+
+  @override
+  String get ratingBody =>
+      'تقييمك يساعدنا على التحسّن والوصول إلى بائعين أكثر.';
+
+  @override
+  String get errorDetails => 'تفاصيل الخطأ';
+
+  @override
+  String get debugDetails => 'التفاصيل';
+
+  @override
+  String get errorUnknown => 'غير معروف';
+
+  @override
+  String get errorNoStack => 'لا يوجد تتبّع للمكدّس';
+
+  @override
+  String get betaBadge => 'تجريبي';
+
+  @override
+  String get soonBadge => 'قريباً';
+
+  @override
+  String get betaFeatureTitle => 'ميزة تجريبية';
+
+  @override
+  String get betaFeatureBody =>
+      'هذه الميزة تجريبية. ملاحظاتك تساعدنا على تحسينها.';
+
+  @override
+  String get betaMiGan =>
+      'الاستخدام الأول يتطلّب تنزيل نموذج بحجم ~30 ميغابايت';
+
+  @override
+  String get betaRealEsrgan =>
+      'الاستخدام الأول يتطلّب تنزيل نموذج بحجم ~67 ميغابايت';
+
+  @override
+  String get betaBatch => 'تجريبي: يُنصح بدفعات لا تتجاوز 50 صورة';
+
+  @override
+  String get betaBrand => 'تجريبي — ملاحظاتك تساعدنا على التحسّن';
+
+  @override
+  String get betaRecipes => 'وصفات بلمسة واحدة — جودة تجريبية';
+
+  @override
+  String get betaRelight => 'إضاءة متقدّمة — نرحّب بملاحظاتك';
 }

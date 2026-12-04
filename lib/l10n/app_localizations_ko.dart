@@ -1127,4 +1127,145 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get errQuotaRace => '편집이 끝나기 전에 무료 장수가 소진되었습니다. Pro로 업그레이드하세요.';
+
+  @override
+  String get chatHistoryTitle => '채팅 기록';
+
+  @override
+  String get chatHistoryClearTitle => '기록을 지울까요?';
+
+  @override
+  String get chatHistoryClearBody => '되돌릴 수 없습니다';
+
+  @override
+  String get chatHistoryEmptyTitle => '아직 기록이 없습니다';
+
+  @override
+  String get chatHistoryEmptySub => '편집 내용이 여기에 표시됩니다';
+
+  @override
+  String get historyOpRemoveBg => '배경 제거됨';
+
+  @override
+  String get historyOpEnhance => '개선됨';
+
+  @override
+  String get historyOpShadow => '그림자 추가됨';
+
+  @override
+  String get historyOpRelight => '조명 변경됨';
+
+  @override
+  String get historyOpWhiteBalance => '색상 균형 조정됨';
+
+  @override
+  String get historyOpInpaint => '객체 제거됨';
+
+  @override
+  String get historyOpDeblur => '선명하게 함';
+
+  @override
+  String get historyOpLowLight => '밝게 함';
+
+  @override
+  String get historyOpUpscale => '확대됨';
+
+  @override
+  String get historyOpPortraitBlur => '배경 흐림';
+
+  @override
+  String get historyOpFaceBrighten => '얼굴 밝게 함';
+
+  @override
+  String get historyOpStraighten => '수평 조정됨';
+
+  @override
+  String get historyOpPerspectiveFix => '원근 보정됨';
+
+  @override
+  String get historyOpAiEdit => 'AI 편집';
+
+  @override
+  String get timeJustNow => '방금';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count분 전';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count시간 전';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count일 전';
+  }
+
+  @override
+  String get smartAnalysisTitle => '스마트 분석';
+
+  @override
+  String get ratingTitle => 'ProductChat이 마음에 드시나요?';
+
+  @override
+  String get ratingRateNow => '지금 평가하기';
+
+  @override
+  String get errorBoundaryTitle => '문제가 발생했습니다';
+
+  @override
+  String get errorBoundaryBody => '오류를 기록했습니다. 다시 시도하거나 앱을 재시작하세요.';
+
+  @override
+  String get betaGotIt => '확인';
+
+  @override
+  String get later => '나중에';
+
+  @override
+  String get ratingBody => '평가는 저희가 개선하고 더 많은 판매자에게 다가가는 데 도움이 됩니다.';
+
+  @override
+  String get errorDetails => '오류 세부정보';
+
+  @override
+  String get debugDetails => '세부정보';
+
+  @override
+  String get errorUnknown => '알 수 없음';
+
+  @override
+  String get errorNoStack => '스택 추적 없음';
+
+  @override
+  String get betaBadge => '베타';
+
+  @override
+  String get soonBadge => '곧';
+
+  @override
+  String get betaFeatureTitle => '베타 기능';
+
+  @override
+  String get betaFeatureBody => '이 기능은 베타입니다. 의견을 보내주시면 개선에 도움이 됩니다.';
+
+  @override
+  String get betaMiGan => '처음 사용할 때 약 30MB 모델을 내려받습니다';
+
+  @override
+  String get betaRealEsrgan => '처음 사용할 때 약 67MB 모델을 내려받습니다';
+
+  @override
+  String get betaBatch => '베타: 한 번에 최대 50장 권장';
+
+  @override
+  String get betaBrand => '베타 — 의견을 보내주시면 개선에 도움이 됩니다';
+
+  @override
+  String get betaRecipes => '원탭 레시피 — 베타 품질';
+
+  @override
+  String get betaRelight => '고급 조명 — 의견을 환영합니다';
 }

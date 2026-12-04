@@ -1151,4 +1151,148 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'Gambar gratis habis sebelum selesai. Tingkatkan ke Pro.';
+
+  @override
+  String get chatHistoryTitle => 'Riwayat Chat';
+
+  @override
+  String get chatHistoryClearTitle => 'Hapus riwayat?';
+
+  @override
+  String get chatHistoryClearBody => 'Tidak dapat dibatalkan';
+
+  @override
+  String get chatHistoryEmptyTitle => 'Belum ada riwayat';
+
+  @override
+  String get chatHistoryEmptySub => 'Hasil edit Anda akan muncul di sini';
+
+  @override
+  String get historyOpRemoveBg => 'Latar dihapus';
+
+  @override
+  String get historyOpEnhance => 'Ditingkatkan';
+
+  @override
+  String get historyOpShadow => 'Bayangan ditambahkan';
+
+  @override
+  String get historyOpRelight => 'Pencahayaan diubah';
+
+  @override
+  String get historyOpWhiteBalance => 'Warna diseimbangkan';
+
+  @override
+  String get historyOpInpaint => 'Objek dihapus';
+
+  @override
+  String get historyOpDeblur => 'Dipertajam';
+
+  @override
+  String get historyOpLowLight => 'Dicerahkan';
+
+  @override
+  String get historyOpUpscale => 'Diperbesar';
+
+  @override
+  String get historyOpPortraitBlur => 'Latar diburamkan';
+
+  @override
+  String get historyOpFaceBrighten => 'Wajah dicerahkan';
+
+  @override
+  String get historyOpStraighten => 'Diluruskan';
+
+  @override
+  String get historyOpPerspectiveFix => 'Perspektif diperbaiki';
+
+  @override
+  String get historyOpAiEdit => 'Edit AI';
+
+  @override
+  String get timeJustNow => 'Baru saja';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count mnt lalu';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count jam lalu';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count hr lalu';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'Analisis Cerdas';
+
+  @override
+  String get ratingTitle => 'Menikmati ProductChat?';
+
+  @override
+  String get ratingRateNow => 'Beri nilai sekarang';
+
+  @override
+  String get errorBoundaryTitle => 'Terjadi kesalahan';
+
+  @override
+  String get errorBoundaryBody =>
+      'Kesalahan telah dicatat. Coba lagi atau mulai ulang aplikasi.';
+
+  @override
+  String get betaGotIt => 'Mengerti';
+
+  @override
+  String get later => 'Nanti';
+
+  @override
+  String get ratingBody =>
+      'Penilaian Anda membantu kami berkembang dan menjangkau lebih banyak penjual.';
+
+  @override
+  String get errorDetails => 'Detail Kesalahan';
+
+  @override
+  String get debugDetails => 'Detail';
+
+  @override
+  String get errorUnknown => 'Tidak diketahui';
+
+  @override
+  String get errorNoStack => 'Tidak ada jejak tumpukan';
+
+  @override
+  String get betaBadge => 'BETA';
+
+  @override
+  String get soonBadge => 'SEGERA';
+
+  @override
+  String get betaFeatureTitle => 'Fitur Beta';
+
+  @override
+  String get betaFeatureBody =>
+      'Fitur ini masih beta. Masukan Anda membantu kami memperbaikinya.';
+
+  @override
+  String get betaMiGan => 'Pemakaian pertama mengunduh model ~30MB';
+
+  @override
+  String get betaRealEsrgan => 'Pemakaian pertama mengunduh model ~67MB';
+
+  @override
+  String get betaBatch => 'Beta: disarankan batch maksimal 50 gambar';
+
+  @override
+  String get betaBrand => 'Beta — masukan Anda membantu kami berkembang';
+
+  @override
+  String get betaRecipes => 'Resep sekali ketuk — kualitas beta';
+
+  @override
+  String get betaRelight => 'Pencahayaan lanjutan — masukan sangat diharapkan';
 }

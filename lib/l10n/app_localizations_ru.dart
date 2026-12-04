@@ -1154,4 +1154,148 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'Бесплатные фото закончились до завершения. Оформите Pro.';
+
+  @override
+  String get chatHistoryTitle => 'История чата';
+
+  @override
+  String get chatHistoryClearTitle => 'Очистить историю?';
+
+  @override
+  String get chatHistoryClearBody => 'Отменить это нельзя';
+
+  @override
+  String get chatHistoryEmptyTitle => 'Истории пока нет';
+
+  @override
+  String get chatHistoryEmptySub => 'Здесь появятся ваши правки';
+
+  @override
+  String get historyOpRemoveBg => 'Фон удалён';
+
+  @override
+  String get historyOpEnhance => 'Улучшено';
+
+  @override
+  String get historyOpShadow => 'Тень добавлена';
+
+  @override
+  String get historyOpRelight => 'Освещение изменено';
+
+  @override
+  String get historyOpWhiteBalance => 'Цвет сбалансирован';
+
+  @override
+  String get historyOpInpaint => 'Объект удалён';
+
+  @override
+  String get historyOpDeblur => 'Повышена резкость';
+
+  @override
+  String get historyOpLowLight => 'Осветлено';
+
+  @override
+  String get historyOpUpscale => 'Увеличено';
+
+  @override
+  String get historyOpPortraitBlur => 'Фон размыт';
+
+  @override
+  String get historyOpFaceBrighten => 'Лицо осветлено';
+
+  @override
+  String get historyOpStraighten => 'Выровнено';
+
+  @override
+  String get historyOpPerspectiveFix => 'Перспектива исправлена';
+
+  @override
+  String get historyOpAiEdit => 'ИИ-правка';
+
+  @override
+  String get timeJustNow => 'Только что';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count мин назад';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count ч назад';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count дн назад';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'Умный анализ';
+
+  @override
+  String get ratingTitle => 'Нравится ProductChat?';
+
+  @override
+  String get ratingRateNow => 'Оценить сейчас';
+
+  @override
+  String get errorBoundaryTitle => 'Что-то пошло не так';
+
+  @override
+  String get errorBoundaryBody =>
+      'Ошибка записана. Попробуйте ещё раз или перезапустите приложение.';
+
+  @override
+  String get betaGotIt => 'Понятно';
+
+  @override
+  String get later => 'Позже';
+
+  @override
+  String get ratingBody =>
+      'Ваша оценка помогает нам стать лучше и охватить больше продавцов.';
+
+  @override
+  String get errorDetails => 'Подробности ошибки';
+
+  @override
+  String get debugDetails => 'Подробности';
+
+  @override
+  String get errorUnknown => 'Неизвестно';
+
+  @override
+  String get errorNoStack => 'Нет трассировки стека';
+
+  @override
+  String get betaBadge => 'БЕТА';
+
+  @override
+  String get soonBadge => 'СКОРО';
+
+  @override
+  String get betaFeatureTitle => 'Бета-функция';
+
+  @override
+  String get betaFeatureBody =>
+      'Эта функция в бете. Ваш отзыв помогает нам её улучшить.';
+
+  @override
+  String get betaMiGan => 'При первом запуске скачивается модель ~30 МБ';
+
+  @override
+  String get betaRealEsrgan => 'При первом запуске скачивается модель ~67 МБ';
+
+  @override
+  String get betaBatch => 'Бета: рекомендуются пакеты до 50 изображений';
+
+  @override
+  String get betaBrand => 'Бета — ваш отзыв помогает нам стать лучше';
+
+  @override
+  String get betaRecipes => 'Рецепты в одно касание — бета-качество';
+
+  @override
+  String get betaRelight => 'Продвинутое освещение — ждём ваших отзывов';
 }

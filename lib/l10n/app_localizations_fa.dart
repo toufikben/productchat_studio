@@ -1149,4 +1149,150 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'عکس‌های رایگان پیش از پایان تمام شد. برای ادامه به نسخه حرفه‌ای ارتقا دهید.';
+
+  @override
+  String get chatHistoryTitle => 'تاریخچه گفتگو';
+
+  @override
+  String get chatHistoryClearTitle => 'تاریخچه پاک شود؟';
+
+  @override
+  String get chatHistoryClearBody => 'قابل بازگشت نیست';
+
+  @override
+  String get chatHistoryEmptyTitle => 'هنوز تاریخچه‌ای نیست';
+
+  @override
+  String get chatHistoryEmptySub => 'ویرایش‌های شما اینجا نمایش داده می‌شوند';
+
+  @override
+  String get historyOpRemoveBg => 'پس‌زمینه حذف شد';
+
+  @override
+  String get historyOpEnhance => 'بهبود یافت';
+
+  @override
+  String get historyOpShadow => 'سایه اضافه شد';
+
+  @override
+  String get historyOpRelight => 'نور تغییر کرد';
+
+  @override
+  String get historyOpWhiteBalance => 'رنگ متوازن شد';
+
+  @override
+  String get historyOpInpaint => 'شیء حذف شد';
+
+  @override
+  String get historyOpDeblur => 'واضح شد';
+
+  @override
+  String get historyOpLowLight => 'روشن شد';
+
+  @override
+  String get historyOpUpscale => 'بزرگ شد';
+
+  @override
+  String get historyOpPortraitBlur => 'پس‌زمینه محو شد';
+
+  @override
+  String get historyOpFaceBrighten => 'چهره روشن شد';
+
+  @override
+  String get historyOpStraighten => 'تراز شد';
+
+  @override
+  String get historyOpPerspectiveFix => 'پرسپکتیو اصلاح شد';
+
+  @override
+  String get historyOpAiEdit => 'ویرایش با هوش مصنوعی';
+
+  @override
+  String get timeJustNow => 'همین حالا';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count دقیقه پیش';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count ساعت پیش';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count روز پیش';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'تحلیل هوشمند';
+
+  @override
+  String get ratingTitle => 'از ProductChat لذت می‌برید؟';
+
+  @override
+  String get ratingRateNow => 'اکنون امتیاز دهید';
+
+  @override
+  String get errorBoundaryTitle => 'مشکلی پیش آمد';
+
+  @override
+  String get errorBoundaryBody =>
+      'خطا ثبت شد. می‌توانید دوباره تلاش کنید یا برنامه را دوباره اجرا کنید.';
+
+  @override
+  String get betaGotIt => 'متوجه شدم';
+
+  @override
+  String get later => 'بعداً';
+
+  @override
+  String get ratingBody =>
+      'امتیاز شما به ما کمک می‌کند بهتر شویم و به فروشندگان بیشتری برسیم.';
+
+  @override
+  String get errorDetails => 'جزئیات خطا';
+
+  @override
+  String get debugDetails => 'جزئیات';
+
+  @override
+  String get errorUnknown => 'نامشخص';
+
+  @override
+  String get errorNoStack => 'ردیابی پشته موجود نیست';
+
+  @override
+  String get betaBadge => 'آزمایشی';
+
+  @override
+  String get soonBadge => 'به‌زودی';
+
+  @override
+  String get betaFeatureTitle => 'قابلیت آزمایشی';
+
+  @override
+  String get betaFeatureBody =>
+      'این قابلیت آزمایشی است. بازخورد شما به بهبود آن کمک می‌کند.';
+
+  @override
+  String get betaMiGan =>
+      'اولین استفاده به دانلود مدلی حدود ۳۰ مگابایت نیاز دارد';
+
+  @override
+  String get betaRealEsrgan =>
+      'اولین استفاده به دانلود مدلی حدود ۶۷ مگابایت نیاز دارد';
+
+  @override
+  String get betaBatch => 'آزمایشی: دسته‌های تا ۵۰ تصویر توصیه می‌شود';
+
+  @override
+  String get betaBrand => 'آزمایشی — بازخورد شما به بهبود کمک می‌کند';
+
+  @override
+  String get betaRecipes => 'دستورهای تک‌لمسی — کیفیت آزمایشی';
+
+  @override
+  String get betaRelight => 'نور پیشرفته — از بازخورد شما سپاسگزاریم';
 }

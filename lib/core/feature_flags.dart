@@ -18,13 +18,11 @@ enum FeatureTier { stable, beta, comingSoon, disabled }
 class FeatureFlag {
   final String key;
   final FeatureTier tier;
-  final String? betaMessage;
   final DateTime? expectedRelease;
 
   const FeatureFlag({
     required this.key,
     required this.tier,
-    this.betaMessage,
     this.expectedRelease,
   });
 
@@ -68,38 +66,20 @@ class FeatureFlags {
     'promoCode': FeatureFlag(key: 'promoCode', tier: FeatureTier.stable),
 
     // ─── ⚡ Beta ───
-    'miGan': FeatureFlag(
-        key: 'miGan',
-        tier: FeatureTier.beta,
-        betaMessage: 'First use requires a ~30MB model download'),
+    'miGan': FeatureFlag(key: 'miGan', tier: FeatureTier.beta),
     // `lamaInpaint` was beta, i.e. enabled, while docs/MODEL_INVENTORY.md
     // records MI-GAN's runtime as "not pinned" and AI_HANDOFF.md says to keep
     // it disabled until the commercial question is settled. LaMa is also the
     // one model whose Places2 provenance is unresolved. Disabled, not beta.
-    'lamaInpaint': FeatureFlag(
-        key: 'lamaInpaint',
-        tier: FeatureTier.disabled,
-        betaMessage: 'Inpainting runs on MI-GAN; the LaMa path is retired'),
-    'realEsrgan': FeatureFlag(
-        key: 'realEsrgan',
-        tier: FeatureTier.beta,
-        betaMessage: 'First use requires a ~67MB model download'),
-    'batchProcessing': FeatureFlag(
-        key: 'batchProcessing',
-        tier: FeatureTier.beta,
-        betaMessage: 'Beta: batches up to 50 images recommended'),
-    'brandIdentity': FeatureFlag(
-        key: 'brandIdentity',
-        tier: FeatureTier.beta,
-        betaMessage: 'Beta — your feedback helps us improve'),
-    'recipesAutomation': FeatureFlag(
-        key: 'recipesAutomation',
-        tier: FeatureTier.beta,
-        betaMessage: 'One-tap recipes — beta quality'),
-    'relightAdvanced': FeatureFlag(
-        key: 'relightAdvanced',
-        tier: FeatureTier.beta,
-        betaMessage: 'Advanced lighting — feedback appreciated'),
+    'lamaInpaint': FeatureFlag(key: 'lamaInpaint', tier: FeatureTier.disabled),
+    'realEsrgan': FeatureFlag(key: 'realEsrgan', tier: FeatureTier.beta),
+    'batchProcessing':
+        FeatureFlag(key: 'batchProcessing', tier: FeatureTier.beta),
+    'brandIdentity': FeatureFlag(key: 'brandIdentity', tier: FeatureTier.beta),
+    'recipesAutomation':
+        FeatureFlag(key: 'recipesAutomation', tier: FeatureTier.beta),
+    'relightAdvanced':
+        FeatureFlag(key: 'relightAdvanced', tier: FeatureTier.beta),
 
     // ─── 🚧 Coming Soon ───
     'conversationalEdit':
@@ -127,7 +107,6 @@ class FeatureFlags {
     return FeatureFlag(
       key: base.key,
       tier: _tierFromString(remoteTierStr),
-      betaMessage: base.betaMessage,
       expectedRelease: base.expectedRelease,
     );
   }

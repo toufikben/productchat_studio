@@ -1125,4 +1125,145 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get errQuotaRace => '编辑完成前免费张数已用完。请升级专业版。';
+
+  @override
+  String get chatHistoryTitle => '聊天记录';
+
+  @override
+  String get chatHistoryClearTitle => '清除记录？';
+
+  @override
+  String get chatHistoryClearBody => '此操作无法撤销';
+
+  @override
+  String get chatHistoryEmptyTitle => '还没有记录';
+
+  @override
+  String get chatHistoryEmptySub => '你的编辑会显示在这里';
+
+  @override
+  String get historyOpRemoveBg => '已去除背景';
+
+  @override
+  String get historyOpEnhance => '已优化';
+
+  @override
+  String get historyOpShadow => '已添加阴影';
+
+  @override
+  String get historyOpRelight => '已更改光线';
+
+  @override
+  String get historyOpWhiteBalance => '已校正白平衡';
+
+  @override
+  String get historyOpInpaint => '已擦除物体';
+
+  @override
+  String get historyOpDeblur => '已锐化';
+
+  @override
+  String get historyOpLowLight => '已提亮';
+
+  @override
+  String get historyOpUpscale => '已放大';
+
+  @override
+  String get historyOpPortraitBlur => '已虚化背景';
+
+  @override
+  String get historyOpFaceBrighten => '已提亮面部';
+
+  @override
+  String get historyOpStraighten => '已校正角度';
+
+  @override
+  String get historyOpPerspectiveFix => '已校正透视';
+
+  @override
+  String get historyOpAiEdit => 'AI 编辑';
+
+  @override
+  String get timeJustNow => '刚刚';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count 分钟前';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count 小时前';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return '$count 天前';
+  }
+
+  @override
+  String get smartAnalysisTitle => '智能分析';
+
+  @override
+  String get ratingTitle => '喜欢 ProductChat 吗？';
+
+  @override
+  String get ratingRateNow => '立即评分';
+
+  @override
+  String get errorBoundaryTitle => '出了点问题';
+
+  @override
+  String get errorBoundaryBody => '我们已记录该错误。你可以重试或重启应用。';
+
+  @override
+  String get betaGotIt => '知道了';
+
+  @override
+  String get later => '稍后';
+
+  @override
+  String get ratingBody => '你的评分能帮助我们改进，并触达更多卖家。';
+
+  @override
+  String get errorDetails => '错误详情';
+
+  @override
+  String get debugDetails => '详情';
+
+  @override
+  String get errorUnknown => '未知';
+
+  @override
+  String get errorNoStack => '没有堆栈跟踪';
+
+  @override
+  String get betaBadge => '测试版';
+
+  @override
+  String get soonBadge => '即将';
+
+  @override
+  String get betaFeatureTitle => '测试版功能';
+
+  @override
+  String get betaFeatureBody => '此功能处于测试阶段。你的反馈能帮助我们改进。';
+
+  @override
+  String get betaMiGan => '首次使用需下载约 30MB 的模型';
+
+  @override
+  String get betaRealEsrgan => '首次使用需下载约 67MB 的模型';
+
+  @override
+  String get betaBatch => '测试版：建议每批不超过 50 张';
+
+  @override
+  String get betaBrand => '测试版 — 你的反馈能帮助我们改进';
+
+  @override
+  String get betaRecipes => '一键配方 — 测试版质量';
+
+  @override
+  String get betaRelight => '高级打光 — 欢迎反馈';
 }

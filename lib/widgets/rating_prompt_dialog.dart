@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:store_redirect/store_redirect.dart';
 import '../core/theme.dart';
+import '../l10n/app_localizations.dart';
 import '../services/rating_prompt_service.dart';
 import 'app_widgets.dart';
 
@@ -18,6 +19,7 @@ class RatingPromptDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     return AlertDialog(
       contentPadding: const EdgeInsets.all(24),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -26,13 +28,13 @@ class RatingPromptDialog extends StatelessWidget {
         children: [
           AppIcons.circle(Icons.star, size: 72),
           const SizedBox(height: 16),
-          Text('Enjoying ProductChat?',
+          Text(t.ratingTitle,
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center),
           const SizedBox(height: 12),
-          const Text(
-            'Your rating helps us improve and reach more sellers.',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+          Text(
+            t.ratingBody,
+            style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),
@@ -41,7 +43,7 @@ class RatingPromptDialog extends StatelessWidget {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Later'),
+                  child: Text(t.later),
                 ),
               ),
               const SizedBox(width: 12),
@@ -63,7 +65,7 @@ class RatingPromptDialog extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
                   ),
-                  child: const Text('Rate Now'),
+                  child: Text(t.ratingRateNow),
                 ),
               ),
             ],

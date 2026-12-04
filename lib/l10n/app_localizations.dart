@@ -2303,6 +2303,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your free images ran out before the edit finished. Upgrade to Pro to continue.'**
   String get errQuotaRace;
+
+  /// No description provided for @chatHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat History'**
+  String get chatHistoryTitle;
+
+  /// No description provided for @chatHistoryClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history?'**
+  String get chatHistoryClearTitle;
+
+  /// No description provided for @chatHistoryClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be undone'**
+  String get chatHistoryClearBody;
+
+  /// No description provided for @chatHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get chatHistoryEmptyTitle;
+
+  /// No description provided for @chatHistoryEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edits will appear here'**
+  String get chatHistoryEmptySub;
+
+  /// No description provided for @historyOpRemoveBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Background removed'**
+  String get historyOpRemoveBg;
+
+  /// No description provided for @historyOpEnhance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhanced'**
+  String get historyOpEnhance;
+
+  /// No description provided for @historyOpShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadow added'**
+  String get historyOpShadow;
+
+  /// No description provided for @historyOpRelight.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting changed'**
+  String get historyOpRelight;
+
+  /// No description provided for @historyOpWhiteBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour balanced'**
+  String get historyOpWhiteBalance;
+
+  /// No description provided for @historyOpInpaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Object removed'**
+  String get historyOpInpaint;
+
+  /// No description provided for @historyOpDeblur.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharpened'**
+  String get historyOpDeblur;
+
+  /// No description provided for @historyOpLowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Brightened'**
+  String get historyOpLowLight;
+
+  /// No description provided for @historyOpUpscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Enlarged'**
+  String get historyOpUpscale;
+
+  /// No description provided for @historyOpPortraitBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Background blurred'**
+  String get historyOpPortraitBlur;
+
+  /// No description provided for @historyOpFaceBrighten.
+  ///
+  /// In en, this message translates to:
+  /// **'Face brightened'**
+  String get historyOpFaceBrighten;
+
+  /// No description provided for @historyOpStraighten.
+  ///
+  /// In en, this message translates to:
+  /// **'Straightened'**
+  String get historyOpStraighten;
+
+  /// No description provided for @historyOpPerspectiveFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Perspective fixed'**
+  String get historyOpPerspectiveFix;
+
+  /// No description provided for @historyOpAiEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'AI edit'**
+  String get historyOpAiEdit;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get timeJustNow;
+
+  /// How long ago an edit was made, in minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}m ago'**
+  String timeMinutesAgo(int count);
+
+  /// How long ago an edit was made, in hours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}h ago'**
+  String timeHoursAgo(int count);
+
+  /// How long ago an edit was made, in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d ago'**
+  String timeDaysAgo(int count);
+
+  /// No description provided for @smartAnalysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Analysis'**
+  String get smartAnalysisTitle;
+
+  /// No description provided for @ratingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying ProductChat?'**
+  String get ratingTitle;
+
+  /// No description provided for @ratingRateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Now'**
+  String get ratingRateNow;
+
+  /// No description provided for @errorBoundaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get errorBoundaryTitle;
+
+  /// No description provided for @errorBoundaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We recorded the error. You can try again or restart the app.'**
+  String get errorBoundaryBody;
+
+  /// No description provided for @betaGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get betaGotIt;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @ratingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating helps us improve and reach more sellers.'**
+  String get ratingBody;
+
+  /// No description provided for @errorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Error Details'**
+  String get errorDetails;
+
+  /// No description provided for @debugDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get debugDetails;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get errorUnknown;
+
+  /// No description provided for @errorNoStack.
+  ///
+  /// In en, this message translates to:
+  /// **'No stack trace'**
+  String get errorNoStack;
+
+  /// No description provided for @betaBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'BETA'**
+  String get betaBadge;
+
+  /// No description provided for @soonBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'SOON'**
+  String get soonBadge;
+
+  /// No description provided for @betaFeatureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta Feature'**
+  String get betaFeatureTitle;
+
+  /// No description provided for @betaFeatureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is in beta. Your feedback helps us improve it.'**
+  String get betaFeatureBody;
+
+  /// No description provided for @betaMiGan.
+  ///
+  /// In en, this message translates to:
+  /// **'First use requires a ~30MB model download'**
+  String get betaMiGan;
+
+  /// No description provided for @betaRealEsrgan.
+  ///
+  /// In en, this message translates to:
+  /// **'First use requires a ~67MB model download'**
+  String get betaRealEsrgan;
+
+  /// No description provided for @betaBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta: batches up to 50 images recommended'**
+  String get betaBatch;
+
+  /// No description provided for @betaBrand.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta — your feedback helps us improve'**
+  String get betaBrand;
+
+  /// No description provided for @betaRecipes.
+  ///
+  /// In en, this message translates to:
+  /// **'One-tap recipes — beta quality'**
+  String get betaRecipes;
+
+  /// No description provided for @betaRelight.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced lighting — feedback appreciated'**
+  String get betaRelight;
 }
 
 class _AppLocalizationsDelegate

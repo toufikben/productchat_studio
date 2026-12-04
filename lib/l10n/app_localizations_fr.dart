@@ -1170,4 +1170,150 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get errQuotaRace =>
       'Vos images gratuites ont été épuisées avant la fin. Passez à Pro.';
+
+  @override
+  String get chatHistoryTitle => 'Historique du chat';
+
+  @override
+  String get chatHistoryClearTitle => 'Effacer l\'historique ?';
+
+  @override
+  String get chatHistoryClearBody => 'Action irréversible';
+
+  @override
+  String get chatHistoryEmptyTitle => 'Pas encore d\'historique';
+
+  @override
+  String get chatHistoryEmptySub => 'Vos retouches apparaîtront ici';
+
+  @override
+  String get historyOpRemoveBg => 'Fond supprimé';
+
+  @override
+  String get historyOpEnhance => 'Améliorée';
+
+  @override
+  String get historyOpShadow => 'Ombre ajoutée';
+
+  @override
+  String get historyOpRelight => 'Éclairage modifié';
+
+  @override
+  String get historyOpWhiteBalance => 'Couleurs équilibrées';
+
+  @override
+  String get historyOpInpaint => 'Objet supprimé';
+
+  @override
+  String get historyOpDeblur => 'Netteté';
+
+  @override
+  String get historyOpLowLight => 'Éclaircie';
+
+  @override
+  String get historyOpUpscale => 'Agrandie';
+
+  @override
+  String get historyOpPortraitBlur => 'Fond flouté';
+
+  @override
+  String get historyOpFaceBrighten => 'Visage éclairci';
+
+  @override
+  String get historyOpStraighten => 'Redressée';
+
+  @override
+  String get historyOpPerspectiveFix => 'Perspective corrigée';
+
+  @override
+  String get historyOpAiEdit => 'Retouche IA';
+
+  @override
+  String get timeJustNow => 'À l\'instant';
+
+  @override
+  String timeMinutesAgo(int count) {
+    return 'il y a $count min';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return 'il y a $count h';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    return 'il y a $count j';
+  }
+
+  @override
+  String get smartAnalysisTitle => 'Analyse intelligente';
+
+  @override
+  String get ratingTitle => 'ProductChat vous plaît ?';
+
+  @override
+  String get ratingRateNow => 'Noter maintenant';
+
+  @override
+  String get errorBoundaryTitle => 'Une erreur est survenue';
+
+  @override
+  String get errorBoundaryBody =>
+      'L\'erreur a été enregistrée. Réessayez ou redémarrez l\'application.';
+
+  @override
+  String get betaGotIt => 'Compris';
+
+  @override
+  String get later => 'Plus tard';
+
+  @override
+  String get ratingBody =>
+      'Votre note nous aide à progresser et à toucher plus de vendeurs.';
+
+  @override
+  String get errorDetails => 'Détails de l’erreur';
+
+  @override
+  String get debugDetails => 'Détails';
+
+  @override
+  String get errorUnknown => 'Inconnu';
+
+  @override
+  String get errorNoStack => 'Aucune trace de pile';
+
+  @override
+  String get betaBadge => 'BÊTA';
+
+  @override
+  String get soonBadge => 'BIENTÔT';
+
+  @override
+  String get betaFeatureTitle => 'Fonction en bêta';
+
+  @override
+  String get betaFeatureBody =>
+      'Cette fonction est en bêta. Vos retours nous aident à l’améliorer.';
+
+  @override
+  String get betaMiGan =>
+      'La première utilisation télécharge un modèle de ~30 Mo';
+
+  @override
+  String get betaRealEsrgan =>
+      'La première utilisation télécharge un modèle de ~67 Mo';
+
+  @override
+  String get betaBatch => 'Bêta : lots de 50 images maximum recommandés';
+
+  @override
+  String get betaBrand => 'Bêta — vos retours nous aident à progresser';
+
+  @override
+  String get betaRecipes => 'Recettes en un geste — qualité bêta';
+
+  @override
+  String get betaRelight => 'Éclairage avancé — vos retours sont bienvenus';
 }

@@ -296,9 +296,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         icon: const Icon(Icons.restaurant_menu),
                         label: Text(t.actionRecipes),
                       ),
-                      BetaBadge(
-                          message: FeatureFlags.flag('recipesAutomation')
-                              .betaMessage),
+                      BetaBadge(flagKey: 'recipesAutomation'),
                     ],
                   ),
                 ),

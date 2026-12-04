@@ -122,8 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: Text(
                     isPro ? t.settingsConfigureLocally : t.settingsProRequired),
                 trailing: FeatureFlags.isBeta('brandIdentity')
-                    ? BetaBadge(
-                        message: FeatureFlags.flag('brandIdentity').betaMessage)
+                    ? BetaBadge(flagKey: 'brandIdentity')
                     : null,
                 onTap: () => context.push('/brand'),
               ),
@@ -161,9 +160,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: Text(
                     isPro ? t.settingsUpTo100 : t.settingsProRequired),
                 trailing: FeatureFlags.isBeta('batchProcessing')
-                    ? BetaBadge(
-                        message:
-                            FeatureFlags.flag('batchProcessing').betaMessage)
+                    ? BetaBadge(flagKey: 'batchProcessing')
                     : null,
                 onTap: () => context.push('/batch'),
               ),
@@ -172,8 +169,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 leading: const Icon(Icons.auto_awesome_outlined),
                 title: Text(t.settingsModelsAndCapabilities),
                 trailing: FeatureFlags.isBeta('modelCenter')
-                    ? BetaBadge(
-                        message: FeatureFlags.flag('modelCenter').betaMessage)
+                    ? BetaBadge(flagKey: 'modelCenter')
                     : null,
                 onTap: () => context.push('/models'),
               ),

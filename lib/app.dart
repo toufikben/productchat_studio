@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'core/router.dart';
 import 'core/theme.dart';
@@ -68,18 +67,21 @@ class _ProductChatAppState extends ConsumerState<ProductChatApp>
   Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
-    return ErrorBoundary(
-      child: MaterialApp.router(
-        title: 'ProductChat Studio',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: themeMode.mode,
-        locale: locale.locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        routerConfig: ref.watch(routerProvider),
-      ),
+    return MaterialApp.router(
+      title: 'ProductChat Studio',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode.mode,
+      locale: locale.locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: ref.watch(routerProvider),
+      // The boundary sits *inside* the MaterialApp so its fallback has a
+      // Localizations ancestor and can be translated. Wrapping the app from
+      // outside would leave the one screen a user sees after a crash as the
+      // only untranslated surface in the app.
+      builder: (context, child) => ErrorBoundary(child: child ?? const SizedBox()),
     );
   }
 }
