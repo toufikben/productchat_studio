@@ -90,3 +90,5 @@ key.properties
 *.iws
 .vscode/*
 !.vscode/settings.json
+
+commitmsg.txt
