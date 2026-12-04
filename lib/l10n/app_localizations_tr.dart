@@ -1487,4 +1487,47 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get refundS7Body =>
       'İade talepleri için:\nE-posta: refunds@productchat.app\nYanıt süresi: 48 saat içinde\n\nLütfen ekleyin:\n• Sipariş kimliğiniz\n• İade nedeni\n• Varsa ekran görüntüleri';
+
+  @override
+  String get onboardTitle => 'Başlarken';
+
+  @override
+  String get onboardHeading =>
+      'Cihazınızda daha iyi ürün fotoğrafları oluşturun';
+
+  @override
+  String get onboardBody =>
+      'Bir görsel seçin, arka planını kaldırın veya ışığını iyileştirin ve dışa aktarmadan önce her sonucu gözden geçirin. Yerel işlemler görsellerinizi yüklemez.';
+
+  @override
+  String get onboardStart => 'Düzenlemeye başla';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'v$version ($build)';
+  }
+
+  @override
+  String get aboutWebsite => 'Web sitesi';
+
+  @override
+  String get aboutContact => 'İletişim';
+
+  @override
+  String get aboutPrivacy => 'Gizlilik Politikası';
+
+  @override
+  String get aboutTerms => 'Hizmet Şartları';
+
+  @override
+  String get aboutOpenSource => 'Açık Kaynak';
+
+  @override
+  String get aboutModelLicenses => 'Model Lisansları';
+
+  @override
+  String get aboutView => 'Görüntüle';
+
+  @override
+  String get aboutMadeWith => 'ProductChat ekibi tarafından özenle yapıldı';
 }

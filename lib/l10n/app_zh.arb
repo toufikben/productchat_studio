@@ -463,5 +463,18 @@
   "refundS6Title": "6. 免费试用",
   "refundS6Body": "7 天免费试用每位用户仅限一次。\n\n试用：\n• 提供完整的 Pro 访问权限\n• 如果你不订阅，将转为免费版（不收费）\n• 无法在同一账户上重复使用",
   "refundS7Title": "7. 联系方式",
-  "refundS7Body": "退款申请：\n邮箱：refunds@productchat.app\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图"
+  "refundS7Body": "退款申请：\n邮箱：refunds@productchat.app\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图",
+  "onboardTitle": "开始使用",
+  "onboardHeading": "在你的设备上制作更好的商品照片",
+  "onboardBody": "选择一张图片，去除背景或改善光线，并在导出前检查每一个结果。本地操作不会上传你的图片。",
+  "onboardStart": "开始编辑",
+  "aboutVersion": "v{version}（{build}）",
+  "aboutWebsite": "网站",
+  "aboutContact": "联系方式",
+  "aboutPrivacy": "隐私政策",
+  "aboutTerms": "服务条款",
+  "aboutOpenSource": "开源",
+  "aboutModelLicenses": "模型许可",
+  "aboutView": "查看",
+  "aboutMadeWith": "由 ProductChat 团队用心制作"
 }

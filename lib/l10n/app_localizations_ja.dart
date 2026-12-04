@@ -1459,4 +1459,46 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get refundS7Body =>
       '返金のご依頼:\nメール: refunds@productchat.app\n返信時間: 48時間以内\n\n以下をご記載ください:\n• 注文 ID\n• 返金の理由\n• 該当する場合はスクリーンショット';
+
+  @override
+  String get onboardTitle => 'はじめに';
+
+  @override
+  String get onboardHeading => '端末上でより良い商品写真を作成';
+
+  @override
+  String get onboardBody =>
+      '画像を選び、背景を削除したり光を整えたりして、書き出す前に結果を確認できます。ローカル処理では画像はアップロードされません。';
+
+  @override
+  String get onboardStart => '編集を始める';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'v$version ($build)';
+  }
+
+  @override
+  String get aboutWebsite => 'ウェブサイト';
+
+  @override
+  String get aboutContact => 'お問い合わせ';
+
+  @override
+  String get aboutPrivacy => 'プライバシーポリシー';
+
+  @override
+  String get aboutTerms => '利用規約';
+
+  @override
+  String get aboutOpenSource => 'オープンソース';
+
+  @override
+  String get aboutModelLicenses => 'モデルライセンス';
+
+  @override
+  String get aboutView => '表示';
+
+  @override
+  String get aboutMadeWith => 'ProductChat チームが心を込めて制作';
 }

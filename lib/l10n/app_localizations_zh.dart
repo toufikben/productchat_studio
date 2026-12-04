@@ -1456,4 +1456,45 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get refundS7Body =>
       '退款申请：\n邮箱：refunds@productchat.app\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图';
+
+  @override
+  String get onboardTitle => '开始使用';
+
+  @override
+  String get onboardHeading => '在你的设备上制作更好的商品照片';
+
+  @override
+  String get onboardBody => '选择一张图片，去除背景或改善光线，并在导出前检查每一个结果。本地操作不会上传你的图片。';
+
+  @override
+  String get onboardStart => '开始编辑';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'v$version（$build）';
+  }
+
+  @override
+  String get aboutWebsite => '网站';
+
+  @override
+  String get aboutContact => '联系方式';
+
+  @override
+  String get aboutPrivacy => '隐私政策';
+
+  @override
+  String get aboutTerms => '服务条款';
+
+  @override
+  String get aboutOpenSource => '开源';
+
+  @override
+  String get aboutModelLicenses => '模型许可';
+
+  @override
+  String get aboutView => '查看';
+
+  @override
+  String get aboutMadeWith => '由 ProductChat 团队用心制作';
 }

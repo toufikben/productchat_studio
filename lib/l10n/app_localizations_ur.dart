@@ -1488,4 +1488,46 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get refundS7Body =>
       'رقم واپسی کی درخواستوں کے لیے:\nای میل: refunds@productchat.app\nجواب کا وقت: 48 گھنٹوں کے اندر\n\nبراہِ کرم شامل کریں:\n• آپ کی آرڈر آئی ڈی\n• رقم واپسی کی وجہ\n• اگر لاگو ہو تو اسکرین شاٹس';
+
+  @override
+  String get onboardTitle => 'شروعات';
+
+  @override
+  String get onboardHeading => 'اپنے ڈیوائس پر بہتر پروڈکٹ تصاویر بنائیں';
+
+  @override
+  String get onboardBody =>
+      'ایک تصویر منتخب کریں، اس کا پس منظر ہٹائیں یا روشنی بہتر کریں، اور ایکسپورٹ سے پہلے ہر نتیجہ کا جائزہ لیں۔ مقامی کارروائیاں آپ کی تصاویر اپ لوڈ نہیں کرتیں۔';
+
+  @override
+  String get onboardStart => 'ترمیم شروع کریں';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'v$version ($build)';
+  }
+
+  @override
+  String get aboutWebsite => 'ویب سائٹ';
+
+  @override
+  String get aboutContact => 'رابطہ';
+
+  @override
+  String get aboutPrivacy => 'رازداری کی پالیسی';
+
+  @override
+  String get aboutTerms => 'شرائطِ خدمت';
+
+  @override
+  String get aboutOpenSource => 'اوپن سورس';
+
+  @override
+  String get aboutModelLicenses => 'ماڈل لائسنس';
+
+  @override
+  String get aboutView => 'دیکھیں';
+
+  @override
+  String get aboutMadeWith => 'ProductChat ٹیم نے توجہ سے بنایا';
 }

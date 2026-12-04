@@ -2909,6 +2909,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable'**
   String get refundS7Body;
+
+  /// No description provided for @onboardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get onboardTitle;
+
+  /// No description provided for @onboardHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Create better product photos locally'**
+  String get onboardHeading;
+
+  /// No description provided for @onboardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an image, remove its background or improve its light, and review every result before export. Local operations do not upload your images.'**
+  String get onboardBody;
+
+  /// No description provided for @onboardStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start editing'**
+  String get onboardStart;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'v{version} ({build})'**
+  String aboutVersion(String version, String build);
+
+  /// No description provided for @aboutWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get aboutWebsite;
+
+  /// No description provided for @aboutContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get aboutContact;
+
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get aboutPrivacy;
+
+  /// No description provided for @aboutTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get aboutTerms;
+
+  /// No description provided for @aboutOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Source'**
+  String get aboutOpenSource;
+
+  /// No description provided for @aboutModelLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Model Licenses'**
+  String get aboutModelLicenses;
+
+  /// No description provided for @aboutView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get aboutView;
+
+  /// No description provided for @aboutMadeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with care by the ProductChat Team'**
+  String get aboutMadeWith;
 }
 
 class _AppLocalizationsDelegate

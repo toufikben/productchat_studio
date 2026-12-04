@@ -463,5 +463,18 @@
   "refundS6Title": "6. Prova gratuita",
   "refundS6Body": "La prova gratuita di 7 giorni è disponibile una volta per utente.\n\nProva:\n• Concede pieno accesso Pro\n• Passa al piano gratuito (senza addebiti) se non ti abboni\n• Non può essere ripetuta sullo stesso account",
   "refundS7Title": "7. Contatti",
-  "refundS7Body": "Per richieste di rimborso:\nEmail: refunds@productchat.app\nTempo di risposta: entro 48 ore\n\nIncludi:\n• il tuo ID ordine\n• il motivo del rimborso\n• screenshot se applicabile"
+  "refundS7Body": "Per richieste di rimborso:\nEmail: refunds@productchat.app\nTempo di risposta: entro 48 ore\n\nIncludi:\n• il tuo ID ordine\n• il motivo del rimborso\n• screenshot se applicabile",
+  "onboardTitle": "Per iniziare",
+  "onboardHeading": "Crea foto prodotto migliori sul tuo dispositivo",
+  "onboardBody": "Scegli un’immagine, rimuovi lo sfondo o migliora la luce e controlla ogni risultato prima dell’esportazione. Le operazioni locali non caricano le tue immagini.",
+  "onboardStart": "Inizia a modificare",
+  "aboutVersion": "v{version} ({build})",
+  "aboutWebsite": "Sito web",
+  "aboutContact": "Contatti",
+  "aboutPrivacy": "Informativa sulla privacy",
+  "aboutTerms": "Termini di servizio",
+  "aboutOpenSource": "Open source",
+  "aboutModelLicenses": "Licenze dei modelli",
+  "aboutView": "Apri",
+  "aboutMadeWith": "Realizzato con cura dal team ProductChat"
 }

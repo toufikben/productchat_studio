@@ -463,5 +463,18 @@
   "refundS6Title": "6. 무료 체험",
   "refundS6Body": "7일 무료 체험은 사용자당 한 번 제공됩니다.\n\n체험:\n• Pro 전체 접근 권한을 부여합니다\n• 구독하지 않으면 무료 요금제로 전환됩니다(요금 없음)\n• 같은 계정에서 반복할 수 없습니다",
   "refundS7Title": "7. 문의",
-  "refundS7Body": "환불 요청:\n이메일: refunds@productchat.app\n응답 시간: 48시간 이내\n\n다음을 포함해 주세요:\n• 주문 ID\n• 환불 사유\n• 해당되는 경우 스크린샷"
+  "refundS7Body": "환불 요청:\n이메일: refunds@productchat.app\n응답 시간: 48시간 이내\n\n다음을 포함해 주세요:\n• 주문 ID\n• 환불 사유\n• 해당되는 경우 스크린샷",
+  "onboardTitle": "시작하기",
+  "onboardHeading": "기기에서 더 나은 상품 사진을 만드세요",
+  "onboardBody": "이미지를 고르고 배경을 지우거나 빛을 개선한 뒤, 내보내기 전에 결과를 확인하세요. 로컬 작업은 이미지를 업로드하지 않습니다.",
+  "onboardStart": "편집 시작",
+  "aboutVersion": "v{version} ({build})",
+  "aboutWebsite": "웹사이트",
+  "aboutContact": "문의",
+  "aboutPrivacy": "개인정보 처리방침",
+  "aboutTerms": "서비스 약관",
+  "aboutOpenSource": "오픈 소스",
+  "aboutModelLicenses": "모델 라이선스",
+  "aboutView": "보기",
+  "aboutMadeWith": "ProductChat 팀이 정성을 담아 만들었습니다"
 }

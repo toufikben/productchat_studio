@@ -1493,4 +1493,47 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get refundS7Body =>
       'Para pedidos de reembolso:\nE-mail: refunds@productchat.app\nPrazo de resposta: em até 48 horas\n\nInclua:\n• Seu ID de pedido\n• Motivo do reembolso\n• Capturas de tela, se aplicável';
+
+  @override
+  String get onboardTitle => 'Primeiros passos';
+
+  @override
+  String get onboardHeading =>
+      'Crie fotos de produto melhores no seu dispositivo';
+
+  @override
+  String get onboardBody =>
+      'Escolha uma imagem, remova o fundo ou melhore a luz e revise cada resultado antes de exportar. As operações locais não enviam suas imagens.';
+
+  @override
+  String get onboardStart => 'Começar a editar';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'v$version ($build)';
+  }
+
+  @override
+  String get aboutWebsite => 'Site';
+
+  @override
+  String get aboutContact => 'Contato';
+
+  @override
+  String get aboutPrivacy => 'Política de privacidade';
+
+  @override
+  String get aboutTerms => 'Termos de serviço';
+
+  @override
+  String get aboutOpenSource => 'Código aberto';
+
+  @override
+  String get aboutModelLicenses => 'Licenças de modelos';
+
+  @override
+  String get aboutView => 'Ver';
+
+  @override
+  String get aboutMadeWith => 'Feito com cuidado pela equipe ProductChat';
 }

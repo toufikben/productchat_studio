@@ -1486,4 +1486,46 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get refundS7Body =>
       'برای درخواست بازپرداخت:\nایمیل: refunds@productchat.app\nزمان پاسخ: حداکثر ۴۸ ساعت\n\nلطفاً موارد زیر را بنویسید:\n• شناسه سفارش\n• دلیل بازپرداخت\n• تصاویر در صورت وجود';
+
+  @override
+  String get onboardTitle => 'شروع کار';
+
+  @override
+  String get onboardHeading => 'عکس‌های بهتری از محصول، روی دستگاه خود بسازید';
+
+  @override
+  String get onboardBody =>
+      'تصویری انتخاب کنید، پس‌زمینه‌اش را حذف یا نور آن را بهتر کنید و هر نتیجه را پیش از خروجی بررسی کنید. عملیات محلی تصاویر شما را آپلود نمی‌کند.';
+
+  @override
+  String get onboardStart => 'شروع ویرایش';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'نسخه $version ($build)';
+  }
+
+  @override
+  String get aboutWebsite => 'وب‌سایت';
+
+  @override
+  String get aboutContact => 'تماس';
+
+  @override
+  String get aboutPrivacy => 'سیاست حریم خصوصی';
+
+  @override
+  String get aboutTerms => 'شرایط استفاده';
+
+  @override
+  String get aboutOpenSource => 'متن‌باز';
+
+  @override
+  String get aboutModelLicenses => 'مجوزهای مدل';
+
+  @override
+  String get aboutView => 'مشاهده';
+
+  @override
+  String get aboutMadeWith => 'با دقت توسط تیم ProductChat ساخته شده';
 }

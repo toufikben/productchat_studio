@@ -463,5 +463,18 @@
   "refundS6Title": "6. Ücretsiz Deneme",
   "refundS6Body": "7 günlük ücretsiz deneme, kullanıcı başına bir kez sunulur.\n\nDeneme:\n• Tam Pro erişimi sağlar\n• Abone olmazsanız ücretsiz plana geçer (ücret alınmaz)\n• Aynı hesapta tekrarlanamaz",
   "refundS7Title": "7. İletişim",
-  "refundS7Body": "İade talepleri için:\nE-posta: refunds@productchat.app\nYanıt süresi: 48 saat içinde\n\nLütfen ekleyin:\n• Sipariş kimliğiniz\n• İade nedeni\n• Varsa ekran görüntüleri"
+  "refundS7Body": "İade talepleri için:\nE-posta: refunds@productchat.app\nYanıt süresi: 48 saat içinde\n\nLütfen ekleyin:\n• Sipariş kimliğiniz\n• İade nedeni\n• Varsa ekran görüntüleri",
+  "onboardTitle": "Başlarken",
+  "onboardHeading": "Cihazınızda daha iyi ürün fotoğrafları oluşturun",
+  "onboardBody": "Bir görsel seçin, arka planını kaldırın veya ışığını iyileştirin ve dışa aktarmadan önce her sonucu gözden geçirin. Yerel işlemler görsellerinizi yüklemez.",
+  "onboardStart": "Düzenlemeye başla",
+  "aboutVersion": "v{version} ({build})",
+  "aboutWebsite": "Web sitesi",
+  "aboutContact": "İletişim",
+  "aboutPrivacy": "Gizlilik Politikası",
+  "aboutTerms": "Hizmet Şartları",
+  "aboutOpenSource": "Açık Kaynak",
+  "aboutModelLicenses": "Model Lisansları",
+  "aboutView": "Görüntüle",
+  "aboutMadeWith": "ProductChat ekibi tarafından özenle yapıldı"
 }

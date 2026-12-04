@@ -463,5 +463,18 @@
   "refundS6Title": "6. Uji Coba Gratis",
   "refundS6Body": "Uji coba gratis 7 hari tersedia sekali per pengguna.\n\nUji coba:\n• Memberi akses Pro penuh\n• Berubah ke paket gratis (tanpa biaya) jika tidak berlangganan\n• Tidak dapat diulang pada akun yang sama",
   "refundS7Title": "7. Kontak",
-  "refundS7Body": "Untuk permintaan pengembalian dana:\nEmail: refunds@productchat.app\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada"
+  "refundS7Body": "Untuk permintaan pengembalian dana:\nEmail: refunds@productchat.app\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada",
+  "onboardTitle": "Memulai",
+  "onboardHeading": "Buat foto produk lebih baik di perangkat Anda",
+  "onboardBody": "Pilih gambar, hapus latarnya atau perbaiki pencahayaannya, lalu tinjau setiap hasil sebelum ekspor. Operasi lokal tidak mengunggah gambar Anda.",
+  "onboardStart": "Mulai mengedit",
+  "aboutVersion": "v{version} ({build})",
+  "aboutWebsite": "Situs web",
+  "aboutContact": "Kontak",
+  "aboutPrivacy": "Kebijakan Privasi",
+  "aboutTerms": "Ketentuan Layanan",
+  "aboutOpenSource": "Sumber Terbuka",
+  "aboutModelLicenses": "Lisensi Model",
+  "aboutView": "Lihat",
+  "aboutMadeWith": "Dibuat dengan teliti oleh Tim ProductChat"
 }

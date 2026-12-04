@@ -569,5 +569,21 @@
   "refundS6Title": "6. Free Trial",
   "refundS6Body": "A 7-day free trial is available once per user.\n\nTrial:\n• Grants full Pro access\n• Converts to the free tier (no charge) if you do not subscribe\n• Cannot be repeated on the same account",
   "refundS7Title": "7. Contact",
-  "refundS7Body": "For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable"
+  "refundS7Body": "For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable",
+  "onboardTitle": "Getting started",
+  "onboardHeading": "Create better product photos locally",
+  "onboardBody": "Choose an image, remove its background or improve its light, and review every result before export. Local operations do not upload your images.",
+  "onboardStart": "Start editing",
+  "aboutVersion": "v{version} ({build})",
+  "aboutWebsite": "Website",
+  "aboutContact": "Contact",
+  "aboutPrivacy": "Privacy Policy",
+  "aboutTerms": "Terms of Service",
+  "aboutOpenSource": "Open Source",
+  "aboutModelLicenses": "Model Licenses",
+  "aboutView": "View",
+  "aboutMadeWith": "Made with care by the ProductChat Team",
+  "@aboutVersion": {
+    "placeholders": {"version":{"type":"String"},"build":{"type":"String"}}
+  }
 }

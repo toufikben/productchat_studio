@@ -1486,4 +1486,46 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get refundS7Body =>
       'Untuk permintaan pengembalian dana:\nEmail: refunds@productchat.app\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada';
+
+  @override
+  String get onboardTitle => 'Memulai';
+
+  @override
+  String get onboardHeading => 'Buat foto produk lebih baik di perangkat Anda';
+
+  @override
+  String get onboardBody =>
+      'Pilih gambar, hapus latarnya atau perbaiki pencahayaannya, lalu tinjau setiap hasil sebelum ekspor. Operasi lokal tidak mengunggah gambar Anda.';
+
+  @override
+  String get onboardStart => 'Mulai mengedit';
+
+  @override
+  String aboutVersion(String version, String build) {
+    return 'v$version ($build)';
+  }
+
+  @override
+  String get aboutWebsite => 'Situs web';
+
+  @override
+  String get aboutContact => 'Kontak';
+
+  @override
+  String get aboutPrivacy => 'Kebijakan Privasi';
+
+  @override
+  String get aboutTerms => 'Ketentuan Layanan';
+
+  @override
+  String get aboutOpenSource => 'Sumber Terbuka';
+
+  @override
+  String get aboutModelLicenses => 'Lisensi Model';
+
+  @override
+  String get aboutView => 'Lihat';
+
+  @override
+  String get aboutMadeWith => 'Dibuat dengan teliti oleh Tim ProductChat';
 }

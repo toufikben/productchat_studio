@@ -463,5 +463,18 @@
   "refundS6Title": "6. Kostenlose Testphase",
   "refundS6Body": "Eine 7-tägige kostenlose Testphase ist einmal pro Nutzer verfügbar.\n\nTestphase:\n• Gewährt vollen Pro-Zugang\n• Geht ohne Berechnung in die kostenlose Stufe über, wenn du nicht abonnierst\n• Kann nicht auf demselben Konto wiederholt werden",
   "refundS7Title": "7. Kontakt",
-  "refundS7Body": "Für Erstattungsanfragen:\nE-Mail: refunds@productchat.app\nAntwortzeit: innerhalb von 48 Stunden\n\nBitte angeben:\n• Deine Bestellnummer\n• Grund der Erstattung\n• Screenshots, falls zutreffend"
+  "refundS7Body": "Für Erstattungsanfragen:\nE-Mail: refunds@productchat.app\nAntwortzeit: innerhalb von 48 Stunden\n\nBitte angeben:\n• Deine Bestellnummer\n• Grund der Erstattung\n• Screenshots, falls zutreffend",
+  "onboardTitle": "Erste Schritte",
+  "onboardHeading": "Bessere Produktfotos direkt auf dem Gerät",
+  "onboardBody": "Wähle ein Bild, entferne den Hintergrund oder verbessere das Licht und prüfe jedes Ergebnis vor dem Export. Lokale Vorgänge laden deine Bilder nicht hoch.",
+  "onboardStart": "Jetzt bearbeiten",
+  "aboutVersion": "v{version} ({build})",
+  "aboutWebsite": "Website",
+  "aboutContact": "Kontakt",
+  "aboutPrivacy": "Datenschutz",
+  "aboutTerms": "Nutzungsbedingungen",
+  "aboutOpenSource": "Open Source",
+  "aboutModelLicenses": "Modelllizenzen",
+  "aboutView": "Ansehen",
+  "aboutMadeWith": "Mit Sorgfalt vom ProductChat-Team"
 }
