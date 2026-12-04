@@ -127,4 +127,39 @@ void main() {
     await pumpHome(tester, const Size(430, 1000));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('three quick actions share one row on a 320dp phone',
+      (tester) async {
+    // A 320dp phone is the narrowest width this app supports. The dashboard
+    // pads 20dp a side and the row spaces its tiles 12dp apart, so three tiles
+    // get (320 - 40 - 24) / 3 = 85.3dp each. The old formula clamped that to a
+    // floor of 88dp, which needs 88*3 + 12*2 = 288 inside 280 available - so
+    // the third tile silently dropped to a second row and the grid stopped
+    // being a grid.
+    await pumpHome(tester, const Size(320, 780));
+
+    final tiles = find.byWidgetPredicate(
+      (w) => w.runtimeType.toString() == '_QuickActionTile',
+    );
+    expect(tiles, findsNWidgets(7));
+
+    // Compare the vertical centre of the first three tiles. If they share a
+    // row their centres match; if the third wrapped, it sits lower.
+    final first = tester.getCenter(tiles.at(0));
+    final second = tester.getCenter(tiles.at(1));
+    final third = tester.getCenter(tiles.at(2));
+
+    expect(second.dy, closeTo(first.dy, 0.5),
+        reason: 'the second tile is not on the same row as the first');
+    expect(third.dy, closeTo(first.dy, 0.5),
+        reason: 'the third tile wrapped to its own row, so the tiles are no '
+            'longer a three-column grid');
+
+    // And they must still fit: the third tile's right edge has to stay inside
+    // the 20dp page padding.
+    final thirdRight = tester.getRect(tiles.at(2)).right;
+    expect(thirdRight, lessThanOrEqualTo(320 - 20 + 0.5),
+        reason: 'the third tile overruns the page padding, which is what '
+            'forced it to wrap in the first place');
+  });
 }

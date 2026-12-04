@@ -162,53 +162,74 @@ class _HomeDashboard extends ConsumerWidget {
             //
             // Each action now picks its own photo and performs its own
             // operation, so the label is a description of what will happen.
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                _QuickActionTile(
-                  icon: Icons.content_cut,
-                  label: AppLocalizations.of(context).actionRemoveBg,
-                  color: AppColors.primary,
-                  onTap: () => _run(context, ref, EditOp.removeBg),
-                ),
-                _QuickActionTile(
-                  icon: Icons.auto_awesome,
-                  label: AppLocalizations.of(context).actionEnhance,
-                  color: AppColors.success,
-                  onTap: () => _run(context, ref, EditOp.enhance),
-                ),
-                _QuickActionTile(
-                  icon: Icons.blur_on,
-                  label: AppLocalizations.of(context).actionPortraitBlur,
-                  color: AppColors.primaryGlow,
-                  onTap: () => _run(context, ref, EditOp.portraitBlur),
-                ),
-                _QuickActionTile(
-                  icon: Icons.brightness_4,
-                  label: AppLocalizations.of(context).actionShadow,
-                  color: AppColors.warning,
-                  onTap: () => _run(context, ref, EditOp.shadow),
-                ),
-                _QuickActionTile(
-                  icon: Icons.light_mode,
-                  label: AppLocalizations.of(context).actionRelight,
-                  color: AppColors.warning,
-                  onTap: () => _run(context, ref, EditOp.relight),
-                ),
-                _QuickActionTile(
-                  icon: Icons.wb_sunny_outlined,
-                  label: AppLocalizations.of(context).actionWhiteBalance,
-                  color: AppColors.primary,
-                  onTap: () => _run(context, ref, EditOp.autoWhiteBalance),
-                ),
-                _QuickActionTile(
-                  icon: Icons.memory,
-                  label: AppLocalizations.of(context).actionModelPacks,
-                  color: AppColors.textSecondary,
-                  onTap: () => context.push('/models'),
-                ),
-              ],
+            // The tile width has to come from the box the Wrap actually gets,
+            // not from the screen. `MediaQuery.sizeOf` reports the window, so
+            // any padding between the window and this row is invisible to it -
+            // and the old formula subtracted a hard-coded 40 that only matched
+            // the dashboard's own padding by coincidence. On a 320dp phone the
+            // 88dp floor then forced 3x88 + 2x12 = 288 into 280 available and
+            // silently dropped the third tile onto its own row.
+            LayoutBuilder(
+              builder: (context, constraints) {
+                const gap = 12.0;
+                final side =
+                    ((constraints.maxWidth - gap * 2) / 3).clamp(72.0, 132.0);
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.content_cut,
+                      label: AppLocalizations.of(context).actionRemoveBg,
+                      color: AppColors.primary,
+                      onTap: () => _run(context, ref, EditOp.removeBg),
+                    ),
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.auto_awesome,
+                      label: AppLocalizations.of(context).actionEnhance,
+                      color: AppColors.success,
+                      onTap: () => _run(context, ref, EditOp.enhance),
+                    ),
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.blur_on,
+                      label: AppLocalizations.of(context).actionPortraitBlur,
+                      color: AppColors.primaryGlow,
+                      onTap: () => _run(context, ref, EditOp.portraitBlur),
+                    ),
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.brightness_4,
+                      label: AppLocalizations.of(context).actionShadow,
+                      color: AppColors.warning,
+                      onTap: () => _run(context, ref, EditOp.shadow),
+                    ),
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.light_mode,
+                      label: AppLocalizations.of(context).actionRelight,
+                      color: AppColors.warning,
+                      onTap: () => _run(context, ref, EditOp.relight),
+                    ),
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.wb_sunny_outlined,
+                      label: AppLocalizations.of(context).actionWhiteBalance,
+                      color: AppColors.primary,
+                      onTap: () => _run(context, ref, EditOp.autoWhiteBalance),
+                    ),
+                    _QuickActionTile(
+                      side: side,
+                      icon: Icons.memory,
+                      label: AppLocalizations.of(context).actionModelPacks,
+                      color: AppColors.textSecondary,
+                      onTap: () => context.push('/models'),
+                    ),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 28),
             Row(
@@ -357,12 +378,14 @@ class _HomeDashboard extends ConsumerWidget {
 }
 
 class _QuickActionTile extends StatelessWidget {
+  final double side;
   final IconData icon;
   final String label;
   final Color color;
   final VoidCallback onTap;
 
   const _QuickActionTile({
+    required this.side,
     required this.icon,
     required this.label,
     required this.color,
@@ -371,12 +394,10 @@ class _QuickActionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Three per row, computed from the available width so the tiles stay square
-    // on a tablet and readable on a small phone. A fixed width would clip the
-    // longer labels ("Portrait blur") at 320dp.
-    final width = (MediaQuery.sizeOf(context).width - 40 - 24) / 3;
-    final side = width.clamp(88.0, 132.0);
-
+    // The width is decided by the row that owns these tiles, from the width it
+    // was actually given. Reading MediaQuery here would report the window and
+    // ignore the padding around it, which is how three tiles ended up 8dp too
+    // wide for their own row on a 320dp phone.
     return SizedBox(
       width: side,
       child: InkWell(
