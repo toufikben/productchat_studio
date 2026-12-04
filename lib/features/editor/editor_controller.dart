@@ -179,6 +179,17 @@ class EditorController extends StateNotifier<EditorState> {
         params: const {'attentionShare': 0.80, 'targetAspect': 1.0},
       );
 
+  /// Lifts the shadows on a face without touching the background.
+  ///
+  /// A separate button from Enhance because they answer different problems: a
+  /// seller modelling the item is lit from above, so the forehead is correct and
+  /// the eyes are not. Enhancing the whole frame blows out the background before
+  /// the face comes up.
+  Future<void> faceBrighten() => _apply(
+        EditOp.faceBrighten,
+        params: const {'amount': 0.35},
+      );
+
   /// Reads the text in the photo and shows it to the user.
   ///
   /// Handled here rather than through [_apply] because the result is a text

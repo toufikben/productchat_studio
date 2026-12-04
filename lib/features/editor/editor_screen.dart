@@ -170,6 +170,10 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           // Colour before incision: the cast is a property of the light, so it
           // is corrected before any tool that works on the pixels themselves.
           _tool('White balance', c.autoWhiteBalance),
+          // Only meaningful on a photo with a person in it, and it refuses
+          // rather than guessing when there is none - so it sits last, after
+          // the tools a product shot always needs.
+          _tool('Brighten face', c.faceBrighten),
           _tool('Read label', c.readLabel),
         ]));
   }

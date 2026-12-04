@@ -360,7 +360,7 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                     resized, w, h, inC, inputLayout, inputMean, inputStd,
                     inputColor, inputScale.toFloat(),
                 )
-                val outFloats = runFloat(entry, floats)
+                val outFloats = runFloatAll(entry, floats).data
 
                 // The output layout is decided by the buffer's real size, not by
                 // the input's: Real-ESRGAN takes NHWC and returns NCHW.
@@ -534,13 +534,20 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                     resized, w, h, inC, inputLayout, inputMean, inputStd,
                     inputColor, inputScale.toFloat(),
                 )
-                val outFloats = runFloat(entry, floats)
+                val out = runFloatAll(entry, floats)
 
                 post {
                     result.success(
                         mapOf(
                             "ok" to true,
-                            "data" to outFloats,
+                            "data" to out.data,
+                            // One entry per output buffer. A single-output graph
+                            // reports one size, which the Dart side ignores; a
+                            // multi-output graph like YuNet uses them to find its
+                            // twelve heads, because LiteRT exposes no names or
+                            // shapes and position in the list is not a stable
+                            // contract.
+                            "sizes" to out.sizes,
                             "shape" to entry.outputShape.toList(),
                         ),
                     )
@@ -576,7 +583,14 @@ class LitertChannel : MethodChannel.MethodCallHandler {
     // Tensor plumbing
     // ─────────────────────────────────────────────────────────────────────────
 
-    private fun runFloat(entry: Loaded, input: FloatArray): FloatArray {
+    /// A concatenated output plus the size of each buffer it was built from.
+    ///
+    /// The sizes are the only structure LiteRT exposes: no shape enumeration, no
+    /// tensor names. A caller with a multi-output graph recovers its heads from
+    /// them, and a caller with one output ignores them.
+    private class TensorOut(val data: FloatArray, val sizes: List<Int>)
+
+    private fun runFloatAll(entry: Loaded, input: FloatArray): TensorOut {
         val expected = entry.inputShape.fold(1) { a, b -> a * b }
         if (input.size != expected) {
             throw IllegalStateException(
@@ -588,7 +602,21 @@ class LitertChannel : MethodChannel.MethodCallHandler {
         try {
             inputs[0].writeFloat(input)
             entry.model.run(inputs, outputs)
-            return outputs[0].readFloat()
+            val parts = outputs.map { it.readFloat() }
+            if (parts.isEmpty()) {
+                throw IllegalStateException("Graph produced no output buffers")
+            }
+            if (parts.size == 1) {
+                return TensorOut(parts[0], listOf(parts[0].size))
+            }
+            val total = parts.sumOf { it.size }
+            val joined = FloatArray(total)
+            var at = 0
+            for (part in parts) {
+                part.copyInto(joined, at)
+                at += part.size
+            }
+            return TensorOut(joined, parts.map { it.size })
         } finally {
             // Buffers are per-call: holding them across calls would pin a second
             // copy of the graph's activations and double the peak memory.

@@ -69,6 +69,12 @@ String friendlyError(String? raw, {String fallback = 'That did not work.'}) {
     // saturated product is the honest one - correcting it would grey the product.
     'NO_COLOR_CAST': 'The colours in this photo already look correct, '
         'so nothing was changed.',
+    // A face-lift refusal. The detector ran and found nobody, which for a
+    // product shot is the normal case and not an error - the tool simply has
+    // nothing to brighten.
+    'NO_FACE_FOUND': 'No face was found in this photo. This tool is for '
+        'photos of people.',
+    'FACE_FAILED': 'The face could not be brightened in this photo.',
   };
 
   for (final entry in families.entries) {

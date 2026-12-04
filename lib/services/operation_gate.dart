@@ -94,6 +94,10 @@ class OperationGate {
         EditOp.qualityCheck => AppConstants.creditsPerShadow,
         // One 256px pass plus a crop - same cost as shadow.
         EditOp.autoFrame => AppConstants.creditsPerShadow,
+        // One 640px detector pass, then arithmetic on the pixels. The detector
+        // is 256KB and the lift is a lookup table, so this costs what a shadow
+        // costs.
+        EditOp.faceBrighten => AppConstants.creditsPerShadow,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

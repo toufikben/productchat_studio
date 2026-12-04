@@ -259,6 +259,13 @@ class ModelSpec {
   /// photo or a person wearing it.
   ///
   /// 256KB, 320×320.
+  ///
+  /// It declares only `faceBrighten`. It used to declare `portraitBlur` too,
+  /// which was wrong: the portrait blur is driven by the depth map, so the
+  /// model list said this 256KB file was needed for a blur it never touched,
+  /// and downloading it changed nothing. `forFeature` is what decides which
+  /// pack a tool asks the user to download, so a false claim there costs the
+  /// user a download for no feature.
   static const yuNet = ModelSpec(
     id: 'yunet',
     displayName: 'Face finder',
@@ -268,7 +275,7 @@ class ModelSpec {
     sizeBytes: 256228,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.lightAndDepth,
-    featureIds: ['portraitBlur', 'faceBrighten'],
+    featureIds: ['faceBrighten'],
   );
 
   /// Hair segmentation. Separate from the product cut-out because hair is
@@ -432,10 +439,16 @@ class ModelSpec {
   );
 
   /// Portrait layer separation: hair, skin, clothing, background as distinct
-  /// classes rather than one foreground mask. This is what lets the app
-  /// brighten a face without touching the shirt.
+  /// classes rather than one foreground mask. This is what lets the app cut a
+  /// person out of a scene, or relight only the skin.
   ///
   /// 16.4MB, 256×256, six classes.
+  ///
+  /// It does not declare `faceBrighten`, though the class list makes it look
+  /// like it should. The face lift is answered by YuNet at 256KB, and a
+  /// `featureIds` entry is what `forFeature` turns into a download prompt — so
+  /// claiming this file as well would ask the user for 16MB to do a job that
+  /// 256KB already does.
   static const selfieMulticlass = ModelSpec(
     id: 'selfie_multiclass',
     displayName: 'Portrait layers',
@@ -445,7 +458,7 @@ class ModelSpec {
     sizeBytes: 16371837,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.text,
-    featureIds: ['faceBrighten', 'portraitCutout', 'beautyLight'],
+    featureIds: ['portraitCutout', 'beautyLight'],
   );
 
   /// Every known artifact.

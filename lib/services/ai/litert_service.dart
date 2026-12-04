@@ -17,7 +17,21 @@ class LitertTensor {
   final Float32List data;
   final List<int> shape;
 
-  const LitertTensor({required this.data, required this.shape});
+  /// The size of each output buffer the data was concatenated from.
+  ///
+  /// LiteRT exposes no output names and no shape enumeration, so for a
+  /// multi-output graph (YuNet has twelve) the buffer sizes are the only
+  /// structure available. Position in the list is not a contract — the graph's
+  /// output order is an implementation detail — so callers index by size.
+  ///
+  /// A single-output graph reports one size equal to [data].length.
+  final List<int> sizes;
+
+  const LitertTensor({
+    required this.data,
+    required this.shape,
+    this.sizes = const [],
+  });
 
   int get length => data.length;
 
@@ -435,10 +449,13 @@ class LitertService {
       final shape =
           (result['shape'] as List?)?.map((e) => (e as num).toInt()).toList() ??
               const <int>[];
+      final sizes =
+          (result['sizes'] as List?)?.map((e) => (e as num).toInt()).toList() ??
+              const <int>[];
       return (
         ok: true,
         error: null,
-        tensor: LitertTensor(data: data, shape: shape),
+        tensor: LitertTensor(data: data, shape: shape, sizes: sizes),
       );
     } on PlatformException catch (e) {
       _loaded.remove(graph.id);

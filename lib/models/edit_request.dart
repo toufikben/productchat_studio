@@ -21,6 +21,7 @@ enum EditOp {
   perspectiveFix,
   qualityCheck,
   autoFrame,
+  faceBrighten,
 }
 
 class EditRequest {

@@ -390,6 +390,7 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.perspectiveFix:
       case EditOp.qualityCheck:
       case EditOp.autoFrame:
+      case EditOp.faceBrighten:
         return _ai.apply(path, req.op, params: req.params);
     }
   }

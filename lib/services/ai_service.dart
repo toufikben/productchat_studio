@@ -17,6 +17,7 @@ import 'output_paths.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/white_balance_engine.dart';
 import 'ai/depth_engine.dart';
+import 'ai/face_engine.dart';
 import 'ai/frame_engine.dart';
 import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
@@ -230,6 +231,7 @@ class AiService {
   final GeometryEngine _geometry = GeometryEngine();
   final QualityEngine _quality = const QualityEngine();
   final FrameEngine _frame = FrameEngine();
+  final FaceEngine _face = FaceEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -388,6 +390,16 @@ class AiService {
           attentionShare:
               (params['attentionShare'] as num?)?.toDouble() ?? 0.80,
           targetAspect: (params['targetAspect'] as num?)?.toDouble() ?? 1.0,
+        );
+
+      // Face lift. Product photos are people-free, but the same seller shoots
+      // themselves modelling the item, and that shot is lit from above: the
+      // forehead is bright and the eyes are dark. Global brightening blows the
+      // background out before the face comes up, so this needs the detector.
+      case EditOp.faceBrighten:
+        return _face.brightenFaces(
+          imagePath,
+          amount: (params['amount'] as num?)?.toDouble() ?? 0.35,
         );
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
