@@ -94,7 +94,7 @@ class _HomeDashboard extends ConsumerWidget {
     final navClearance = 20.0 + NavBarClearance.of(context);
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(20, 20, 20, navClearance),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,9 +222,15 @@ class _HomeDashboard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Expanded(
-              child: history.isEmpty
-                  ? Center(
+            // A scroll view cannot host Expanded: there is no bounded height for
+            // it to fill. The recent grid therefore takes its own intrinsic
+            // height instead, and the whole page scrolls - which is also what
+            // makes the last row reachable on a short phone instead of fighting
+            // the floating bar for pixels that do not exist.
+            history.isEmpty
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 28),
+                    child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -237,40 +243,41 @@ class _HomeDashboard extends ConsumerWidget {
                                   'Create your first product photo')),
                         ],
                       ),
-                    )
-                  : GridView.builder(
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 10,
-                        mainAxisSpacing: 10,
-                      ),
-                      itemCount: history.length,
-                      itemBuilder: (_, i) {
-                        final entry = history[i];
-                        final path = entry.path;
-                        final validPath = File(path).existsSync();
-                        return InkWell(
-                          onTap: !validPath
-                              ? null
-                              : () => context.push('/editor', extra: path),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceAlt,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: AppColors.border),
-                            ),
-                            child: validPath
-                                ? Image.file(File(path), fit: BoxFit.cover)
-                                : const Center(
-                                    child: Icon(Icons.image_outlined,
-                                        color: AppColors.textTertiary,
-                                        size: 24)),
-                          ),
-                        );
-                      },
                     ),
-            ),
+                  )
+                : GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                    ),
+                    itemCount: history.length,
+                    itemBuilder: (_, i) {
+                      final entry = history[i];
+                      final path = entry.path;
+                      final validPath = File(path).existsSync();
+                      return InkWell(
+                        onTap: !validPath
+                            ? null
+                            : () => context.push('/editor', extra: path),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceAlt,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: AppColors.border),
+                          ),
+                          child: validPath
+                              ? Image.file(File(path), fit: BoxFit.cover)
+                              : const Center(
+                                  child: Icon(Icons.image_outlined,
+                                      color: AppColors.textTertiary, size: 24)),
+                        ),
+                      );
+                    },
+                  ),
           ],
         ),
       ),
