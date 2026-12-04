@@ -62,4 +62,10 @@ jobs:
           name: productchat-studio-debug-apk-${{ github.sha }}
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          # 114MB per build, and a private repo's artifact allowance is 500MB
+          # total - four retained builds and every later upload fails with
+          # "Artifact storage quota has been hit", which reads like a build
+          # failure and is not one. Three days is longer than any review needs
+          # and keeps at most two builds alive given the push rate.
+          retention-days: 3
+          compression-level: 9

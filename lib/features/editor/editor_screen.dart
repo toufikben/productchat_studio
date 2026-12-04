@@ -167,6 +167,9 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           _tool('Quality', c.qualityCheck),
           // Crops where a buyer looks, not where the seller pointed.
           _tool('Auto frame', c.autoFrame),
+          // Colour before incision: the cast is a property of the light, so it
+          // is corrected before any tool that works on the pixels themselves.
+          _tool('White balance', c.autoWhiteBalance),
           _tool('Read label', c.readLabel),
         ]));
   }

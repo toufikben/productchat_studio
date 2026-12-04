@@ -164,6 +164,11 @@ class EditorController extends StateNotifier<EditorState> {
   /// with the file, and that belongs on the undo stack like any other result.
   Future<void> qualityCheck() => _apply(EditOp.qualityCheck);
 
+  /// Corrects the colour cast the room's lighting left on the product.
+  ///
+  /// Through [_apply] because the result is a picture, not a report.
+  Future<void> autoWhiteBalance() => _apply(EditOp.autoWhiteBalance);
+
   /// Crops around where a buyer would look.
   ///
   /// The square default is what marketplace grids ask for; the share of 0.8
