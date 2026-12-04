@@ -1317,4 +1317,195 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get betaRelight => 'Erweiterte Beleuchtung — Feedback willkommen';
+
+  @override
+  String get subTitle => 'Abo';
+
+  @override
+  String get subLifetimePro => 'Pro auf Lebenszeit';
+
+  @override
+  String get subProActive => 'Pro aktiv';
+
+  @override
+  String get subFreeTrial => 'Kostenlos testen';
+
+  @override
+  String get subFreeTier => 'Kostenlos';
+
+  @override
+  String get subForeverYours => 'Für immer deins';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'Verlängert sich in $count Tagen';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return 'Noch $count Tage';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining von $total kostenlosen Bildern diesen Monat';
+  }
+
+  @override
+  String get subFreeQuota => 'Kostenloses Kontingent';
+
+  @override
+  String get subUsed => 'Verbraucht';
+
+  @override
+  String get subRemaining => 'Übrig';
+
+  @override
+  String get subNextReset => 'Nächste Zurücksetzung';
+
+  @override
+  String get subCreditsBalance => 'Guthaben';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count Guthaben';
+  }
+
+  @override
+  String get subBuyMore => 'Mehr kaufen';
+
+  @override
+  String get subUpgradeToPro => 'Auf Pro upgraden';
+
+  @override
+  String get subPaymentHistory => 'Zahlungsverlauf';
+
+  @override
+  String get subNoPayments => 'Noch keine Zahlungen';
+
+  @override
+  String get subManage => 'Verwalten';
+
+  @override
+  String get subRestorePurchases => 'Käufe wiederherstellen';
+
+  @override
+  String get subPurchasesRestored => 'Käufe wiederhergestellt';
+
+  @override
+  String get subRefundPolicy => 'Rückerstattung';
+
+  @override
+  String get subCancelSubscription => 'Abo kündigen';
+
+  @override
+  String get subCancelTitle => 'Abo kündigen?';
+
+  @override
+  String get subCancelBody =>
+      'Zum Kündigen gehe in die Einstellungen deines App-Stores:\n\n• Google Play: Abos\n• App Store: Abos';
+
+  @override
+  String get promoTitle => 'Aktionscode';
+
+  @override
+  String get promoHeading => 'Hast du einen Aktionscode?';
+
+  @override
+  String get promoSubheading => 'Gib ihn unten ein, um Prämien freizuschalten';
+
+  @override
+  String get promoRedeem => 'Einlösen';
+
+  @override
+  String get promoDebugExamples => 'Beispielcodes (nur Debug-Builds):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count Guthaben hinzugefügt';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro für $count Tage aktiviert';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count% Rabatt angewendet';
+  }
+
+  @override
+  String get promoApplied => 'Code eingelöst';
+
+  @override
+  String get promoEnterCode => 'Gib einen Code ein';
+
+  @override
+  String get promoAlreadyUsed => 'Code wurde bereits verwendet';
+
+  @override
+  String get promoInvalid => 'Ungültiger Code';
+
+  @override
+  String get promoExpired => 'Code abgelaufen';
+
+  @override
+  String get refundTitle => 'Rückerstattungsrichtlinie';
+
+  @override
+  String get refundUpdated => 'Zuletzt aktualisiert: 15. September 2026';
+
+  @override
+  String get refundPrecedence =>
+      'Diese Übersetzung dient nur der Orientierung. Bei Abweichungen ist die englische Fassung maßgeblich.';
+
+  @override
+  String get refundS1Title => '1. Überblick';
+
+  @override
+  String get refundS1Body =>
+      'Wir möchten, dass du mit ProductChat Studio vollständig zufrieden bist. Falls nicht, erklärt diese Richtlinie deine Möglichkeiten.';
+
+  @override
+  String get refundS2Title => '2. Abos';
+
+  @override
+  String get refundS2Body =>
+      'Abos werden über Google Play oder den App Store verwaltet.\n\nRückerstattung für Abos:\n• Innerhalb von 48 Stunden: wende dich direkt an den App-Store\n• Nach 48 Stunden: Rückerstattung liegt im Ermessen des Stores\n• Kündigung: Pro bleibt bis zum Ende des Abrechnungszeitraums aktiv';
+
+  @override
+  String get refundS3Title => '3. Guthaben';
+
+  @override
+  String get refundS3Body =>
+      'Guthaben wird bei der ersten Nutzung verbraucht.\n\nErstattungsfähig:\n• Ungenutztes Guthaben innerhalb von 14 Tagen nach dem Kauf\n• Vollständige Erstattung abzüglich Zahlungsbearbeitungsgebühren\n\nNicht erstattungsfähig:\n• Bereits für Vorgänge verbrauchtes Guthaben\n• Guthaben nach 14 Tagen nach dem Kauf';
+
+  @override
+  String get refundS4Title => '4. Kauf auf Lebenszeit';
+
+  @override
+  String get refundS4Body =>
+      'Käufe auf Lebenszeit sind innerhalb von 14 Tagen erstattungsfähig, sofern ungenutzt.\n\nNach 14 Tagen erfolgt eine Erstattung nur bei:\n• technischem Fehler, der die Nutzung verhindert\n• versehentlichem Doppelkauf\n• bestätigter unbefugter Transaktion';
+
+  @override
+  String get refundS5Title => '5. Rückbuchungen';
+
+  @override
+  String get refundS5Body =>
+      'Wenn du bei deiner Bank eine Rückbuchung (Streitfall) einleitest:\n• Dein Pro-Zugang wird sofort ausgesetzt\n• Dein Konto wird markiert\n• Verbleibendes Guthaben kann verfallen\n• Für die Wiederherstellung ist ein erneuter Kauf nötig\n\nWir empfehlen, uns zuerst unter support@productchat.app zu kontaktieren';
+
+  @override
+  String get refundS6Title => '6. Kostenlose Testphase';
+
+  @override
+  String get refundS6Body =>
+      'Eine 7-tägige kostenlose Testphase ist einmal pro Nutzer verfügbar.\n\nTestphase:\n• Gewährt vollen Pro-Zugang\n• Geht ohne Berechnung in die kostenlose Stufe über, wenn du nicht abonnierst\n• Kann nicht auf demselben Konto wiederholt werden';
+
+  @override
+  String get refundS7Title => '7. Kontakt';
+
+  @override
+  String get refundS7Body =>
+      'Für Erstattungsanfragen:\nE-Mail: refunds@productchat.app\nAntwortzeit: innerhalb von 48 Stunden\n\nBitte angeben:\n• Deine Bestellnummer\n• Grund der Erstattung\n• Screenshots, falls zutreffend';
 }

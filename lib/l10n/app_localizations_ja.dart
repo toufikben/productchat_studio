@@ -1269,4 +1269,194 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get betaRelight => '高度な照明 — ご意見をお待ちしています';
+
+  @override
+  String get subTitle => 'サブスクリプション';
+
+  @override
+  String get subLifetimePro => '永久 Pro';
+
+  @override
+  String get subProActive => 'Pro 有効';
+
+  @override
+  String get subFreeTrial => '無料トライアル';
+
+  @override
+  String get subFreeTier => '無料プラン';
+
+  @override
+  String get subForeverYours => 'ずっとあなたのもの';
+
+  @override
+  String subRenewsIn(int count) {
+    return '$count日後に更新されます';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '残り$count日';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '今月の無料画像 $total枚中$remaining枚';
+  }
+
+  @override
+  String get subFreeQuota => '無料枠';
+
+  @override
+  String get subUsed => '使用済み';
+
+  @override
+  String get subRemaining => '残り';
+
+  @override
+  String get subNextReset => '次回リセット';
+
+  @override
+  String get subCreditsBalance => 'クレジット残高';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$countクレジット';
+  }
+
+  @override
+  String get subBuyMore => '追加購入';
+
+  @override
+  String get subUpgradeToPro => 'Pro にアップグレード';
+
+  @override
+  String get subPaymentHistory => '支払い履歴';
+
+  @override
+  String get subNoPayments => '支払いはまだありません';
+
+  @override
+  String get subManage => '管理';
+
+  @override
+  String get subRestorePurchases => '購入を復元';
+
+  @override
+  String get subPurchasesRestored => '購入を復元しました';
+
+  @override
+  String get subRefundPolicy => '返金ポリシー';
+
+  @override
+  String get subCancelSubscription => 'サブスクリプションを解約';
+
+  @override
+  String get subCancelTitle => 'サブスクリプションを解約しますか？';
+
+  @override
+  String get subCancelBody =>
+      '解約するには、アプリストアの設定を開いてください:\n\n• Google Play: サブスクリプション\n• App Store: サブスクリプション';
+
+  @override
+  String get promoTitle => 'プロモコード';
+
+  @override
+  String get promoHeading => 'プロモコードをお持ちですか？';
+
+  @override
+  String get promoSubheading => '以下に入力して特典を受け取りましょう';
+
+  @override
+  String get promoRedeem => '引き換える';
+
+  @override
+  String get promoDebugExamples => 'サンプルコード（デバッグビルドのみ）:';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$countクレジットを追加しました';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return '$count日間 Pro を有効にしました';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count% の割引を適用しました';
+  }
+
+  @override
+  String get promoApplied => 'コードを適用しました';
+
+  @override
+  String get promoEnterCode => 'コードを入力してください';
+
+  @override
+  String get promoAlreadyUsed => 'このコードは使用済みです';
+
+  @override
+  String get promoInvalid => 'コードが無効です';
+
+  @override
+  String get promoExpired => 'コードの有効期限が切れています';
+
+  @override
+  String get refundTitle => '返金ポリシー';
+
+  @override
+  String get refundUpdated => '最終更新日：2026年9月15日';
+
+  @override
+  String get refundPrecedence => 'この翻訳は便宜のために提供されています。英語版と相違する場合は英語版が優先します。';
+
+  @override
+  String get refundS1Title => '1. 概要';
+
+  @override
+  String get refundS1Body =>
+      'ProductChat Studio にご満足いただけることを願っています。ご満足いただけない場合、このポリシーで選択肢をご案内します。';
+
+  @override
+  String get refundS2Title => '2. サブスクリプション';
+
+  @override
+  String get refundS2Body =>
+      'サブスクリプションは Google Play または App Store が管理します。\n\n返金について:\n• 48時間以内: アプリストアに直接お問い合わせください\n• 48時間経過後: 返金はストアの判断によります\n• 解約: 請求期間の終了まで Pro をご利用いただけます';
+
+  @override
+  String get refundS3Title => '3. クレジット';
+
+  @override
+  String get refundS3Body =>
+      'クレジットは初回利用時に消費されます。\n\n返金可能:\n• 購入後14日以内の未使用クレジット\n• 決済手数料を差し引いた全額\n\n返金不可:\n• すでに操作に使用したクレジット\n• 購入から14日を経過したクレジット';
+
+  @override
+  String get refundS4Title => '4. 永久購入';
+
+  @override
+  String get refundS4Body =>
+      '永久購入は未使用であれば14日以内に返金可能です。\n\n14日経過後の返金は次の場合に限られます:\n• 利用を妨げる技術的な不具合\n• 誤った二重購入\n• 確認された不正な取引';
+
+  @override
+  String get refundS5Title => '5. チャージバック';
+
+  @override
+  String get refundS5Body =>
+      '銀行にチャージバック（異議申立て）を行った場合:\n• Pro へのアクセスは直ちに停止されます\n• アカウントにフラグが付きます\n• 残りのクレジットは失効する場合があります\n• アクセスを復元するには再購入が必要です\n\nまず support@productchat.app までご連絡ください';
+
+  @override
+  String get refundS6Title => '6. 無料トライアル';
+
+  @override
+  String get refundS6Body =>
+      '7日間の無料トライアルはお一人様1回限りです。\n\nトライアル:\n• Pro への完全なアクセスを付与します\n• 購読しない場合は無料プランに移行します（課金なし）\n• 同じアカウントでは繰り返せません';
+
+  @override
+  String get refundS7Title => '7. お問い合わせ';
+
+  @override
+  String get refundS7Body =>
+      '返金のご依頼:\nメール: refunds@productchat.app\n返信時間: 48時間以内\n\n以下をご記載ください:\n• 注文 ID\n• 返金の理由\n• 該当する場合はスクリーンショット';
 }

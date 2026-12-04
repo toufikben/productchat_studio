@@ -2573,6 +2573,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advanced lighting — feedback appreciated'**
   String get betaRelight;
+
+  /// No description provided for @subTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subTitle;
+
+  /// No description provided for @subLifetimePro.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime Pro'**
+  String get subLifetimePro;
+
+  /// No description provided for @subProActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro Active'**
+  String get subProActive;
+
+  /// No description provided for @subFreeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Trial'**
+  String get subFreeTrial;
+
+  /// No description provided for @subFreeTier.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Tier'**
+  String get subFreeTier;
+
+  /// No description provided for @subForeverYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Forever yours'**
+  String get subForeverYours;
+
+  /// No description provided for @subRenewsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews in {count} days'**
+  String subRenewsIn(int count);
+
+  /// No description provided for @subDaysRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days remaining'**
+  String subDaysRemaining(int count);
+
+  /// No description provided for @subFreeImagesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {total} free images this month'**
+  String subFreeImagesLeft(int remaining, int total);
+
+  /// No description provided for @subFreeQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Quota'**
+  String get subFreeQuota;
+
+  /// No description provided for @subUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get subUsed;
+
+  /// No description provided for @subRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get subRemaining;
+
+  /// No description provided for @subNextReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reset'**
+  String get subNextReset;
+
+  /// No description provided for @subCreditsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits Balance'**
+  String get subCreditsBalance;
+
+  /// No description provided for @subCreditsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} credits'**
+  String subCreditsCount(int count);
+
+  /// No description provided for @subBuyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy More'**
+  String get subBuyMore;
+
+  /// No description provided for @subUpgradeToPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get subUpgradeToPro;
+
+  /// No description provided for @subPaymentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment History'**
+  String get subPaymentHistory;
+
+  /// No description provided for @subNoPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet'**
+  String get subNoPayments;
+
+  /// No description provided for @subManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get subManage;
+
+  /// No description provided for @subRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Purchases'**
+  String get subRestorePurchases;
+
+  /// No description provided for @subPurchasesRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored'**
+  String get subPurchasesRestored;
+
+  /// No description provided for @subRefundPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund Policy'**
+  String get subRefundPolicy;
+
+  /// No description provided for @subCancelSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get subCancelSubscription;
+
+  /// No description provided for @subCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription?'**
+  String get subCancelTitle;
+
+  /// No description provided for @subCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To cancel, go through your app store settings:\n\n• Google Play: Subscriptions\n• App Store: Subscriptions'**
+  String get subCancelBody;
+
+  /// No description provided for @promoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo Code'**
+  String get promoTitle;
+
+  /// No description provided for @promoHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a promo code?'**
+  String get promoHeading;
+
+  /// No description provided for @promoSubheading.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it below to unlock rewards'**
+  String get promoSubheading;
+
+  /// No description provided for @promoRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem'**
+  String get promoRedeem;
+
+  /// No description provided for @promoDebugExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Example codes (debug builds only):'**
+  String get promoDebugExamples;
+
+  /// No description provided for @promoCreditsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} credits added'**
+  String promoCreditsAdded(int count);
+
+  /// No description provided for @promoProActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro activated for {count} days'**
+  String promoProActivated(int count);
+
+  /// No description provided for @promoDiscountApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}% discount applied'**
+  String promoDiscountApplied(int count);
+
+  /// No description provided for @promoApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code applied'**
+  String get promoApplied;
+
+  /// No description provided for @promoEnterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a code'**
+  String get promoEnterCode;
+
+  /// No description provided for @promoAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Code already used'**
+  String get promoAlreadyUsed;
+
+  /// No description provided for @promoInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid code'**
+  String get promoInvalid;
+
+  /// No description provided for @promoExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Code expired'**
+  String get promoExpired;
+
+  /// No description provided for @refundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund Policy'**
+  String get refundTitle;
+
+  /// No description provided for @refundUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: September 15, 2026'**
+  String get refundUpdated;
+
+  /// No description provided for @refundPrecedence.
+  ///
+  /// In en, this message translates to:
+  /// **'This translation is provided for convenience. If it differs from the English version, the English version governs.'**
+  String get refundPrecedence;
+
+  /// No description provided for @refundS1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Overview'**
+  String get refundS1Title;
+
+  /// No description provided for @refundS1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We want you to be completely satisfied with ProductChat Studio. If you are not satisfied, this policy explains your options.'**
+  String get refundS1Body;
+
+  /// No description provided for @refundS2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Subscriptions'**
+  String get refundS2Title;
+
+  /// No description provided for @refundS2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions are managed by Google Play or the App Store.\n\nRefunds for subscriptions:\n• Within 48 hours: contact the app store directly\n• After 48 hours: refunds are at the store\'s discretion\n• Cancellations: you keep Pro until the end of the billing period'**
+  String get refundS2Body;
+
+  /// No description provided for @refundS3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Credits'**
+  String get refundS3Title;
+
+  /// No description provided for @refundS3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits are consumed on first use.\n\nRefundable:\n• Unused credits within 14 days of purchase\n• Full refund minus payment processing fees\n\nNot refundable:\n• Credits already used for operations\n• Credits beyond 14 days of purchase'**
+  String get refundS3Body;
+
+  /// No description provided for @refundS4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'4. Lifetime Purchase'**
+  String get refundS4Title;
+
+  /// No description provided for @refundS4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime purchases are refundable within 14 days if unused.\n\nAfter 14 days, refunds are provided only in cases of:\n• Technical failure preventing use\n• Accidental duplicate purchase\n• Verified unauthorized transaction'**
+  String get refundS4Body;
+
+  /// No description provided for @refundS5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'5. Chargeback Policy'**
+  String get refundS5Title;
+
+  /// No description provided for @refundS5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at support@productchat.app'**
+  String get refundS5Body;
+
+  /// No description provided for @refundS6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'6. Free Trial'**
+  String get refundS6Title;
+
+  /// No description provided for @refundS6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A 7-day free trial is available once per user.\n\nTrial:\n• Grants full Pro access\n• Converts to the free tier (no charge) if you do not subscribe\n• Cannot be repeated on the same account'**
+  String get refundS6Body;
+
+  /// No description provided for @refundS7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'7. Contact'**
+  String get refundS7Title;
+
+  /// No description provided for @refundS7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable'**
+  String get refundS7Body;
 }
 
 class _AppLocalizationsDelegate

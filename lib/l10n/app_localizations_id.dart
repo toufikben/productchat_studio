@@ -1295,4 +1295,195 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get betaRelight => 'Pencahayaan lanjutan — masukan sangat diharapkan';
+
+  @override
+  String get subTitle => 'Langganan';
+
+  @override
+  String get subLifetimePro => 'Pro Seumur Hidup';
+
+  @override
+  String get subProActive => 'Pro Aktif';
+
+  @override
+  String get subFreeTrial => 'Uji Coba Gratis';
+
+  @override
+  String get subFreeTier => 'Paket Gratis';
+
+  @override
+  String get subForeverYours => 'Milik Anda selamanya';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'Diperpanjang dalam $count hari';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return 'Sisa $count hari';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining dari $total gambar gratis bulan ini';
+  }
+
+  @override
+  String get subFreeQuota => 'Kuota Gratis';
+
+  @override
+  String get subUsed => 'Terpakai';
+
+  @override
+  String get subRemaining => 'Tersisa';
+
+  @override
+  String get subNextReset => 'Reset berikutnya';
+
+  @override
+  String get subCreditsBalance => 'Saldo Kredit';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count kredit';
+  }
+
+  @override
+  String get subBuyMore => 'Beli Lagi';
+
+  @override
+  String get subUpgradeToPro => 'Tingkatkan ke Pro';
+
+  @override
+  String get subPaymentHistory => 'Riwayat Pembayaran';
+
+  @override
+  String get subNoPayments => 'Belum ada pembayaran';
+
+  @override
+  String get subManage => 'Kelola';
+
+  @override
+  String get subRestorePurchases => 'Pulihkan Pembelian';
+
+  @override
+  String get subPurchasesRestored => 'Pembelian dipulihkan';
+
+  @override
+  String get subRefundPolicy => 'Kebijakan Pengembalian';
+
+  @override
+  String get subCancelSubscription => 'Batalkan Langganan';
+
+  @override
+  String get subCancelTitle => 'Batalkan langganan?';
+
+  @override
+  String get subCancelBody =>
+      'Untuk membatalkan, buka pengaturan toko aplikasi Anda:\n\n• Google Play: Langganan\n• App Store: Langganan';
+
+  @override
+  String get promoTitle => 'Kode Promo';
+
+  @override
+  String get promoHeading => 'Punya kode promo?';
+
+  @override
+  String get promoSubheading => 'Masukkan di bawah untuk membuka hadiah';
+
+  @override
+  String get promoRedeem => 'Tukarkan';
+
+  @override
+  String get promoDebugExamples => 'Contoh kode (hanya build debug):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count kredit ditambahkan';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro aktif selama $count hari';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return 'Diskon $count% diterapkan';
+  }
+
+  @override
+  String get promoApplied => 'Kode diterapkan';
+
+  @override
+  String get promoEnterCode => 'Masukkan kode';
+
+  @override
+  String get promoAlreadyUsed => 'Kode sudah dipakai';
+
+  @override
+  String get promoInvalid => 'Kode tidak valid';
+
+  @override
+  String get promoExpired => 'Kode kedaluwarsa';
+
+  @override
+  String get refundTitle => 'Kebijakan Pengembalian Dana';
+
+  @override
+  String get refundUpdated => 'Terakhir diperbarui: 15 September 2026';
+
+  @override
+  String get refundPrecedence =>
+      'Terjemahan ini hanya untuk kemudahan. Jika berbeda dari versi bahasa Inggris, versi bahasa Inggris yang berlaku.';
+
+  @override
+  String get refundS1Title => '1. Ringkasan';
+
+  @override
+  String get refundS1Body =>
+      'Kami ingin Anda sepenuhnya puas dengan ProductChat Studio. Jika tidak, kebijakan ini menjelaskan pilihan Anda.';
+
+  @override
+  String get refundS2Title => '2. Langganan';
+
+  @override
+  String get refundS2Body =>
+      'Langganan dikelola oleh Google Play atau App Store.\n\nPengembalian dana langganan:\n• Dalam 48 jam: hubungi toko aplikasi langsung\n• Setelah 48 jam: pengembalian sesuai kebijakan toko\n• Pembatalan: Pro tetap aktif hingga akhir periode penagihan';
+
+  @override
+  String get refundS3Title => '3. Kredit';
+
+  @override
+  String get refundS3Body =>
+      'Kredit terpakai saat pertama digunakan.\n\nDapat dikembalikan:\n• Kredit yang belum terpakai dalam 14 hari setelah pembelian\n• Pengembalian penuh dikurangi biaya pemrosesan pembayaran\n\nTidak dapat dikembalikan:\n• Kredit yang sudah dipakai untuk operasi\n• Kredit setelah 14 hari sejak pembelian';
+
+  @override
+  String get refundS4Title => '4. Pembelian Seumur Hidup';
+
+  @override
+  String get refundS4Body =>
+      'Pembelian seumur hidup dapat dikembalikan dalam 14 hari jika belum dipakai.\n\nSetelah 14 hari, pengembalian hanya diberikan jika:\n• kegagalan teknis yang menghalangi penggunaan\n• pembelian ganda tanpa sengaja\n• transaksi tidak sah yang terverifikasi';
+
+  @override
+  String get refundS5Title => '5. Kebijakan Chargeback';
+
+  @override
+  String get refundS5Body =>
+      'Jika Anda mengajukan chargeback (sengketa) ke bank:\n• Akses Pro Anda langsung ditangguhkan\n• Akun Anda akan ditandai\n• Sisa kredit dapat hangus\n• Pembelian ulang diperlukan untuk memulihkan akses\n\nKami sarankan menghubungi kami dulu di support@productchat.app';
+
+  @override
+  String get refundS6Title => '6. Uji Coba Gratis';
+
+  @override
+  String get refundS6Body =>
+      'Uji coba gratis 7 hari tersedia sekali per pengguna.\n\nUji coba:\n• Memberi akses Pro penuh\n• Berubah ke paket gratis (tanpa biaya) jika tidak berlangganan\n• Tidak dapat diulang pada akun yang sama';
+
+  @override
+  String get refundS7Title => '7. Kontak';
+
+  @override
+  String get refundS7Body =>
+      'Untuk permintaan pengembalian dana:\nEmail: refunds@productchat.app\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada';
 }

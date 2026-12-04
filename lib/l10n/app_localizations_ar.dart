@@ -1292,4 +1292,195 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get betaRelight => 'إضاءة متقدّمة — نرحّب بملاحظاتك';
+
+  @override
+  String get subTitle => 'الاشتراك';
+
+  @override
+  String get subLifetimePro => 'برو مدى الحياة';
+
+  @override
+  String get subProActive => 'برو مُفعّل';
+
+  @override
+  String get subFreeTrial => 'تجربة مجانية';
+
+  @override
+  String get subFreeTier => 'الخطة المجانية';
+
+  @override
+  String get subForeverYours => 'ملكك للأبد';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'يتجدّد خلال $count يوم';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return 'بقي $count يوم';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining من $total صورة مجانية هذا الشهر';
+  }
+
+  @override
+  String get subFreeQuota => 'الحصة المجانية';
+
+  @override
+  String get subUsed => 'المستخدم';
+
+  @override
+  String get subRemaining => 'المتبقي';
+
+  @override
+  String get subNextReset => 'التصفير القادم';
+
+  @override
+  String get subCreditsBalance => 'رصيد النقاط';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count نقطة';
+  }
+
+  @override
+  String get subBuyMore => 'اشترِ المزيد';
+
+  @override
+  String get subUpgradeToPro => 'الترقية إلى برو';
+
+  @override
+  String get subPaymentHistory => 'سجل المدفوعات';
+
+  @override
+  String get subNoPayments => 'لا توجد مدفوعات بعد';
+
+  @override
+  String get subManage => 'الإدارة';
+
+  @override
+  String get subRestorePurchases => 'استعادة المشتريات';
+
+  @override
+  String get subPurchasesRestored => 'تمت استعادة المشتريات';
+
+  @override
+  String get subRefundPolicy => 'سياسة الاسترداد';
+
+  @override
+  String get subCancelSubscription => 'إلغاء الاشتراك';
+
+  @override
+  String get subCancelTitle => 'إلغاء الاشتراك؟';
+
+  @override
+  String get subCancelBody =>
+      'للإلغاء، انتقل إلى إعدادات متجر التطبيقات:\n\n• Google Play: الاشتراكات\n• App Store: الاشتراكات';
+
+  @override
+  String get promoTitle => 'كود الخصم';
+
+  @override
+  String get promoHeading => 'هل لديك كود خصم؟';
+
+  @override
+  String get promoSubheading => 'أدخله أدناه لفتح المكافآت';
+
+  @override
+  String get promoRedeem => 'استخدام';
+
+  @override
+  String get promoDebugExamples => 'أكواد تجريبية (نسخ التصحيح فقط):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return 'أُضيفت $count نقطة';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'فُعّل برو لمدة $count يوم';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return 'طُبّق خصم $count%';
+  }
+
+  @override
+  String get promoApplied => 'طُبّق الكود';
+
+  @override
+  String get promoEnterCode => 'أدخل كوداً';
+
+  @override
+  String get promoAlreadyUsed => 'الكود مستخدم بالفعل';
+
+  @override
+  String get promoInvalid => 'كود غير صالح';
+
+  @override
+  String get promoExpired => 'انتهت صلاحية الكود';
+
+  @override
+  String get refundTitle => 'سياسة الاسترداد';
+
+  @override
+  String get refundUpdated => 'آخر تحديث: 15 سبتمبر 2026';
+
+  @override
+  String get refundPrecedence =>
+      'هذه الترجمة مقدَّمة للتيسير فقط. عند وجود اختلاف مع النسخة الإنجليزية، تكون النسخة الإنجليزية هي المرجع.';
+
+  @override
+  String get refundS1Title => '1. نظرة عامة';
+
+  @override
+  String get refundS1Body =>
+      'نريد أن تكون راضياً تماماً عن ProductChat Studio. إن لم تكن راضياً، توضّح هذه السياسة الخيارات المتاحة لك.';
+
+  @override
+  String get refundS2Title => '2. الاشتراكات';
+
+  @override
+  String get refundS2Body =>
+      'تُدار الاشتراكات عبر Google Play أو App Store.\n\nاسترداد الاشتراكات:\n• خلال 48 ساعة: تواصل مع متجر التطبيقات مباشرة\n• بعد 48 ساعة: الاسترداد وفقاً لتقدير المتجر\n• الإلغاء: تحتفظ بمزايا برو حتى نهاية فترة الفوترة';
+
+  @override
+  String get refundS3Title => '3. النقاط';
+
+  @override
+  String get refundS3Body =>
+      'تُستهلك النقاط عند أول استخدام.\n\nقابلة للاسترداد:\n• النقاط غير المستخدمة خلال 14 يوماً من الشراء\n• استرداد كامل ناقص رسوم معالجة الدفع\n\nغير قابلة للاسترداد:\n• النقاط المستخدمة في عمليات\n• النقاط بعد 14 يوماً من الشراء';
+
+  @override
+  String get refundS4Title => '4. الشراء مدى الحياة';
+
+  @override
+  String get refundS4Body =>
+      'يمكن استرداد مشتريات مدى الحياة خلال 14 يوماً إن لم تُستخدم.\n\nبعد 14 يوماً، تُقدَّم المبالغ المستردة في الحالات التالية فقط:\n• عطل تقني يمنع الاستخدام\n• شراء مكرّر بالخطأ\n• معاملة غير مصرّح بها تم التحقق منها';
+
+  @override
+  String get refundS5Title => '5. سياسة ردّ المدفوعات';
+
+  @override
+  String get refundS5Body =>
+      'إذا بدأت إجراء ردّ مبلغ (نزاع) مع بنكك:\n• سيُعلَّق وصولك إلى برو فوراً\n• ستُعلَّم حسابك\n• قد تُصادَر أي نقاط متبقية\n• ستُطلب إعادة الشراء لاستعادة الوصول\n\nنشجّعك على التواصل معنا أولاً عبر support@productchat.app';
+
+  @override
+  String get refundS6Title => '6. التجربة المجانية';
+
+  @override
+  String get refundS6Body =>
+      'تجربة مجانية لمدة 7 أيام متاحة مرة واحدة لكل مستخدم.\n\nالتجربة:\n• تمنح وصولاً كاملاً إلى برو\n• تتحوّل إلى الخطة المجانية (دون رسوم) إن لم تشترك\n• لا يمكن تكرارها على الحساب نفسه';
+
+  @override
+  String get refundS7Title => '7. التواصل';
+
+  @override
+  String get refundS7Body =>
+      'لطلبات الاسترداد:\nالبريد: refunds@productchat.app\nمدة الرد: خلال 48 ساعة\n\nيرجى إرفاق:\n• رقم طلبك\n• سبب الاسترداد\n• لقطات شاشة إن وُجدت';
 }

@@ -1296,4 +1296,195 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get betaRelight => 'Advanced lighting — feedback appreciated';
+
+  @override
+  String get subTitle => 'Subscription';
+
+  @override
+  String get subLifetimePro => 'Lifetime Pro';
+
+  @override
+  String get subProActive => 'Pro Active';
+
+  @override
+  String get subFreeTrial => 'Free Trial';
+
+  @override
+  String get subFreeTier => 'Free Tier';
+
+  @override
+  String get subForeverYours => 'Forever yours';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'Renews in $count days';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '$count days remaining';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining of $total free images this month';
+  }
+
+  @override
+  String get subFreeQuota => 'Free Quota';
+
+  @override
+  String get subUsed => 'Used';
+
+  @override
+  String get subRemaining => 'Remaining';
+
+  @override
+  String get subNextReset => 'Next reset';
+
+  @override
+  String get subCreditsBalance => 'Credits Balance';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count credits';
+  }
+
+  @override
+  String get subBuyMore => 'Buy More';
+
+  @override
+  String get subUpgradeToPro => 'Upgrade to Pro';
+
+  @override
+  String get subPaymentHistory => 'Payment History';
+
+  @override
+  String get subNoPayments => 'No payments yet';
+
+  @override
+  String get subManage => 'Manage';
+
+  @override
+  String get subRestorePurchases => 'Restore Purchases';
+
+  @override
+  String get subPurchasesRestored => 'Purchases restored';
+
+  @override
+  String get subRefundPolicy => 'Refund Policy';
+
+  @override
+  String get subCancelSubscription => 'Cancel Subscription';
+
+  @override
+  String get subCancelTitle => 'Cancel Subscription?';
+
+  @override
+  String get subCancelBody =>
+      'To cancel, go through your app store settings:\n\n• Google Play: Subscriptions\n• App Store: Subscriptions';
+
+  @override
+  String get promoTitle => 'Promo Code';
+
+  @override
+  String get promoHeading => 'Have a promo code?';
+
+  @override
+  String get promoSubheading => 'Enter it below to unlock rewards';
+
+  @override
+  String get promoRedeem => 'Redeem';
+
+  @override
+  String get promoDebugExamples => 'Example codes (debug builds only):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '+$count credits added';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro activated for $count days';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count% discount applied';
+  }
+
+  @override
+  String get promoApplied => 'Code applied';
+
+  @override
+  String get promoEnterCode => 'Enter a code';
+
+  @override
+  String get promoAlreadyUsed => 'Code already used';
+
+  @override
+  String get promoInvalid => 'Invalid code';
+
+  @override
+  String get promoExpired => 'Code expired';
+
+  @override
+  String get refundTitle => 'Refund Policy';
+
+  @override
+  String get refundUpdated => 'Last updated: September 15, 2026';
+
+  @override
+  String get refundPrecedence =>
+      'This translation is provided for convenience. If it differs from the English version, the English version governs.';
+
+  @override
+  String get refundS1Title => '1. Overview';
+
+  @override
+  String get refundS1Body =>
+      'We want you to be completely satisfied with ProductChat Studio. If you are not satisfied, this policy explains your options.';
+
+  @override
+  String get refundS2Title => '2. Subscriptions';
+
+  @override
+  String get refundS2Body =>
+      'Subscriptions are managed by Google Play or the App Store.\n\nRefunds for subscriptions:\n• Within 48 hours: contact the app store directly\n• After 48 hours: refunds are at the store\'s discretion\n• Cancellations: you keep Pro until the end of the billing period';
+
+  @override
+  String get refundS3Title => '3. Credits';
+
+  @override
+  String get refundS3Body =>
+      'Credits are consumed on first use.\n\nRefundable:\n• Unused credits within 14 days of purchase\n• Full refund minus payment processing fees\n\nNot refundable:\n• Credits already used for operations\n• Credits beyond 14 days of purchase';
+
+  @override
+  String get refundS4Title => '4. Lifetime Purchase';
+
+  @override
+  String get refundS4Body =>
+      'Lifetime purchases are refundable within 14 days if unused.\n\nAfter 14 days, refunds are provided only in cases of:\n• Technical failure preventing use\n• Accidental duplicate purchase\n• Verified unauthorized transaction';
+
+  @override
+  String get refundS5Title => '5. Chargeback Policy';
+
+  @override
+  String get refundS5Body =>
+      'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at support@productchat.app';
+
+  @override
+  String get refundS6Title => '6. Free Trial';
+
+  @override
+  String get refundS6Body =>
+      'A 7-day free trial is available once per user.\n\nTrial:\n• Grants full Pro access\n• Converts to the free tier (no charge) if you do not subscribe\n• Cannot be repeated on the same account';
+
+  @override
+  String get refundS7Title => '7. Contact';
+
+  @override
+  String get refundS7Body =>
+      'For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable';
 }

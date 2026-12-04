@@ -492,5 +492,82 @@
   "betaBatch": "Beta: batches up to 50 images recommended",
   "betaBrand": "Beta — your feedback helps us improve",
   "betaRecipes": "One-tap recipes — beta quality",
-  "betaRelight": "Advanced lighting — feedback appreciated"
+  "betaRelight": "Advanced lighting — feedback appreciated",
+  "subTitle": "Subscription",
+  "subLifetimePro": "Lifetime Pro",
+  "subProActive": "Pro Active",
+  "subFreeTrial": "Free Trial",
+  "subFreeTier": "Free Tier",
+  "subForeverYours": "Forever yours",
+  "subRenewsIn": "Renews in {count} days",
+  "subDaysRemaining": "{count} days remaining",
+  "subFreeImagesLeft": "{remaining} of {total} free images this month",
+  "subFreeQuota": "Free Quota",
+  "subUsed": "Used",
+  "subRemaining": "Remaining",
+  "subNextReset": "Next reset",
+  "subCreditsBalance": "Credits Balance",
+  "subCreditsCount": "{count} credits",
+  "subBuyMore": "Buy More",
+  "subUpgradeToPro": "Upgrade to Pro",
+  "subPaymentHistory": "Payment History",
+  "subNoPayments": "No payments yet",
+  "subManage": "Manage",
+  "subRestorePurchases": "Restore Purchases",
+  "subPurchasesRestored": "Purchases restored",
+  "subRefundPolicy": "Refund Policy",
+  "subCancelSubscription": "Cancel Subscription",
+  "subCancelTitle": "Cancel Subscription?",
+  "subCancelBody": "To cancel, go through your app store settings:\n\n• Google Play: Subscriptions\n• App Store: Subscriptions",
+  "promoTitle": "Promo Code",
+  "promoHeading": "Have a promo code?",
+  "promoSubheading": "Enter it below to unlock rewards",
+  "promoRedeem": "Redeem",
+  "promoDebugExamples": "Example codes (debug builds only):",
+  "promoCreditsAdded": "+{count} credits added",
+  "promoProActivated": "Pro activated for {count} days",
+  "promoDiscountApplied": "{count}% discount applied",
+  "promoApplied": "Code applied",
+  "promoEnterCode": "Enter a code",
+  "promoAlreadyUsed": "Code already used",
+  "promoInvalid": "Invalid code",
+  "promoExpired": "Code expired",
+  "@subRenewsIn": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "@subDaysRemaining": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "@subFreeImagesLeft": {
+    "placeholders": {"remaining":{"type":"int"},"total":{"type":"int"}}
+  },
+  "@subCreditsCount": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "@promoCreditsAdded": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "@promoProActivated": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "@promoDiscountApplied": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "refundTitle": "Refund Policy",
+  "refundUpdated": "Last updated: September 15, 2026",
+  "refundPrecedence": "This translation is provided for convenience. If it differs from the English version, the English version governs.",
+  "refundS1Title": "1. Overview",
+  "refundS1Body": "We want you to be completely satisfied with ProductChat Studio. If you are not satisfied, this policy explains your options.",
+  "refundS2Title": "2. Subscriptions",
+  "refundS2Body": "Subscriptions are managed by Google Play or the App Store.\n\nRefunds for subscriptions:\n• Within 48 hours: contact the app store directly\n• After 48 hours: refunds are at the store's discretion\n• Cancellations: you keep Pro until the end of the billing period",
+  "refundS3Title": "3. Credits",
+  "refundS3Body": "Credits are consumed on first use.\n\nRefundable:\n• Unused credits within 14 days of purchase\n• Full refund minus payment processing fees\n\nNot refundable:\n• Credits already used for operations\n• Credits beyond 14 days of purchase",
+  "refundS4Title": "4. Lifetime Purchase",
+  "refundS4Body": "Lifetime purchases are refundable within 14 days if unused.\n\nAfter 14 days, refunds are provided only in cases of:\n• Technical failure preventing use\n• Accidental duplicate purchase\n• Verified unauthorized transaction",
+  "refundS5Title": "5. Chargeback Policy",
+  "refundS5Body": "If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at support@productchat.app",
+  "refundS6Title": "6. Free Trial",
+  "refundS6Body": "A 7-day free trial is available once per user.\n\nTrial:\n• Grants full Pro access\n• Converts to the free tier (no charge) if you do not subscribe\n• Cannot be repeated on the same account",
+  "refundS7Title": "7. Contact",
+  "refundS7Body": "For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable"
 }

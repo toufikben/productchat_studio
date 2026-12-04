@@ -1305,4 +1305,196 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get betaRelight => 'Iluminación avanzada: se agradece tu opinión';
+
+  @override
+  String get subTitle => 'Suscripción';
+
+  @override
+  String get subLifetimePro => 'Pro de por vida';
+
+  @override
+  String get subProActive => 'Pro activo';
+
+  @override
+  String get subFreeTrial => 'Prueba gratis';
+
+  @override
+  String get subFreeTier => 'Plan gratis';
+
+  @override
+  String get subForeverYours => 'Tuyo para siempre';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'Se renueva en $count días';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return 'Quedan $count días';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining de $total imágenes gratis este mes';
+  }
+
+  @override
+  String get subFreeQuota => 'Cuota gratis';
+
+  @override
+  String get subUsed => 'Usadas';
+
+  @override
+  String get subRemaining => 'Restantes';
+
+  @override
+  String get subNextReset => 'Próximo reinicio';
+
+  @override
+  String get subCreditsBalance => 'Saldo de créditos';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count créditos';
+  }
+
+  @override
+  String get subBuyMore => 'Comprar más';
+
+  @override
+  String get subUpgradeToPro => 'Pasar a Pro';
+
+  @override
+  String get subPaymentHistory => 'Historial de pagos';
+
+  @override
+  String get subNoPayments => 'Aún no hay pagos';
+
+  @override
+  String get subManage => 'Gestionar';
+
+  @override
+  String get subRestorePurchases => 'Restaurar compras';
+
+  @override
+  String get subPurchasesRestored => 'Compras restauradas';
+
+  @override
+  String get subRefundPolicy => 'Política de reembolso';
+
+  @override
+  String get subCancelSubscription => 'Cancelar suscripción';
+
+  @override
+  String get subCancelTitle => '¿Cancelar la suscripción?';
+
+  @override
+  String get subCancelBody =>
+      'Para cancelar, entra en los ajustes de tu tienda de apps:\n\n• Google Play: Suscripciones\n• App Store: Suscripciones';
+
+  @override
+  String get promoTitle => 'Código promocional';
+
+  @override
+  String get promoHeading => '¿Tienes un código promocional?';
+
+  @override
+  String get promoSubheading => 'Ingrésalo abajo para desbloquear recompensas';
+
+  @override
+  String get promoRedeem => 'Canjear';
+
+  @override
+  String get promoDebugExamples =>
+      'Códigos de ejemplo (solo compilaciones de depuración):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return 'Se añadieron $count créditos';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro activado por $count días';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return 'Se aplicó un $count% de descuento';
+  }
+
+  @override
+  String get promoApplied => 'Código aplicado';
+
+  @override
+  String get promoEnterCode => 'Ingresa un código';
+
+  @override
+  String get promoAlreadyUsed => 'El código ya se usó';
+
+  @override
+  String get promoInvalid => 'Código no válido';
+
+  @override
+  String get promoExpired => 'El código caducó';
+
+  @override
+  String get refundTitle => 'Política de reembolso';
+
+  @override
+  String get refundUpdated => 'Última actualización: 15 de septiembre de 2026';
+
+  @override
+  String get refundPrecedence =>
+      'Esta traducción se ofrece por comodidad. Si difiere de la versión en inglés, prevalece la versión en inglés.';
+
+  @override
+  String get refundS1Title => '1. Resumen';
+
+  @override
+  String get refundS1Body =>
+      'Queremos que quedes completamente satisfecho con ProductChat Studio. Si no lo estás, esta política explica tus opciones.';
+
+  @override
+  String get refundS2Title => '2. Suscripciones';
+
+  @override
+  String get refundS2Body =>
+      'Las suscripciones se gestionan a través de Google Play o el App Store.\n\nReembolsos de suscripciones:\n• Dentro de 48 horas: contacta directamente con la tienda\n• Después de 48 horas: el reembolso queda a criterio de la tienda\n• Cancelaciones: conservas Pro hasta el final del periodo de facturación';
+
+  @override
+  String get refundS3Title => '3. Créditos';
+
+  @override
+  String get refundS3Body =>
+      'Los créditos se consumen en el primer uso.\n\nReembolsables:\n• Créditos sin usar dentro de los 14 días posteriores a la compra\n• Reembolso completo menos las comisiones de procesamiento de pago\n\nNo reembolsables:\n• Créditos ya usados en operaciones\n• Créditos pasado 14 días desde la compra';
+
+  @override
+  String get refundS4Title => '4. Compra de por vida';
+
+  @override
+  String get refundS4Body =>
+      'Las compras de por vida son reembolsables dentro de los 14 días si no se han usado.\n\nDespués de 14 días, solo se reembolsa en caso de:\n• fallo técnico que impida el uso\n• compra duplicada accidental\n• transacción no autorizada verificada';
+
+  @override
+  String get refundS5Title => '5. Contracargos';
+
+  @override
+  String get refundS5Body =>
+      'Si inicias un contracargo (disputa) con tu banco:\n• Tu acceso a Pro se suspenderá de inmediato\n• Tu cuenta quedará marcada\n• Los créditos restantes pueden perderse\n• Será necesario volver a comprar para restaurar el acceso\n\nTe recomendamos contactarnos primero en support@productchat.app';
+
+  @override
+  String get refundS6Title => '6. Prueba gratuita';
+
+  @override
+  String get refundS6Body =>
+      'La prueba gratuita de 7 días está disponible una vez por usuario.\n\nPrueba:\n• Otorga acceso completo a Pro\n• Pasa al plan gratuito (sin cargo) si no te suscribes\n• No puede repetirse en la misma cuenta';
+
+  @override
+  String get refundS7Title => '7. Contacto';
+
+  @override
+  String get refundS7Body =>
+      'Para solicitudes de reembolso:\nCorreo: refunds@productchat.app\nTiempo de respuesta: dentro de 48 horas\n\nIncluye:\n• Tu ID de pedido\n• Motivo del reembolso\n• Capturas de pantalla si aplica';
 }

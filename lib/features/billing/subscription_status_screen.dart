@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
 import '../../core/constants.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/pro_service.dart';
 import '../../services/billing_service.dart';
 import '../../services/trial_service.dart';
@@ -15,6 +16,7 @@ class SubscriptionStatusScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     final billing = ref.watch(billingProvider);
     final pro = billing.proService;
     final trial = ref.watch(trialProvider);
@@ -22,7 +24,7 @@ class SubscriptionStatusScreen extends ConsumerWidget {
     final history = PaymentHistoryService().getAll();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Subscription')),
+      appBar: AppBar(title: Text(t?.subTitle ?? 'Subscription')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -53,12 +55,12 @@ class SubscriptionStatusScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Text(
                   pro.isLifetime
-                      ? 'Lifetime Pro'
+                      ? (t?.subLifetimePro ?? 'Lifetime Pro')
                       : pro.isPro
-                          ? 'Pro Active'
+                          ? (t?.subProActive ?? 'Pro Active')
                           : trial.isActive
-                              ? 'Free Trial'
-                              : 'Free Tier',
+                              ? (t?.subFreeTrial ?? 'Free Trial')
+                              : (t?.subFreeTier ?? 'Free Tier'),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 24,
@@ -68,12 +70,16 @@ class SubscriptionStatusScreen extends ConsumerWidget {
                 const SizedBox(height: 6),
                 Text(
                   pro.isLifetime
-                      ? 'Forever yours ✨'
+                      ? (t?.subForeverYours ?? 'Forever yours')
                       : pro.isPro
-                          ? 'Renews in ${pro.daysRemaining} days'
+                          ? (t?.subRenewsIn(pro.daysRemaining) ??
+                              'Renews in ${pro.daysRemaining} days')
                           : trial.isActive
-                              ? '${trial.daysRemaining} days remaining'
-                              : '${quota.remaining}/${AppConstants.freeMonthlyQuota} free images this month',
+                              ? (t?.subDaysRemaining(trial.daysRemaining) ??
+                                  '${trial.daysRemaining} days remaining')
+                              : (t?.subFreeImagesLeft(quota.remaining,
+                                      AppConstants.freeMonthlyQuota) ??
+                                  '${quota.remaining}/${AppConstants.freeMonthlyQuota} free images this month'),
                   style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ],
@@ -84,27 +90,29 @@ class SubscriptionStatusScreen extends ConsumerWidget {
 
           // ─── Quota Info ───
           if (!pro.isPro) ...[
-            _card('Free Quota', [
-              _row('Used', '${quota.used}/${AppConstants.freeMonthlyQuota}'),
-              _row('Remaining', '${quota.remaining}'),
-              _row('Next reset',
+            _card(t?.subFreeQuota ?? 'Free Quota', [
+              _row(t?.subUsed ?? 'Used',
+                  '${quota.used}/${AppConstants.freeMonthlyQuota}'),
+              _row(t?.subRemaining ?? 'Remaining', '${quota.remaining}'),
+              _row(t?.subNextReset ?? 'Next reset',
                   '${quota.nextReset.day}/${quota.nextReset.month}/${quota.nextReset.year}'),
             ]),
             const SizedBox(height: 12),
           ],
 
           // ─── Credits ───
-          _card('Credits Balance', [
+          _card(t?.subCreditsBalance ?? 'Credits Balance', [
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.bolt, color: AppColors.warning),
               title: Text(
-                '${billing.credits} credits',
+                t?.subCreditsCount(billing.credits) ??
+                    '${billing.credits} credits',
                 style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
               ),
               trailing: TextButton(
                 onPressed: () => context.push('/paywall'),
-                child: const Text('Buy More'),
+                child: Text(t?.subBuyMore ?? 'Buy More'),
               ),
             ),
           ]),
@@ -118,7 +126,7 @@ class SubscriptionStatusScreen extends ConsumerWidget {
               child: FilledButton.icon(
                 onPressed: () => context.push('/paywall'),
                 icon: const Icon(Icons.arrow_upward),
-                label: const Text('Upgrade to Pro'),
+                label: Text(t?.subUpgradeToPro ?? 'Upgrade to Pro'),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
@@ -132,8 +140,8 @@ class SubscriptionStatusScreen extends ConsumerWidget {
           const SizedBox(height: 24),
 
           // ─── Payment History ───
-          const Text('Payment History',
-              style: TextStyle(
+          Text(t?.subPaymentHistory ?? 'Payment History',
+              style: const TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -147,13 +155,15 @@ class SubscriptionStatusScreen extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: AppColors.border),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.info_outline, size: 16, color: AppColors.textTertiary),
-                  SizedBox(width: 10),
+                  const Icon(Icons.info_outline,
+                      size: 16, color: AppColors.textTertiary),
+                  const SizedBox(width: 10),
                   Expanded(
-                    child: Text('No payments yet',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                    child: Text(t?.subNoPayments ?? 'No payments yet',
+                        style: const TextStyle(
+                            color: AppColors.textSecondary, fontSize: 12)),
                   ),
                 ],
               ),
@@ -203,31 +213,32 @@ class SubscriptionStatusScreen extends ConsumerWidget {
           const SizedBox(height: 24),
 
           // ─── Actions ───
-          _card('Manage', [
+          _card(t?.subManage ?? 'Manage', [
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.restore, color: AppColors.primary),
-              title: const Text('Restore Purchases'),
+              title: Text(t?.subRestorePurchases ?? 'Restore Purchases'),
               onTap: () async {
                 await billingService.restorePurchases();
                 if (!context.mounted) return;
                 if (billingService.error != null) {
                   showErrorSnack(context, billingService.error!);
                 } else {
-                  showSuccessSnack(context, 'Purchases restored');
+                  showSuccessSnack(context,
+                      t?.subPurchasesRestored ?? 'Purchases restored');
                 }
               },
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.help_outline, color: AppColors.primary),
-              title: const Text('Refund Policy'),
+              title: Text(t?.subRefundPolicy ?? 'Refund Policy'),
               onTap: () => context.push('/refund-policy'),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.cancel_outlined, color: AppColors.danger),
-              title: const Text('Cancel Subscription'),
+              title: Text(t?.subCancelSubscription ?? 'Cancel Subscription'),
               onTap: () => _showCancelDialog(context),
             ),
           ]),
@@ -275,19 +286,21 @@ class SubscriptionStatusScreen extends ConsumerWidget {
   );
 
   void _showCancelDialog(BuildContext context) {
-    showDialog(
+    final t = AppLocalizations.of(context);
+    showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Cancel Subscription?'),
-        content: const Text(
-          'To cancel, you need to go through your app store settings:\n\n'
-          '• Google Play: Subscriptions\n'
-          '• App Store: Subscriptions',
+        title: Text(t?.subCancelTitle ?? 'Cancel Subscription?'),
+        content: Text(
+          t?.subCancelBody ??
+              'To cancel, go through your app store settings:\n\n'
+                  '• Google Play: Subscriptions\n'
+                  '• App Store: Subscriptions',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c),
-            child: const Text('Got it'),
+            child: Text(t?.betaGotIt ?? 'Got it'),
           ),
         ],
       ),

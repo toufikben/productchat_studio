@@ -1316,4 +1316,197 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get betaRelight => 'Éclairage avancé — vos retours sont bienvenus';
+
+  @override
+  String get subTitle => 'Abonnement';
+
+  @override
+  String get subLifetimePro => 'Pro à vie';
+
+  @override
+  String get subProActive => 'Pro actif';
+
+  @override
+  String get subFreeTrial => 'Essai gratuit';
+
+  @override
+  String get subFreeTier => 'Formule gratuite';
+
+  @override
+  String get subForeverYours => 'À vous pour toujours';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'Se renouvelle dans $count jours';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return 'Il reste $count jours';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining images gratuites sur $total ce mois-ci';
+  }
+
+  @override
+  String get subFreeQuota => 'Quota gratuite';
+
+  @override
+  String get subUsed => 'Utilisées';
+
+  @override
+  String get subRemaining => 'Restantes';
+
+  @override
+  String get subNextReset => 'Prochaine réinitialisation';
+
+  @override
+  String get subCreditsBalance => 'Solde de crédits';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count crédits';
+  }
+
+  @override
+  String get subBuyMore => 'En acheter';
+
+  @override
+  String get subUpgradeToPro => 'Passer à Pro';
+
+  @override
+  String get subPaymentHistory => 'Historique des paiements';
+
+  @override
+  String get subNoPayments => 'Aucun paiement pour le moment';
+
+  @override
+  String get subManage => 'Gérer';
+
+  @override
+  String get subRestorePurchases => 'Restaurer les achats';
+
+  @override
+  String get subPurchasesRestored => 'Achats restaurés';
+
+  @override
+  String get subRefundPolicy => 'Politique de remboursement';
+
+  @override
+  String get subCancelSubscription => 'Annuler l\'abonnement';
+
+  @override
+  String get subCancelTitle => 'Annuler l\'abonnement ?';
+
+  @override
+  String get subCancelBody =>
+      'Pour annuler, passez par les réglages de votre boutique d\'apps :\n\n• Google Play : Abonnements\n• App Store : Abonnements';
+
+  @override
+  String get promoTitle => 'Code promo';
+
+  @override
+  String get promoHeading => 'Vous avez un code promo ?';
+
+  @override
+  String get promoSubheading =>
+      'Saisissez-le ci-dessous pour débloquer des récompenses';
+
+  @override
+  String get promoRedeem => 'Utiliser';
+
+  @override
+  String get promoDebugExamples =>
+      'Codes d’exemple (versions de débogage uniquement) :';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count crédits ajoutés';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro activé pour $count jours';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count % de remise appliqués';
+  }
+
+  @override
+  String get promoApplied => 'Code appliqué';
+
+  @override
+  String get promoEnterCode => 'Saisissez un code';
+
+  @override
+  String get promoAlreadyUsed => 'Code déjà utilisé';
+
+  @override
+  String get promoInvalid => 'Code invalide';
+
+  @override
+  String get promoExpired => 'Code expiré';
+
+  @override
+  String get refundTitle => 'Politique de remboursement';
+
+  @override
+  String get refundUpdated => 'Dernière mise à jour : 15 septembre 2026';
+
+  @override
+  String get refundPrecedence =>
+      'Cette traduction est fournie à titre indicatif. En cas de divergence avec la version anglaise, celle-ci prévaut.';
+
+  @override
+  String get refundS1Title => '1. Aperçu';
+
+  @override
+  String get refundS1Body =>
+      'Nous souhaitons que vous soyez entièrement satisfait de ProductChat Studio. Sinon, cette politique explique vos options.';
+
+  @override
+  String get refundS2Title => '2. Abonnements';
+
+  @override
+  String get refundS2Body =>
+      'Les abonnements sont gérés par Google Play ou l’App Store.\n\nRemboursement des abonnements :\n• Sous 48 heures : contactez directement la boutique\n• Après 48 heures : le remboursement relève de la boutique\n• Résiliation : vous conservez Pro jusqu’à la fin de la période facturée';
+
+  @override
+  String get refundS3Title => '3. Crédits';
+
+  @override
+  String get refundS3Body =>
+      'Les crédits sont consommés dès la première utilisation.\n\nRemboursables :\n• Crédits non utilisés dans les 14 jours suivant l’achat\n• Remboursement intégral moins les frais de traitement du paiement\n\nNon remboursables :\n• Crédits déjà utilisés pour des opérations\n• Crédits au-delà de 14 jours après l’achat';
+
+  @override
+  String get refundS4Title => '4. Achat à vie';
+
+  @override
+  String get refundS4Body =>
+      'Les achats à vie sont remboursables dans les 14 jours s’ils n’ont pas été utilisés.\n\nAprès 14 jours, un remboursement n’est accordé qu’en cas de :\n• défaillance technique empêchant l’utilisation\n• achat en double accidentel\n• transaction non autorisée vérifiée';
+
+  @override
+  String get refundS5Title => '5. Contestations de paiement';
+
+  @override
+  String get refundS5Body =>
+      'Si vous engagez une contestation (litige) auprès de votre banque :\n• votre accès Pro sera immédiatement suspendu\n• votre compte sera signalé\n• les crédits restants pourront être perdus\n• un nouvel achat sera nécessaire pour rétablir l’accès\n\nNous vous invitons à nous contacter d’abord à support@productchat.app';
+
+  @override
+  String get refundS6Title => '6. Essai gratuit';
+
+  @override
+  String get refundS6Body =>
+      'Un essai gratuit de 7 jours est disponible une fois par utilisateur.\n\nEssai :\n• Donne un accès Pro complet\n• Bascule vers la formule gratuite (sans frais) si vous ne vous abonnez pas\n• Ne peut pas être répété sur le même compte';
+
+  @override
+  String get refundS7Title => '7. Contact';
+
+  @override
+  String get refundS7Body =>
+      'Pour les demandes de remboursement :\nE-mail : refunds@productchat.app\nDélai de réponse : sous 48 heures\n\nMerci d’indiquer :\n• votre numéro de commande\n• le motif du remboursement\n• des captures d’écran le cas échéant';
 }

@@ -1295,4 +1295,196 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get betaRelight => 'Gelişmiş ışıklandırma — geri bildiriminiz değerli';
+
+  @override
+  String get subTitle => 'Abonelik';
+
+  @override
+  String get subLifetimePro => 'Ömür Boyu Pro';
+
+  @override
+  String get subProActive => 'Pro Etkin';
+
+  @override
+  String get subFreeTrial => 'Ücretsiz Deneme';
+
+  @override
+  String get subFreeTier => 'Ücretsiz Plan';
+
+  @override
+  String get subForeverYours => 'Sonsuza dek senin';
+
+  @override
+  String subRenewsIn(int count) {
+    return '$count gün içinde yenilenecek';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '$count gün kaldı';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return 'Bu ay $total ücretsiz görselden $remaining tanesi';
+  }
+
+  @override
+  String get subFreeQuota => 'Ücretsiz Kota';
+
+  @override
+  String get subUsed => 'Kullanılan';
+
+  @override
+  String get subRemaining => 'Kalan';
+
+  @override
+  String get subNextReset => 'Sonraki sıfırlama';
+
+  @override
+  String get subCreditsBalance => 'Kredi Bakiyesi';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count kredi';
+  }
+
+  @override
+  String get subBuyMore => 'Daha Fazla Al';
+
+  @override
+  String get subUpgradeToPro => 'Pro\'ya Yükselt';
+
+  @override
+  String get subPaymentHistory => 'Ödeme Geçmişi';
+
+  @override
+  String get subNoPayments => 'Henüz ödeme yok';
+
+  @override
+  String get subManage => 'Yönet';
+
+  @override
+  String get subRestorePurchases => 'Satın Alımları Geri Yükle';
+
+  @override
+  String get subPurchasesRestored => 'Satın alımlar geri yüklendi';
+
+  @override
+  String get subRefundPolicy => 'İade Politikası';
+
+  @override
+  String get subCancelSubscription => 'Aboneliği İptal Et';
+
+  @override
+  String get subCancelTitle => 'Abonelik iptal edilsin mi?';
+
+  @override
+  String get subCancelBody =>
+      'İptal etmek için uygulama mağazası ayarlarına gidin:\n\n• Google Play: Abonelikler\n• App Store: Abonelikler';
+
+  @override
+  String get promoTitle => 'Promosyon Kodu';
+
+  @override
+  String get promoHeading => 'Promosyon kodun var mı?';
+
+  @override
+  String get promoSubheading => 'Ödülleri açmak için aşağıya girin';
+
+  @override
+  String get promoRedeem => 'Kullan';
+
+  @override
+  String get promoDebugExamples =>
+      'Örnek kodlar (yalnızca hata ayıklama derlemeleri):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count kredi eklendi';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return '$count gün için Pro etkinleştirildi';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '%$count indirim uygulandı';
+  }
+
+  @override
+  String get promoApplied => 'Kod uygulandı';
+
+  @override
+  String get promoEnterCode => 'Bir kod girin';
+
+  @override
+  String get promoAlreadyUsed => 'Kod zaten kullanılmış';
+
+  @override
+  String get promoInvalid => 'Geçersiz kod';
+
+  @override
+  String get promoExpired => 'Kodun süresi dolmuş';
+
+  @override
+  String get refundTitle => 'İade Politikası';
+
+  @override
+  String get refundUpdated => 'Son güncelleme: 15 Eylül 2026';
+
+  @override
+  String get refundPrecedence =>
+      'Bu çeviri kolaylık için sağlanmıştır. İngilizce sürümden farklıysa İngilizce sürüm geçerlidir.';
+
+  @override
+  String get refundS1Title => '1. Genel Bakış';
+
+  @override
+  String get refundS1Body =>
+      'ProductChat Studio’dan tamamen memnun kalmanızı istiyoruz. Memnun kalmazsanız bu politika seçeneklerinizi açıklar.';
+
+  @override
+  String get refundS2Title => '2. Abonelikler';
+
+  @override
+  String get refundS2Body =>
+      'Abonelikler Google Play veya App Store tarafından yönetilir.\n\nAbonelik iadeleri:\n• 48 saat içinde: doğrudan uygulama mağazasına başvurun\n• 48 saatten sonra: iade mağazanın takdirindedir\n• İptal: fatura döneminin sonuna kadar Pro erişiminiz sürer';
+
+  @override
+  String get refundS3Title => '3. Krediler';
+
+  @override
+  String get refundS3Body =>
+      'Krediler ilk kullanımda tüketilir.\n\nİade edilebilir:\n• Satın alımdan sonraki 14 gün içinde kullanılmamış krediler\n• Ödeme işlem ücretleri düşülerek tam iade\n\nİade edilemez:\n• İşlemlerde zaten kullanılmış krediler\n• Satın alımdan 14 gün sonraki krediler';
+
+  @override
+  String get refundS4Title => '4. Ömür Boyu Satın Alma';
+
+  @override
+  String get refundS4Body =>
+      'Ömür boyu satın alımlar, kullanılmamışsa 14 gün içinde iade edilebilir.\n\n14 gün sonra iade yalnızca şu durumlarda yapılır:\n• kullanımı engelleyen teknik arıza\n• kazara mükerrer satın alma\n• doğrulanmış yetkisiz işlem';
+
+  @override
+  String get refundS5Title => '5. Ters İbraz Politikası';
+
+  @override
+  String get refundS5Body =>
+      'Bankanızda ters ibraz (itiraz) başlatırsanız:\n• Pro erişiminiz derhal askıya alınır\n• Hesabınız işaretlenir\n• Kalan krediler geçersiz sayılabilir\n• Erişimi geri kazanmak için yeniden satın alma gerekir\n\nÖnce support@productchat.app adresinden bize ulaşmanızı öneririz';
+
+  @override
+  String get refundS6Title => '6. Ücretsiz Deneme';
+
+  @override
+  String get refundS6Body =>
+      '7 günlük ücretsiz deneme, kullanıcı başına bir kez sunulur.\n\nDeneme:\n• Tam Pro erişimi sağlar\n• Abone olmazsanız ücretsiz plana geçer (ücret alınmaz)\n• Aynı hesapta tekrarlanamaz';
+
+  @override
+  String get refundS7Title => '7. İletişim';
+
+  @override
+  String get refundS7Body =>
+      'İade talepleri için:\nE-posta: refunds@productchat.app\nYanıt süresi: 48 saat içinde\n\nLütfen ekleyin:\n• Sipariş kimliğiniz\n• İade nedeni\n• Varsa ekran görüntüleri';
 }

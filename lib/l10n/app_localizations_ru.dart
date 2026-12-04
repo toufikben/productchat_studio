@@ -1298,4 +1298,195 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get betaRelight => 'Продвинутое освещение — ждём ваших отзывов';
+
+  @override
+  String get subTitle => 'Подписка';
+
+  @override
+  String get subLifetimePro => 'Pro навсегда';
+
+  @override
+  String get subProActive => 'Pro активен';
+
+  @override
+  String get subFreeTrial => 'Пробный период';
+
+  @override
+  String get subFreeTier => 'Бесплатный план';
+
+  @override
+  String get subForeverYours => 'Навсегда ваше';
+
+  @override
+  String subRenewsIn(int count) {
+    return 'Продлится через $count дн.';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return 'Осталось $count дн.';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining из $total бесплатных изображений в этом месяце';
+  }
+
+  @override
+  String get subFreeQuota => 'Бесплатная квота';
+
+  @override
+  String get subUsed => 'Использовано';
+
+  @override
+  String get subRemaining => 'Осталось';
+
+  @override
+  String get subNextReset => 'Следующий сброс';
+
+  @override
+  String get subCreditsBalance => 'Баланс кредитов';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count кредитов';
+  }
+
+  @override
+  String get subBuyMore => 'Купить ещё';
+
+  @override
+  String get subUpgradeToPro => 'Перейти на Pro';
+
+  @override
+  String get subPaymentHistory => 'История платежей';
+
+  @override
+  String get subNoPayments => 'Платежей пока нет';
+
+  @override
+  String get subManage => 'Управление';
+
+  @override
+  String get subRestorePurchases => 'Восстановить покупки';
+
+  @override
+  String get subPurchasesRestored => 'Покупки восстановлены';
+
+  @override
+  String get subRefundPolicy => 'Политика возврата';
+
+  @override
+  String get subCancelSubscription => 'Отменить подписку';
+
+  @override
+  String get subCancelTitle => 'Отменить подписку?';
+
+  @override
+  String get subCancelBody =>
+      'Чтобы отменить, зайдите в настройки магазина приложений:\n\n• Google Play: Подписки\n• App Store: Подписки';
+
+  @override
+  String get promoTitle => 'Промокод';
+
+  @override
+  String get promoHeading => 'Есть промокод?';
+
+  @override
+  String get promoSubheading => 'Введите его ниже, чтобы получить награды';
+
+  @override
+  String get promoRedeem => 'Активировать';
+
+  @override
+  String get promoDebugExamples => 'Примеры кодов (только отладочные сборки):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return 'Добавлено $count кредитов';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro активирован на $count дн.';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return 'Применена скидка $count%';
+  }
+
+  @override
+  String get promoApplied => 'Код применён';
+
+  @override
+  String get promoEnterCode => 'Введите код';
+
+  @override
+  String get promoAlreadyUsed => 'Код уже использован';
+
+  @override
+  String get promoInvalid => 'Неверный код';
+
+  @override
+  String get promoExpired => 'Срок действия кода истёк';
+
+  @override
+  String get refundTitle => 'Политика возврата средств';
+
+  @override
+  String get refundUpdated => 'Последнее обновление: 15 сентября 2026 г.';
+
+  @override
+  String get refundPrecedence =>
+      'Этот перевод предоставлен для удобства. В случае расхождений приоритет имеет английская версия.';
+
+  @override
+  String get refundS1Title => '1. Обзор';
+
+  @override
+  String get refundS1Body =>
+      'Мы хотим, чтобы вы были полностью довольны ProductChat Studio. Если это не так, в этой политике описаны ваши возможности.';
+
+  @override
+  String get refundS2Title => '2. Подписки';
+
+  @override
+  String get refundS2Body =>
+      'Подписки управляются через Google Play или App Store.\n\nВозврат за подписки:\n• В течение 48 часов: обратитесь напрямую в магазин\n• После 48 часов: возврат на усмотрение магазина\n• Отмена: Pro остаётся до конца оплаченного периода';
+
+  @override
+  String get refundS3Title => '3. Кредиты';
+
+  @override
+  String get refundS3Body =>
+      'Кредиты списываются при первом использовании.\n\nВозврату подлежат:\n• Неиспользованные кредиты в течение 14 дней после покупки\n• Полный возврат за вычетом комиссии за обработку платежа\n\nВозврату не подлежат:\n• Кредиты, уже потраченные на операции\n• Кредиты по истечении 14 дней после покупки';
+
+  @override
+  String get refundS4Title => '4. Покупка навсегда';
+
+  @override
+  String get refundS4Body =>
+      'Покупки навсегда подлежат возврату в течение 14 дней, если не использовались.\n\nПосле 14 дней возврат возможен только в случаях:\n• технической неисправности, мешающей использованию\n• случайной повторной покупки\n• подтверждённой несанкционированной операции';
+
+  @override
+  String get refundS5Title => '5. Возвратные платежи (chargeback)';
+
+  @override
+  String get refundS5Body =>
+      'Если вы инициируете возвратный платёж (спор) в своём банке:\n• Доступ к Pro будет немедленно приостановлен\n• Ваша учётная запись будет помечена\n• Оставшиеся кредиты могут быть аннулированы\n• Для восстановления доступа потребуется повторная покупка\n\nРекомендуем сначала связаться с нами: support@productchat.app';
+
+  @override
+  String get refundS6Title => '6. Пробный период';
+
+  @override
+  String get refundS6Body =>
+      '7-дневный пробный период доступен один раз на пользователя.\n\nПробный период:\n• Даёт полный доступ к Pro\n• Без списаний переходит на бесплатный план, если вы не оформите подписку\n• Не может быть повторён на том же аккаунте';
+
+  @override
+  String get refundS7Title => '7. Контакты';
+
+  @override
+  String get refundS7Body =>
+      'Запросы на возврат:\nЭл. почта: refunds@productchat.app\nВремя ответа: в течение 48 часов\n\nУкажите:\n• Номер заказа\n• Причину возврата\n• Скриншоты, если есть';
 }

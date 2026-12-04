@@ -1295,4 +1295,195 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get betaRelight => 'نور پیشرفته — از بازخورد شما سپاسگزاریم';
+
+  @override
+  String get subTitle => 'اشتراک';
+
+  @override
+  String get subLifetimePro => 'پرو مادام‌العمر';
+
+  @override
+  String get subProActive => 'پرو فعال';
+
+  @override
+  String get subFreeTrial => 'دوره آزمایشی رایگان';
+
+  @override
+  String get subFreeTier => 'طرح رایگان';
+
+  @override
+  String get subForeverYours => 'همیشه از آنِ شما';
+
+  @override
+  String subRenewsIn(int count) {
+    return '$count روز دیگر تمدید می‌شود';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '$count روز باقی مانده';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '$remaining از $total تصویر رایگان این ماه';
+  }
+
+  @override
+  String get subFreeQuota => 'سهمیه رایگان';
+
+  @override
+  String get subUsed => 'استفاده‌شده';
+
+  @override
+  String get subRemaining => 'باقی‌مانده';
+
+  @override
+  String get subNextReset => 'بازنشانی بعدی';
+
+  @override
+  String get subCreditsBalance => 'موجودی اعتبار';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count اعتبار';
+  }
+
+  @override
+  String get subBuyMore => 'خرید بیشتر';
+
+  @override
+  String get subUpgradeToPro => 'ارتقا به پرو';
+
+  @override
+  String get subPaymentHistory => 'تاریخچه پرداخت';
+
+  @override
+  String get subNoPayments => 'هنوز پرداختی نیست';
+
+  @override
+  String get subManage => 'مدیریت';
+
+  @override
+  String get subRestorePurchases => 'بازیابی خریدها';
+
+  @override
+  String get subPurchasesRestored => 'خریدها بازیابی شد';
+
+  @override
+  String get subRefundPolicy => 'سیاست بازپرداخت';
+
+  @override
+  String get subCancelSubscription => 'لغو اشتراک';
+
+  @override
+  String get subCancelTitle => 'اشتراک لغو شود؟';
+
+  @override
+  String get subCancelBody =>
+      'برای لغو، به تنظیمات فروشگاه برنامه بروید:\n\n• Google Play: اشتراک‌ها\n• App Store: اشتراک‌ها';
+
+  @override
+  String get promoTitle => 'کد تخفیف';
+
+  @override
+  String get promoHeading => 'کد تخفیف دارید؟';
+
+  @override
+  String get promoSubheading => 'برای دریافت جایزه آن را در پایین وارد کنید';
+
+  @override
+  String get promoRedeem => 'استفاده';
+
+  @override
+  String get promoDebugExamples => 'کدهای نمونه (فقط نسخه‌های اشکال‌زدایی):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count اعتبار اضافه شد';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'پرو برای $count روز فعال شد';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count٪ تخفیف اعمال شد';
+  }
+
+  @override
+  String get promoApplied => 'کد اعمال شد';
+
+  @override
+  String get promoEnterCode => 'کدی وارد کنید';
+
+  @override
+  String get promoAlreadyUsed => 'این کد قبلاً استفاده شده است';
+
+  @override
+  String get promoInvalid => 'کد نامعتبر';
+
+  @override
+  String get promoExpired => 'کد منقضی شده است';
+
+  @override
+  String get refundTitle => 'سیاست بازپرداخت';
+
+  @override
+  String get refundUpdated => 'آخرین به‌روزرسانی: ۱۵ سپتامبر ۲۰۲۶';
+
+  @override
+  String get refundPrecedence =>
+      'این ترجمه فقط برای سهولت ارائه شده است. در صورت اختلاف با نسخه انگلیسی، نسخه انگلیسی معتبر است.';
+
+  @override
+  String get refundS1Title => '۱. مرور کلی';
+
+  @override
+  String get refundS1Body =>
+      'می‌خواهیم از ProductChat Studio کاملاً راضی باشید. اگر راضی نیستید، این سیاست گزینه‌های شما را توضیح می‌دهد.';
+
+  @override
+  String get refundS2Title => '۲. اشتراک‌ها';
+
+  @override
+  String get refundS2Body =>
+      'اشتراک‌ها توسط Google Play یا App Store مدیریت می‌شوند.\n\nبازپرداخت اشتراک‌ها:\n• تا ۴۸ ساعت: مستقیماً با فروشگاه برنامه تماس بگیرید\n• پس از ۴۸ ساعت: بازپرداخت به صلاحدید فروشگاه است\n• لغو: تا پایان دوره صورتحساب از پرو بهره‌مند می‌مانید';
+
+  @override
+  String get refundS3Title => '۳. اعتبار';
+
+  @override
+  String get refundS3Body =>
+      'اعتبار در اولین استفاده مصرف می‌شود.\n\nقابل بازپرداخت:\n• اعتبار استفاده‌نشده تا ۱۴ روز پس از خرید\n• بازپرداخت کامل منهای کارمزد پردازش پرداخت\n\nغیرقابل بازپرداخت:\n• اعتبار مصرف‌شده برای عملیات\n• اعتبار پس از ۱۴ روز از خرید';
+
+  @override
+  String get refundS4Title => '۴. خرید مادام‌العمر';
+
+  @override
+  String get refundS4Body =>
+      'خریدهای مادام‌العمر تا ۱۴ روز در صورت عدم استفاده قابل بازپرداخت هستند.\n\nپس از ۱۴ روز، بازپرداخت فقط در موارد زیر انجام می‌شود:\n• نقص فنی که مانع استفاده شود\n• خرید تکراری ناخواسته\n• تراکنش غیرمجاز تأییدشده';
+
+  @override
+  String get refundS5Title => '۵. سیاست بازگردانی پرداخت';
+
+  @override
+  String get refundS5Body =>
+      'اگر نزد بانک خود بازگردانی پرداخت (اختلاف) را آغاز کنید:\n• دسترسی پرو شما فوراً تعلیق می‌شود\n• حساب شما علامت‌گذاری می‌شود\n• اعتبار باقی‌مانده ممکن است از بین برود\n• برای بازگرداندن دسترسی باید دوباره خرید کنید\n\nتوصیه می‌کنیم ابتدا با support@productchat.app تماس بگیرید';
+
+  @override
+  String get refundS6Title => '۶. دوره آزمایشی رایگان';
+
+  @override
+  String get refundS6Body =>
+      'دوره آزمایشی رایگان ۷ روزه یک بار برای هر کاربر ارائه می‌شود.\n\nدوره آزمایشی:\n• دسترسی کامل به پرو می‌دهد\n• در صورت عدم اشتراک، بدون هزینه به طرح رایگان تبدیل می‌شود\n• در همان حساب قابل تکرار نیست';
+
+  @override
+  String get refundS7Title => '۷. تماس';
+
+  @override
+  String get refundS7Body =>
+      'برای درخواست بازپرداخت:\nایمیل: refunds@productchat.app\nزمان پاسخ: حداکثر ۴۸ ساعت\n\nلطفاً موارد زیر را بنویسید:\n• شناسه سفارش\n• دلیل بازپرداخت\n• تصاویر در صورت وجود';
 }

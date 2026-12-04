@@ -1294,4 +1294,195 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get betaRelight => 'उन्नत रोशनी — प्रतिक्रिया का स्वागत है';
+
+  @override
+  String get subTitle => 'सदस्यता';
+
+  @override
+  String get subLifetimePro => 'लाइफ़टाइम प्रो';
+
+  @override
+  String get subProActive => 'प्रो सक्रिय';
+
+  @override
+  String get subFreeTrial => 'निःशुल्क परीक्षण';
+
+  @override
+  String get subFreeTier => 'निःशुल्क योजना';
+
+  @override
+  String get subForeverYours => 'हमेशा आपका';
+
+  @override
+  String subRenewsIn(int count) {
+    return '$count दिनों में नवीनीकरण होगा';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '$count दिन बाकी';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return 'इस महीने $total में से $remaining निःशुल्क छवियाँ';
+  }
+
+  @override
+  String get subFreeQuota => 'निःशुल्क कोटा';
+
+  @override
+  String get subUsed => 'उपयोग किया';
+
+  @override
+  String get subRemaining => 'शेष';
+
+  @override
+  String get subNextReset => 'अगला रीसेट';
+
+  @override
+  String get subCreditsBalance => 'क्रेडिट शेष';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count क्रेडिट';
+  }
+
+  @override
+  String get subBuyMore => 'और खरीदें';
+
+  @override
+  String get subUpgradeToPro => 'प्रो में अपग्रेड करें';
+
+  @override
+  String get subPaymentHistory => 'भुगतान इतिहास';
+
+  @override
+  String get subNoPayments => 'अभी कोई भुगतान नहीं';
+
+  @override
+  String get subManage => 'प्रबंधित करें';
+
+  @override
+  String get subRestorePurchases => 'खरीदारी पुनर्स्थापित करें';
+
+  @override
+  String get subPurchasesRestored => 'खरीदारी बहाल हो गई';
+
+  @override
+  String get subRefundPolicy => 'धनवापसी नीति';
+
+  @override
+  String get subCancelSubscription => 'सदस्यता रद्द करें';
+
+  @override
+  String get subCancelTitle => 'सदस्यता रद्द करें?';
+
+  @override
+  String get subCancelBody =>
+      'रद्द करने के लिए अपने ऐप स्टोर की सेटिंग में जाएँ:\n\n• Google Play: सदस्यताएँ\n• App Store: सदस्यताएँ';
+
+  @override
+  String get promoTitle => 'प्रोमो कोड';
+
+  @override
+  String get promoHeading => 'प्रोमो कोड है?';
+
+  @override
+  String get promoSubheading => 'इनाम पाने के लिए इसे नीचे दर्ज करें';
+
+  @override
+  String get promoRedeem => 'रिडीम करें';
+
+  @override
+  String get promoDebugExamples => 'उदाहरण कोड (केवल डीबग बिल्ड):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count क्रेडिट जोड़े गए';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return '$count दिनों के लिए प्रो सक्रिय';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count% छूट लागू हुई';
+  }
+
+  @override
+  String get promoApplied => 'कोड लागू हुआ';
+
+  @override
+  String get promoEnterCode => 'कोड दर्ज करें';
+
+  @override
+  String get promoAlreadyUsed => 'कोड पहले ही उपयोग हो चुका है';
+
+  @override
+  String get promoInvalid => 'अमान्य कोड';
+
+  @override
+  String get promoExpired => 'कोड की अवधि समाप्त';
+
+  @override
+  String get refundTitle => 'धनवापसी नीति';
+
+  @override
+  String get refundUpdated => 'अंतिम अद्यतन: 15 सितंबर 2026';
+
+  @override
+  String get refundPrecedence =>
+      'यह अनुवाद केवल सुविधा के लिए है। अंग्रेज़ी संस्करण से भिन्न होने पर अंग्रेज़ी संस्करण मान्य होगा।';
+
+  @override
+  String get refundS1Title => '1. अवलोकन';
+
+  @override
+  String get refundS1Body =>
+      'हम चाहते हैं कि आप ProductChat Studio से पूरी तरह संतुष्ट हों। यदि नहीं, तो यह नीति आपके विकल्प बताती है।';
+
+  @override
+  String get refundS2Title => '2. सदस्यताएँ';
+
+  @override
+  String get refundS2Body =>
+      'सदस्यताएँ Google Play या App Store द्वारा प्रबंधित होती हैं।\n\nसदस्यता के लिए धनवापसी:\n• 48 घंटे के भीतर: सीधे ऐप स्टोर से संपर्क करें\n• 48 घंटे के बाद: धनवापसी स्टोर के विवेक पर\n• रद्दीकरण: बिलिंग अवधि के अंत तक प्रो बना रहेगा';
+
+  @override
+  String get refundS3Title => '3. क्रेडिट';
+
+  @override
+  String get refundS3Body =>
+      'क्रेडिट पहले उपयोग पर खर्च होते हैं।\n\nवापसी योग्य:\n• खरीद के 14 दिनों के भीतर अप्रयुक्त क्रेडिट\n• भुगतान प्रसंस्करण शुल्क घटाकर पूरी वापसी\n\nवापसी अयोग्य:\n• संचालन में पहले ही उपयोग किए गए क्रेडिट\n• खरीद के 14 दिनों के बाद के क्रेडिट';
+
+  @override
+  String get refundS4Title => '4. लाइफ़टाइम खरीद';
+
+  @override
+  String get refundS4Body =>
+      'लाइफ़टाइम खरीदारी अप्रयुक्त होने पर 14 दिनों के भीतर वापसी योग्य है।\n\n14 दिनों के बाद धनवापसी केवल इन स्थितियों में:\n• उपयोग रोकने वाली तकनीकी विफलता\n• गलती से दोहरी खरीदारी\n• सत्यापित अनधिकृत लेनदेन';
+
+  @override
+  String get refundS5Title => '5. चार्जबैक नीति';
+
+  @override
+  String get refundS5Body =>
+      'यदि आप अपने बैंक के साथ चार्जबैक (विवाद) शुरू करते हैं:\n• आपकी प्रो पहुँच तुरंत निलंबित हो जाएगी\n• आपका खाता चिह्नित किया जाएगा\n• शेष क्रेडिट ज़ब्त हो सकते हैं\n• पहुँच बहाल करने के लिए दोबारा खरीदना होगा\n\nहम सुझाव देते हैं कि पहले support@productchat.app पर संपर्क करें';
+
+  @override
+  String get refundS6Title => '6. निःशुल्क परीक्षण';
+
+  @override
+  String get refundS6Body =>
+      '7 दिनों का निःशुल्क परीक्षण प्रति उपयोगकर्ता एक बार उपलब्ध है।\n\nपरीक्षण:\n• पूर्ण प्रो पहुँच देता है\n• सदस्यता न लेने पर बिना शुल्क निःशुल्क योजना में बदल जाता है\n• उसी खाते पर दोहराया नहीं जा सकता';
+
+  @override
+  String get refundS7Title => '7. संपर्क';
+
+  @override
+  String get refundS7Body =>
+      'धनवापसी अनुरोध के लिए:\nईमेल: refunds@productchat.app\nउत्तर समय: 48 घंटों के भीतर\n\nकृपया शामिल करें:\n• आपकी ऑर्डर आईडी\n• धनवापसी का कारण\n• यदि लागू हो तो स्क्रीनशॉट';
 }

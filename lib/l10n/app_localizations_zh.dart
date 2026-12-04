@@ -1266,4 +1266,194 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get betaRelight => '高级打光 — 欢迎反馈';
+
+  @override
+  String get subTitle => '订阅';
+
+  @override
+  String get subLifetimePro => '永久 Pro';
+
+  @override
+  String get subProActive => 'Pro 已启用';
+
+  @override
+  String get subFreeTrial => '免费试用';
+
+  @override
+  String get subFreeTier => '免费版';
+
+  @override
+  String get subForeverYours => '永久属于你';
+
+  @override
+  String subRenewsIn(int count) {
+    return '$count 天后续订';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '剩余 $count 天';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return '本月 $total 张免费图片中剩余 $remaining 张';
+  }
+
+  @override
+  String get subFreeQuota => '免费额度';
+
+  @override
+  String get subUsed => '已用';
+
+  @override
+  String get subRemaining => '剩余';
+
+  @override
+  String get subNextReset => '下次重置';
+
+  @override
+  String get subCreditsBalance => '积分余额';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count 积分';
+  }
+
+  @override
+  String get subBuyMore => '购买更多';
+
+  @override
+  String get subUpgradeToPro => '升级到 Pro';
+
+  @override
+  String get subPaymentHistory => '付款记录';
+
+  @override
+  String get subNoPayments => '还没有付款';
+
+  @override
+  String get subManage => '管理';
+
+  @override
+  String get subRestorePurchases => '恢复购买';
+
+  @override
+  String get subPurchasesRestored => '已恢复购买';
+
+  @override
+  String get subRefundPolicy => '退款政策';
+
+  @override
+  String get subCancelSubscription => '取消订阅';
+
+  @override
+  String get subCancelTitle => '要取消订阅吗？';
+
+  @override
+  String get subCancelBody =>
+      '要取消订阅，请前往应用商店的设置：\n\n• Google Play：订阅\n• App Store：订阅';
+
+  @override
+  String get promoTitle => '优惠码';
+
+  @override
+  String get promoHeading => '有优惠码吗？';
+
+  @override
+  String get promoSubheading => '在下方输入即可解锁奖励';
+
+  @override
+  String get promoRedeem => '兑换';
+
+  @override
+  String get promoDebugExamples => '示例代码（仅限调试版本）：';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '已添加 $count 积分';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return 'Pro 已激活 $count 天';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '已应用 $count% 折扣';
+  }
+
+  @override
+  String get promoApplied => '已应用代码';
+
+  @override
+  String get promoEnterCode => '请输入代码';
+
+  @override
+  String get promoAlreadyUsed => '该代码已被使用';
+
+  @override
+  String get promoInvalid => '代码无效';
+
+  @override
+  String get promoExpired => '代码已过期';
+
+  @override
+  String get refundTitle => '退款政策';
+
+  @override
+  String get refundUpdated => '最后更新：2026 年 9 月 15 日';
+
+  @override
+  String get refundPrecedence => '本译文仅为方便阅读而提供。如与英文版本有出入，以英文版本为准。';
+
+  @override
+  String get refundS1Title => '1. 概述';
+
+  @override
+  String get refundS1Body =>
+      '我们希望你对 ProductChat Studio 完全满意。如果不满意，本政策说明了你可以选择的处理方式。';
+
+  @override
+  String get refundS2Title => '2. 订阅';
+
+  @override
+  String get refundS2Body =>
+      '订阅由 Google Play 或 App Store 管理。\n\n订阅退款：\n• 48 小时内：请直接联系应用商店\n• 48 小时后：是否退款由商店决定\n• 取消：在计费周期结束前仍可继续使用 Pro';
+
+  @override
+  String get refundS3Title => '3. 积分';
+
+  @override
+  String get refundS3Body =>
+      '积分在首次使用时扣除。\n\n可退款：\n• 购买后 14 天内未使用的积分\n• 全额退款，扣除支付处理费\n\n不可退款：\n• 已用于操作的积分\n• 购买 14 天后的积分';
+
+  @override
+  String get refundS4Title => '4. 永久购买';
+
+  @override
+  String get refundS4Body =>
+      '未使用的永久购买可在 14 天内退款。\n\n超过 14 天后，仅在以下情况退款：\n• 导致无法使用的技术故障\n• 误重复购买\n• 经核实的未授权交易';
+
+  @override
+  String get refundS5Title => '5. 拒付政策';
+
+  @override
+  String get refundS5Body =>
+      '如果你向银行发起拒付（争议）：\n• 你的 Pro 访问权限将立即暂停\n• 你的账户将被标记\n• 剩余积分可能被作废\n• 需要重新购买才能恢复访问\n\n我们建议你先通过 support@productchat.app 联系我们';
+
+  @override
+  String get refundS6Title => '6. 免费试用';
+
+  @override
+  String get refundS6Body =>
+      '7 天免费试用每位用户仅限一次。\n\n试用：\n• 提供完整的 Pro 访问权限\n• 如果你不订阅，将转为免费版（不收费）\n• 无法在同一账户上重复使用';
+
+  @override
+  String get refundS7Title => '7. 联系方式';
+
+  @override
+  String get refundS7Body =>
+      '退款申请：\n邮箱：refunds@productchat.app\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图';
 }

@@ -1297,4 +1297,195 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get betaRelight => 'جدید روشنی — آپ کی رائے کا خیرمقدم ہے';
+
+  @override
+  String get subTitle => 'سبسکرپشن';
+
+  @override
+  String get subLifetimePro => 'لائف ٹائم پرو';
+
+  @override
+  String get subProActive => 'پرو فعال';
+
+  @override
+  String get subFreeTrial => 'مفت آزمائش';
+
+  @override
+  String get subFreeTier => 'مفت پلان';
+
+  @override
+  String get subForeverYours => 'ہمیشہ آپ کا';
+
+  @override
+  String subRenewsIn(int count) {
+    return '$count دنوں میں تجدید ہوگی';
+  }
+
+  @override
+  String subDaysRemaining(int count) {
+    return '$count دن باقی';
+  }
+
+  @override
+  String subFreeImagesLeft(int remaining, int total) {
+    return 'اس ماہ $total میں سے $remaining مفت تصاویر';
+  }
+
+  @override
+  String get subFreeQuota => 'مفت کوٹہ';
+
+  @override
+  String get subUsed => 'استعمال شدہ';
+
+  @override
+  String get subRemaining => 'باقی';
+
+  @override
+  String get subNextReset => 'اگلی ری سیٹ';
+
+  @override
+  String get subCreditsBalance => 'کریڈٹ بیلنس';
+
+  @override
+  String subCreditsCount(int count) {
+    return '$count کریڈٹ';
+  }
+
+  @override
+  String get subBuyMore => 'مزید خریدیں';
+
+  @override
+  String get subUpgradeToPro => 'پرو میں اپ گریڈ کریں';
+
+  @override
+  String get subPaymentHistory => 'ادائیگی کی تاریخ';
+
+  @override
+  String get subNoPayments => 'ابھی کوئی ادائیگی نہیں';
+
+  @override
+  String get subManage => 'انتظام';
+
+  @override
+  String get subRestorePurchases => 'خریداریاں بحال کریں';
+
+  @override
+  String get subPurchasesRestored => 'خریداریاں بحال ہو گئیں';
+
+  @override
+  String get subRefundPolicy => 'رقم واپسی کی پالیسی';
+
+  @override
+  String get subCancelSubscription => 'سبسکرپشن منسوخ کریں';
+
+  @override
+  String get subCancelTitle => 'سبسکرپشن منسوخ کریں؟';
+
+  @override
+  String get subCancelBody =>
+      'منسوخ کرنے کے لیے اپنے ایپ اسٹور کی ترتیبات میں جائیں:\n\n• Google Play: سبسکرپشنز\n• App Store: سبسکرپشنز';
+
+  @override
+  String get promoTitle => 'پرومو کوڈ';
+
+  @override
+  String get promoHeading => 'کیا آپ کے پاس پرومو کوڈ ہے؟';
+
+  @override
+  String get promoSubheading => 'انعامات حاصل کرنے کے لیے اسے نیچے درج کریں';
+
+  @override
+  String get promoRedeem => 'استعمال کریں';
+
+  @override
+  String get promoDebugExamples => 'مثالی کوڈز (صرف ڈیبگ بلڈز):';
+
+  @override
+  String promoCreditsAdded(int count) {
+    return '$count کریڈٹ شامل کیے گئے';
+  }
+
+  @override
+  String promoProActivated(int count) {
+    return '$count دن کے لیے پرو فعال ہو گیا';
+  }
+
+  @override
+  String promoDiscountApplied(int count) {
+    return '$count% رعایت لاگو ہوئی';
+  }
+
+  @override
+  String get promoApplied => 'کوڈ لاگو ہو گیا';
+
+  @override
+  String get promoEnterCode => 'کوڈ درج کریں';
+
+  @override
+  String get promoAlreadyUsed => 'کوڈ پہلے ہی استعمال ہو چکا ہے';
+
+  @override
+  String get promoInvalid => 'غلط کوڈ';
+
+  @override
+  String get promoExpired => 'کوڈ کی مدت ختم ہو گئی';
+
+  @override
+  String get refundTitle => 'رقم واپسی کی پالیسی';
+
+  @override
+  String get refundUpdated => 'آخری تازہ کاری: 15 ستمبر 2026';
+
+  @override
+  String get refundPrecedence =>
+      'یہ ترجمہ صرف سہولت کے لیے ہے۔ انگریزی نسخے سے اختلاف کی صورت میں انگریزی نسخہ معتبر ہوگا۔';
+
+  @override
+  String get refundS1Title => '1. جائزہ';
+
+  @override
+  String get refundS1Body =>
+      'ہم چاہتے ہیں کہ آپ ProductChat Studio سے مکمل مطمئن ہوں۔ اگر نہیں، تو یہ پالیسی آپ کے اختیارات بتاتی ہے۔';
+
+  @override
+  String get refundS2Title => '2. سبسکرپشنز';
+
+  @override
+  String get refundS2Body =>
+      'سبسکرپشنز Google Play یا App Store کے ذریعے منظم ہوتے ہیں۔\n\nسبسکرپشن کی رقم واپسی:\n• 48 گھنٹوں کے اندر: براہِ راست ایپ اسٹور سے رابطہ کریں\n• 48 گھنٹوں کے بعد: رقم واپسی اسٹور کی صوابدید پر ہے\n• منسوخی: بلنگ مدت کے اختتام تک پرو جاری رہے گا';
+
+  @override
+  String get refundS3Title => '3. کریڈٹس';
+
+  @override
+  String get refundS3Body =>
+      'کریڈٹس پہلی بار استعمال پر خرچ ہوتے ہیں۔\n\nواپسی کے قابل:\n• خریداری کے 14 دن کے اندر غیر استعمال شدہ کریڈٹس\n• ادائیگی کے پروسیسنگ فیس منہا کر کے مکمل رقم\n\nواپسی کے ناقابل:\n• آپریشنز میں پہلے استعمال ہو چکے کریڈٹس\n• خریداری کے 14 دن بعد کے کریڈٹس';
+
+  @override
+  String get refundS4Title => '4. لائف ٹائم خریداری';
+
+  @override
+  String get refundS4Body =>
+      'لائف ٹائم خریداریاں استعمال نہ ہونے کی صورت میں 14 دن کے اندر واپس کی جا سکتی ہیں۔\n\n14 دن بعد رقم واپسی صرف ان صورتوں میں:\n• استعمال روکنے والی تکنیکی خرابی\n• غلطی سے دہری خریداری\n• تصدیق شدہ غیر مجاز لین دین';
+
+  @override
+  String get refundS5Title => '5. چارج بیک پالیسی';
+
+  @override
+  String get refundS5Body =>
+      'اگر آپ اپنے بینک میں چارج بیک (تنازع) شروع کرتے ہیں:\n• آپ کی پرو رسائی فوراً معطل ہو جائے گی\n• آپ کے اکاؤنٹ پر نشان لگایا جائے گا\n• باقی کریڈٹس ضبط ہو سکتے ہیں\n• رسائی بحال کرنے کے لیے دوبارہ خریداری ضروری ہوگی\n\nہم مشورہ دیتے ہیں کہ پہلے support@productchat.app پر رابطہ کریں';
+
+  @override
+  String get refundS6Title => '6. مفت آزمائش';
+
+  @override
+  String get refundS6Body =>
+      '7 دن کی مفت آزمائش فی صارف ایک بار دستیاب ہے۔\n\nآزمائش:\n• مکمل پرو رسائی دیتی ہے\n• سبسکرائب نہ کرنے پر بغیر چارج مفت پلان میں بدل جاتی ہے\n• اسی اکاؤنٹ پر دہرائی نہیں جا سکتی';
+
+  @override
+  String get refundS7Title => '7. رابطہ';
+
+  @override
+  String get refundS7Body =>
+      'رقم واپسی کی درخواستوں کے لیے:\nای میل: refunds@productchat.app\nجواب کا وقت: 48 گھنٹوں کے اندر\n\nبراہِ کرم شامل کریں:\n• آپ کی آرڈر آئی ڈی\n• رقم واپسی کی وجہ\n• اگر لاگو ہو تو اسکرین شاٹس';
 }
