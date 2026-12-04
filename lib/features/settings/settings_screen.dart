@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/constants.dart';
 import '../../core/feature_flags.dart';
 import '../../services/billing_service.dart';
 import '../../widgets/beta_badge.dart';
@@ -65,7 +66,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ? 'Permanent local entitlement.'
                       : isPro
                           ? 'Expires: ${expiry?.toLocal() ?? 'managed by Google Play'}'
-                          : 'PatchMatch only, with 3 monthly images.',
+                          // The allowance comes from the constant, not from a
+                          // number typed here: this string said "3" and would
+                          // have kept saying 3 after the quota changed.
+                          : 'Any tool, with '
+                              '${AppConstants.freeMonthlyQuota} monthly images.',
                 ),
               ),
             ),

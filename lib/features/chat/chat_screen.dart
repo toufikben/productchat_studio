@@ -5,10 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/constants.dart';
 import '../../core/feature_flags.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/beta_badge.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../../services/billing_service.dart';
 import '../../services/error_messages.dart';
+import '../../models/edit_request.dart';
+import '../../services/operation_gate.dart';
 import '../../services/permission_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/smart_product_photo_engine.dart';
@@ -75,13 +78,40 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() => _analysisResult = result);
   }
 
-  void _runPatchMatch() {
+  /// Removes the background, here, instead of opening the editor.
+  ///
+  /// The button said "Remove background (PatchMatch)" and did nothing of the
+  /// kind: it pushed the editor with the photo loaded, leaving the user to find
+  /// and press the background tool themselves. PatchMatch was also retired long
+  /// ago - background removal is BiRefNet now - so the label named an algorithm
+  /// the app no longer ships.
+  ///
+  /// The comment below used to explain that routing to the editor was
+  /// deliberate, to pick up quota checks and watermarking. That was fixing the
+  /// wrong half: the gate belongs here too, and [OperationGate] is where it
+  /// lives, so the operation can run from this screen and still be charged and
+  /// watermarked exactly like the same operation from the dashboard.
+  Future<void> _runRemoveBg() async {
     final image = _imagePath;
     if (image == null || _busy) return;
-    // Route through the Editor's canonical pipeline (quota check + Free
-    // watermark + credit accounting). Running a throwaway ChatController
-    // here bypassed watermarking and never decremented the free quota.
-    context.push('/editor?imagePath=${Uri.encodeComponent(image)}');
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+
+    final result = await OperationGate().run(image, EditOp.removeBg);
+    if (!mounted) return;
+
+    setState(() {
+      _busy = false;
+      if (result.ok && result.outputPath != null) {
+        _imagePath = result.outputPath;
+        _error = null;
+      } else {
+        _error = friendlyError(result.error,
+            fallback: 'Background removal failed.');
+      }
+    });
   }
 
   Future<void> _runSmartProductPhoto() async {
@@ -116,7 +146,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final navClearance = 12.0 + NavBarClearance.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ProductChat Studio'),
+        title: Text(AppLocalizations.of(context).appName),
         actions: [
           IconButton(
             onPressed: () => context.push('/settings'),
@@ -185,7 +215,14 @@ class _ChatScreenState extends State<ChatScreen> {
                   subtitle: Text(
                     billingService.proService.isPro
                         ? 'All available local operations are enabled.'
-                        : 'PatchMatch only \u2022 watermark enabled',
+                        // "PatchMatch only" named a background remover the app
+                        // no longer contains, and it undersold the Free tier
+                        // besides: Free can run any tool except the two Pro-only
+                        // ones, limited by a monthly allowance rather than by
+                        // tool. Saying otherwise made the app look smaller than
+                        // it is.
+                        : 'Any tool, ${AppConstants.freeMonthlyQuota} photos a '
+                            'month \u2022 watermark',
                   ),
                   trailing: billingService.proService.isPro
                       ? null
@@ -217,10 +254,10 @@ class _ChatScreenState extends State<ChatScreen> {
               const SizedBox(height: 12),
               Semantics(
                 button: true,
-                label: 'Run local PatchMatch background removal',
+                label: 'Remove the background from this photo',
                 child: FilledButton.tonalIcon(
                   onPressed:
-                      _imagePath == null || _busy ? null : _runPatchMatch,
+                      _imagePath == null || _busy ? null : _runRemoveBg,
                   icon: _busy
                       ? const SizedBox(
                           width: 18,
@@ -228,7 +265,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.auto_fix_high),
-                  label: const Text('Remove background (PatchMatch)'),
+                  label: const Text('Remove background'),
                 ),
               ),
               const SizedBox(height: 8),

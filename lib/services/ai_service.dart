@@ -51,10 +51,15 @@ class BorderCutService {
             out?['error']?.toString() ?? 'Fast background removal failed';
         // Check for model not loaded error and provide helpful message
         if (errorMsg.contains('MODEL_NOT_LOADED')) {
+          // This used to say "requires the PatchMatch algorithm. No download
+          // needed - it works offline!" which was wrong twice over: PatchMatch
+          // is gone, and background removal does need a download - BiRefNet is
+          // a 114MB pack. Telling a user no download is needed sends them
+          // looking for a bug instead of a button.
           return EditResult(
             ok: false,
-            error:
-                'Background removal requires the PatchMatch algorithm. No download needed - it works offline!',
+            error: 'Background removal needs the Cut & Clean model pack. '
+                'Open Settings → Model packs to download it.',
             duration: sw.elapsed,
           );
         }

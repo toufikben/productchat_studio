@@ -17,7 +17,15 @@ class AppConstants {
   static const creditsPerCompliance = 0;
   static const creditsPerExport = 0;
   static const freeHasWatermark = true;
-  static const freeUsesPatchMatchOnly = true;
+
+  /// Whether the Free tier is restricted to background removal.
+  ///
+  /// Kept for the call sites that still read it, but it is no longer true: the
+  /// Free tier may run any operation except the two Pro-only ones
+  /// (`OperationGate.proOnlyOps`), limited by a monthly allowance instead of by
+  /// tool. A `false` here is what the rest of the app already does; the old
+  /// `true` only ever fed copy that undersold the app.
+  static const freeUsesPatchMatchOnly = false;
 
   /// Legacy alias retained so existing call sites keep compiling. New code must
   /// pick an explicit tier: the quality actually performed determines the cost

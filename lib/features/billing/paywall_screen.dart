@@ -79,7 +79,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                       leading: const Icon(Icons.photo_outlined),
                       title: const Text('Free monthly images'),
                       subtitle: const Text(
-                        'PatchMatch-only tier with watermark',
+                        'Any tool, with a Free watermark',
                       ),
                       trailing: Text(
                         '${_billing.freeQuota.remaining}/${AppConstants.freeMonthlyQuota}',

@@ -14,7 +14,7 @@ class OnboardingScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Text('Create better product photos locally', style: Theme.of(context).textTheme.headlineSmall),
             const SizedBox(height: 12),
-            const Text('Choose an image, try PatchMatch background removal, and review every result before export. Local operations do not upload your images.'),
+            const Text('Choose an image, remove its background or improve its light, and review every result before export. Local operations do not upload your images.'),
             const SizedBox(height: 24),
             FilledButton(onPressed: () => context.go('/home'), child: const Text('Start editing')),
           ],

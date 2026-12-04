@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants.dart';
+
 class FAQScreen extends StatelessWidget {
   const FAQScreen({super.key});
 
@@ -7,14 +9,18 @@ class FAQScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('FAQ')),
         body: ListView(
-          children: const [
+          // Not const: the Free-tier answer interpolates the quota constant, so
+          // the list would not compile as a constant expression. Reading the
+          // constant is the point - a typed "3" is how this screen ended up
+          // describing a policy the app no longer had.
+          children: [
             ExpansionTile(
               title: Text('Where are images processed?'),
               children: [Padding(padding: EdgeInsets.all(16), child: Text('Local editing operations run on the device. Images are not uploaded by the local pipeline.'))],
             ),
             ExpansionTile(
               title: Text('What does Free include?'),
-              children: [Padding(padding: EdgeInsets.all(16), child: Text('Free includes three PatchMatch background removals per UTC month with a Free watermark.'))],
+              children: [Padding(padding: EdgeInsets.all(16), child: Text('Free includes any tool except the two Pro-only ones, for ${AppConstants.freeMonthlyQuota} images per UTC month, with a Free watermark.'))],
             ),
             ExpansionTile(
               title: Text('What does Restore purchases do?'),
