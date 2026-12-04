@@ -1036,4 +1036,139 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Text & Erkennung';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'Noch ein Download nötig — $pack unter Einstellungen → Modellpakete.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'Dieses Werkzeug braucht ein Modellpaket. Einstellungen → Modellpakete.';
+
+  @override
+  String get errShadow => 'Der Schatten konnte nicht hinzugefügt werden.';
+
+  @override
+  String get errRelight => 'Die Beleuchtung konnte nicht geändert werden.';
+
+  @override
+  String get errPortraitBlur =>
+      'Die Hintergrundunschärfe konnte nicht angewandt werden.';
+
+  @override
+  String get errRestore => 'Das Foto konnte nicht repariert werden.';
+
+  @override
+  String get errUpscale => 'Das Foto konnte nicht vergrößert werden.';
+
+  @override
+  String get errInference => 'Das Modell konnte dieses Foto nicht verarbeiten.';
+
+  @override
+  String get errInpaint => 'Die gelöschte Fläche konnte nicht gefüllt werden.';
+
+  @override
+  String get errDepth => 'Die Tiefe dieses Fotos konnte nicht gelesen werden.';
+
+  @override
+  String get errOutputInvalid =>
+      'Das Ergebnis war leer. Bitte erneut versuchen.';
+
+  @override
+  String get errOutputUnreadable =>
+      'Das Ergebnis konnte nicht geöffnet werden. Bitte erneut versuchen.';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'Das reparierte Bild konnte nicht geöffnet werden.';
+
+  @override
+  String get errDecode => 'Dieses Bildformat konnte nicht geöffnet werden.';
+
+  @override
+  String get errEncode => 'Das Ergebnis konnte nicht gespeichert werden.';
+
+  @override
+  String get errNoStraightLines =>
+      'Dieses Foto hat keine klaren geraden Kanten. Versuche es mit einem Tisch, einer Wand oder einer Papierkante.';
+
+  @override
+  String get errAlreadyLevel => 'Dieses Foto ist bereits gerade.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Es wurden keine vier Ecken gefunden. Fotografiere das ganze Blatt oder die Schachtel.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Das Motiv konnte in diesem Foto nicht gefunden werden.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'Die Motivlage konnte nicht gelesen werden. Bitte erneut versuchen.';
+
+  @override
+  String get errNoSalientRegion =>
+      'In diesem Foto hebt sich nichts ab. Versuche es mit einem klaren Motiv.';
+
+  @override
+  String get errNoColorCast =>
+      'Die Farben dieses Fotos wirken bereits korrekt, daher wurde nichts geändert.';
+
+  @override
+  String get errNoFaceFound =>
+      'In diesem Foto wurde kein Gesicht gefunden. Dieses Werkzeug ist für Personenaufnahmen.';
+
+  @override
+  String get errFaceFailed =>
+      'Das Gesicht konnte in diesem Foto nicht aufgehellt werden.';
+
+  @override
+  String get errOutOfMemory =>
+      'Dieses Foto ist zu groß für dieses Telefon. Versuche ein kleineres.';
+
+  @override
+  String get errDelegate =>
+      'Dieses Telefon konnte das Modell nicht ausführen. Ein kleineres Foto klappt vielleicht.';
+
+  @override
+  String get errPermission =>
+      'Die App braucht eine Berechtigung, um diese Datei zu öffnen.';
+
+  @override
+  String get errNoSpace =>
+      'Es ist kein freier Speicher zum Speichern des Ergebnisses.';
+
+  @override
+  String get errFileGone =>
+      'Dieses Foto ist nicht mehr verfügbar. Wähle es erneut.';
+
+  @override
+  String get errFallback => 'Das hat nicht funktioniert.';
+
+  @override
+  String get errGatePro =>
+      'Dieses Werkzeug braucht Pro. Tippe zum Upgraden auf die Plakette.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'Deine $count kostenlosen Bilder diesen Monat sind aufgebraucht. Upgrade auf Pro.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Nicht genug Credits für dieses Werkzeug. Öffne den Credits-Bildschirm.';
+
+  @override
+  String get errWatermark =>
+      'Das kostenlose Wasserzeichen konnte nicht angewandt werden, daher wurde nichts gespeichert.';
+
+  @override
+  String get errCreditsMoved =>
+      'Deine Credits haben sich vor Abschluss geändert. Bitte erneut versuchen.';
+
+  @override
+  String get errQuotaRace =>
+      'Deine kostenlosen Bilder waren vor Abschluss aufgebraucht. Upgrade auf Pro.';
 }

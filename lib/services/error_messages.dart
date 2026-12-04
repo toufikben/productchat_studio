@@ -1,84 +1,198 @@
+import '../core/constants.dart';
 import '../models/edit_request.dart';
 
-/// Turns a service's error string into something a user can act on.
+/// What kind of failure a raw service string describes.
 ///
-/// ## Why the strings need translating at all
+/// The services speak in internal labels - `SHADOW_FAILED`,
+/// `java.lang.OutOfMemoryError`, `MODEL_NOT_READY: download Light & Shape`. None
+/// of those are wrong, and none are readable. This enum is the *classification*
+/// step only: it says which situation occurred and carries whatever detail the
+/// sentence needs (a pack name, or an already-written sentence to pass through).
 ///
-/// Every failure travels to the user as `EditResult.error`, and each screen
-/// prints it directly — `result.error ?? 'Image operation failed.'`. That is the
-/// right shape: the service knows what went wrong and the screen does not. What
-/// went wrong with it is that the services speak in internal labels.
+/// Classification is separate from wording because wording has to be
+/// translated, and translation needs a BuildContext. Splitting them lets the
+/// service layer classify - it has no context and needs none - while the widget
+/// that draws the error supplies the words.
+enum ErrorKind {
+  /// A model pack is not installed. [ErrorDetail.packName] may name it.
+  modelMissing,
+
+  shadowFailed,
+  relightFailed,
+  portraitBlurFailed,
+  restoreFailed,
+  upscaleFailed,
+  inferenceFailed,
+  inpaintFailed,
+  depthFailed,
+
+  outputInvalid,
+  outputUnreadable,
+  restoreOutputUnreadable,
+  decodeFailed,
+  encodeFailed,
+
+  /// Geometry refusals. Not failures: the tool measured the photo, found no
+  /// reliable straight structure, and declined to guess.
+  noStraightLines,
+  alreadyLevel,
+  noQuadrilateral,
+
+  /// Saliency refusals. A map with no attention anywhere is a blank frame;
+  /// cropping it would invent a composition.
+  saliencyFailed,
+  saliencyUnreadable,
+  noSalientRegion,
+
+  /// A white-balance refusal. For an already-neutral photo this is the right
+  /// answer, and for a saturated product it is the honest one - correcting it
+  /// would grey the product.
+  noColorCast,
+
+  /// A face-lift refusal. The detector ran and found nobody, which for a
+  /// product shot is the normal case, not an error.
+  noFaceFound,
+  faceFailed,
+
+  outOfMemory,
+  delegateFailure,
+  permissionDenied,
+  noSpace,
+  fileGone,
+
+  /// Paywall gate refusals. These are not failures - the tool is fine, the
+  /// account is not - so they get their own kinds rather than falling into the
+  /// generic failure sentence.
+  gateProRequired,
+  gateQuotaExhausted,
+  gateCredits,
+
+  /// Failures that happen *during* the operation rather than before it: the
+  /// watermark could not be applied, or the balance moved between the check and
+  /// the spend.
+  watermarkFailed,
+  creditsMoved,
+  quotaRace,
+
+  /// The string was already written for a reader, so it is passed through
+  /// rather than replaced: a service that took the trouble to explain itself
+  /// should not have its wording swapped for something more generic.
+  passthrough,
+
+  /// Nothing recognisable. The caller supplies a fallback.
+  unknown,
+}
+
+/// The detail a classified error carries.
+class ErrorDetail {
+  /// The pack the user needs to download, when the kind is [ErrorKind.modelMissing].
+  final String? packName;
+
+  /// The original sentence, when the kind is [ErrorKind.passthrough].
+  final String? sentence;
+
+  /// The monthly allowance, when the kind is [ErrorKind.gateQuotaExhausted].
+  ///
+  /// Carried rather than read from [AppConstants] here, because the gate that
+  /// refused knows which number it refused against and this layer should not
+  /// guess a second copy of it.
+  final int? count;
+
+  const ErrorDetail({this.packName, this.sentence, this.count});
+}
+
+/// A classified failure.
+class ClassifiedError {
+  final ErrorKind kind;
+  final ErrorDetail detail;
+
+  const ClassifiedError(this.kind, [this.detail = const ErrorDetail()]);
+}
+
+/// Prefix families. The part after the colon is a platform detail the user
+/// cannot act on, so it is dropped rather than appended.
+const _families = <String, ErrorKind>{
+  'GATE_PRO_REQUIRED': ErrorKind.gateProRequired,
+  'GATE_QUOTA_EXHAUSTED': ErrorKind.gateQuotaExhausted,
+  'GATE_CREDITS': ErrorKind.gateCredits,
+  'GATE_WATERMARK_FAILED': ErrorKind.watermarkFailed,
+  'GATE_CREDITS_MOVED': ErrorKind.creditsMoved,
+  'GATE_QUOTA_RACE': ErrorKind.quotaRace,
+  'SHADOW_FAILED': ErrorKind.shadowFailed,
+  'RELIGHT_FAILED': ErrorKind.relightFailed,
+  'PORTRAIT_BLUR_FAILED': ErrorKind.portraitBlurFailed,
+  'RESTORE_OUTPUT_UNREADABLE': ErrorKind.restoreOutputUnreadable,
+  'RESTORE_FAILED': ErrorKind.restoreFailed,
+  'UPSCALE_FAILED': ErrorKind.upscaleFailed,
+  'INFERENCE_FAILED': ErrorKind.inferenceFailed,
+  'INPAINT_FAILED': ErrorKind.inpaintFailed,
+  'DEPTH_FAILED': ErrorKind.depthFailed,
+  'OUTPUT_INVALID': ErrorKind.outputInvalid,
+  'OUTPUT_UNREADABLE': ErrorKind.outputUnreadable,
+  'DECODE_FAILED': ErrorKind.decodeFailed,
+  'ENCODE_FAILED': ErrorKind.encodeFailed,
+  'NO_STRAIGHT_LINES': ErrorKind.noStraightLines,
+  'ALREADY_LEVEL': ErrorKind.alreadyLevel,
+  'NO_QUADRILATERAL': ErrorKind.noQuadrilateral,
+  'SALIENCY_FAILED': ErrorKind.saliencyFailed,
+  'SALIENCY_UNREADABLE': ErrorKind.saliencyUnreadable,
+  'NO_SALIENT_REGION': ErrorKind.noSalientRegion,
+  'NO_COLOR_CAST': ErrorKind.noColorCast,
+  'NO_FACE_FOUND': ErrorKind.noFaceFound,
+  'FACE_FAILED': ErrorKind.faceFailed,
+};
+
+/// Classifies a service error into a [ClassifiedError].
 ///
-/// A first run with no packs downloaded told the user `MODEL_NOT_READY`. A
-/// corrupt file said `SHADOW_FAILED: FileSystemException: ... errno = 2`. A
-/// native delegate crash surfaced as `DELEGATE_ERROR: GpuDelegate prepare
-/// failed`. None of these are wrong; all of them are unreadable, and the first
-/// one is indistinguishable from a crash.
-///
-/// The mapping is deliberately conservative. A message that is already a
-/// sentence passes through unchanged, because a service that took the trouble
-/// to explain itself should not have its wording replaced by something more
-/// generic. Only recognisable internal prefixes are rewritten.
-String friendlyError(String? raw, {String fallback = 'That did not work.'}) {
+/// This is pure: no localisation, no BuildContext, no widgets. It answers "what
+/// happened", never "how do we say it".
+ClassifiedError classifyError(String? raw) {
   final text = (raw ?? '').trim();
-  if (text.isEmpty) return fallback;
+  if (text.isEmpty) return const ClassifiedError(ErrorKind.unknown);
 
   // The pack-missing case carries its own instruction, built where the pack is
-  // known. Keep the instruction and drop the label.
+  // known. The instruction names the pack; the sentence around it is ours.
   if (text.startsWith('MODEL_NOT_READY')) {
     final detail = text.substring('MODEL_NOT_READY'.length).trim();
     final instruction =
         detail.startsWith(':') ? detail.substring(1).trim() : '';
-    if (instruction.isNotEmpty)
-      return 'One more download needed — $instruction.';
-    return 'This tool needs a model pack. Open Settings → Model packs.';
+    if (instruction.isEmpty) {
+      return const ClassifiedError(ErrorKind.modelMissing);
+    }
+    // Services write "download Light & Shape in Settings → Model packs". Only
+    // the pack name is data; the rest is English we are about to replace.
+    final match = RegExp(r'^download (.+?) in ').firstMatch(instruction);
+    return ClassifiedError(
+      ErrorKind.modelMissing,
+      ErrorDetail(packName: match?.group(1)),
+    );
   }
 
-  // Prefix families. The part after the colon is a platform detail the user
-  // cannot act on, so it is dropped rather than appended.
-  const families = <String, String>{
-    'SHADOW_FAILED': 'The shadow could not be added to this photo.',
-    'RELIGHT_FAILED': 'The lighting could not be changed on this photo.',
-    'PORTRAIT_BLUR_FAILED': 'The background blur could not be applied.',
-    'RESTORE_FAILED': 'The photo could not be repaired.',
-    'UPSCALE_FAILED': 'The photo could not be enlarged.',
-    'INFERENCE_FAILED': 'The model could not process this photo.',
-    'INPAINT_FAILED': 'The erased area could not be filled.',
-    'DEPTH_FAILED': 'The depth of this photo could not be read.',
-    'OUTPUT_INVALID': 'The result was empty. Try again.',
-    'OUTPUT_UNREADABLE': 'The result could not be opened. Try again.',
-    'RESTORE_OUTPUT_UNREADABLE': 'The repaired image could not be opened.',
-    'DECODE_FAILED': 'This image format could not be opened.',
-    'ENCODE_FAILED': 'The result could not be saved.',
-    // Geometry refusals. These are not failures: the tool measured the photo,
-    // found no reliable straight structure, and declined to guess. Saying so is
-    // the correct behaviour, but "NO_QUADRILATERAL" is not saying so.
-    'NO_STRAIGHT_LINES': 'This photo has no clear straight edges to line up. '
-        'Try a photo with a table, wall or paper edge in it.',
-    'ALREADY_LEVEL': 'This photo is already straight.',
-    'NO_QUADRILATERAL': 'Could not find four corners in this photo. '
-        'Frame the whole sheet or box and try again.',
-    // Saliency refusals. A map with no attention anywhere is a blank or
-    // near-blank frame; cropping it would invent a composition.
-    'SALIENCY_FAILED': 'Could not work out where the subject is in this photo.',
-    'SALIENCY_UNREADABLE': 'Could not read where the subject is. Try again.',
-    'NO_SALIENT_REGION': 'This photo has nothing standing out to frame. '
-        'Try a photo with a clear subject.',
-    // A white-balance refusal is not a failure. The estimator found no cast it
-    // trusted, which for an already-neutral photo is the right answer and for a
-    // saturated product is the honest one - correcting it would grey the product.
-    'NO_COLOR_CAST': 'The colours in this photo already look correct, '
-        'so nothing was changed.',
-    // A face-lift refusal. The detector ran and found nobody, which for a
-    // product shot is the normal case and not an error - the tool simply has
-    // nothing to brighten.
-    'NO_FACE_FOUND': 'No face was found in this photo. This tool is for '
-        'photos of people.',
-    'FACE_FAILED': 'The face could not be brightened in this photo.',
-  };
-
-  for (final entry in families.entries) {
-    if (text.startsWith(entry.key)) return entry.value;
+  // Longest prefix first, so RESTORE_OUTPUT_UNREADABLE cannot be shadowed by a
+  // shorter sibling.
+  final prefixes = _families.keys.toList()
+    ..sort((a, b) => b.length.compareTo(a.length));
+  for (final prefix in prefixes) {
+    if (text.startsWith(prefix)) {
+      final kind = _families[prefix]!;
+      if (kind == ErrorKind.gateQuotaExhausted) {
+        // "GATE_QUOTA_EXHAUSTED:20" - the allowance travels with the token so
+        // the sentence does not need a second copy of the constant.
+        final match = RegExp(r'(\d+)').firstMatch(
+          text.substring(prefix.length),
+        );
+        return ClassifiedError(
+          kind,
+          ErrorDetail(
+            count: match == null
+                ? AppConstants.freeMonthlyQuota
+                : int.tryParse(match.group(1)!) ??
+                    AppConstants.freeMonthlyQuota,
+          ),
+        );
+      }
+      return ClassifiedError(kind);
+    }
   }
 
   // Platform errors leak through several services. They are all one situation
@@ -87,31 +201,38 @@ String friendlyError(String? raw, {String fallback = 'That did not work.'}) {
   if (lower.contains('out of memory') ||
       lower.contains('outofmemory') ||
       lower.contains('failed to allocate')) {
-    return 'This photo is too large for this phone. Try a smaller one.';
+    return const ClassifiedError(ErrorKind.outOfMemory);
   }
   if (lower.contains('delegate') || lower.contains('gpu')) {
-    return 'This phone could not run the model. The result may still work '
-        'on a smaller photo.';
+    return const ClassifiedError(ErrorKind.delegateFailure);
   }
   if (lower.contains('permission')) {
-    return 'The app needs permission to open this file.';
+    return const ClassifiedError(ErrorKind.permissionDenied);
   }
   if (lower.contains('no space') ||
       lower.contains('enospc') ||
       lower.contains('disk full')) {
-    return 'There is no free space to save the result.';
+    return const ClassifiedError(ErrorKind.noSpace);
   }
   if (lower.contains('filenotfound') ||
       lower.contains('no such file') ||
       lower.contains('errno = 2')) {
-    return 'That photo is no longer available. Pick it again.';
+    return const ClassifiedError(ErrorKind.fileGone);
   }
 
   // A sentence passes through: it was written for a reader.
-  final looksLikeSentence = RegExp(r'^[A-Z][^:]{12,}[.!?]?$').hasMatch(text);
-  if (looksLikeSentence) return text;
+  //
+  // The lowercase requirement is what separates a sentence from an internal
+  // label. `WEIRD_INTERNAL_LABEL` has no colon, starts with a capital and is
+  // long enough, so it satisfied the shape test and was printed at the user
+  // verbatim - the exact failure this function exists to prevent.
+  final looksLikeSentence =
+      text.length >= 12 && RegExp(r'^[A-Z][^:]*[a-z][^:]*[.!?]?$').hasMatch(text);
+  if (looksLikeSentence) {
+    return ClassifiedError(ErrorKind.passthrough, ErrorDetail(sentence: text));
+  }
 
-  return fallback;
+  return const ClassifiedError(ErrorKind.unknown);
 }
 
 /// Whether [raw] describes a missing model pack, which the UI may want to turn
@@ -120,7 +241,9 @@ bool isMissingModel(String? raw) =>
     (raw ?? '').trimLeft().startsWith('MODEL_NOT_READY');
 
 /// The [EditResult] an operation returns when its model pack is not installed.
-EditResult missingModelResult() => EditResult.failure(
-      'MODEL_NOT_READY: this tool needs a model pack. '
-      'Open Settings → Model packs to download it.',
-    );
+///
+/// The instruction is deliberately a token plus the pack name rather than a
+/// finished sentence: `error_l10n.dart` builds the sentence in the user's
+/// language, and a sentence assembled here could only ever be English.
+EditResult missingModelResult() =>
+    EditResult.failure('MODEL_NOT_READY: download the model packs in Settings');

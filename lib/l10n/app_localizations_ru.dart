@@ -1024,4 +1024,134 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Текст и распознавание';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'Нужна ещё одна загрузка — $pack в Настройки → Пакеты моделей.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'Этому инструменту нужен пакет моделей. Настройки → Пакеты моделей.';
+
+  @override
+  String get errShadow => 'Не удалось добавить тень на это фото.';
+
+  @override
+  String get errRelight => 'Не удалось изменить освещение на этом фото.';
+
+  @override
+  String get errPortraitBlur => 'Не удалось размыть фон.';
+
+  @override
+  String get errRestore => 'Не удалось восстановить фото.';
+
+  @override
+  String get errUpscale => 'Не удалось увеличить фото.';
+
+  @override
+  String get errInference => 'Модель не смогла обработать это фото.';
+
+  @override
+  String get errInpaint => 'Не удалось заполнить стёртую область.';
+
+  @override
+  String get errDepth => 'Не удалось прочитать глубину этого фото.';
+
+  @override
+  String get errOutputInvalid => 'Результат пустой. Попробуйте ещё раз.';
+
+  @override
+  String get errOutputUnreadable =>
+      'Не удалось открыть результат. Попробуйте ещё раз.';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'Не удалось открыть восстановленное изображение.';
+
+  @override
+  String get errDecode => 'Не удалось открыть этот формат изображения.';
+
+  @override
+  String get errEncode => 'Не удалось сохранить результат.';
+
+  @override
+  String get errNoStraightLines =>
+      'На этом фото нет чётких прямых краёв. Попробуйте фото с краем стола, стены или листа.';
+
+  @override
+  String get errAlreadyLevel => 'Это фото уже выровнено.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Не удалось найти четыре угла. Снимите лист или коробку целиком и повторите.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Не удалось определить, где находится объект съёмки.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'Не удалось прочитать положение объекта. Попробуйте ещё раз.';
+
+  @override
+  String get errNoSalientRegion =>
+      'На этом фото нечему выделяться. Попробуйте снимок с ясным объектом.';
+
+  @override
+  String get errNoColorCast =>
+      'Цвета на этом фото уже выглядят верно, поэтому ничего не изменено.';
+
+  @override
+  String get errNoFaceFound =>
+      'На этом фото не найдено лицо. Инструмент предназначен для портретов.';
+
+  @override
+  String get errFaceFailed => 'Не удалось осветлить лицо на этом фото.';
+
+  @override
+  String get errOutOfMemory =>
+      'Это фото слишком велико для этого телефона. Попробуйте меньшее.';
+
+  @override
+  String get errDelegate =>
+      'Этот телефон не смог запустить модель. Возможно, сработает на меньшем фото.';
+
+  @override
+  String get errPermission =>
+      'Приложению нужно разрешение, чтобы открыть этот файл.';
+
+  @override
+  String get errNoSpace => 'Нет свободного места для сохранения результата.';
+
+  @override
+  String get errFileGone => 'Это фото больше недоступно. Выберите его снова.';
+
+  @override
+  String get errFallback => 'Это не сработало.';
+
+  @override
+  String get errGatePro =>
+      'Для этого инструмента нужен Pro. Нажмите на значок, чтобы обновиться.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'Ваши $count бесплатных фото в этом месяце закончились. Оформите Pro, чтобы продолжить.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Недостаточно кредитов для этого инструмента. Откройте экран кредитов.';
+
+  @override
+  String get errWatermark =>
+      'Не удалось нанести бесплатный водяной знак, поэтому ничего не сохранено.';
+
+  @override
+  String get errCreditsMoved =>
+      'Кредиты изменились до завершения. Попробуйте ещё раз.';
+
+  @override
+  String get errQuotaRace =>
+      'Бесплатные фото закончились до завершения. Оформите Pro.';
 }

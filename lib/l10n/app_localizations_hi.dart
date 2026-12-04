@@ -1022,4 +1022,132 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'टेक्स्ट और पहचान';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'एक और डाउनलोड चाहिए — सेटिंग्स → मॉडल पैक में $pack।';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'इस टूल के लिए मॉडल पैक चाहिए। सेटिंग्स → मॉडल पैक खोलें।';
+
+  @override
+  String get errShadow => 'इस तस्वीर में छाया नहीं जोड़ी जा सकी।';
+
+  @override
+  String get errRelight => 'इस तस्वीर की रोशनी नहीं बदली जा सकी।';
+
+  @override
+  String get errPortraitBlur => 'पृष्ठभूमि धुंधलापन लागू नहीं हो सका।';
+
+  @override
+  String get errRestore => 'तस्वीर ठीक नहीं की जा सकी।';
+
+  @override
+  String get errUpscale => 'तस्वीर बड़ी नहीं की जा सकी।';
+
+  @override
+  String get errInference => 'मॉडल इस तस्वीर को प्रोसेस नहीं कर सका।';
+
+  @override
+  String get errInpaint => 'मिटाया गया हिस्सा भरा नहीं जा सका।';
+
+  @override
+  String get errDepth => 'इस तस्वीर की गहराई पढ़ी नहीं जा सकी।';
+
+  @override
+  String get errOutputInvalid => 'नतीजा ख़ाली था। फिर कोशिश करें।';
+
+  @override
+  String get errOutputUnreadable => 'नतीजा खोला नहीं जा सका। फिर कोशिश करें।';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'मरम्मत की गई तस्वीर खोली नहीं जा सकी।';
+
+  @override
+  String get errDecode => 'यह तस्वीर फ़ॉर्मैट खोला नहीं जा सका।';
+
+  @override
+  String get errEncode => 'नतीजा सहेजा नहीं जा सका।';
+
+  @override
+  String get errNoStraightLines =>
+      'इस तस्वीर में सीधे किनारे नहीं हैं। मेज़, दीवार या कागज़ के किनारे वाली तस्वीर आज़माएँ।';
+
+  @override
+  String get errAlreadyLevel => 'यह तस्वीर पहले से सीधी है।';
+
+  @override
+  String get errNoQuadrilateral =>
+      'इस तस्वीर में चार कोने नहीं मिले। पूरी शीट या डिब्बा फ़्रेम करके फिर कोशिश करें।';
+
+  @override
+  String get errSaliencyFailed =>
+      'इस तस्वीर में मुख्य वस्तु कहाँ है, पता नहीं चला।';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'मुख्य वस्तु की जगह पढ़ी नहीं जा सकी। फिर कोशिश करें।';
+
+  @override
+  String get errNoSalientRegion =>
+      'इस तस्वीर में कुछ उभरता नहीं है। स्पष्ट विषय वाली तस्वीर आज़माएँ।';
+
+  @override
+  String get errNoColorCast =>
+      'इस तस्वीर के रंग पहले से सही लगते हैं, इसलिए कुछ नहीं बदला गया।';
+
+  @override
+  String get errNoFaceFound =>
+      'इस तस्वीर में कोई चेहरा नहीं मिला। यह टूल लोगों की तस्वीरों के लिए है।';
+
+  @override
+  String get errFaceFailed => 'इस तस्वीर में चेहरा उजला नहीं किया जा सका।';
+
+  @override
+  String get errOutOfMemory =>
+      'यह तस्वीर इस फ़ोन के लिए बहुत बड़ी है। छोटी तस्वीर आज़माएँ।';
+
+  @override
+  String get errDelegate =>
+      'यह फ़ोन मॉडल नहीं चला सका। छोटी तस्वीर से हो सकता है।';
+
+  @override
+  String get errPermission => 'इस फ़ाइल को खोलने के लिए ऐप को अनुमति चाहिए।';
+
+  @override
+  String get errNoSpace => 'नतीजा सहेजने के लिए ख़ाली जगह नहीं है।';
+
+  @override
+  String get errFileGone => 'वह तस्वीर अब उपलब्ध नहीं है। दोबारा चुनें।';
+
+  @override
+  String get errFallback => 'यह काम नहीं आया।';
+
+  @override
+  String get errGatePro =>
+      'इस टूल के लिए प्रो चाहिए। अपग्रेड के लिए बैज दबाएँ।';
+
+  @override
+  String errGateQuota(int count) {
+    return 'इस महीने की आपकी $count मुफ़्त तस्वीरें ख़त्म हो गईं। जारी रखने के लिए प्रो लें।';
+  }
+
+  @override
+  String get errGateCredits =>
+      'इस टूल के लिए पर्याप्त क्रेडिट नहीं। क्रेडिट स्क्रीन खोलें।';
+
+  @override
+  String get errWatermark =>
+      'मुफ़्त वॉटरमार्क लगाया नहीं जा सका, इसलिए कुछ सहेजा नहीं गया।';
+
+  @override
+  String get errCreditsMoved =>
+      'संपादन पूरा होने से पहले क्रेडिट बदल गए। फिर कोशिश करें।';
+
+  @override
+  String get errQuotaRace =>
+      'संपादन पूरा होने से पहले मुफ़्त तस्वीरें ख़त्म हो गईं। प्रो लें।';
 }

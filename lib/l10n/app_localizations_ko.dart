@@ -1013,4 +1013,118 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modelsPackNameText => '텍스트와 감지';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return '다운로드가 하나 더 필요합니다 — 설정 → 모델 팩에서 $pack.';
+  }
+
+  @override
+  String get errModelMissingGeneric => '이 도구에는 모델 팩이 필요합니다. 설정 → 모델 팩을 여세요.';
+
+  @override
+  String get errShadow => '이 사진에 그림자를 추가할 수 없습니다.';
+
+  @override
+  String get errRelight => '이 사진의 조명을 바꿀 수 없습니다.';
+
+  @override
+  String get errPortraitBlur => '배경 흐림을 적용할 수 없습니다.';
+
+  @override
+  String get errRestore => '사진을 복원할 수 없습니다.';
+
+  @override
+  String get errUpscale => '사진을 확대할 수 없습니다.';
+
+  @override
+  String get errInference => '모델이 이 사진을 처리할 수 없습니다.';
+
+  @override
+  String get errInpaint => '지운 영역을 채울 수 없습니다.';
+
+  @override
+  String get errDepth => '이 사진의 깊이를 읽을 수 없습니다.';
+
+  @override
+  String get errOutputInvalid => '결과가 비어 있습니다. 다시 시도하세요.';
+
+  @override
+  String get errOutputUnreadable => '결과를 열 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get errRestoreOutputUnreadable => '복원된 이미지를 열 수 없습니다.';
+
+  @override
+  String get errDecode => '이 이미지 형식을 열 수 없습니다.';
+
+  @override
+  String get errEncode => '결과를 저장할 수 없습니다.';
+
+  @override
+  String get errNoStraightLines =>
+      '이 사진에는 맞출 직선 모서리가 없습니다. 책상, 벽, 종이 가장자리가 보이는 사진을 사용해 보세요.';
+
+  @override
+  String get errAlreadyLevel => '이 사진은 이미 수평입니다.';
+
+  @override
+  String get errNoQuadrilateral =>
+      '네 모서리를 찾지 못했습니다. 종이나 상자 전체가 들어오게 다시 찍어 주세요.';
+
+  @override
+  String get errSaliencyFailed => '이 사진에서 피사체 위치를 파악할 수 없습니다.';
+
+  @override
+  String get errSaliencyUnreadable => '피사체 위치를 읽을 수 없습니다. 다시 시도하세요.';
+
+  @override
+  String get errNoSalientRegion => '이 사진에는 돋보이는 것이 없습니다. 피사체가 분명한 사진을 사용해 보세요.';
+
+  @override
+  String get errNoColorCast => '이 사진의 색은 이미 올바르게 보여 아무것도 바꾸지 않았습니다.';
+
+  @override
+  String get errNoFaceFound => '이 사진에서 얼굴을 찾지 못했습니다. 이 도구는 인물 사진용입니다.';
+
+  @override
+  String get errFaceFailed => '이 사진의 얼굴을 밝게 할 수 없습니다.';
+
+  @override
+  String get errOutOfMemory => '이 사진은 이 기기에 너무 큽니다. 더 작은 사진을 사용해 보세요.';
+
+  @override
+  String get errDelegate => '이 기기에서 모델을 실행할 수 없습니다. 더 작은 사진에서는 될 수 있습니다.';
+
+  @override
+  String get errPermission => '이 파일을 열려면 앱 권한이 필요합니다.';
+
+  @override
+  String get errNoSpace => '결과를 저장할 여유 공간이 없습니다.';
+
+  @override
+  String get errFileGone => '그 사진을 더 이상 사용할 수 없습니다. 다시 선택하세요.';
+
+  @override
+  String get errFallback => '잘 되지 않았습니다.';
+
+  @override
+  String get errGatePro => '이 도구에는 Pro가 필요합니다. 배지를 눌러 업그레이드하세요.';
+
+  @override
+  String errGateQuota(int count) {
+    return '이번 달 무료 $count장을 모두 사용했습니다. 계속하려면 Pro로 업그레이드하세요.';
+  }
+
+  @override
+  String get errGateCredits => '이 도구에 필요한 크레딧이 부족합니다. 크레딧 화면을 여세요.';
+
+  @override
+  String get errWatermark => '무료 워터마크를 적용할 수 없어 아무것도 저장하지 않았습니다.';
+
+  @override
+  String get errCreditsMoved => '편집이 끝나기 전에 크레딧이 변경되었습니다. 다시 시도하세요.';
+
+  @override
+  String get errQuotaRace => '편집이 끝나기 전에 무료 장수가 소진되었습니다. Pro로 업그레이드하세요.';
 }

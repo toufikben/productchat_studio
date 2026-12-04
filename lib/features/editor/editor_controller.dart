@@ -8,6 +8,12 @@ import '../../services/history_service.dart';
 import '../../services/operation_gate.dart';
 import '../../models/edit_request.dart';
 
+/// Stand-in when a service failed without saying why.
+///
+/// The editor screen classifies this to the generic sentence. A named token
+/// rather than null, because null means "no error" to the screen.
+const errFallbackToken = 'ERR_FALLBACK';
+
 class EditorText {
   final String id;
   final String text;
@@ -122,9 +128,9 @@ class EditorController extends StateNotifier<EditorState> {
       if (result.ok && result.outputPath != null) {
         await _push(result.outputPath!, op.name);
       } else {
-        state = state.copyWith(
-            error: friendlyError(result.error,
-                fallback: 'Image operation failed.'));
+        // The raw string, not a sentence: this controller has no BuildContext,
+        // so it cannot translate. The editor screen classifies and words it.
+        state = state.copyWith(error: result.error ?? errFallbackToken);
       }
     } finally {
       if (mounted) state = state.copyWith(busy: false);
@@ -209,9 +215,8 @@ class EditorController extends StateNotifier<EditorState> {
     try {
       final result = await _gate.run(path, EditOp.readLabel);
       if (!result.ok || result.outputPath == null) {
-        state = state.copyWith(
-            error:
-                friendlyError(result.error, fallback: 'Could not read text.'));
+        // Raw again: see the note on _apply's error.
+        state = state.copyWith(error: result.error ?? errFallbackToken);
         return;
       }
       // The text itself, not the path: the user asked what the label says, and

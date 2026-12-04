@@ -2087,6 +2087,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text & Detection'**
   String get modelsPackNameText;
+
+  /// Names the model pack the user needs to download to use this tool.
+  ///
+  /// In en, this message translates to:
+  /// **'One more download needed — {pack} in Settings → Model packs.'**
+  String errModelMissingPack(String pack);
+
+  /// No description provided for @errModelMissingGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool needs a model pack. Open Settings → Model packs.'**
+  String get errModelMissingGeneric;
+
+  /// No description provided for @errShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'The shadow could not be added to this photo.'**
+  String get errShadow;
+
+  /// No description provided for @errRelight.
+  ///
+  /// In en, this message translates to:
+  /// **'The lighting could not be changed on this photo.'**
+  String get errRelight;
+
+  /// No description provided for @errPortraitBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'The background blur could not be applied.'**
+  String get errPortraitBlur;
+
+  /// No description provided for @errRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be repaired.'**
+  String get errRestore;
+
+  /// No description provided for @errUpscale.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo could not be enlarged.'**
+  String get errUpscale;
+
+  /// No description provided for @errInference.
+  ///
+  /// In en, this message translates to:
+  /// **'The model could not process this photo.'**
+  String get errInference;
+
+  /// No description provided for @errInpaint.
+  ///
+  /// In en, this message translates to:
+  /// **'The erased area could not be filled.'**
+  String get errInpaint;
+
+  /// No description provided for @errDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'The depth of this photo could not be read.'**
+  String get errDepth;
+
+  /// No description provided for @errOutputInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The result was empty. Try again.'**
+  String get errOutputInvalid;
+
+  /// No description provided for @errOutputUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The result could not be opened. Try again.'**
+  String get errOutputUnreadable;
+
+  /// No description provided for @errRestoreOutputUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'The repaired image could not be opened.'**
+  String get errRestoreOutputUnreadable;
+
+  /// No description provided for @errDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'This image format could not be opened.'**
+  String get errDecode;
+
+  /// No description provided for @errEncode.
+  ///
+  /// In en, this message translates to:
+  /// **'The result could not be saved.'**
+  String get errEncode;
+
+  /// No description provided for @errNoStraightLines.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo has no clear straight edges to line up. Try a photo with a table, wall or paper edge in it.'**
+  String get errNoStraightLines;
+
+  /// No description provided for @errAlreadyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is already straight.'**
+  String get errAlreadyLevel;
+
+  /// No description provided for @errNoQuadrilateral.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not find four corners in this photo. Frame the whole sheet or box and try again.'**
+  String get errNoQuadrilateral;
+
+  /// No description provided for @errSaliencyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not work out where the subject is in this photo.'**
+  String get errSaliencyFailed;
+
+  /// No description provided for @errSaliencyUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read where the subject is. Try again.'**
+  String get errSaliencyUnreadable;
+
+  /// No description provided for @errNoSalientRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo has nothing standing out to frame. Try a photo with a clear subject.'**
+  String get errNoSalientRegion;
+
+  /// No description provided for @errNoColorCast.
+  ///
+  /// In en, this message translates to:
+  /// **'The colours in this photo already look correct, so nothing was changed.'**
+  String get errNoColorCast;
+
+  /// No description provided for @errNoFaceFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No face was found in this photo. This tool is for photos of people.'**
+  String get errNoFaceFound;
+
+  /// No description provided for @errFaceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The face could not be brightened in this photo.'**
+  String get errFaceFailed;
+
+  /// No description provided for @errOutOfMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo is too large for this phone. Try a smaller one.'**
+  String get errOutOfMemory;
+
+  /// No description provided for @errDelegate.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone could not run the model. The result may still work on a smaller photo.'**
+  String get errDelegate;
+
+  /// No description provided for @errPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'The app needs permission to open this file.'**
+  String get errPermission;
+
+  /// No description provided for @errNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no free space to save the result.'**
+  String get errNoSpace;
+
+  /// No description provided for @errFileGone.
+  ///
+  /// In en, this message translates to:
+  /// **'That photo is no longer available. Pick it again.'**
+  String get errFileGone;
+
+  /// No description provided for @errFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work.'**
+  String get errFallback;
+
+  /// No description provided for @errGatePro.
+  ///
+  /// In en, this message translates to:
+  /// **'This tool needs Pro. Tap the pill to upgrade.'**
+  String get errGatePro;
+
+  /// The monthly Free allowance, when it is used up.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {count} free images this month are used up. Upgrade to Pro to keep editing.'**
+  String errGateQuota(int count);
+
+  /// No description provided for @errGateCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough credits for this tool. Open the Credits screen.'**
+  String get errGateCredits;
+
+  /// No description provided for @errWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'The Free watermark could not be applied, so nothing was saved.'**
+  String get errWatermark;
+
+  /// No description provided for @errCreditsMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your credits changed before the edit finished. Try again.'**
+  String get errCreditsMoved;
+
+  /// No description provided for @errQuotaRace.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free images ran out before the edit finished. Upgrade to Pro to continue.'**
+  String get errQuotaRace;
 }
 
 class _AppLocalizationsDelegate

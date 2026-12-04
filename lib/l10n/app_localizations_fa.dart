@@ -1023,4 +1023,130 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'متن و تشخیص';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'یک دانلود دیگر لازم است — $pack در تنظیمات ← بسته‌های مدل.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'این ابزار به یک بسته مدل نیاز دارد. تنظیمات ← بسته‌های مدل.';
+
+  @override
+  String get errShadow => 'سایه به این عکس اضافه نشد.';
+
+  @override
+  String get errRelight => 'نور این عکس تغییر نکرد.';
+
+  @override
+  String get errPortraitBlur => 'محو کردن پس‌زمینه اعمال نشد.';
+
+  @override
+  String get errRestore => 'عکس ترمیم نشد.';
+
+  @override
+  String get errUpscale => 'عکس بزرگ نشد.';
+
+  @override
+  String get errInference => 'مدل نتوانست این عکس را پردازش کند.';
+
+  @override
+  String get errInpaint => 'ناحیه پاک‌شده پر نشد.';
+
+  @override
+  String get errDepth => 'عمق این عکس خوانده نشد.';
+
+  @override
+  String get errOutputInvalid => 'نتیجه خالی بود. دوباره تلاش کنید.';
+
+  @override
+  String get errOutputUnreadable => 'نتیجه باز نشد. دوباره تلاش کنید.';
+
+  @override
+  String get errRestoreOutputUnreadable => 'عکس ترمیم‌شده باز نشد.';
+
+  @override
+  String get errDecode => 'این قالب تصویر باز نشد.';
+
+  @override
+  String get errEncode => 'نتیجه ذخیره نشد.';
+
+  @override
+  String get errNoStraightLines =>
+      'این عکس لبه مستقیم واضحی برای تراز کردن ندارد. عکسی با لبه میز، دیوار یا کاغذ امتحان کنید.';
+
+  @override
+  String get errAlreadyLevel => 'این عکس از قبل صاف است.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'چهار گوشه در این عکس پیدا نشد. کل برگه یا جعبه را در کادر بگیرید و دوباره تلاش کنید.';
+
+  @override
+  String get errSaliencyFailed => 'جای سوژه در این عکس مشخص نشد.';
+
+  @override
+  String get errSaliencyUnreadable => 'جای سوژه خوانده نشد. دوباره تلاش کنید.';
+
+  @override
+  String get errNoSalientRegion =>
+      'چیز برجسته‌ای در این عکس نیست. عکسی با سوژه واضح امتحان کنید.';
+
+  @override
+  String get errNoColorCast =>
+      'رنگ‌های این عکس از قبل درست به نظر می‌رسند، بنابراین چیزی تغییر نکرد.';
+
+  @override
+  String get errNoFaceFound =>
+      'چهره‌ای در این عکس پیدا نشد. این ابزار برای عکس‌های افراد است.';
+
+  @override
+  String get errFaceFailed => 'چهره در این عکس روشن نشد.';
+
+  @override
+  String get errOutOfMemory =>
+      'این عکس برای این گوشی بزرگ است. عکس کوچک‌تری امتحان کنید.';
+
+  @override
+  String get errDelegate =>
+      'این گوشی نتوانست مدل را اجرا کند. شاید عکس کوچک‌تر جواب دهد.';
+
+  @override
+  String get errPermission =>
+      'برنامه برای باز کردن این فایل به مجوز نیاز دارد.';
+
+  @override
+  String get errNoSpace => 'فضای خالی برای ذخیره نتیجه نیست.';
+
+  @override
+  String get errFileGone => 'آن عکس دیگر در دسترس نیست. دوباره انتخابش کنید.';
+
+  @override
+  String get errFallback => 'این کارساز نشد.';
+
+  @override
+  String get errGatePro =>
+      'این ابزار به نسخه حرفه‌ای نیاز دارد. برای ارتقا روی نشان بزنید.';
+
+  @override
+  String errGateQuota(int count) {
+    return '$count عکس رایگان این ماه شما تمام شد. برای ادامه به نسخه حرفه‌ای ارتقا دهید.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'اعتبار کافی برای این ابزار نیست. صفحه اعتبار را باز کنید.';
+
+  @override
+  String get errWatermark =>
+      'واترمارک رایگان اعمال نشد، بنابراین چیزی ذخیره نشد.';
+
+  @override
+  String get errCreditsMoved =>
+      'اعتبار شما پیش از پایان تغییر کرد. دوباره تلاش کنید.';
+
+  @override
+  String get errQuotaRace =>
+      'عکس‌های رایگان پیش از پایان تمام شد. برای ادامه به نسخه حرفه‌ای ارتقا دهید.';
 }

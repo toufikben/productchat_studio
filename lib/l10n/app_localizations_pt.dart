@@ -1026,4 +1026,135 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Texto e detecção';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'Falta mais um download — $pack em Ajustes → Pacotes de modelos.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'Esta ferramenta precisa de um pacote de modelos. Ajustes → Pacotes de modelos.';
+
+  @override
+  String get errShadow => 'Não foi possível adicionar a sombra a esta foto.';
+
+  @override
+  String get errRelight => 'Não foi possível alterar a iluminação desta foto.';
+
+  @override
+  String get errPortraitBlur => 'Não foi possível aplicar o desfoque de fundo.';
+
+  @override
+  String get errRestore => 'Não foi possível reparar a foto.';
+
+  @override
+  String get errUpscale => 'Não foi possível ampliar a foto.';
+
+  @override
+  String get errInference => 'O modelo não conseguiu processar esta foto.';
+
+  @override
+  String get errInpaint => 'Não foi possível preencher a área apagada.';
+
+  @override
+  String get errDepth => 'Não foi possível ler a profundidade desta foto.';
+
+  @override
+  String get errOutputInvalid => 'O resultado veio vazio. Tente de novo.';
+
+  @override
+  String get errOutputUnreadable =>
+      'Não foi possível abrir o resultado. Tente de novo.';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'Não foi possível abrir a imagem reparada.';
+
+  @override
+  String get errDecode => 'Não foi possível abrir este formato de imagem.';
+
+  @override
+  String get errEncode => 'Não foi possível salvar o resultado.';
+
+  @override
+  String get errNoStraightLines =>
+      'Esta foto não tem bordas retas nítidas. Tente uma com mesa, parede ou borda de papel.';
+
+  @override
+  String get errAlreadyLevel => 'Esta foto já está reta.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Não foram encontrados quatro cantos. Enquadre a folha ou a caixa inteira e tente de novo.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Não foi possível descobrir onde está o assunto.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'Não foi possível ler onde está o assunto. Tente de novo.';
+
+  @override
+  String get errNoSalientRegion =>
+      'Nada se destaca nesta foto. Tente uma com assunto claro.';
+
+  @override
+  String get errNoColorCast =>
+      'As cores desta foto já parecem corretas, então nada foi alterado.';
+
+  @override
+  String get errNoFaceFound =>
+      'Nenhum rosto encontrado. Esta ferramenta é para fotos de pessoas.';
+
+  @override
+  String get errFaceFailed => 'Não foi possível clarear o rosto nesta foto.';
+
+  @override
+  String get errOutOfMemory =>
+      'Esta foto é grande demais para este aparelho. Tente uma menor.';
+
+  @override
+  String get errDelegate =>
+      'Este aparelho não conseguiu rodar o modelo. Uma foto menor pode funcionar.';
+
+  @override
+  String get errPermission =>
+      'O app precisa de permissão para abrir este arquivo.';
+
+  @override
+  String get errNoSpace => 'Não há espaço livre para salvar o resultado.';
+
+  @override
+  String get errFileGone =>
+      'Essa foto não está mais disponível. Escolha de novo.';
+
+  @override
+  String get errFallback => 'Não funcionou.';
+
+  @override
+  String get errGatePro =>
+      'Esta ferramenta exige Pro. Toque no selo para melhorar.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'Suas $count imagens grátis do mês acabaram. Melhore para Pro para continuar.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Créditos insuficientes para esta ferramenta. Abra a tela de Créditos.';
+
+  @override
+  String get errWatermark =>
+      'Não foi possível aplicar a marca d\'água gratuita, então nada foi salvo.';
+
+  @override
+  String get errCreditsMoved =>
+      'Seus créditos mudaram antes de terminar. Tente de novo.';
+
+  @override
+  String get errQuotaRace =>
+      'Suas imagens grátis acabaram antes de terminar. Melhore para Pro.';
 }

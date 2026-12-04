@@ -1020,4 +1020,130 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'النص والكشف';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'يلزم تنزيل إضافي — $pack في الإعدادات ← حزم النماذج.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'هذه الأداة تحتاج حزمة نماذج. افتح الإعدادات ← حزم النماذج.';
+
+  @override
+  String get errShadow => 'تعذّرت إضافة الظل إلى هذه الصورة.';
+
+  @override
+  String get errRelight => 'تعذّر تغيير الإضاءة في هذه الصورة.';
+
+  @override
+  String get errPortraitBlur => 'تعذّر تطبيق ضبابية الخلفية.';
+
+  @override
+  String get errRestore => 'تعذّر إصلاح الصورة.';
+
+  @override
+  String get errUpscale => 'تعذّر تكبير الصورة.';
+
+  @override
+  String get errInference => 'تعذّر على النموذج معالجة هذه الصورة.';
+
+  @override
+  String get errInpaint => 'تعذّر ملء المنطقة الممسوحة.';
+
+  @override
+  String get errDepth => 'تعذّرت قراءة عمق هذه الصورة.';
+
+  @override
+  String get errOutputInvalid => 'كانت النتيجة فارغة. حاول مجدداً.';
+
+  @override
+  String get errOutputUnreadable => 'تعذّر فتح النتيجة. حاول مجدداً.';
+
+  @override
+  String get errRestoreOutputUnreadable => 'تعذّر فتح الصورة المُصلَحة.';
+
+  @override
+  String get errDecode => 'تعذّر فتح صيغة الصورة هذه.';
+
+  @override
+  String get errEncode => 'تعذّر حفظ النتيجة.';
+
+  @override
+  String get errNoStraightLines =>
+      'لا توجد حواف مستقيمة واضحة في هذه الصورة لمحاذاتها. جرّب صورة تظهر فيها حافة طاولة أو جدار أو ورقة.';
+
+  @override
+  String get errAlreadyLevel => 'هذه الصورة مستقيمة بالفعل.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'تعذّر العثور على أربع زوايا في هذه الصورة. صوّر الورقة أو الصندوق كاملاً وأعد المحاولة.';
+
+  @override
+  String get errSaliencyFailed =>
+      'تعذّر تحديد موضع العنصر الرئيسي في هذه الصورة.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'تعذّرت قراءة موضع العنصر الرئيسي. حاول مجدداً.';
+
+  @override
+  String get errNoSalientRegion =>
+      'لا شيء بارزاً في هذه الصورة لتأطيره. جرّب صورة بعنصر واضح.';
+
+  @override
+  String get errNoColorCast =>
+      'الألوان في هذه الصورة تبدو صحيحة بالفعل، لذا لم يُغيَّر شيء.';
+
+  @override
+  String get errNoFaceFound =>
+      'لم يُعثر على وجه في هذه الصورة. هذه الأداة لصور الأشخاص.';
+
+  @override
+  String get errFaceFailed => 'تعذّر تفتيح الوجه في هذه الصورة.';
+
+  @override
+  String get errOutOfMemory =>
+      'هذه الصورة كبيرة على هذا الهاتف. جرّب صورة أصغر.';
+
+  @override
+  String get errDelegate =>
+      'تعذّر على هذا الهاتف تشغيل النموذج. قد تنجح صورة أصغر.';
+
+  @override
+  String get errPermission => 'يحتاج التطبيق إلى إذن لفتح هذا الملف.';
+
+  @override
+  String get errNoSpace => 'لا توجد مساحة فارغة لحفظ النتيجة.';
+
+  @override
+  String get errFileGone => 'هذه الصورة لم تعد متاحة. اخترها مجدداً.';
+
+  @override
+  String get errFallback => 'لم ينجح ذلك.';
+
+  @override
+  String get errGatePro =>
+      'هذه الأداة تتطلب النسخة الاحترافية. اضغط الشارة للترقية.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'استُهلكت صورك المجانية الـ$count لهذا الشهر. رقِّ إلى الاحترافية لمتابعة التحرير.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'الأرصدة غير كافية لهذه الأداة. افتح شاشة الأرصدة.';
+
+  @override
+  String get errWatermark =>
+      'تعذّر تطبيق العلامة المائية المجانية، لذا لم يُحفظ شيء.';
+
+  @override
+  String get errCreditsMoved => 'تغيّر رصيدك قبل انتهاء التحرير. حاول مجدداً.';
+
+  @override
+  String get errQuotaRace =>
+      'نفدت صورك المجانية قبل انتهاء التحرير. رقِّ إلى الاحترافية للمتابعة.';
 }

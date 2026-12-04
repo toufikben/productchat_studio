@@ -1013,4 +1013,119 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'テキストと検出';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'もう1つダウンロードが必要です — 設定 → モデルパックの「$pack」。';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'このツールにはモデルパックが必要です。設定 → モデルパックを開いてください。';
+
+  @override
+  String get errShadow => 'この写真に影を追加できませんでした。';
+
+  @override
+  String get errRelight => 'この写真の照明を変更できませんでした。';
+
+  @override
+  String get errPortraitBlur => '背景のぼかしを適用できませんでした。';
+
+  @override
+  String get errRestore => '写真を修復できませんでした。';
+
+  @override
+  String get errUpscale => '写真を拡大できませんでした。';
+
+  @override
+  String get errInference => 'モデルがこの写真を処理できませんでした。';
+
+  @override
+  String get errInpaint => '消した部分を埋められませんでした。';
+
+  @override
+  String get errDepth => 'この写真の奥行きを読み取れませんでした。';
+
+  @override
+  String get errOutputInvalid => '結果が空でした。もう一度お試しください。';
+
+  @override
+  String get errOutputUnreadable => '結果を開けませんでした。もう一度お試しください。';
+
+  @override
+  String get errRestoreOutputUnreadable => '修復した画像を開けませんでした。';
+
+  @override
+  String get errDecode => 'この画像形式を開けませんでした。';
+
+  @override
+  String get errEncode => '結果を保存できませんでした。';
+
+  @override
+  String get errNoStraightLines =>
+      'この写真にはまっすぐな辺が見つかりません。机や壁、紙の端が写った写真をお試しください。';
+
+  @override
+  String get errAlreadyLevel => 'この写真はすでに水平です。';
+
+  @override
+  String get errNoQuadrilateral => '四隅が見つかりませんでした。用紙や箱全体が入るように撮り直してください。';
+
+  @override
+  String get errSaliencyFailed => 'この写真の被写体の位置を特定できませんでした。';
+
+  @override
+  String get errSaliencyUnreadable => '被写体の位置を読み取れませんでした。もう一度お試しください。';
+
+  @override
+  String get errNoSalientRegion =>
+      'この写真には切り取れるほど目立つものがありません。被写体がはっきりした写真をお試しください。';
+
+  @override
+  String get errNoColorCast => 'この写真の色はすでに適切に見えるため、変更していません。';
+
+  @override
+  String get errNoFaceFound => 'この写真には顔が見つかりません。このツールは人物写真用です。';
+
+  @override
+  String get errFaceFailed => 'この写真の顔を明るくできませんでした。';
+
+  @override
+  String get errOutOfMemory => 'この写真はこの端末には大きすぎます。小さい写真をお試しください。';
+
+  @override
+  String get errDelegate => 'この端末ではモデルを実行できませんでした。小さい写真なら動く場合があります。';
+
+  @override
+  String get errPermission => 'このファイルを開くにはアプリの許可が必要です。';
+
+  @override
+  String get errNoSpace => '結果を保存する空き容量がありません。';
+
+  @override
+  String get errFileGone => 'その写真はもう利用できません。選び直してください。';
+
+  @override
+  String get errFallback => 'うまくいきませんでした。';
+
+  @override
+  String get errGatePro => 'このツールには Pro が必要です。バッジをタップしてアップグレードしてください。';
+
+  @override
+  String errGateQuota(int count) {
+    return '今月の無料$count枚を使い切りました。続けるには Pro にアップグレードしてください。';
+  }
+
+  @override
+  String get errGateCredits => 'このツールに必要なクレジットが足りません。クレジット画面を開いてください。';
+
+  @override
+  String get errWatermark => '無料の透かしを適用できなかったため、保存していません。';
+
+  @override
+  String get errCreditsMoved => '編集の完了前にクレジットが変わりました。もう一度お試しください。';
+
+  @override
+  String get errQuotaRace => '編集の完了前に無料枠がなくなりました。Pro にアップグレードしてください。';
 }

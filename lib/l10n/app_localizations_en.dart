@@ -1024,4 +1024,132 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Text & Detection';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'One more download needed — $pack in Settings → Model packs.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'This tool needs a model pack. Open Settings → Model packs.';
+
+  @override
+  String get errShadow => 'The shadow could not be added to this photo.';
+
+  @override
+  String get errRelight => 'The lighting could not be changed on this photo.';
+
+  @override
+  String get errPortraitBlur => 'The background blur could not be applied.';
+
+  @override
+  String get errRestore => 'The photo could not be repaired.';
+
+  @override
+  String get errUpscale => 'The photo could not be enlarged.';
+
+  @override
+  String get errInference => 'The model could not process this photo.';
+
+  @override
+  String get errInpaint => 'The erased area could not be filled.';
+
+  @override
+  String get errDepth => 'The depth of this photo could not be read.';
+
+  @override
+  String get errOutputInvalid => 'The result was empty. Try again.';
+
+  @override
+  String get errOutputUnreadable =>
+      'The result could not be opened. Try again.';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'The repaired image could not be opened.';
+
+  @override
+  String get errDecode => 'This image format could not be opened.';
+
+  @override
+  String get errEncode => 'The result could not be saved.';
+
+  @override
+  String get errNoStraightLines =>
+      'This photo has no clear straight edges to line up. Try a photo with a table, wall or paper edge in it.';
+
+  @override
+  String get errAlreadyLevel => 'This photo is already straight.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Could not find four corners in this photo. Frame the whole sheet or box and try again.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Could not work out where the subject is in this photo.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'Could not read where the subject is. Try again.';
+
+  @override
+  String get errNoSalientRegion =>
+      'This photo has nothing standing out to frame. Try a photo with a clear subject.';
+
+  @override
+  String get errNoColorCast =>
+      'The colours in this photo already look correct, so nothing was changed.';
+
+  @override
+  String get errNoFaceFound =>
+      'No face was found in this photo. This tool is for photos of people.';
+
+  @override
+  String get errFaceFailed => 'The face could not be brightened in this photo.';
+
+  @override
+  String get errOutOfMemory =>
+      'This photo is too large for this phone. Try a smaller one.';
+
+  @override
+  String get errDelegate =>
+      'This phone could not run the model. The result may still work on a smaller photo.';
+
+  @override
+  String get errPermission => 'The app needs permission to open this file.';
+
+  @override
+  String get errNoSpace => 'There is no free space to save the result.';
+
+  @override
+  String get errFileGone => 'That photo is no longer available. Pick it again.';
+
+  @override
+  String get errFallback => 'That did not work.';
+
+  @override
+  String get errGatePro => 'This tool needs Pro. Tap the pill to upgrade.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'Your $count free images this month are used up. Upgrade to Pro to keep editing.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Not enough credits for this tool. Open the Credits screen.';
+
+  @override
+  String get errWatermark =>
+      'The Free watermark could not be applied, so nothing was saved.';
+
+  @override
+  String get errCreditsMoved =>
+      'Your credits changed before the edit finished. Try again.';
+
+  @override
+  String get errQuotaRace =>
+      'Your free images ran out before the edit finished. Upgrade to Pro to continue.';
 }

@@ -7,6 +7,21 @@ import 'billing_service.dart';
 import 'free_watermark_service.dart';
 import 'png_metadata.dart';
 
+/// Gate refusal tokens.
+///
+/// The gate has no BuildContext, so it cannot translate. These are resolved by
+/// `error_l10n.dart` in the UI layer; `classifyError` recognises them so a
+/// caller that routes a block reason through the normal error path still gets a
+/// translated sentence rather than a token on screen.
+const gateProRequired = 'GATE_PRO_REQUIRED';
+const gateQuotaExhausted = 'GATE_QUOTA_EXHAUSTED';
+const gateCredits = 'GATE_CREDITS';
+
+/// Failures that happen during the operation rather than before it.
+const gateWatermarkFailed = 'GATE_WATERMARK_FAILED';
+const gateCreditsMoved = 'GATE_CREDITS_MOVED';
+const gateQuotaRace = 'GATE_QUOTA_RACE';
+
 /// The one place an operation is charged for.
 ///
 /// ## Why this exists
@@ -102,25 +117,25 @@ class OperationGate {
 
   /// The reason [op] is unavailable right now, or null when it is allowed.
   ///
-  /// Returning a message rather than a bool keeps the caller from inventing its
-  /// own wording: the previous split had the editor and the chat telling users
-  /// different things about the same limit.
+  /// Returns a *token*, not a sentence. This gate has no BuildContext, and the
+  /// three sentences it used to return were the ones a Free user saw most often
+  /// in the whole app - every gated tap produced one - in English. The tokens
+  /// are resolved by `error_l10n.dart`, which lives in the UI layer.
   String? blockReason(EditOp op) {
     final isPro = _billing.proService.isPro;
 
     if (!isPro && proOnlyOps.contains(op)) {
-      return 'This tool needs Pro. Tap the pill to upgrade.';
+      return gateProRequired;
     }
     if (!isPro) {
       if (!_billing.freeQuota.canUse()) {
-        return 'Your ${AppConstants.freeMonthlyQuota} free images this month '
-            'are used up. Upgrade to Pro to keep editing.';
+        return '$gateQuotaExhausted:${AppConstants.freeMonthlyQuota}';
       }
       return null;
     }
     final cost = costOf(op);
     if (!_billing.canSpend(cost)) {
-      return 'Not enough credits for this tool. Open the Credits screen.';
+      return gateCredits;
     }
     return null;
   }
@@ -156,7 +171,7 @@ class OperationGate {
     if (!isPro && op.canWatermark) {
       final watermarked = await _watermark.apply(outputPath);
       if (watermarked == null) {
-        return const EditResult.failure('Unable to apply the Free watermark.');
+        return const EditResult.failure(gateWatermarkFailed);
       }
       outputPath = watermarked;
 
@@ -175,9 +190,7 @@ class OperationGate {
         : await _billing.freeQuota.consume();
     if (!charged) {
       return EditResult.failure(
-        isPro
-            ? 'Credits changed before the operation completed.'
-            : 'Free monthly quota is exhausted. Upgrade to Pro to continue.',
+        isPro ? gateCreditsMoved : gateQuotaRace,
       );
     }
 

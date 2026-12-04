@@ -1024,4 +1024,131 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Metin ve Algılama';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'Bir indirme daha gerekli — Ayarlar → Model paketleri içinde $pack.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'Bu araç bir model paketi gerektiriyor. Ayarlar → Model paketleri.';
+
+  @override
+  String get errShadow => 'Bu fotoğrafa gölge eklenemedi.';
+
+  @override
+  String get errRelight => 'Bu fotoğrafın ışığı değiştirilemedi.';
+
+  @override
+  String get errPortraitBlur => 'Arka plan bulanıklığı uygulanamadı.';
+
+  @override
+  String get errRestore => 'Fotoğraf onarılamadı.';
+
+  @override
+  String get errUpscale => 'Fotoğraf büyütülemedi.';
+
+  @override
+  String get errInference => 'Model bu fotoğrafı işleyemedi.';
+
+  @override
+  String get errInpaint => 'Silinen alan doldurulamadı.';
+
+  @override
+  String get errDepth => 'Bu fotoğrafın derinliği okunamadı.';
+
+  @override
+  String get errOutputInvalid => 'Sonuç boştu. Tekrar deneyin.';
+
+  @override
+  String get errOutputUnreadable => 'Sonuç açılamadı. Tekrar deneyin.';
+
+  @override
+  String get errRestoreOutputUnreadable => 'Onarılan görsel açılamadı.';
+
+  @override
+  String get errDecode => 'Bu görsel biçimi açılamadı.';
+
+  @override
+  String get errEncode => 'Sonuç kaydedilemedi.';
+
+  @override
+  String get errNoStraightLines =>
+      'Bu fotoğrafta hizalanacak net düz kenar yok. Masa, duvar veya kâğıt kenarı olan bir fotoğraf deneyin.';
+
+  @override
+  String get errAlreadyLevel => 'Bu fotoğraf zaten düz.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Dört köşe bulunamadı. Kâğıdın veya kutunun tamamını çerçeveye alıp tekrar deneyin.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Bu fotoğrafta konunun nerede olduğu belirlenemedi.';
+
+  @override
+  String get errSaliencyUnreadable => 'Konunun yeri okunamadı. Tekrar deneyin.';
+
+  @override
+  String get errNoSalientRegion =>
+      'Bu fotoğrafta öne çıkan bir şey yok. Konusu net bir fotoğraf deneyin.';
+
+  @override
+  String get errNoColorCast =>
+      'Bu fotoğrafın renkleri zaten doğru görünüyor, bu yüzden bir şey değiştirilmedi.';
+
+  @override
+  String get errNoFaceFound =>
+      'Bu fotoğrafta yüz bulunamadı. Bu araç kişi fotoğrafları içindir.';
+
+  @override
+  String get errFaceFailed => 'Bu fotoğrafta yüz aydınlatılamadı.';
+
+  @override
+  String get errOutOfMemory =>
+      'Bu fotoğraf bu telefon için çok büyük. Daha küçüğünü deneyin.';
+
+  @override
+  String get errDelegate =>
+      'Bu telefon modeli çalıştıramadı. Daha küçük bir fotoğrafta işe yarayabilir.';
+
+  @override
+  String get errPermission =>
+      'Uygulamanın bu dosyayı açmak için izne ihtiyacı var.';
+
+  @override
+  String get errNoSpace => 'Sonucu kaydetmek için boş alan yok.';
+
+  @override
+  String get errFileGone => 'O fotoğraf artık kullanılamıyor. Yeniden seçin.';
+
+  @override
+  String get errFallback => 'Bu işe yaramadı.';
+
+  @override
+  String get errGatePro =>
+      'Bu araç Pro gerektiriyor. Yükseltmek için rozete dokunun.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'Bu ayki $count ücretsiz görseliniz bitti. Devam etmek için Pro\'ya geçin.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Bu araç için yeterli kredi yok. Kredi ekranını açın.';
+
+  @override
+  String get errWatermark =>
+      'Ücretsiz filigran uygulanamadı, bu yüzden hiçbir şey kaydedilmedi.';
+
+  @override
+  String get errCreditsMoved =>
+      'Krediniz işlem bitmeden değişti. Tekrar deneyin.';
+
+  @override
+  String get errQuotaRace =>
+      'Ücretsiz görseller işlem bitmeden bitti. Pro\'ya geçin.';
 }

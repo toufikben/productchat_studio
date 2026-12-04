@@ -78,10 +78,13 @@ void main() {
   });
 
   group('pack copy', () {
-    test('every pack has a title, a subtitle and an icon', () {
+    test('every pack has an icon', () {
       for (final pack in ModelPack.values) {
+        // The title and subtitle moved onto the localisation object, because
+        // they are shown to the user and an enum cannot translate. The enum
+        // still carries `title` for the English-only error path.
         expect(pack.title, isNotEmpty, reason: pack.name);
-        expect(pack.subtitle, isNotEmpty, reason: pack.name);
+        expect(pack.icon, isNotNull, reason: pack.name);
       }
     });
 

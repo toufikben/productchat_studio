@@ -9,7 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../widgets/beta_badge.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../../services/billing_service.dart';
-import '../../services/error_messages.dart';
+import '../../services/error_l10n.dart';
 import '../../models/edit_request.dart';
 import '../../services/operation_gate.dart';
 import '../../services/permission_service.dart';
@@ -110,7 +110,7 @@ class _ChatScreenState extends State<ChatScreen> {
         _imagePath = result.outputPath;
         _error = null;
       } else {
-        _error = friendlyError(result.error,
+        _error = localisedError(result.error, AppLocalizations.of(context),
             fallback: AppLocalizations.of(context).chatBgFailed);
       }
     });
@@ -137,7 +137,7 @@ class _ChatScreenState extends State<ChatScreen> {
         _analysisResult = null;
         _error = null;
       } else {
-        _error = friendlyError(result.error,
+        _error = localisedError(result.error, AppLocalizations.of(context),
             fallback: AppLocalizations.of(context).chatSmartFailed);
       }
     });

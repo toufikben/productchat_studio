@@ -1013,4 +1013,116 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get modelsPackNameText => '文字与识别';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return '还需再下载一次 — 设置 → 模型包中的「$pack」。';
+  }
+
+  @override
+  String get errModelMissingGeneric => '此工具需要模型包。请打开 设置 → 模型包。';
+
+  @override
+  String get errShadow => '无法为这张图片添加阴影。';
+
+  @override
+  String get errRelight => '无法更改这张图片的光线。';
+
+  @override
+  String get errPortraitBlur => '无法应用背景虚化。';
+
+  @override
+  String get errRestore => '无法修复这张图片。';
+
+  @override
+  String get errUpscale => '无法放大这张图片。';
+
+  @override
+  String get errInference => '模型无法处理这张图片。';
+
+  @override
+  String get errInpaint => '无法填充擦除的区域。';
+
+  @override
+  String get errDepth => '无法读取这张图片的景深。';
+
+  @override
+  String get errOutputInvalid => '结果为空，请重试。';
+
+  @override
+  String get errOutputUnreadable => '无法打开结果，请重试。';
+
+  @override
+  String get errRestoreOutputUnreadable => '无法打开修复后的图片。';
+
+  @override
+  String get errDecode => '无法打开这种图片格式。';
+
+  @override
+  String get errEncode => '无法保存结果。';
+
+  @override
+  String get errNoStraightLines => '这张图片没有可对齐的清晰直边。请换一张有桌子、墙壁或纸张边缘的图片。';
+
+  @override
+  String get errAlreadyLevel => '这张图片已经是正的。';
+
+  @override
+  String get errNoQuadrilateral => '未能找到四个角。请把整张纸或整个盒子拍进画面后重试。';
+
+  @override
+  String get errSaliencyFailed => '无法判断这张图片的主体位置。';
+
+  @override
+  String get errSaliencyUnreadable => '无法读取主体位置，请重试。';
+
+  @override
+  String get errNoSalientRegion => '这张图片没有突出的主体。请换一张主体清晰的图片。';
+
+  @override
+  String get errNoColorCast => '这张图片的颜色看起来已经正常，因此没有做任何更改。';
+
+  @override
+  String get errNoFaceFound => '这张图片中没有找到人脸。此工具适用于人物照片。';
+
+  @override
+  String get errFaceFailed => '无法提亮这张图片中的面部。';
+
+  @override
+  String get errOutOfMemory => '这张图片对这台设备来说太大。请换一张小一些的。';
+
+  @override
+  String get errDelegate => '这台设备无法运行该模型。换一张小一些的图片也许可以。';
+
+  @override
+  String get errPermission => '应用需要权限才能打开此文件。';
+
+  @override
+  String get errNoSpace => '没有可用空间来保存结果。';
+
+  @override
+  String get errFileGone => '那张图片已不可用，请重新选择。';
+
+  @override
+  String get errFallback => '没有成功。';
+
+  @override
+  String get errGatePro => '此工具需要专业版。点按徽章升级。';
+
+  @override
+  String errGateQuota(int count) {
+    return '本月 $count 张免费图片已用完。升级专业版以继续编辑。';
+  }
+
+  @override
+  String get errGateCredits => '此工具所需额度不足。请打开额度页面。';
+
+  @override
+  String get errWatermark => '无法添加免费水印，因此没有保存。';
+
+  @override
+  String get errCreditsMoved => '编辑完成前额度已发生变化。请重试。';
+
+  @override
+  String get errQuotaRace => '编辑完成前免费张数已用完。请升级专业版。';
 }

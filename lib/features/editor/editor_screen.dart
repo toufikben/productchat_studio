@@ -9,6 +9,7 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../../services/compliance_service.dart';
+import '../../services/error_l10n.dart';
 
 class EditorScreen extends ConsumerStatefulWidget {
   final String? imagePath;
@@ -84,7 +85,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Text(
-                s.error!,
+                localisedError(s.error, AppLocalizations.of(context)),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),

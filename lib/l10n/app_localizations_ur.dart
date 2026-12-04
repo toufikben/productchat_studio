@@ -1024,4 +1024,132 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'متن اور شناخت';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'ایک اور ڈاؤن لوڈ درکار — سیٹنگز → ماڈل پیکس میں $pack۔';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'اس اوزار کے لیے ماڈل پیک درکار ہے۔ سیٹنگز → ماڈل پیکس کھولیں۔';
+
+  @override
+  String get errShadow => 'اس تصویر میں سایہ شامل نہیں ہو سکا۔';
+
+  @override
+  String get errRelight => 'اس تصویر کی روشنی تبدیل نہیں ہو سکی۔';
+
+  @override
+  String get errPortraitBlur => 'پس منظر کی دھندلاہٹ لاگو نہیں ہو سکی۔';
+
+  @override
+  String get errRestore => 'تصویر کی مرمت نہیں ہو سکی۔';
+
+  @override
+  String get errUpscale => 'تصویر بڑی نہیں ہو سکی۔';
+
+  @override
+  String get errInference => 'ماڈل اس تصویر کو پروسیس نہیں کر سکا۔';
+
+  @override
+  String get errInpaint => 'مٹایا گیا حصہ بھرا نہیں جا سکا۔';
+
+  @override
+  String get errDepth => 'اس تصویر کی گہرائی پڑھی نہیں جا سکی۔';
+
+  @override
+  String get errOutputInvalid => 'نتیجہ خالی تھا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get errOutputUnreadable =>
+      'نتیجہ کھولا نہیں جا سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get errRestoreOutputUnreadable => 'مرمت شدہ تصویر کھولی نہیں جا سکی۔';
+
+  @override
+  String get errDecode => 'یہ تصویر فارمیٹ کھولا نہیں جا سکا۔';
+
+  @override
+  String get errEncode => 'نتیجہ محفوظ نہیں ہو سکا۔';
+
+  @override
+  String get errNoStraightLines =>
+      'اس تصویر میں سیدھے واضح کنارے نہیں۔ میز، دیوار یا کاغذ کے کنارے والی تصویر آزمائیں۔';
+
+  @override
+  String get errAlreadyLevel => 'یہ تصویر پہلے ہی سیدھی ہے۔';
+
+  @override
+  String get errNoQuadrilateral =>
+      'اس تصویر میں چار کونے نہیں ملے۔ پوری شیٹ یا ڈبہ فریم کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get errSaliencyFailed =>
+      'اس تصویر میں موضوع کہاں ہے، معلوم نہیں ہو سکا۔';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'موضوع کی جگہ پڑھی نہیں جا سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get errNoSalientRegion =>
+      'اس تصویر میں کوئی نمایاں چیز نہیں۔ واضح موضوع والی تصویر آزمائیں۔';
+
+  @override
+  String get errNoColorCast =>
+      'اس تصویر کے رنگ پہلے ہی درست لگتے ہیں، اس لیے کچھ تبدیل نہیں ہوا۔';
+
+  @override
+  String get errNoFaceFound =>
+      'اس تصویر میں کوئی چہرہ نہیں ملا۔ یہ اوزار لوگوں کی تصاویر کے لیے ہے۔';
+
+  @override
+  String get errFaceFailed => 'اس تصویر میں چہرہ روشن نہیں ہو سکا۔';
+
+  @override
+  String get errOutOfMemory =>
+      'یہ تصویر اس فون کے لیے بہت بڑی ہے۔ چھوٹی تصویر آزمائیں۔';
+
+  @override
+  String get errDelegate =>
+      'یہ فون ماڈل نہیں چلا سکا۔ چھوٹی تصویر پر ہو سکتا ہے کام کرے۔';
+
+  @override
+  String get errPermission => 'ایپ کو یہ فائل کھولنے کے لیے اجازت درکار ہے۔';
+
+  @override
+  String get errNoSpace => 'نتیجہ محفوظ کرنے کے لیے خالی جگہ نہیں ہے۔';
+
+  @override
+  String get errFileGone => 'وہ تصویر اب دستیاب نہیں۔ دوبارہ منتخب کریں۔';
+
+  @override
+  String get errFallback => 'یہ کام نہیں آیا۔';
+
+  @override
+  String get errGatePro =>
+      'اس اوزار کے لیے پرو درکار ہے۔ اپ گریڈ کے لیے بیج دبائیں۔';
+
+  @override
+  String errGateQuota(int count) {
+    return 'اس ماہ کی آپ کی $count مفت تصاویر ختم ہو گئیں۔ جاری رکھنے کے لیے پرو لیں۔';
+  }
+
+  @override
+  String get errGateCredits =>
+      'اس اوزار کے لیے کافی کریڈٹس نہیں۔ کریڈٹس اسکرین کھولیں۔';
+
+  @override
+  String get errWatermark =>
+      'مفت واٹر مارک لگایا نہیں جا سکا، اس لیے کچھ محفوظ نہیں ہوا۔';
+
+  @override
+  String get errCreditsMoved =>
+      'ترمیم مکمل ہونے سے پہلے کریڈٹس بدل گئے۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get errQuotaRace =>
+      'ترمیم مکمل ہونے سے پہلے مفت تصاویر ختم ہو گئیں۔ پرو لیں۔';
 }

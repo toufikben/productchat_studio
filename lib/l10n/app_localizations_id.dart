@@ -1023,4 +1023,132 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Teks & Deteksi';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'Perlu satu unduhan lagi — $pack di Setelan → Paket model.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'Alat ini memerlukan paket model. Setelan → Paket model.';
+
+  @override
+  String get errShadow => 'Bayangan tidak dapat ditambahkan ke foto ini.';
+
+  @override
+  String get errRelight => 'Pencahayaan tidak dapat diubah pada foto ini.';
+
+  @override
+  String get errPortraitBlur => 'Buram latar tidak dapat diterapkan.';
+
+  @override
+  String get errRestore => 'Foto tidak dapat diperbaiki.';
+
+  @override
+  String get errUpscale => 'Foto tidak dapat diperbesar.';
+
+  @override
+  String get errInference => 'Model tidak dapat memproses foto ini.';
+
+  @override
+  String get errInpaint => 'Area yang dihapus tidak dapat diisi.';
+
+  @override
+  String get errDepth => 'Kedalaman foto ini tidak dapat dibaca.';
+
+  @override
+  String get errOutputInvalid => 'Hasilnya kosong. Coba lagi.';
+
+  @override
+  String get errOutputUnreadable => 'Hasilnya tidak dapat dibuka. Coba lagi.';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'Gambar yang diperbaiki tidak dapat dibuka.';
+
+  @override
+  String get errDecode => 'Format gambar ini tidak dapat dibuka.';
+
+  @override
+  String get errEncode => 'Hasilnya tidak dapat disimpan.';
+
+  @override
+  String get errNoStraightLines =>
+      'Foto ini tidak punya tepi lurus yang jelas. Coba foto dengan tepi meja, dinding, atau kertas.';
+
+  @override
+  String get errAlreadyLevel => 'Foto ini sudah lurus.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Tidak ditemukan empat sudut. Bingkai seluruh lembar atau kotak lalu coba lagi.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Tidak dapat menentukan posisi subjek di foto ini.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'Posisi subjek tidak dapat dibaca. Coba lagi.';
+
+  @override
+  String get errNoSalientRegion =>
+      'Tidak ada yang menonjol di foto ini. Coba foto dengan subjek jelas.';
+
+  @override
+  String get errNoColorCast =>
+      'Warna foto ini sudah terlihat benar, jadi tidak ada yang diubah.';
+
+  @override
+  String get errNoFaceFound =>
+      'Tidak ada wajah di foto ini. Alat ini untuk foto orang.';
+
+  @override
+  String get errFaceFailed => 'Wajah tidak dapat dicerahkan di foto ini.';
+
+  @override
+  String get errOutOfMemory =>
+      'Foto ini terlalu besar untuk ponsel ini. Coba yang lebih kecil.';
+
+  @override
+  String get errDelegate =>
+      'Ponsel ini tidak dapat menjalankan model. Foto lebih kecil mungkin berhasil.';
+
+  @override
+  String get errPermission => 'Aplikasi perlu izin untuk membuka file ini.';
+
+  @override
+  String get errNoSpace => 'Tidak ada ruang kosong untuk menyimpan hasil.';
+
+  @override
+  String get errFileGone => 'Foto itu tidak lagi tersedia. Pilih lagi.';
+
+  @override
+  String get errFallback => 'Itu tidak berhasil.';
+
+  @override
+  String get errGatePro =>
+      'Alat ini memerlukan Pro. Ketuk lencana untuk meningkatkan.';
+
+  @override
+  String errGateQuota(int count) {
+    return '$count gambar gratis bulan ini sudah habis. Tingkatkan ke Pro untuk lanjut.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Kredit tidak cukup untuk alat ini. Buka layar Kredit.';
+
+  @override
+  String get errWatermark =>
+      'Tanda air gratis tidak dapat diterapkan, jadi tidak ada yang disimpan.';
+
+  @override
+  String get errCreditsMoved =>
+      'Kredit Anda berubah sebelum selesai. Coba lagi.';
+
+  @override
+  String get errQuotaRace =>
+      'Gambar gratis habis sebelum selesai. Tingkatkan ke Pro.';
 }

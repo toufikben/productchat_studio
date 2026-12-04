@@ -1030,4 +1030,135 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get modelsPackNameText => 'Testo e rilevamento';
+
+  @override
+  String errModelMissingPack(String pack) {
+    return 'Serve un altro download — $pack in Impostazioni → Pacchetti modelli.';
+  }
+
+  @override
+  String get errModelMissingGeneric =>
+      'Questo strumento richiede un pacchetto modelli. Impostazioni → Pacchetti modelli.';
+
+  @override
+  String get errShadow => 'Non è stato possibile aggiungere l\'ombra.';
+
+  @override
+  String get errRelight => 'Non è stato possibile cambiare l\'illuminazione.';
+
+  @override
+  String get errPortraitBlur => 'Non è stato possibile applicare la sfocatura.';
+
+  @override
+  String get errRestore => 'Non è stato possibile riparare la foto.';
+
+  @override
+  String get errUpscale => 'Non è stato possibile ingrandire la foto.';
+
+  @override
+  String get errInference => 'Il modello non ha potuto elaborare questa foto.';
+
+  @override
+  String get errInpaint => 'Non è stato possibile riempire l\'area cancellata.';
+
+  @override
+  String get errDepth => 'Non è stato possibile leggere la profondità.';
+
+  @override
+  String get errOutputInvalid => 'Il risultato era vuoto. Riprova.';
+
+  @override
+  String get errOutputUnreadable =>
+      'Non è stato possibile aprire il risultato. Riprova.';
+
+  @override
+  String get errRestoreOutputUnreadable =>
+      'Non è stato possibile aprire l\'immagine riparata.';
+
+  @override
+  String get errDecode => 'Non è stato possibile aprire questo formato.';
+
+  @override
+  String get errEncode => 'Non è stato possibile salvare il risultato.';
+
+  @override
+  String get errNoStraightLines =>
+      'Questa foto non ha bordi dritti netti. Prova con un tavolo, una parete o il bordo di un foglio.';
+
+  @override
+  String get errAlreadyLevel => 'Questa foto è già dritta.';
+
+  @override
+  String get errNoQuadrilateral =>
+      'Non sono stati trovati quattro angoli. Inquadra tutto il foglio o la scatola e riprova.';
+
+  @override
+  String get errSaliencyFailed =>
+      'Non è stato possibile capire dov\'è il soggetto.';
+
+  @override
+  String get errSaliencyUnreadable =>
+      'Non è stato possibile leggere dov\'è il soggetto. Riprova.';
+
+  @override
+  String get errNoSalientRegion =>
+      'In questa foto non risalta nulla. Prova con un soggetto chiaro.';
+
+  @override
+  String get errNoColorCast =>
+      'I colori di questa foto sembrano già corretti, quindi non è cambiato nulla.';
+
+  @override
+  String get errNoFaceFound =>
+      'Nessun volto trovato. Questo strumento serve per le foto di persone.';
+
+  @override
+  String get errFaceFailed => 'Non è stato possibile schiarire il volto.';
+
+  @override
+  String get errOutOfMemory =>
+      'Questa foto è troppo grande per questo telefono. Provane una più piccola.';
+
+  @override
+  String get errDelegate =>
+      'Questo telefono non ha potuto eseguire il modello. Una foto più piccola può funzionare.';
+
+  @override
+  String get errPermission =>
+      'L\'app ha bisogno del permesso per aprire questo file.';
+
+  @override
+  String get errNoSpace => 'Non c\'è spazio libero per salvare il risultato.';
+
+  @override
+  String get errFileGone =>
+      'Quella foto non è più disponibile. Sceglila di nuovo.';
+
+  @override
+  String get errFallback => 'Non ha funzionato.';
+
+  @override
+  String get errGatePro =>
+      'Questo strumento richiede Pro. Tocca il badge per aggiornare.';
+
+  @override
+  String errGateQuota(int count) {
+    return 'Le tue $count immagini gratuite del mese sono finite. Passa a Pro per continuare.';
+  }
+
+  @override
+  String get errGateCredits =>
+      'Crediti insufficienti per questo strumento. Apri la schermata Crediti.';
+
+  @override
+  String get errWatermark =>
+      'Non è stato possibile applicare la filigrana gratuita, quindi non è stato salvato nulla.';
+
+  @override
+  String get errCreditsMoved =>
+      'I crediti sono cambiati prima della fine. Riprova.';
+
+  @override
+  String get errQuotaRace =>
+      'Le immagini gratuite sono finite prima della fine. Passa a Pro.';
 }
