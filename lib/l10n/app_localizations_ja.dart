@@ -569,4 +569,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'すべての項目が削除されます。';
+
+  @override
+  String get actionText => 'テキスト';
+
+  @override
+  String get actionLayers => 'レイヤー';
+
+  @override
+  String get actionStraighten => '傾き補正';
+
+  @override
+  String get actionFixAngle => '角度補正';
+
+  @override
+  String get actionQuality => '品質';
+
+  @override
+  String get actionAutoFrame => '自動フレーム';
+
+  @override
+  String get actionReadLabel => 'ラベルを読む';
+
+  @override
+  String get editorTitle => 'エディター';
+
+  @override
+  String get editorReset => 'リセット';
+
+  @override
+  String get editorDone => '完了';
+
+  @override
+  String get editorNoImage => '先にチャットから画像を読み込んでください';
+
+  @override
+  String get editorNoText => 'この写真にはテキストが見つかりませんでした。';
+
+  @override
+  String get editorExportFailed => '書き出しに失敗しました。もう一度お試しください。';
+
+  @override
+  String get editorExported => '書き出しました';
 }

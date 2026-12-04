@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "Scharf hochskal.",
   "actionModelPacks": "Modellpakete",
   "homePickHint": "Bild wählen – die Aktion wird darauf ausgeführt.",
-  "homeWorking": "Arbeitet…"
+  "homeWorking": "Arbeitet…",
+  "actionText": "Text",
+  "actionLayers": "Ebenen",
+  "actionStraighten": "Begradigen",
+  "actionFixAngle": "Winkel korrigieren",
+  "actionQuality": "Qualität",
+  "actionAutoFrame": "Auto-Zuschnitt",
+  "actionReadLabel": "Etikett lesen",
+  "editorTitle": "Editor",
+  "editorReset": "Zurücksetzen",
+  "editorDone": "Fertig",
+  "editorNoImage": "Lade zuerst ein Bild aus dem Chat",
+  "editorNoText": "In diesem Bild wurde kein Text gefunden.",
+  "editorExportFailed": "Export fehlgeschlagen. Bitte erneut versuchen.",
+  "editorExported": "Exportiert"
 }

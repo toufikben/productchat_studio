@@ -572,4 +572,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'Semua item akan dihapus.';
+
+  @override
+  String get actionText => 'Teks';
+
+  @override
+  String get actionLayers => 'Lapisan';
+
+  @override
+  String get actionStraighten => 'Luruskan';
+
+  @override
+  String get actionFixAngle => 'Perbaiki sudut';
+
+  @override
+  String get actionQuality => 'Kualitas';
+
+  @override
+  String get actionAutoFrame => 'Bingkai otomatis';
+
+  @override
+  String get actionReadLabel => 'Baca label';
+
+  @override
+  String get editorTitle => 'Editor';
+
+  @override
+  String get editorReset => 'Atur ulang';
+
+  @override
+  String get editorDone => 'Selesai';
+
+  @override
+  String get editorNoImage => 'Unggah gambar dari chat dulu';
+
+  @override
+  String get editorNoText => 'Tidak ada teks di gambar ini.';
+
+  @override
+  String get editorExportFailed => 'Ekspor gagal. Coba lagi.';
+
+  @override
+  String get editorExported => 'Diekspor';
 }

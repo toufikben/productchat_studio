@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "تكبير حاد",
   "actionModelPacks": "حزم النماذج",
   "homePickHint": "اختر صورة وسيُنفَّذ الإجراء عليها.",
-  "homeWorking": "جارٍ العمل…"
+  "homeWorking": "جارٍ العمل…",
+  "actionText": "نص",
+  "actionLayers": "طبقات",
+  "actionStraighten": "تعديل الميل",
+  "actionFixAngle": "تصحيح الزاوية",
+  "actionQuality": "الجودة",
+  "actionAutoFrame": "تأطير تلقائي",
+  "actionReadLabel": "قراءة النص",
+  "editorTitle": "المحرر",
+  "editorReset": "إعادة ضبط",
+  "editorDone": "تم",
+  "editorNoImage": "أرسل صورة من المحادثة أولاً",
+  "editorNoText": "لم يُعثر على نص في هذه الصورة.",
+  "editorExportFailed": "فشل التصدير. حاول مرة أخرى.",
+  "editorExported": "تم التصدير"
 }

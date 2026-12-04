@@ -569,4 +569,46 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get confirmClearMessage => '모든 항목이 제거됩니다.';
+
+  @override
+  String get actionText => '텍스트';
+
+  @override
+  String get actionLayers => '레이어';
+
+  @override
+  String get actionStraighten => '수평 맞추기';
+
+  @override
+  String get actionFixAngle => '각도 보정';
+
+  @override
+  String get actionQuality => '품질';
+
+  @override
+  String get actionAutoFrame => '자동 프레임';
+
+  @override
+  String get actionReadLabel => '라벨 읽기';
+
+  @override
+  String get editorTitle => '편집기';
+
+  @override
+  String get editorReset => '초기화';
+
+  @override
+  String get editorDone => '완료';
+
+  @override
+  String get editorNoImage => '먼저 채팅에서 이미지를 올리세요';
+
+  @override
+  String get editorNoText => '이 사진에서 텍스트를 찾지 못했습니다.';
+
+  @override
+  String get editorExportFailed => '내보내기에 실패했습니다. 다시 시도하세요.';
+
+  @override
+  String get editorExported => '내보냄';
 }

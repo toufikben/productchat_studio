@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "तीखा बड़ा करें",
   "actionModelPacks": "मॉडल पैक",
   "homePickHint": "फ़ोटो चुनें और क्रिया उस पर चलेगी।",
-  "homeWorking": "काम जारी है…"
+  "homeWorking": "काम जारी है…",
+  "actionText": "टेक्स्ट",
+  "actionLayers": "परतें",
+  "actionStraighten": "सीधा करें",
+  "actionFixAngle": "कोण ठीक करें",
+  "actionQuality": "गुणवत्ता",
+  "actionAutoFrame": "ऑटो फ्रेम",
+  "actionReadLabel": "लेबल पढ़ें",
+  "editorTitle": "संपादक",
+  "editorReset": "रीसेट",
+  "editorDone": "हो गया",
+  "editorNoImage": "पहले चैट से एक छवि अपलोड करें",
+  "editorNoText": "इस फ़ोटो में कोई टेक्स्ट नहीं मिला।",
+  "editorExportFailed": "निर्यात विफल। फिर से कोशिश करें।",
+  "editorExported": "निर्यात हो गया"
 }

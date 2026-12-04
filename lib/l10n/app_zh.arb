@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "锐利放大",
   "actionModelPacks": "模型包",
   "homePickHint": "选择一张照片，操作将直接应用到它。",
-  "homeWorking": "处理中…"
+  "homeWorking": "处理中…",
+  "actionText": "文字",
+  "actionLayers": "图层",
+  "actionStraighten": "拉直",
+  "actionFixAngle": "校正角度",
+  "actionQuality": "质量",
+  "actionAutoFrame": "自动构图",
+  "actionReadLabel": "读取标签",
+  "editorTitle": "编辑器",
+  "editorReset": "重置",
+  "editorDone": "完成",
+  "editorNoImage": "请先从聊天中上传图片",
+  "editorNoText": "这张照片中没有找到文字。",
+  "editorExportFailed": "导出失败，请重试。",
+  "editorExported": "已导出"
 }

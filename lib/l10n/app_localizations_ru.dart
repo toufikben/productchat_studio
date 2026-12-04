@@ -571,4 +571,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'Все элементы будут удалены.';
+
+  @override
+  String get actionText => 'Текст';
+
+  @override
+  String get actionLayers => 'Слои';
+
+  @override
+  String get actionStraighten => 'Выровнять';
+
+  @override
+  String get actionFixAngle => 'Исправить угол';
+
+  @override
+  String get actionQuality => 'Качество';
+
+  @override
+  String get actionAutoFrame => 'Автокадрирование';
+
+  @override
+  String get actionReadLabel => 'Прочитать этикетку';
+
+  @override
+  String get editorTitle => 'Редактор';
+
+  @override
+  String get editorReset => 'Сбросить';
+
+  @override
+  String get editorDone => 'Готово';
+
+  @override
+  String get editorNoImage => 'Сначала загрузите изображение из чата';
+
+  @override
+  String get editorNoText => 'В этом фото текст не найден.';
+
+  @override
+  String get editorExportFailed =>
+      'Не удалось экспортировать. Попробуйте снова.';
+
+  @override
+  String get editorExported => 'Экспортировано';
 }

@@ -569,4 +569,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get confirmClearMessage => '所有项目将被移除。';
+
+  @override
+  String get actionText => '文字';
+
+  @override
+  String get actionLayers => '图层';
+
+  @override
+  String get actionStraighten => '拉直';
+
+  @override
+  String get actionFixAngle => '校正角度';
+
+  @override
+  String get actionQuality => '质量';
+
+  @override
+  String get actionAutoFrame => '自动构图';
+
+  @override
+  String get actionReadLabel => '读取标签';
+
+  @override
+  String get editorTitle => '编辑器';
+
+  @override
+  String get editorReset => '重置';
+
+  @override
+  String get editorDone => '完成';
+
+  @override
+  String get editorNoImage => '请先从聊天中上传图片';
+
+  @override
+  String get editorNoText => '这张照片中没有找到文字。';
+
+  @override
+  String get editorExportFailed => '导出失败，请重试。';
+
+  @override
+  String get editorExported => '已导出';
 }

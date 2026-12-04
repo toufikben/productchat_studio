@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "Keskin büyüt",
   "actionModelPacks": "Model paketleri",
   "homePickHint": "Bir fotoğraf seçin, işlem ona uygulanır.",
-  "homeWorking": "İşleniyor…"
+  "homeWorking": "İşleniyor…",
+  "actionText": "Metin",
+  "actionLayers": "Katmanlar",
+  "actionStraighten": "Düzelt",
+  "actionFixAngle": "Açıyı düzelt",
+  "actionQuality": "Kalite",
+  "actionAutoFrame": "Otomatik çerçeve",
+  "actionReadLabel": "Etiketi oku",
+  "editorTitle": "Düzenleyici",
+  "editorReset": "Sıfırla",
+  "editorDone": "Tamam",
+  "editorNoImage": "Önce sohbetten bir görsel yükleyin",
+  "editorNoText": "Bu fotoğrafta metin bulunamadı.",
+  "editorExportFailed": "Dışa aktarma başarısız. Tekrar deneyin.",
+  "editorExported": "Dışa aktarıldı"
 }

@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "تیز بڑا کریں",
   "actionModelPacks": "ماڈل پیک",
   "homePickHint": "تصویر منتخب کریں، عمل اُس پر چلے گا۔",
-  "homeWorking": "کام جاری ہے…"
+  "homeWorking": "کام جاری ہے…",
+  "actionText": "متن",
+  "actionLayers": "تہیں",
+  "actionStraighten": "سیدھا کریں",
+  "actionFixAngle": "زاویہ درست کریں",
+  "actionQuality": "معیار",
+  "actionAutoFrame": "خودکار فریم",
+  "actionReadLabel": "لیبل پڑھیں",
+  "editorTitle": "ایڈیٹر",
+  "editorReset": "ری سیٹ",
+  "editorDone": "ہو گیا",
+  "editorNoImage": "پہلے چیٹ سے تصویر اپ لوڈ کریں",
+  "editorNoText": "اس تصویر میں کوئی متن نہیں ملا۔",
+  "editorExportFailed": "برآمد ناکام۔ دوبارہ کوشش کریں۔",
+  "editorExported": "برآمد ہو گیا"
 }

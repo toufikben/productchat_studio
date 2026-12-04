@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "Резкое увеличение",
   "actionModelPacks": "Пакеты моделей",
   "homePickHint": "Выберите фото — действие применится к нему.",
-  "homeWorking": "Обработка…"
+  "homeWorking": "Обработка…",
+  "actionText": "Текст",
+  "actionLayers": "Слои",
+  "actionStraighten": "Выровнять",
+  "actionFixAngle": "Исправить угол",
+  "actionQuality": "Качество",
+  "actionAutoFrame": "Автокадрирование",
+  "actionReadLabel": "Прочитать этикетку",
+  "editorTitle": "Редактор",
+  "editorReset": "Сбросить",
+  "editorDone": "Готово",
+  "editorNoImage": "Сначала загрузите изображение из чата",
+  "editorNoText": "В этом фото текст не найден.",
+  "editorExportFailed": "Не удалось экспортировать. Попробуйте снова.",
+  "editorExported": "Экспортировано"
 }

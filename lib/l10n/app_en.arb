@@ -202,5 +202,19 @@
   "confirmDelete": "Delete?",
   "confirmDeleteMessage": "This action cannot be undone.",
   "confirmClear": "Clear?",
-  "confirmClearMessage": "All items will be removed."
+  "confirmClearMessage": "All items will be removed.",
+  "actionText": "Text",
+  "actionLayers": "Layers",
+  "actionStraighten": "Straighten",
+  "actionFixAngle": "Fix angle",
+  "actionQuality": "Quality",
+  "actionAutoFrame": "Auto frame",
+  "actionReadLabel": "Read label",
+  "editorTitle": "Editor",
+  "editorReset": "Reset",
+  "editorDone": "Done",
+  "editorNoImage": "Upload an image from chat first",
+  "editorNoText": "No text was found in this photo.",
+  "editorExportFailed": "Export failed. Please try again.",
+  "editorExported": "Exported"
 }

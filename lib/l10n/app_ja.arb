@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "くっきり拡大",
   "actionModelPacks": "モデルパック",
   "homePickHint": "写真を選ぶと、その写真に処理が実行されます。",
-  "homeWorking": "処理中…"
+  "homeWorking": "処理中…",
+  "actionText": "テキスト",
+  "actionLayers": "レイヤー",
+  "actionStraighten": "傾き補正",
+  "actionFixAngle": "角度補正",
+  "actionQuality": "品質",
+  "actionAutoFrame": "自動フレーム",
+  "actionReadLabel": "ラベルを読む",
+  "editorTitle": "エディター",
+  "editorReset": "リセット",
+  "editorDone": "完了",
+  "editorNoImage": "先にチャットから画像を読み込んでください",
+  "editorNoText": "この写真にはテキストが見つかりませんでした。",
+  "editorExportFailed": "書き出しに失敗しました。もう一度お試しください。",
+  "editorExported": "書き出しました"
 }

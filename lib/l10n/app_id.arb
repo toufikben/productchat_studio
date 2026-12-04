@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "Perbesar tajam",
   "actionModelPacks": "Paket model",
   "homePickHint": "Pilih foto dan aksi akan dijalankan padanya.",
-  "homeWorking": "Memproses…"
+  "homeWorking": "Memproses…",
+  "actionText": "Teks",
+  "actionLayers": "Lapisan",
+  "actionStraighten": "Luruskan",
+  "actionFixAngle": "Perbaiki sudut",
+  "actionQuality": "Kualitas",
+  "actionAutoFrame": "Bingkai otomatis",
+  "actionReadLabel": "Baca label",
+  "editorTitle": "Editor",
+  "editorReset": "Atur ulang",
+  "editorDone": "Selesai",
+  "editorNoImage": "Unggah gambar dari chat dulu",
+  "editorNoText": "Tidak ada teks di gambar ini.",
+  "editorExportFailed": "Ekspor gagal. Coba lagi.",
+  "editorExported": "Diekspor"
 }

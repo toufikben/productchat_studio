@@ -573,4 +573,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'Tutti gli elementi saranno rimossi.';
+
+  @override
+  String get actionText => 'Testo';
+
+  @override
+  String get actionLayers => 'Livelli';
+
+  @override
+  String get actionStraighten => 'Raddrizza';
+
+  @override
+  String get actionFixAngle => 'Correggi l\'angolo';
+
+  @override
+  String get actionQuality => 'Qualità';
+
+  @override
+  String get actionAutoFrame => 'Cornice auto';
+
+  @override
+  String get actionReadLabel => 'Leggi etichetta';
+
+  @override
+  String get editorTitle => 'Editor';
+
+  @override
+  String get editorReset => 'Reimposta';
+
+  @override
+  String get editorDone => 'Fatto';
+
+  @override
+  String get editorNoImage => 'Prima carica un\'immagine dalla chat';
+
+  @override
+  String get editorNoText => 'Nessun testo trovato in questa foto.';
+
+  @override
+  String get editorExportFailed => 'Esportazione non riuscita. Riprova.';
+
+  @override
+  String get editorExported => 'Esportato';
 }

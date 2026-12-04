@@ -6,6 +6,7 @@ import 'layer_panel.dart';
 import 'text_panel.dart';
 import 'export_dialog.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/floating_nav_bar.dart';
 import '../../services/compliance_service.dart';
 
@@ -30,16 +31,17 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   Widget build(BuildContext context) {
     final s = ref.watch(editorProvider);
     final c = ref.read(editorProvider.notifier);
+    final t = AppLocalizations.of(context);
     if (s.imagePath == null) {
       return Scaffold(
-          appBar: AppBar(title: const Text('Editor')),
-          body: const Center(child: Text('Upload an image from chat first')));
+          appBar: AppBar(title: Text(t.editorTitle)),
+          body: Center(child: Text(t.editorNoImage)));
     }
     final display =
         s.showBefore && s.originalPath != null ? s.originalPath! : s.imagePath!;
     final navClearance = NavBarClearance.of(context);
     return Scaffold(
-        appBar: AppBar(title: const Text('Editor'), actions: [
+        appBar: AppBar(title: Text(t.editorTitle), actions: [
           IconButton(
               onPressed: s.canUndo ? c.undo : null,
               icon: const Icon(Icons.undo)),
@@ -77,7 +79,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
                           color: Colors.black54,
                           child: Center(child: CircularProgressIndicator()))
                   ]))),
-          _tools(c),
+          _tools(c, t),
           if (s.error != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -89,18 +91,18 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
             ),
           if (s.showLayers) const LayerPanel(),
           if (s.selectedTextIndex != null) const TextPanel(),
-          if (s.readText != null) _readTextPanel(s.readText!),
+          if (s.readText != null) _readTextPanel(s.readText!, t),
           Padding(
               padding: EdgeInsets.fromLTRB(10, 10, 10, 10 + navClearance),
               child: Row(children: [
                 Expanded(
                     child: OutlinedButton(
-                        onPressed: c.reset, child: const Text('Reset'))),
+                        onPressed: c.reset, child: Text(t.editorReset))),
                 const SizedBox(width: 10),
                 Expanded(
                     child: FilledButton(
                         onPressed: () => Navigator.pop(context, s.imagePath),
-                        child: const Text('Done')))
+                        child: Text(t.editorDone)))
               ]))
         ])));
   }
@@ -110,7 +112,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
   /// The alternative — a snack bar — is the wrong surface for text a user may
   /// need to read carefully or copy into a listing. This stays until the next
   /// operation replaces it.
-  Widget _readTextPanel(String text) {
+  Widget _readTextPanel(String text, AppLocalizations t) {
     return Container(
       constraints: const BoxConstraints(maxHeight: 180),
       margin: const EdgeInsets.symmetric(horizontal: 12),
@@ -122,59 +124,59 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
       ),
       child: SingleChildScrollView(
         child: SelectableText(
-          text.trim().isEmpty ? 'No text was found in this photo.' : text,
+          text.trim().isEmpty ? t.editorNoText : text,
           style: const TextStyle(fontSize: 14, height: 1.4),
         ),
       ),
     );
   }
 
-  Widget _tools(EditorController c) {
+  Widget _tools(EditorController c, AppLocalizations t) {
     return Container(
         height: 64,
         color: AppColors.surface,
         child: ListView(scrollDirection: Axis.horizontal, children: [
-          _tool('BG', c.removeBg),
+          _tool(t.actionRemoveBg, c.removeBg),
           // No "(Pro)" here. These tools are not Pro-only: the gate limits Free
           // users by a monthly allowance of operations, not by tool. The labels
           // used to say (Pro) on seven of them, which told a Free user those
           // tools were unavailable when they were not — the opposite of the
           // "lots of features" the app is trying to show.
-          _tool('Shadow', c.addShadow),
-          _tool('Enhance', c.enhance),
-          _tool('Text', c.addText),
-          _tool('Layers', c.toggleLayers),
-          _tool('Relight', c.relight),
+          _tool(t.actionShadow, c.addShadow),
+          _tool(t.actionEnhance, c.enhance),
+          _tool(t.actionText, c.addText),
+          _tool(t.actionLayers, c.toggleLayers),
+          _tool(t.actionRelight, c.relight),
           // Restore first in reading order after the basics: a blurred or dark
           // photo should be fixed before the other operations amplify its
           // defects. They are ordered as the pipeline should run.
-          _tool('Deblur', c.deblur),
-          _tool('Low light', c.lowLight),
-          _tool('Portrait blur', c.portraitBlur),
+          _tool(t.actionDeblur, c.deblur),
+          _tool(t.actionLowLight, c.lowLight),
+          _tool(t.actionPortraitBlur, c.portraitBlur),
           // Two upscalers, labelled by what they promise rather than by their
           // architecture: one keeps the product honest, one makes it look
           // sharper than it is. The seller picks, because a marketplace may
           // only accept the first.
-          _tool('Upscale true', c.upscaleFaithful),
-          _tool('Upscale crisp', c.upscaleCrisp),
+          _tool(t.actionUpscaleFaithful, c.upscaleFaithful),
+          _tool(t.actionUpscaleCrisp, c.upscaleCrisp),
           // Geometry. Grouped after the pixel tools because they change the
           // frame, not the surface: a seller squares the photo first, then
           // fixes how the product looks inside it.
-          _tool('Straighten', c.autoStraighten),
-          _tool('Fix angle', c.perspectiveFix),
+          _tool(t.actionStraighten, c.autoStraighten),
+          _tool(t.actionFixAngle, c.perspectiveFix),
           // The only tool that judges instead of changing: it tells the seller
           // whether the photo is worth listing before they spend time editing.
-          _tool('Quality', c.qualityCheck),
+          _tool(t.actionQuality, c.qualityCheck),
           // Crops where a buyer looks, not where the seller pointed.
-          _tool('Auto frame', c.autoFrame),
+          _tool(t.actionAutoFrame, c.autoFrame),
           // Colour before incision: the cast is a property of the light, so it
           // is corrected before any tool that works on the pixels themselves.
-          _tool('White balance', c.autoWhiteBalance),
+          _tool(t.actionWhiteBalance, c.autoWhiteBalance),
           // Only meaningful on a photo with a person in it, and it refuses
           // rather than guessing when there is none - so it sits last, after
           // the tools a product shot always needs.
-          _tool('Brighten face', c.faceBrighten),
-          _tool('Read label', c.readLabel),
+          _tool(t.actionFaceBrighten, c.faceBrighten),
+          _tool(t.actionReadLabel, c.readLabel),
         ]));
   }
 
@@ -194,13 +196,14 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
         quality: (options.quality * 100).round(),
       );
       if (!mounted) return;
+      final t = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Exported: ${output.path}')),
+        SnackBar(content: Text('${t.editorExported}: ${output.path}')),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Export failed. Please try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context).editorExportFailed)),
       );
     }
   }

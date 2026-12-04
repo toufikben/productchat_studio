@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "선명한 확대",
   "actionModelPacks": "모델 팩",
   "homePickHint": "사진을 선택하면 해당 사진에 작업이 실행됩니다.",
-  "homeWorking": "처리 중…"
+  "homeWorking": "처리 중…",
+  "actionText": "텍스트",
+  "actionLayers": "레이어",
+  "actionStraighten": "수평 맞추기",
+  "actionFixAngle": "각도 보정",
+  "actionQuality": "품질",
+  "actionAutoFrame": "자동 프레임",
+  "actionReadLabel": "라벨 읽기",
+  "editorTitle": "편집기",
+  "editorReset": "초기화",
+  "editorDone": "완료",
+  "editorNoImage": "먼저 채팅에서 이미지를 올리세요",
+  "editorNoText": "이 사진에서 텍스트를 찾지 못했습니다.",
+  "editorExportFailed": "내보내기에 실패했습니다. 다시 시도하세요.",
+  "editorExported": "내보냄"
 }

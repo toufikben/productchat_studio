@@ -1241,6 +1241,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All items will be removed.'**
   String get confirmClearMessage;
+
+  /// No description provided for @actionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get actionText;
+
+  /// No description provided for @actionLayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Layers'**
+  String get actionLayers;
+
+  /// No description provided for @actionStraighten.
+  ///
+  /// In en, this message translates to:
+  /// **'Straighten'**
+  String get actionStraighten;
+
+  /// No description provided for @actionFixAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix angle'**
+  String get actionFixAngle;
+
+  /// No description provided for @actionQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get actionQuality;
+
+  /// No description provided for @actionAutoFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto frame'**
+  String get actionAutoFrame;
+
+  /// No description provided for @actionReadLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Read label'**
+  String get actionReadLabel;
+
+  /// No description provided for @editorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor'**
+  String get editorTitle;
+
+  /// No description provided for @editorReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get editorReset;
+
+  /// No description provided for @editorDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get editorDone;
+
+  /// No description provided for @editorNoImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload an image from chat first'**
+  String get editorNoImage;
+
+  /// No description provided for @editorNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text was found in this photo.'**
+  String get editorNoText;
+
+  /// No description provided for @editorExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Please try again.'**
+  String get editorExportFailed;
+
+  /// No description provided for @editorExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported'**
+  String get editorExported;
 }
 
 class _AppLocalizationsDelegate

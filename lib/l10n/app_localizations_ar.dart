@@ -570,4 +570,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'سيتم إزالة كل العناصر.';
+
+  @override
+  String get actionText => 'نص';
+
+  @override
+  String get actionLayers => 'طبقات';
+
+  @override
+  String get actionStraighten => 'تعديل الميل';
+
+  @override
+  String get actionFixAngle => 'تصحيح الزاوية';
+
+  @override
+  String get actionQuality => 'الجودة';
+
+  @override
+  String get actionAutoFrame => 'تأطير تلقائي';
+
+  @override
+  String get actionReadLabel => 'قراءة النص';
+
+  @override
+  String get editorTitle => 'المحرر';
+
+  @override
+  String get editorReset => 'إعادة ضبط';
+
+  @override
+  String get editorDone => 'تم';
+
+  @override
+  String get editorNoImage => 'أرسل صورة من المحادثة أولاً';
+
+  @override
+  String get editorNoText => 'لم يُعثر على نص في هذه الصورة.';
+
+  @override
+  String get editorExportFailed => 'فشل التصدير. حاول مرة أخرى.';
+
+  @override
+  String get editorExported => 'تم التصدير';
 }

@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "بزرگ‌نمایی واضح",
   "actionModelPacks": "بسته‌های مدل",
   "homePickHint": "یک عکس انتخاب کنید تا عملیات روی آن اجرا شود.",
-  "homeWorking": "در حال کار…"
+  "homeWorking": "در حال کار…",
+  "actionText": "متن",
+  "actionLayers": "لایه‌ها",
+  "actionStraighten": "تراز کردن",
+  "actionFixAngle": "اصلاح زاویه",
+  "actionQuality": "کیفیت",
+  "actionAutoFrame": "قاب خودکار",
+  "actionReadLabel": "خواندن برچسب",
+  "editorTitle": "ویرایشگر",
+  "editorReset": "بازنشانی",
+  "editorDone": "انجام شد",
+  "editorNoImage": "ابتدا یک تصویر از گفتگو بارگذاری کنید",
+  "editorNoText": "در این تصویر متنی پیدا نشد.",
+  "editorExportFailed": "خروجی ناموفق بود. دوباره تلاش کنید.",
+  "editorExported": "خروجی گرفته شد"
 }

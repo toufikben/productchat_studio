@@ -571,4 +571,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'Tüm öğeler kaldırılacak.';
+
+  @override
+  String get actionText => 'Metin';
+
+  @override
+  String get actionLayers => 'Katmanlar';
+
+  @override
+  String get actionStraighten => 'Düzelt';
+
+  @override
+  String get actionFixAngle => 'Açıyı düzelt';
+
+  @override
+  String get actionQuality => 'Kalite';
+
+  @override
+  String get actionAutoFrame => 'Otomatik çerçeve';
+
+  @override
+  String get actionReadLabel => 'Etiketi oku';
+
+  @override
+  String get editorTitle => 'Düzenleyici';
+
+  @override
+  String get editorReset => 'Sıfırla';
+
+  @override
+  String get editorDone => 'Tamam';
+
+  @override
+  String get editorNoImage => 'Önce sohbetten bir görsel yükleyin';
+
+  @override
+  String get editorNoText => 'Bu fotoğrafta metin bulunamadı.';
+
+  @override
+  String get editorExportFailed => 'Dışa aktarma başarısız. Tekrar deneyin.';
+
+  @override
+  String get editorExported => 'Dışa aktarıldı';
 }

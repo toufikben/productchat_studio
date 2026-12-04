@@ -571,4 +571,46 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'تمام اشیاء ہٹا دی جائیں گی۔';
+
+  @override
+  String get actionText => 'متن';
+
+  @override
+  String get actionLayers => 'تہیں';
+
+  @override
+  String get actionStraighten => 'سیدھا کریں';
+
+  @override
+  String get actionFixAngle => 'زاویہ درست کریں';
+
+  @override
+  String get actionQuality => 'معیار';
+
+  @override
+  String get actionAutoFrame => 'خودکار فریم';
+
+  @override
+  String get actionReadLabel => 'لیبل پڑھیں';
+
+  @override
+  String get editorTitle => 'ایڈیٹر';
+
+  @override
+  String get editorReset => 'ری سیٹ';
+
+  @override
+  String get editorDone => 'ہو گیا';
+
+  @override
+  String get editorNoImage => 'پہلے چیٹ سے تصویر اپ لوڈ کریں';
+
+  @override
+  String get editorNoText => 'اس تصویر میں کوئی متن نہیں ملا۔';
+
+  @override
+  String get editorExportFailed => 'برآمد ناکام۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get editorExported => 'برآمد ہو گیا';
 }

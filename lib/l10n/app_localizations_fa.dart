@@ -571,4 +571,46 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'همه موارد حذف خواهند شد.';
+
+  @override
+  String get actionText => 'متن';
+
+  @override
+  String get actionLayers => 'لایه‌ها';
+
+  @override
+  String get actionStraighten => 'تراز کردن';
+
+  @override
+  String get actionFixAngle => 'اصلاح زاویه';
+
+  @override
+  String get actionQuality => 'کیفیت';
+
+  @override
+  String get actionAutoFrame => 'قاب خودکار';
+
+  @override
+  String get actionReadLabel => 'خواندن برچسب';
+
+  @override
+  String get editorTitle => 'ویرایشگر';
+
+  @override
+  String get editorReset => 'بازنشانی';
+
+  @override
+  String get editorDone => 'انجام شد';
+
+  @override
+  String get editorNoImage => 'ابتدا یک تصویر از گفتگو بارگذاری کنید';
+
+  @override
+  String get editorNoText => 'در این تصویر متنی پیدا نشد.';
+
+  @override
+  String get editorExportFailed => 'خروجی ناموفق بود. دوباره تلاش کنید.';
+
+  @override
+  String get editorExported => 'خروجی گرفته شد';
 }

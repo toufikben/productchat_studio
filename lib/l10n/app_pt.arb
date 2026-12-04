@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "Ampliar nítido",
   "actionModelPacks": "Pacotes de modelos",
   "homePickHint": "Escolha uma foto e a ação será aplicada a ela.",
-  "homeWorking": "Processando…"
+  "homeWorking": "Processando…",
+  "actionText": "Texto",
+  "actionLayers": "Camadas",
+  "actionStraighten": "Endireitar",
+  "actionFixAngle": "Corrigir ângulo",
+  "actionQuality": "Qualidade",
+  "actionAutoFrame": "Enquadramento auto",
+  "actionReadLabel": "Ler rótulo",
+  "editorTitle": "Editor",
+  "editorReset": "Redefinir",
+  "editorDone": "Concluído",
+  "editorNoImage": "Primeiro envie uma imagem do chat",
+  "editorNoText": "Nenhum texto encontrado nesta foto.",
+  "editorExportFailed": "Falha ao exportar. Tente novamente.",
+  "editorExported": "Exportado"
 }

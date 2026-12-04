@@ -185,5 +185,19 @@
   "actionUpscaleCrisp": "Agrandir net",
   "actionModelPacks": "Packs de modèles",
   "homePickHint": "Choisissez une photo, l’action s’y applique.",
-  "homeWorking": "En cours…"
+  "homeWorking": "En cours…",
+  "actionText": "Texte",
+  "actionLayers": "Calques",
+  "actionStraighten": "Redresser",
+  "actionFixAngle": "Corriger l'angle",
+  "actionQuality": "Qualité",
+  "actionAutoFrame": "Cadrage auto",
+  "actionReadLabel": "Lire l'étiquette",
+  "editorTitle": "Éditeur",
+  "editorReset": "Réinitialiser",
+  "editorDone": "Terminé",
+  "editorNoImage": "Chargez d'abord une image depuis le chat",
+  "editorNoText": "Aucun texte trouvé dans cette photo.",
+  "editorExportFailed": "Échec de l'export. Réessayez.",
+  "editorExported": "Exporté"
 }

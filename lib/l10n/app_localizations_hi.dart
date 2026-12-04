@@ -571,4 +571,46 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get confirmClearMessage => 'सभी आइटम हटा दिए जाएंगे।';
+
+  @override
+  String get actionText => 'टेक्स्ट';
+
+  @override
+  String get actionLayers => 'परतें';
+
+  @override
+  String get actionStraighten => 'सीधा करें';
+
+  @override
+  String get actionFixAngle => 'कोण ठीक करें';
+
+  @override
+  String get actionQuality => 'गुणवत्ता';
+
+  @override
+  String get actionAutoFrame => 'ऑटो फ्रेम';
+
+  @override
+  String get actionReadLabel => 'लेबल पढ़ें';
+
+  @override
+  String get editorTitle => 'संपादक';
+
+  @override
+  String get editorReset => 'रीसेट';
+
+  @override
+  String get editorDone => 'हो गया';
+
+  @override
+  String get editorNoImage => 'पहले चैट से एक छवि अपलोड करें';
+
+  @override
+  String get editorNoText => 'इस फ़ोटो में कोई टेक्स्ट नहीं मिला।';
+
+  @override
+  String get editorExportFailed => 'निर्यात विफल। फिर से कोशिश करें।';
+
+  @override
+  String get editorExported => 'निर्यात हो गया';
 }
