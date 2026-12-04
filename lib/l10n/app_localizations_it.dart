@@ -270,7 +270,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get modelsTitle => 'Modelli IA';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready di $total pronti';
   }
 
@@ -953,4 +953,81 @@ class AppLocalizationsIt extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count crediti';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'I miglioramenti girano su questo telefono. Nulla viene caricato.';
+
+  @override
+  String get modelsAllOffline => 'Tutte le funzioni sono disponibili offline';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '$mb MB da installare · scarica una volta, poi offline';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count funzioni · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => 'Installato';
+
+  @override
+  String get modelsInstalling => 'Installazione…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'Installa $mb MB';
+  }
+
+  @override
+  String get modelsRetry => 'Riprova';
+
+  @override
+  String get modelsInstall => 'Installa';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'Rimuovi $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'Download non riuscito';
+
+  @override
+  String get modelsCorrupt => 'Il download è corrotto. Tocca installa.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'Download non riuscito. Controlla la connessione e riprova.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Rimuovi sfondi, cancella oggetti, seleziona toccando';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Profondità reale, ombre, luce da studio, punteggio qualità';
+
+  @override
+  String get modelsPackDetail =>
+      'Ingrandimento fedele, riparazione dettaglio, denoise';
+
+  @override
+  String get modelsPackText =>
+      'Leggi l\'etichetta, cancella il testo, separa persone e prodotti';
+
+  @override
+  String get modelsPackNameCutClean => 'Ritaglia e pulisci';
+
+  @override
+  String get modelsPackNameLightDepth => 'Luce e forma';
+
+  @override
+  String get modelsPackNameDetail => 'Dettaglio e nitidezza';
+
+  @override
+  String get modelsPackNameText => 'Testo e rilevamento';
 }

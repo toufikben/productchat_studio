@@ -269,7 +269,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get modelsTitle => 'مدل‌های هوش مصنوعی';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready از $total آماده';
   }
 
@@ -947,4 +947,80 @@ class AppLocalizationsFa extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count اعتبار';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'بهبودها روی همین گوشی اجرا می‌شوند. چیزی آپلود نمی‌شود.';
+
+  @override
+  String get modelsAllOffline => 'همه ویژگی‌ها بدون اینترنت در دسترس‌اند';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '$mb مگابایت باقی مانده · یک بار دانلود، سپس آفلاین';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count ویژگی · $mb مگابایت';
+  }
+
+  @override
+  String get modelsInstalled => 'نصب شد';
+
+  @override
+  String get modelsInstalling => 'در حال نصب…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'نصب $mb مگابایت';
+  }
+
+  @override
+  String get modelsRetry => 'تلاش دوباره';
+
+  @override
+  String get modelsInstall => 'نصب';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'حذف $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'دانلود ناموفق بود';
+
+  @override
+  String get modelsCorrupt => 'فایل خراب شد. برای تلاش دوباره نصب را بزنید.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'دانلود ناموفق بود. اتصال را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get modelsPackCutClean =>
+      'حذف پس‌زمینه، پاک کردن اشیاء و انتخاب محصول با لمس';
+
+  @override
+  String get modelsPackLightDepth =>
+      'عمق واقعی، سایه زمینی، نور استودیو، امتیاز کیفیت';
+
+  @override
+  String get modelsPackDetail => 'بزرگ‌نمایی وفادار، ترمیم جزئیات، کاهش نویز';
+
+  @override
+  String get modelsPackText =>
+      'خواندن برچسب، پاک کردن متن، جدا کردن افراد از محصول';
+
+  @override
+  String get modelsPackNameCutClean => 'برش و پاک‌سازی';
+
+  @override
+  String get modelsPackNameLightDepth => 'نور و شکل';
+
+  @override
+  String get modelsPackNameDetail => 'جزئیات و وضوح';
+
+  @override
+  String get modelsPackNameText => 'متن و تشخیص';
 }

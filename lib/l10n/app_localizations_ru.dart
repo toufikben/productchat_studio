@@ -268,7 +268,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get modelsTitle => 'Модели ИИ';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready из $total готовы';
   }
 
@@ -947,4 +947,81 @@ class AppLocalizationsRu extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count кредитов';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'Улучшения выполняются на этом телефоне. Ничего не загружается.';
+
+  @override
+  String get modelsAllOffline => 'Все функции доступны без интернета';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return 'Осталось $mb МБ · скачать раз и работать офлайн';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count функций · $mb МБ';
+  }
+
+  @override
+  String get modelsInstalled => 'Установлено';
+
+  @override
+  String get modelsInstalling => 'Установка…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'Установить $mb МБ';
+  }
+
+  @override
+  String get modelsRetry => 'Повторить';
+
+  @override
+  String get modelsInstall => 'Установить';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'Удалить $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'Не удалось скачать';
+
+  @override
+  String get modelsCorrupt => 'Файл повреждён. Нажмите «Установить» ещё раз.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'Не удалось скачать. Проверьте соединение и повторите.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Убрать фон, стереть объекты, выбрать касанием';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Реальная глубина, тени, студийный свет, оценка качества';
+
+  @override
+  String get modelsPackDetail =>
+      'Точное увеличение, восстановление деталей, шумоподавление';
+
+  @override
+  String get modelsPackText =>
+      'Прочитать этикетку, стереть текст, отделить людей от товара';
+
+  @override
+  String get modelsPackNameCutClean => 'Вырезать и очистить';
+
+  @override
+  String get modelsPackNameLightDepth => 'Свет и форма';
+
+  @override
+  String get modelsPackNameDetail => 'Детали и резкость';
+
+  @override
+  String get modelsPackNameText => 'Текст и распознавание';
 }

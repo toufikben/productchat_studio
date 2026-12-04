@@ -2,11 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/model_manager.dart';
 import '../../widgets/app_widgets.dart';
 
 /// Download state of a single artifact.
 enum ModelState { notDownloaded, downloading, verifying, ready, failed }
+
+/// Failure tokens the download notifier reports and the row translates.
+///
+/// The notifier has no BuildContext, so it cannot produce a translated
+/// sentence itself. Emitting a stable token and resolving it in the widget is
+/// the same split `services/error_messages.dart` uses for the AI operations,
+/// and it keeps the notifier testable without a widget tree.
+const modelErrorCorrupt = 'MODEL_CORRUPT';
+const modelErrorNetwork = 'MODEL_NETWORK';
 
 class ModelCenterState {
   /// Keyed by [ModelSpec.fileName].
@@ -131,17 +141,23 @@ class ModelCenter extends StateNotifier<ModelCenterState> {
     return ((total - remaining) / total).clamp(0.0, 1.0);
   }
 
-  /// Turns a raw exception into a sentence a shopper can act on.
+  /// Turns a raw exception into either a token the UI can translate, or a
+  /// sentence the service already wrote.
+  ///
+  /// This runs on the notifier, which has no BuildContext, so it cannot look a
+  /// translation up. The two failures that belong to this screen are reported as
+  /// stable tokens ([modelErrorCorrupt], [modelErrorNetwork]) and resolved in
+  /// [_ArtifactRow]; anything else passes through unchanged, on the same
+  /// principle as `friendlyError`: a service that explained itself should not
+  /// have its wording replaced.
   static String _friendly(Object e) {
     if (e is ModelUnavailable) return e.reason;
     if (e is StateError) {
       final m = e.message;
-      if (m.contains('SHA-256')) {
-        return 'The download was corrupted. Tap Download to try again.';
-      }
+      if (m.contains('SHA-256')) return modelErrorCorrupt;
       return m;
     }
-    return 'Download failed. Check your connection and try again.';
+    return modelErrorNetwork;
   }
 
   void _update(String fileName, ModelState s, double p, {String? error}) {
@@ -170,15 +186,23 @@ final modelCenterProvider =
 ///
 /// The user is never shown a file, a runtime or a checksum: they choose what the
 /// app *does*, and the app decides which graphs that needs.
+///
+/// The subtitle takes the localisation object rather than returning a string,
+/// because this extension has no BuildContext. A `String get subtitle` could
+/// only ever return English.
 extension ModelPackCopy on ModelPack {
-  String get subtitle => switch (this) {
-        ModelPack.cutAndClean =>
-          'Background removal, object erasing, and selecting any product by touch',
-        ModelPack.lightAndDepth =>
-          'Real depth, grounding shadows, studio lighting, and quality scoring',
-        ModelPack.detail => 'Faithful upscaling, detail repair, and denoising',
-        ModelPack.text =>
-          'Read the label, erase printed text, and separate people from products',
+  String titleFor(AppLocalizations t) => switch (this) {
+        ModelPack.cutAndClean => t.modelsPackNameCutClean,
+        ModelPack.lightAndDepth => t.modelsPackNameLightDepth,
+        ModelPack.detail => t.modelsPackNameDetail,
+        ModelPack.text => t.modelsPackNameText,
+      };
+
+  String subtitleFor(AppLocalizations t) => switch (this) {
+        ModelPack.cutAndClean => t.modelsPackCutClean,
+        ModelPack.lightAndDepth => t.modelsPackLightDepth,
+        ModelPack.detail => t.modelsPackDetail,
+        ModelPack.text => t.modelsPackText,
       };
 
   IconData get icon => switch (this) {
@@ -191,7 +215,6 @@ extension ModelPackCopy on ModelPack {
 
 class ModelsScreen extends ConsumerStatefulWidget {
   const ModelsScreen({super.key});
-
   @override
   ConsumerState<ModelsScreen> createState() => _ModelsScreenState();
 }
@@ -209,12 +232,13 @@ class _ModelsScreenState extends ConsumerState<ModelsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final state = ref.watch(modelCenterProvider);
     final notifier = ref.read(modelCenterProvider.notifier);
     final packs = ModelPack.values;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Enhancements')),
+      appBar: AppBar(title: Text(t.modelsTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
@@ -232,7 +256,7 @@ class _ModelsScreenState extends ConsumerState<ModelsScreen> {
           ],
           const SizedBox(height: 8),
           Text(
-            'Enhancements run on this phone. Nothing you edit is uploaded.',
+            t.modelsPrivacy,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelSmall,
           ),
@@ -249,6 +273,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final all = ModelSpec.all.toList(growable: false);
     final ready = all.where((s) => state.stateOf(s) == ModelState.ready).length;
     final remaining = all
@@ -273,7 +298,7 @@ class _Header extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$ready of ${all.length} engines ready',
+                  t.modelsReadyCount(ready, all.length),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -282,9 +307,7 @@ class _Header extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  remaining == 0
-                      ? 'Every feature is available offline'
-                      : '$mb MB left to install · download once, then offline',
+                  remaining == 0 ? t.modelsAllOffline : t.modelsMbLeft(mb),
                   style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ],
@@ -313,6 +336,7 @@ class _PackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final specs = ModelSpec.forPack(pack);
     final ready = state.readyIn(pack);
     final total = state.totalIn(pack);
@@ -357,25 +381,25 @@ class _PackCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            pack.title,
+                            pack.titleFor(t),
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ),
                         const SizedBox(width: 8),
                         if (complete)
-                          _badge('Ready', AppColors.success)
+                          _badge(t.modelsReady, AppColors.success)
                         else if (ready > 0)
                           _badge('$ready/$total', AppColors.warning),
                       ],
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      pack.subtitle,
+                      pack.subtitleFor(t),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '${features.length} features · $mb MB',
+                      t.modelsFeaturesMb(features.length, '$mb'),
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
                   ],
@@ -413,10 +437,10 @@ class _PackCard extends StatelessWidget {
                   ),
                   child: Text(
                     complete
-                        ? 'Installed'
+                        ? t.modelsInstalled
                         : busy
-                            ? 'Installing…'
-                            : 'Install $mb MB',
+                            ? t.modelsInstalling
+                            : t.modelsInstallMb(mb),
                   ),
                 ),
               ),
@@ -463,6 +487,7 @@ class _ArtifactRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final busy =
         state == ModelState.downloading || state == ModelState.verifying;
     final mb = (spec.sizeBytes / (1024 * 1024)).toStringAsFixed(1);
@@ -487,7 +512,7 @@ class _ArtifactRow extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   Text(
-                    '${spec.featureIds.length} features · $mb MB',
+                    t.modelsFeaturesMb(spec.featureIds.length, mb),
                     style: Theme.of(context).textTheme.labelSmall,
                   ),
                 ],
@@ -497,14 +522,14 @@ class _ArtifactRow extends StatelessWidget {
               IconButton(
                 icon: const Icon(Icons.delete_outline,
                     size: 20, color: AppColors.danger),
-                tooltip: 'Remove ${spec.displayName}',
+                tooltip: t.modelsRemoveHint(spec.displayName),
                 onPressed: onDelete,
               )
             else if (!busy)
               TextButton(
                 onPressed: onDownload,
                 child: Text(
-                  state == ModelState.failed ? 'Retry' : 'Install',
+                  state == ModelState.failed ? t.modelsRetry : t.modelsInstall,
                   style: const TextStyle(fontSize: 13),
                 ),
               ),
@@ -529,7 +554,7 @@ class _ArtifactRow extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                error ?? 'Download failed',
+                _errorText(t),
                 style: Theme.of(context)
                     .textTheme
                     .labelSmall
@@ -539,6 +564,20 @@ class _ArtifactRow extends StatelessWidget {
         ],
       ],
     );
+  }
+
+  /// Resolves the notifier's failure token into a sentence.
+  ///
+  /// Only the two tokens this screen owns are translated. Anything else came
+  /// from the service layer, which writes its own explanation and is passed
+  /// through untouched - replacing a specific message with a generic one would
+  /// lose the reason the download actually failed.
+  String _errorText(AppLocalizations t) {
+    final e = error;
+    if (e == null) return t.modelsDownloadFailed;
+    if (e == modelErrorCorrupt) return t.modelsCorrupt;
+    if (e == modelErrorNetwork) return t.modelsDownloadFailedHint;
+    return e;
   }
 
   static IconData _iconFor(ModelState s) => switch (s) {

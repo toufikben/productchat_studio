@@ -267,7 +267,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modelsTitle => 'AI 模型';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready/$total 已就绪';
   }
 
@@ -942,4 +942,75 @@ class AppLocalizationsZh extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count 额度';
   }
+
+  @override
+  String get modelsPrivacy => '所有处理都在本机运行，不会上传任何内容。';
+
+  @override
+  String get modelsAllOffline => '全部功能均可离线使用';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '还需下载 $mb MB · 下载一次后即可离线使用';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count 项功能 · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => '已安装';
+
+  @override
+  String get modelsInstalling => '正在安装…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return '安装 $mb MB';
+  }
+
+  @override
+  String get modelsRetry => '重试';
+
+  @override
+  String get modelsInstall => '安装';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return '移除 $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => '下载失败';
+
+  @override
+  String get modelsCorrupt => '下载文件已损坏，请点安装重试。';
+
+  @override
+  String get modelsDownloadFailedHint => '下载失败，请检查网络后重试。';
+
+  @override
+  String get modelsPackCutClean => '去除背景、擦除物体、点按选中商品';
+
+  @override
+  String get modelsPackLightDepth => '真实景深、落地阴影、棚拍布光、质量评分';
+
+  @override
+  String get modelsPackDetail => '忠实放大、细节修复、降噪';
+
+  @override
+  String get modelsPackText => '读取标签、擦除印刷文字、分离人物与商品';
+
+  @override
+  String get modelsPackNameCutClean => '抠图与清理';
+
+  @override
+  String get modelsPackNameLightDepth => '光影与立体';
+
+  @override
+  String get modelsPackNameDetail => '细节与清晰度';
+
+  @override
+  String get modelsPackNameText => '文字与识别';
 }

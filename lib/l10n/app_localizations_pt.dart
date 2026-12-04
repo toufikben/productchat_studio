@@ -268,7 +268,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get modelsTitle => 'Modelos IA';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready de $total prontos';
   }
 
@@ -949,4 +949,81 @@ class AppLocalizationsPt extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count créditos';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'As melhorias rodam neste aparelho. Nada é enviado.';
+
+  @override
+  String get modelsAllOffline => 'Todas as funções estão disponíveis offline';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return 'Faltam $mb MB · baixe uma vez e use offline';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count funções · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => 'Instalado';
+
+  @override
+  String get modelsInstalling => 'Instalando…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'Instalar $mb MB';
+  }
+
+  @override
+  String get modelsRetry => 'Tentar de novo';
+
+  @override
+  String get modelsInstall => 'Instalar';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'Remover $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'Falha no download';
+
+  @override
+  String get modelsCorrupt => 'O download corrompeu. Toque em instalar.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'Falha no download. Verifique a conexão e tente de novo.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Remova fundos, apague objetos, selecione tocando';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Profundidade real, sombras, luz de estúdio, nota de qualidade';
+
+  @override
+  String get modelsPackDetail =>
+      'Ampliação fiel, reparo de detalhe, remoção de ruído';
+
+  @override
+  String get modelsPackText =>
+      'Ler o rótulo, apagar texto impresso, separar pessoas de produtos';
+
+  @override
+  String get modelsPackNameCutClean => 'Recortar e limpar';
+
+  @override
+  String get modelsPackNameLightDepth => 'Luz e forma';
+
+  @override
+  String get modelsPackNameDetail => 'Detalhe e nitidez';
+
+  @override
+  String get modelsPackNameText => 'Texto e detecção';
 }

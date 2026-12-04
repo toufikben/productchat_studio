@@ -269,7 +269,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get modelsTitle => 'AI ماڈلز';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$total میں سے $ready تیار';
   }
 
@@ -948,4 +948,80 @@ class AppLocalizationsUr extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count کریڈٹس';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'بہتریں اسی فون پر چلتی ہیں۔ کچھ بھی اپ لوڈ نہیں ہوتا۔';
+
+  @override
+  String get modelsAllOffline => 'تمام خصوصیات آف لائن دستیاب ہیں';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '$mb MB باقی · ایک بار ڈاؤن لوڈ کریں، پھر آف لائن';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count خصوصیات · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => 'انسٹال شدہ';
+
+  @override
+  String get modelsInstalling => 'انسٹال ہو رہا ہے…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return '$mb MB انسٹال کریں';
+  }
+
+  @override
+  String get modelsRetry => 'دوبارہ کوشش';
+
+  @override
+  String get modelsInstall => 'انسٹال';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return '$name ہٹائیں';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'ڈاؤن لوڈ ناکام';
+
+  @override
+  String get modelsCorrupt => 'ڈاؤن لوڈ خراب ہو گیا۔ دوبارہ انسٹال دبائیں۔';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'ڈاؤن لوڈ ناکام۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get modelsPackCutClean =>
+      'پس منظر ہٹائیں، اشیاء مٹائیں، چھو کر منتخب کریں';
+
+  @override
+  String get modelsPackLightDepth =>
+      'حقیقی گہرائی، سائے، اسٹوڈیو لائٹ، معیار کا اسکور';
+
+  @override
+  String get modelsPackDetail => 'وفادار بڑا کرنا، تفصیل کی مرمت، شور کم کرنا';
+
+  @override
+  String get modelsPackText =>
+      'لیبل پڑھیں، چھپا متن مٹائیں، افراد کو مصنوعات سے الگ کریں';
+
+  @override
+  String get modelsPackNameCutClean => 'کاٹیں اور صاف کریں';
+
+  @override
+  String get modelsPackNameLightDepth => 'روشنی اور شکل';
+
+  @override
+  String get modelsPackNameDetail => 'تفصیل اور وضاحت';
+
+  @override
+  String get modelsPackNameText => 'متن اور شناخت';
 }

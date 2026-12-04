@@ -267,7 +267,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modelsTitle => 'AI モデル';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$total 中 $ready 準備完了';
   }
 
@@ -942,4 +942,75 @@ class AppLocalizationsJa extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count クレジット';
   }
+
+  @override
+  String get modelsPrivacy => '処理はこの端末内で行われ、何もアップロードされません。';
+
+  @override
+  String get modelsAllOffline => 'すべての機能がオフラインで使えます';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '残り${mb}MB · 一度ダウンロードすればオフラインで使えます';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count機能 · ${mb}MB';
+  }
+
+  @override
+  String get modelsInstalled => 'インストール済み';
+
+  @override
+  String get modelsInstalling => 'インストール中…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return '${mb}MB をインストール';
+  }
+
+  @override
+  String get modelsRetry => '再試行';
+
+  @override
+  String get modelsInstall => 'インストール';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return '$name を削除';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'ダウンロードに失敗しました';
+
+  @override
+  String get modelsCorrupt => 'ダウンロードが壊れています。インストールを押してください。';
+
+  @override
+  String get modelsDownloadFailedHint => 'ダウンロードに失敗しました。接続を確認して再試行してください。';
+
+  @override
+  String get modelsPackCutClean => '背景除去・オブジェクト消去・タップで範囲選択';
+
+  @override
+  String get modelsPackLightDepth => '奥行き・接地影・スタジオ照明・品質スコア';
+
+  @override
+  String get modelsPackDetail => '忠実な拡大・ディテール修復・ノイズ除去';
+
+  @override
+  String get modelsPackText => 'ラベル読み取り・印刷文字の消去・人物と商品の分離';
+
+  @override
+  String get modelsPackNameCutClean => '切り抜きと消去';
+
+  @override
+  String get modelsPackNameLightDepth => '光と立体感';
+
+  @override
+  String get modelsPackNameDetail => 'ディテールと鮮明さ';
+
+  @override
+  String get modelsPackNameText => 'テキストと検出';
 }

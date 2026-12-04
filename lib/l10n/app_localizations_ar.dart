@@ -267,7 +267,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get modelsTitle => 'نماذج AI';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready من $total جاهز';
   }
 
@@ -944,4 +944,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count رصيد';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'التحسينات تعمل على هذا الهاتف. لا يُرفع أي شيء تعدّله.';
+
+  @override
+  String get modelsAllOffline => 'كل الميزات متاحة دون اتصال';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return 'بقي $mb ميغابايت للتنزيل · نزّل مرة واحدة ثم اعمل دون اتصال';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count ميزة · $mb ميغابايت';
+  }
+
+  @override
+  String get modelsInstalled => 'مثبّت';
+
+  @override
+  String get modelsInstalling => 'جارٍ التثبيت…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'ثبّت $mb ميغابايت';
+  }
+
+  @override
+  String get modelsRetry => 'أعد المحاولة';
+
+  @override
+  String get modelsInstall => 'ثبّت';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'أزل $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'فشل التنزيل';
+
+  @override
+  String get modelsCorrupt => 'الملف تالف. اضغط تثبيت للمحاولة مجدداً.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'فشل التنزيل. تحقق من اتصالك وأعد المحاولة.';
+
+  @override
+  String get modelsPackCutClean =>
+      'أزل الخلفيات وامحُ العناصر وحدّد أي منتج باللمس';
+
+  @override
+  String get modelsPackLightDepth =>
+      'عمق حقيقي وظلال أرضية وإضاءة استوديو وتقييم جودة';
+
+  @override
+  String get modelsPackDetail => 'تكبير أمين وإصلاح التفاصيل وإزالة الضوضاء';
+
+  @override
+  String get modelsPackText =>
+      'اقرأ الملصق وامحُ النص المطبوع وافصل الأشخاص عن المنتجات';
+
+  @override
+  String get modelsPackNameCutClean => 'القص والتنظيف';
+
+  @override
+  String get modelsPackNameLightDepth => 'الإضاءة والشكل';
+
+  @override
+  String get modelsPackNameDetail => 'التفاصيل والحدّة';
+
+  @override
+  String get modelsPackNameText => 'النص والكشف';
 }

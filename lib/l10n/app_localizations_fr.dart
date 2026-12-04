@@ -270,7 +270,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modelsTitle => 'Modèles IA';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready sur $total prêts';
   }
 
@@ -956,4 +956,83 @@ class AppLocalizationsFr extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count crédits';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'Les améliorations tournent sur ce téléphone. Rien n\'est envoyé.';
+
+  @override
+  String get modelsAllOffline =>
+      'Toutes les fonctions sont disponibles hors ligne';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '$mb Mo restants · télécharger une fois, puis hors ligne';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count fonctions · $mb Mo';
+  }
+
+  @override
+  String get modelsInstalled => 'Installé';
+
+  @override
+  String get modelsInstalling => 'Installation…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'Installer $mb Mo';
+  }
+
+  @override
+  String get modelsRetry => 'Réessayer';
+
+  @override
+  String get modelsInstall => 'Installer';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'Supprimer $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'Échec du téléchargement';
+
+  @override
+  String get modelsCorrupt =>
+      'Le téléchargement est corrompu. Touchez installer.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'Échec du téléchargement. Vérifiez votre connexion.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Supprimer des fonds, effacer des objets, sélectionner au doigt';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Profondeur réelle, ombres, éclairage studio, note de qualité';
+
+  @override
+  String get modelsPackDetail =>
+      'Agrandissement fidèle, réparation du détail, débruitage';
+
+  @override
+  String get modelsPackText =>
+      'Lire l\'étiquette, effacer le texte, séparer personnes et produits';
+
+  @override
+  String get modelsPackNameCutClean => 'Détourer et nettoyer';
+
+  @override
+  String get modelsPackNameLightDepth => 'Lumière et forme';
+
+  @override
+  String get modelsPackNameDetail => 'Détail et netteté';
+
+  @override
+  String get modelsPackNameText => 'Texte et détection';
 }

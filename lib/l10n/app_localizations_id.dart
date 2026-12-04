@@ -269,7 +269,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get modelsTitle => 'Model AI';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready dari $total siap';
   }
 
@@ -946,4 +946,81 @@ class AppLocalizationsId extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count kredit';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'Peningkatan berjalan di ponsel ini. Tidak ada yang diunggah.';
+
+  @override
+  String get modelsAllOffline => 'Semua fitur tersedia offline';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '$mb MB tersisa · unduh sekali, lalu offline';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count fitur · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => 'Terpasang';
+
+  @override
+  String get modelsInstalling => 'Memasang…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'Pasang $mb MB';
+  }
+
+  @override
+  String get modelsRetry => 'Coba lagi';
+
+  @override
+  String get modelsInstall => 'Pasang';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'Hapus $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'Unduhan gagal';
+
+  @override
+  String get modelsCorrupt => 'Unduhan rusak. Ketuk pasang lagi.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'Unduhan gagal. Periksa koneksi lalu coba lagi.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Hapus latar, hapus objek, pilih produk dengan sentuhan';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Kedalaman nyata, bayangan, cahaya studio, skor kualitas';
+
+  @override
+  String get modelsPackDetail =>
+      'Perbesar setia, perbaiki detail, kurangi noise';
+
+  @override
+  String get modelsPackText =>
+      'Baca label, hapus teks tercetak, pisahkan orang dari produk';
+
+  @override
+  String get modelsPackNameCutClean => 'Potong & Bersihkan';
+
+  @override
+  String get modelsPackNameLightDepth => 'Cahaya & Bentuk';
+
+  @override
+  String get modelsPackNameDetail => 'Detail & Ketajaman';
+
+  @override
+  String get modelsPackNameText => 'Teks & Deteksi';
 }

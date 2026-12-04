@@ -269,7 +269,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modelsTitle => 'Yapay Zeka Modelleri';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$total modelden $ready hazır';
   }
 
@@ -947,4 +947,81 @@ class AppLocalizationsTr extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count kredi';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'İyileştirmeler bu telefonda çalışır. Hiçbir şey yüklenmez.';
+
+  @override
+  String get modelsAllOffline => 'Tüm özellikler çevrimdışı kullanılabilir';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return 'Kurulacak $mb MB kaldı · bir kez indir, sonra çevrimdışı';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count özellik · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => 'Kurulu';
+
+  @override
+  String get modelsInstalling => 'Kuruluyor…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return '$mb MB kur';
+  }
+
+  @override
+  String get modelsRetry => 'Yeniden dene';
+
+  @override
+  String get modelsInstall => 'Kur';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return '$name kaldır';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'İndirme başarısız';
+
+  @override
+  String get modelsCorrupt => 'İndirme bozuk. Kur\'a dokunun.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'İndirme başarısız. Bağlantıyı kontrol edip tekrar deneyin.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Arka planı kaldır, nesne sil, dokunarak seç';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Gerçek derinlik, gölge, stüdyo ışığı, kalite puanı';
+
+  @override
+  String get modelsPackDetail =>
+      'Sadık büyütme, detay onarımı, gürültü azaltma';
+
+  @override
+  String get modelsPackText =>
+      'Etiketi oku, basılı metni sil, kişiyi üründen ayır';
+
+  @override
+  String get modelsPackNameCutClean => 'Kes ve Temizle';
+
+  @override
+  String get modelsPackNameLightDepth => 'Işık ve Form';
+
+  @override
+  String get modelsPackNameDetail => 'Detay ve Keskinlik';
+
+  @override
+  String get modelsPackNameText => 'Metin ve Algılama';
 }

@@ -642,11 +642,11 @@ abstract class AppLocalizations {
   /// **'AI Models'**
   String get modelsTitle;
 
-  /// No description provided for @modelsReadyCount.
+  /// How many engines are installed, out of the total.
   ///
   /// In en, this message translates to:
   /// **'{ready} of {total} ready'**
-  String modelsReadyCount(Object ready, Object total);
+  String modelsReadyCount(int ready, int total);
 
   /// No description provided for @modelsDownloadHint.
   ///
@@ -1961,6 +1961,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} credits'**
   String paywallCreditsCount(int count);
+
+  /// No description provided for @modelsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancements run on this phone. Nothing you edit is uploaded.'**
+  String get modelsPrivacy;
+
+  /// No description provided for @modelsAllOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every feature is available offline'**
+  String get modelsAllOffline;
+
+  /// Download size still outstanding, in whole megabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB left to install · download once, then offline'**
+  String modelsMbLeft(int mb);
+
+  /// Feature count for a pack, then its size. The size is a String because it carries one decimal place.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} features · {mb} MB'**
+  String modelsFeaturesMb(int count, String mb);
+
+  /// No description provided for @modelsInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get modelsInstalled;
+
+  /// No description provided for @modelsInstalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing…'**
+  String get modelsInstalling;
+
+  /// Install button label, with the pack size.
+  ///
+  /// In en, this message translates to:
+  /// **'Install {mb} MB'**
+  String modelsInstallMb(int mb);
+
+  /// No description provided for @modelsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get modelsRetry;
+
+  /// No description provided for @modelsInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get modelsInstall;
+
+  /// Accessibility hint for the delete button.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String modelsRemoveHint(String name);
+
+  /// No description provided for @modelsDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get modelsDownloadFailed;
+
+  /// No description provided for @modelsCorrupt.
+  ///
+  /// In en, this message translates to:
+  /// **'The download was corrupted. Tap install to try again.'**
+  String get modelsCorrupt;
+
+  /// No description provided for @modelsDownloadFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed. Check your connection and try again.'**
+  String get modelsDownloadFailedHint;
+
+  /// No description provided for @modelsPackCutClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove backgrounds, erase objects, and select any product by touch'**
+  String get modelsPackCutClean;
+
+  /// No description provided for @modelsPackLightDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Real depth, grounding shadows, studio lighting, quality scoring'**
+  String get modelsPackLightDepth;
+
+  /// No description provided for @modelsPackDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Faithful upscaling, detail repair, and denoising'**
+  String get modelsPackDetail;
+
+  /// No description provided for @modelsPackText.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the label, erase printed text, separate people from products'**
+  String get modelsPackText;
+
+  /// No description provided for @modelsPackNameCutClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut & Clean'**
+  String get modelsPackNameCutClean;
+
+  /// No description provided for @modelsPackNameLightDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Light & Shape'**
+  String get modelsPackNameLightDepth;
+
+  /// No description provided for @modelsPackNameDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail & Sharpness'**
+  String get modelsPackNameDetail;
+
+  /// No description provided for @modelsPackNameText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text & Detection'**
+  String get modelsPackNameText;
 }
 
 class _AppLocalizationsDelegate

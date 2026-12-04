@@ -350,5 +350,46 @@
   "@paywallCreditsCount": {
     "description": "How many credits a top-up pack contains.",
     "placeholders": {"count":{"type":"int"}}
-  }
+  },
+  "modelsPrivacy": "Enhancements run on this phone. Nothing you edit is uploaded.",
+  "modelsAllOffline": "Every feature is available offline",
+  "modelsMbLeft": "{mb} MB left to install · download once, then offline",
+  "modelsFeaturesMb": "{count} features · {mb} MB",
+  "modelsInstalled": "Installed",
+  "modelsInstalling": "Installing…",
+  "modelsInstallMb": "Install {mb} MB",
+  "modelsRetry": "Retry",
+  "modelsInstall": "Install",
+  "modelsRemoveHint": "Remove {name}",
+  "modelsDownloadFailed": "Download failed",
+  "modelsCorrupt": "The download was corrupted. Tap install to try again.",
+  "modelsDownloadFailedHint": "Download failed. Check your connection and try again.",
+  "modelsPackCutClean": "Remove backgrounds, erase objects, and select any product by touch",
+  "modelsPackLightDepth": "Real depth, grounding shadows, studio lighting, quality scoring",
+  "modelsPackDetail": "Faithful upscaling, detail repair, and denoising",
+  "modelsPackText": "Read the label, erase printed text, separate people from products",
+  "@modelsReadyCount": {
+    "description": "How many engines are installed, out of the total.",
+    "placeholders": {"ready":{"type":"int"},"total":{"type":"int"}}
+  },
+  "@modelsMbLeft": {
+    "description": "Download size still outstanding, in whole megabytes.",
+    "placeholders": {"mb":{"type":"int"}}
+  },
+  "@modelsFeaturesMb": {
+    "description": "Feature count for a pack, then its size. The size is a String because it carries one decimal place.",
+    "placeholders": {"count":{"type":"int"},"mb":{"type":"String"}}
+  },
+  "@modelsInstallMb": {
+    "description": "Install button label, with the pack size.",
+    "placeholders": {"mb":{"type":"int"}}
+  },
+  "@modelsRemoveHint": {
+    "description": "Accessibility hint for the delete button.",
+    "placeholders": {"name":{"type":"String"}}
+  },
+  "modelsPackNameCutClean": "Cut & Clean",
+  "modelsPackNameLightDepth": "Light & Shape",
+  "modelsPackNameDetail": "Detail & Sharpness",
+  "modelsPackNameText": "Text & Detection"
 }

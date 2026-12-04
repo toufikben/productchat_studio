@@ -267,7 +267,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modelsTitle => 'AI 모델';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$total개 중 $ready개 준비됨';
   }
 
@@ -942,4 +942,75 @@ class AppLocalizationsKo extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '크레딧 $count개';
   }
+
+  @override
+  String get modelsPrivacy => '모든 처리는 이 기기에서 실행되며 아무것도 업로드되지 않습니다.';
+
+  @override
+  String get modelsAllOffline => '모든 기능을 오프라인으로 사용할 수 있습니다';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '${mb}MB 남음 · 한 번 받으면 오프라인 사용';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '기능 $count개 · ${mb}MB';
+  }
+
+  @override
+  String get modelsInstalled => '설치됨';
+
+  @override
+  String get modelsInstalling => '설치 중…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return '${mb}MB 설치';
+  }
+
+  @override
+  String get modelsRetry => '다시 시도';
+
+  @override
+  String get modelsInstall => '설치';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return '$name 제거';
+  }
+
+  @override
+  String get modelsDownloadFailed => '다운로드 실패';
+
+  @override
+  String get modelsCorrupt => '다운로드가 손상되었습니다. 설치를 다시 누르세요.';
+
+  @override
+  String get modelsDownloadFailedHint => '다운로드 실패. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get modelsPackCutClean => '배경 제거, 객체 지우기, 터치로 선택';
+
+  @override
+  String get modelsPackLightDepth => '실제 깊이, 접지 그림자, 스튜디오 조명, 품질 점수';
+
+  @override
+  String get modelsPackDetail => '충실한 확대, 디테일 복원, 노이즈 제거';
+
+  @override
+  String get modelsPackText => '라벨 읽기, 인쇄된 글자 지우기, 사람과 제품 분리';
+
+  @override
+  String get modelsPackNameCutClean => '자르기 및 정리';
+
+  @override
+  String get modelsPackNameLightDepth => '조명과 형태';
+
+  @override
+  String get modelsPackNameDetail => '디테일과 선명도';
+
+  @override
+  String get modelsPackNameText => '텍스트와 감지';
 }

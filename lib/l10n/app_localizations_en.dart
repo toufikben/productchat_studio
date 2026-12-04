@@ -268,7 +268,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modelsTitle => 'AI Models';
 
   @override
-  String modelsReadyCount(Object ready, Object total) {
+  String modelsReadyCount(int ready, int total) {
     return '$ready of $total ready';
   }
 
@@ -946,4 +946,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String paywallCreditsCount(int count) {
     return '$count credits';
   }
+
+  @override
+  String get modelsPrivacy =>
+      'Enhancements run on this phone. Nothing you edit is uploaded.';
+
+  @override
+  String get modelsAllOffline => 'Every feature is available offline';
+
+  @override
+  String modelsMbLeft(int mb) {
+    return '$mb MB left to install · download once, then offline';
+  }
+
+  @override
+  String modelsFeaturesMb(int count, String mb) {
+    return '$count features · $mb MB';
+  }
+
+  @override
+  String get modelsInstalled => 'Installed';
+
+  @override
+  String get modelsInstalling => 'Installing…';
+
+  @override
+  String modelsInstallMb(int mb) {
+    return 'Install $mb MB';
+  }
+
+  @override
+  String get modelsRetry => 'Retry';
+
+  @override
+  String get modelsInstall => 'Install';
+
+  @override
+  String modelsRemoveHint(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get modelsDownloadFailed => 'Download failed';
+
+  @override
+  String get modelsCorrupt =>
+      'The download was corrupted. Tap install to try again.';
+
+  @override
+  String get modelsDownloadFailedHint =>
+      'Download failed. Check your connection and try again.';
+
+  @override
+  String get modelsPackCutClean =>
+      'Remove backgrounds, erase objects, and select any product by touch';
+
+  @override
+  String get modelsPackLightDepth =>
+      'Real depth, grounding shadows, studio lighting, quality scoring';
+
+  @override
+  String get modelsPackDetail =>
+      'Faithful upscaling, detail repair, and denoising';
+
+  @override
+  String get modelsPackText =>
+      'Read the label, erase printed text, separate people from products';
+
+  @override
+  String get modelsPackNameCutClean => 'Cut & Clean';
+
+  @override
+  String get modelsPackNameLightDepth => 'Light & Shape';
+
+  @override
+  String get modelsPackNameDetail => 'Detail & Sharpness';
+
+  @override
+  String get modelsPackNameText => 'Text & Detection';
 }
