@@ -48,7 +48,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get actionRelight => 'रोशनी';
 
   @override
-  String get actionColorize => 'रंग भरें';
+  String get actionWhiteBalance => 'व्हाइट बैलेंस';
 
   @override
   String get actionInpaint => 'ऑब्जेक्ट हटाएं';

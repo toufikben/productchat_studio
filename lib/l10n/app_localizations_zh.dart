@@ -48,7 +48,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get actionRelight => '调整光照';
 
   @override
-  String get actionColorize => '上色';
+  String get actionWhiteBalance => '白平衡';
 
   @override
   String get actionInpaint => '移除对象';

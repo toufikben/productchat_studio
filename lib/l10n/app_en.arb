@@ -15,7 +15,7 @@
   "actionRecipes": "Recipes",
   "actionCheck": "Check",
   "actionRelight": "Relight",
-  "actionColorize": "Colorize",
+  "actionWhiteBalance": "White balance",
   "actionInpaint": "Remove Object",
   "actionExport": "Export",
   "actionPortraitBlur": "Portrait blur",

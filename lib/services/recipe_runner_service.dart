@@ -1,6 +1,5 @@
 import '../models/recipe.dart';
 import 'ai_service.dart';
-import 'ai/colorize_service.dart';
 import 'ai/lighting_engine.dart';
 import 'compliance_service.dart';
 import 'watermark_service.dart';
@@ -11,7 +10,6 @@ class RecipeRunnerService {
   final _lighting = LightingEngine();
   final _enhance = BasicEnhanceService();
 
-  final _colorize = ColorizeService();
   final _export = ComplianceExportService();
   final _watermark = WatermarkService();
 

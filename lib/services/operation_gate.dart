@@ -66,7 +66,7 @@ class OperationGate {
         EditOp.shadow => AppConstants.creditsPerShadow,
         EditOp.enhance => AppConstants.creditsPerEnhance,
         EditOp.relight => AppConstants.creditsPerRelight,
-        EditOp.colorize => AppConstants.creditsPerColorize,
+        EditOp.autoWhiteBalance => AppConstants.creditsPerWhiteBalance,
         EditOp.inpaint => AppConstants.creditsPerInpaint,
         EditOp.export => AppConstants.creditsPerExport,
         EditOp.conversational => AppConstants.creditsPerConversational,

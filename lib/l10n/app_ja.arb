@@ -13,7 +13,7 @@
   "actionRecipes": "レシピ",
   "actionCheck": "チェック",
   "actionRelight": "照明調整",
-  "actionColorize": "着色",
+  "actionWhiteBalance": "ホワイトバランス",
   "actionInpaint": "オブジェクト削除",
   "actionExport": "エクスポート",
   "homeWelcome": "ようこそ",

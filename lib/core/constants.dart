@@ -12,7 +12,7 @@ class AppConstants {
   static const creditsPerConversational = 3;
   static const creditsPerShadow = 1;
   static const creditsPerRelight = 2;
-  static const creditsPerColorize = 2;
+  static const creditsPerWhiteBalance = 2;
   static const creditsPerInpaint = 3;
   static const creditsPerCompliance = 0;
   static const creditsPerExport = 0;

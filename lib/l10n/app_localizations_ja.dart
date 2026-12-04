@@ -48,7 +48,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get actionRelight => '照明調整';
 
   @override
-  String get actionColorize => '着色';
+  String get actionWhiteBalance => 'ホワイトバランス';
 
   @override
   String get actionInpaint => 'オブジェクト削除';

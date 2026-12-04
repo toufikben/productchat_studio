@@ -13,7 +13,7 @@
   "actionRecipes": "Ricette",
   "actionCheck": "Verifica",
   "actionRelight": "Illumina",
-  "actionColorize": "Colora",
+  "actionWhiteBalance": "Bilanciamento del bianco",
   "actionInpaint": "Rimuovi oggetto",
   "actionExport": "Esporta",
   "homeWelcome": "Benvenuto",

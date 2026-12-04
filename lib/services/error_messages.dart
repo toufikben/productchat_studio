@@ -64,6 +64,11 @@ String friendlyError(String? raw, {String fallback = 'That did not work.'}) {
     'SALIENCY_UNREADABLE': 'Could not read where the subject is. Try again.',
     'NO_SALIENT_REGION': 'This photo has nothing standing out to frame. '
         'Try a photo with a clear subject.',
+    // A white-balance refusal is not a failure. The estimator found no cast it
+    // trusted, which for an already-neutral photo is the right answer and for a
+    // saturated product is the honest one - correcting it would grey the product.
+    'NO_COLOR_CAST': 'The colours in this photo already look correct, '
+        'so nothing was changed.',
   };
 
   for (final entry in families.entries) {

@@ -48,7 +48,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get actionRelight => 'Iluminar';
 
   @override
-  String get actionColorize => 'Colorear';
+  String get actionWhiteBalance => 'Balance de blancos';
 
   @override
   String get actionInpaint => 'Quitar objeto';

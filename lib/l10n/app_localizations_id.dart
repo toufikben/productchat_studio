@@ -48,7 +48,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get actionRelight => 'Pencahayaan';
 
   @override
-  String get actionColorize => 'Warnai';
+  String get actionWhiteBalance => 'Keseimbangan putih';
 
   @override
   String get actionInpaint => 'Hapus objek';

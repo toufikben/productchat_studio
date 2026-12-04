@@ -197,10 +197,10 @@ class _HomeDashboard extends ConsumerWidget {
                   onTap: () => _run(context, ref, EditOp.relight),
                 ),
                 _QuickActionTile(
-                  icon: Icons.palette_outlined,
-                  label: AppLocalizations.of(context).actionColorize,
+                  icon: Icons.wb_sunny_outlined,
+                  label: AppLocalizations.of(context).actionWhiteBalance,
                   color: AppColors.primary,
-                  onTap: () => _run(context, ref, EditOp.colorize),
+                  onTap: () => _run(context, ref, EditOp.autoWhiteBalance),
                 ),
                 _QuickActionTile(
                   icon: Icons.memory,

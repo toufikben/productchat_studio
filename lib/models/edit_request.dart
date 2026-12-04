@@ -3,7 +3,7 @@ enum EditOp {
   enhance,
   shadow,
   relight,
-  colorize,
+  autoWhiteBalance,
   export,
   batch,
   recipe,

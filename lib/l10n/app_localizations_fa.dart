@@ -48,7 +48,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get actionRelight => 'نورپردازی';
 
   @override
-  String get actionColorize => 'رنگ‌آمیزی';
+  String get actionWhiteBalance => 'تعادل رنگ سفید';
 
   @override
   String get actionInpaint => 'حذف شیء';

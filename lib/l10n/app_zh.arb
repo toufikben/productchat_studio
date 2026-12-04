@@ -13,7 +13,7 @@
   "actionRecipes": "配方",
   "actionCheck": "检查",
   "actionRelight": "调整光照",
-  "actionColorize": "上色",
+  "actionWhiteBalance": "白平衡",
   "actionInpaint": "移除对象",
   "actionExport": "导出",
   "homeWelcome": "欢迎",

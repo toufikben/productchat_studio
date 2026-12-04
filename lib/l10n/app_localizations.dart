@@ -204,11 +204,11 @@ abstract class AppLocalizations {
   /// **'Relight'**
   String get actionRelight;
 
-  /// No description provided for @actionColorize.
+  /// No description provided for @actionWhiteBalance.
   ///
   /// In en, this message translates to:
-  /// **'Colorize'**
-  String get actionColorize;
+  /// **'White balance'**
+  String get actionWhiteBalance;
 
   /// No description provided for @actionInpaint.
   ///

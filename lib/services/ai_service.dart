@@ -3,7 +3,7 @@
 // يصدّر الخدمات المساعدة للاستخدام خارج هذا الملف.
 export 'ai/migan_service.dart';
 export 'ai/birefnet_service.dart';
-export 'ai/colorize_service.dart';
+export 'ai/white_balance_engine.dart';
 export 'model_manager.dart';
 
 import 'dart:io';
@@ -15,7 +15,7 @@ import '../core/constants.dart';
 import '../models/edit_request.dart';
 import 'output_paths.dart';
 import 'ai/birefnet_service.dart';
-import 'ai/colorize_service.dart';
+import 'ai/white_balance_engine.dart';
 import 'ai/depth_engine.dart';
 import 'ai/frame_engine.dart';
 import 'ai/geometry_engine.dart';
@@ -212,7 +212,7 @@ String _outputPath(String input, String suffix, {String ext = 'png'}) =>
 
 // ─────────────────────────────────────────────────────────────────────────────
 // AiService — Fix C1/C2:
-// أُضيفت cases صريحة لـ export, colorize, batch, recipe.
+// أُضيفت cases صريحة لـ export, autoWhiteBalance, batch, recipe.
 // batch و recipe تُرجعان رسالة واضحة بدل فشل صامت في default.
 // ─────────────────────────────────────────────────────────────────────────────
 class AiService {
@@ -221,7 +221,7 @@ class AiService {
   final LightingEngine _lighting = LightingEngine();
   final MIGanService _migan = MIGanService();
   final BiRefNetService _birefnet = BiRefNetService();
-  final ColorizeService _colorize = ColorizeService();
+  final WhiteBalanceEngine _whiteBalance = WhiteBalanceEngine();
   final ExportService _export = ExportService();
   final DepthEngine _depth = DepthEngine();
   final RestorationService _restoration = RestorationService();
@@ -322,8 +322,13 @@ class AiService {
           intensity: (params['intensity'] as num?)?.toDouble() ?? 1.0,
         );
 
-      case EditOp.colorize:
-        return _colorize.colorize(imagePath);
+      // Was `colorize`: a fixed sepia ramp that turned a colour photo brown
+      // while the tile promised colourisation, and the catalogue has no
+      // colorisation model to back that promise. This is the correction a
+      // product photo actually needs - a white shirt shot under a warm bulb
+      // came out cream and nothing in the app could fix it.
+      case EditOp.autoWhiteBalance:
+        return _whiteBalance.autoWhiteBalance(imagePath);
 
       // Depth-driven background blur. Routed here rather than kept inside a
       // separate service because it reuses the same depth map the shadow and

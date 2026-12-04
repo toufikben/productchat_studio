@@ -48,7 +48,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get actionRelight => 'Işıklandır';
 
   @override
-  String get actionColorize => 'Renklendir';
+  String get actionWhiteBalance => 'Beyaz dengesi';
 
   @override
   String get actionInpaint => 'Nesneyi sil';

@@ -13,7 +13,7 @@
   "actionRecipes": "레시피",
   "actionCheck": "확인",
   "actionRelight": "조명 조정",
-  "actionColorize": "채색",
+  "actionWhiteBalance": "화이트 밸런스",
   "actionInpaint": "개체 제거",
   "actionExport": "내보내기",
   "homeWelcome": "환영합니다",

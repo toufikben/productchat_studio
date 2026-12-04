@@ -104,6 +104,6 @@ class VoicePresetsService {
     await add(phrase: 'add shadow', operation: EditOp.shadow);
     await add(phrase: 'make it warm', operation: EditOp.relight, params: {'style': 'warm'});
     await add(phrase: 'make it cool', operation: EditOp.relight, params: {'style': 'cool'});
-    await add(phrase: 'colorize', operation: EditOp.colorize);
+    await add(phrase: 'white balance', operation: EditOp.autoWhiteBalance);
   }
 }

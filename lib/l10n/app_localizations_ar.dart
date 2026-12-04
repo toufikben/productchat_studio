@@ -48,7 +48,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actionRelight => 'إضاءة';
 
   @override
-  String get actionColorize => 'تلوين';
+  String get actionWhiteBalance => 'توازن اللون';
 
   @override
   String get actionInpaint => 'إزالة عنصر';

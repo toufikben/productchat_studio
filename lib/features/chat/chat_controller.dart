@@ -73,7 +73,6 @@ class ChatController extends StateNotifier<ChatState> {
   final _seika = SeikaService();
   final _ai = AiService();
   final _lighting = LightingEngine();
-  final _colorize = ColorizeService();
   final _fidelity = ProductFidelityService();
   final _export = ExportService();
   final _smart = SmartAnalysisService();
@@ -302,8 +301,21 @@ class ChatController extends StateNotifier<ChatState> {
                       : 'studio';
       return EditRequest(op: EditOp.relight, params: {'style': style});
     }
-    if (s.contains('colorize') || s.contains('تلوين') || s.contains('color')) {
-      return const EditRequest(op: EditOp.colorize);
+    // The intent people actually type is "the colour is wrong", not "colourise".
+    // A seller under a warm bulb says the shirt looks yellow or that the photo
+    // needs its colour fixed; nobody asks for a sepia ramp. The old branch
+    // matched on 'colorize'/'color' and produced a sepia image, which is the
+    // opposite of the correction being asked for.
+    if (s.contains('white balance') ||
+        s.contains('توازن') ||
+        s.contains('اللون') ||
+        s.contains('لون') ||
+        s.contains('yellow') ||
+        s.contains('أصفر') ||
+        s.contains('warm') ||
+        s.contains('colour cast') ||
+        s.contains('color cast')) {
+      return const EditRequest(op: EditOp.autoWhiteBalance);
     }
     if (s.contains('enhance') ||
         s.contains('upscale') ||
@@ -336,8 +348,8 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.relight:
         return _lighting.relight(path,
             style: req.params['style'] as String? ?? 'studio');
-      case EditOp.colorize:
-        return _colorize.colorize(path);
+      case EditOp.autoWhiteBalance:
+        return _ai.apply(path, EditOp.autoWhiteBalance);
       case EditOp.export:
         // Same ExportService AiService uses (exportImage), so both paths
         // flatten onto white rather than one of them emitting black-backed
