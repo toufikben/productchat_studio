@@ -1325,6 +1325,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exported'**
   String get editorExported;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsTierLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime active'**
+  String get settingsTierLifetime;
+
+  /// No description provided for @settingsTierPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro active'**
+  String get settingsTierPro;
+
+  /// No description provided for @settingsTierFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free tier'**
+  String get settingsTierFree;
+
+  /// No description provided for @settingsTierLifetimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent local entitlement.'**
+  String get settingsTierLifetimeSub;
+
+  /// No description provided for @settingsRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get settingsRestorePurchases;
+
+  /// No description provided for @settingsViewPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'View Pro and Lifetime plans'**
+  String get settingsViewPlans;
+
+  /// No description provided for @settingsSubscriptionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Status'**
+  String get settingsSubscriptionStatus;
+
+  /// No description provided for @settingsManagePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your plan'**
+  String get settingsManagePlan;
+
+  /// No description provided for @settingsPromoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo Code'**
+  String get settingsPromoCode;
+
+  /// No description provided for @settingsRedeemCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem a code'**
+  String get settingsRedeemCode;
+
+  /// No description provided for @settingsLocalUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Local usage statistics'**
+  String get settingsLocalUsage;
+
+  /// No description provided for @settingsInviteFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get settingsInviteFriends;
+
+  /// No description provided for @settingsEarnCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn credits with referrals'**
+  String get settingsEarnCredits;
+
+  /// No description provided for @settingsSeeUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'See upcoming features'**
+  String get settingsSeeUpcoming;
+
+  /// No description provided for @settingsBatchProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch processing'**
+  String get settingsBatchProcessing;
+
+  /// No description provided for @settingsModelsAndCapabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Models and capabilities'**
+  String get settingsModelsAndCapabilities;
+
+  /// No description provided for @settingsPrivacyAndTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Terms'**
+  String get settingsPrivacyAndTerms;
+
+  /// No description provided for @settingsReviewChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Review checklist'**
+  String get settingsReviewChecklist;
+
+  /// No description provided for @settingsGettingStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get settingsGettingStarted;
+
+  /// No description provided for @settingsAboutSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, links, credits'**
+  String get settingsAboutSub;
+
+  /// No description provided for @settingsGetLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the latest version'**
+  String get settingsGetLatest;
+
+  /// No description provided for @settingsYourSavedImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved images'**
+  String get settingsYourSavedImages;
+
+  /// No description provided for @settingsHelpUsImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Help us improve'**
+  String get settingsHelpUsImprove;
+
+  /// No description provided for @settingsEditorPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor Presets'**
+  String get settingsEditorPresets;
+
+  /// No description provided for @settingsSaveCombinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Save operation combinations'**
+  String get settingsSaveCombinations;
+
+  /// No description provided for @settingsMarketplaceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopify, WooCommerce'**
+  String get settingsMarketplaceSub;
+
+  /// No description provided for @settingsVoiceAndAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice & Audio'**
+  String get settingsVoiceAndAudio;
+
+  /// No description provided for @settingsVoiceSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Settings'**
+  String get settingsVoiceSettings;
+
+  /// No description provided for @settingsLanguageSpeedPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, speed, pitch'**
+  String get settingsLanguageSpeedPitch;
+
+  /// No description provided for @settingsVoicePresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Presets'**
+  String get settingsVoicePresets;
+
+  /// No description provided for @settingsSavedVoiceCommands.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved voice commands'**
+  String get settingsSavedVoiceCommands;
+
+  /// No description provided for @settingsVoiceSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice Search'**
+  String get settingsVoiceSearch;
+
+  /// No description provided for @settingsSearchByVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history by voice'**
+  String get settingsSearchByVoice;
+
+  /// No description provided for @settingsConfigureLocally.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure locally'**
+  String get settingsConfigureLocally;
+
+  /// No description provided for @settingsProRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro or Lifetime required'**
+  String get settingsProRequired;
+
+  /// No description provided for @settingsFullHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Full successful edit history'**
+  String get settingsFullHistory;
+
+  /// No description provided for @settingsLatestFive.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest 5 successful edits'**
+  String get settingsLatestFive;
+
+  /// No description provided for @settingsUpTo100.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 100 images'**
+  String get settingsUpTo100;
+
+  /// No description provided for @settingsManagedByPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'managed by Google Play'**
+  String get settingsManagedByPlay;
+
+  /// No description provided for @chatSelectImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select product image'**
+  String get chatSelectImage;
+
+  /// No description provided for @chatChangeImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change image'**
+  String get chatChangeImage;
+
+  /// No description provided for @chatSmartSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart suggestions'**
+  String get chatSmartSuggestions;
+
+  /// No description provided for @chatProEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Pro enabled'**
+  String get chatProEnabled;
+
+  /// No description provided for @chatProEnabledSub.
+  ///
+  /// In en, this message translates to:
+  /// **'All available local operations are enabled.'**
+  String get chatProEnabledSub;
+
+  /// Free-tier subtitle: the tool policy and the monthly allowance, which comes from AppConstants.freeMonthlyQuota.
+  ///
+  /// In en, this message translates to:
+  /// **'Any tool, {count} photos a month • watermark'**
+  String chatFreeSub(int count);
+
+  /// No description provided for @chatRemoveBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove background'**
+  String get chatRemoveBg;
+
+  /// No description provided for @chatSmartProductPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Product Photo'**
+  String get chatSmartProductPhoto;
+
+  /// No description provided for @chatOpenEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open editor'**
+  String get chatOpenEditor;
+
+  /// No description provided for @chatSelectToBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a product image to begin'**
+  String get chatSelectToBegin;
+
+  /// No description provided for @homeNoProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet'**
+  String get homeNoProjects;
+
+  /// No description provided for @homeCreateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your first product photo'**
+  String get homeCreateFirst;
+
+  /// No description provided for @homeWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get homeWelcomeBack;
+
+  /// No description provided for @chatRemoveBgHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the background from this photo'**
+  String get chatRemoveBgHint;
+
+  /// No description provided for @chatSmartPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a smart product photo on this device'**
+  String get chatSmartPhotoHint;
+
+  /// No description provided for @chatBgFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Background removal failed.'**
+  String get chatBgFailed;
+
+  /// No description provided for @chatSmartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Product Photo failed.'**
+  String get chatSmartFailed;
+
+  /// No description provided for @chatPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open that image.'**
+  String get chatPickFailed;
 }
 
 class _AppLocalizationsDelegate

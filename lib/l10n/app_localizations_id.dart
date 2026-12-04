@@ -614,4 +614,180 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get editorExported => 'Diekspor';
+
+  @override
+  String get settingsTitle => 'Pengaturan';
+
+  @override
+  String get settingsTierLifetime => 'Lifetime aktif';
+
+  @override
+  String get settingsTierPro => 'Pro aktif';
+
+  @override
+  String get settingsTierFree => 'Gratis';
+
+  @override
+  String get settingsTierLifetimeSub => 'Lisensi lokal permanen.';
+
+  @override
+  String get settingsRestorePurchases => 'Pulihkan pembelian';
+
+  @override
+  String get settingsViewPlans => 'Lihat paket Pro dan Lifetime';
+
+  @override
+  String get settingsSubscriptionStatus => 'Status langganan';
+
+  @override
+  String get settingsManagePlan => 'Kelola paket Anda';
+
+  @override
+  String get settingsPromoCode => 'Kode promo';
+
+  @override
+  String get settingsRedeemCode => 'Tukarkan kode';
+
+  @override
+  String get settingsLocalUsage => 'Statistik penggunaan lokal';
+
+  @override
+  String get settingsInviteFriends => 'Undang teman';
+
+  @override
+  String get settingsEarnCredits => 'Dapatkan kredit lewat referal';
+
+  @override
+  String get settingsSeeUpcoming => 'Lihat fitur mendatang';
+
+  @override
+  String get settingsBatchProcessing => 'Pemrosesan batch';
+
+  @override
+  String get settingsModelsAndCapabilities => 'Model dan kemampuan';
+
+  @override
+  String get settingsPrivacyAndTerms => 'Privasi dan ketentuan';
+
+  @override
+  String get settingsReviewChecklist => 'Daftar periksa';
+
+  @override
+  String get settingsGettingStarted => 'Memulai';
+
+  @override
+  String get settingsAboutSub => 'Versi, tautan, kredit';
+
+  @override
+  String get settingsGetLatest => 'Dapatkan versi terbaru';
+
+  @override
+  String get settingsYourSavedImages => 'Gambar tersimpan Anda';
+
+  @override
+  String get settingsHelpUsImprove => 'Bantu kami berkembang';
+
+  @override
+  String get settingsEditorPresets => 'Preset editor';
+
+  @override
+  String get settingsSaveCombinations => 'Simpan kombinasi operasi';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify, WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => 'Suara dan audio';
+
+  @override
+  String get settingsVoiceSettings => 'Pengaturan suara';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'Bahasa, kecepatan, nada';
+
+  @override
+  String get settingsVoicePresets => 'Preset suara';
+
+  @override
+  String get settingsSavedVoiceCommands => 'Perintah suara tersimpan';
+
+  @override
+  String get settingsVoiceSearch => 'Pencarian suara';
+
+  @override
+  String get settingsSearchByVoice => 'Cari riwayat lewat suara';
+
+  @override
+  String get settingsConfigureLocally => 'Atur secara lokal';
+
+  @override
+  String get settingsProRequired => 'Perlu Pro atau Lifetime';
+
+  @override
+  String get settingsFullHistory => 'Riwayat sunting lengkap';
+
+  @override
+  String get settingsLatestFive => '5 suntingan terakhir';
+
+  @override
+  String get settingsUpTo100 => 'Hingga 100 gambar';
+
+  @override
+  String get settingsManagedByPlay => 'dikelola Google Play';
+
+  @override
+  String get chatSelectImage => 'Pilih gambar produk';
+
+  @override
+  String get chatChangeImage => 'Ganti gambar';
+
+  @override
+  String get chatSmartSuggestions => 'Saran pintar';
+
+  @override
+  String get chatProEnabled => 'Pro aktif';
+
+  @override
+  String get chatProEnabledSub => 'Semua operasi lokal tersedia aktif.';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'Semua alat, $count foto per bulan • tanda air';
+  }
+
+  @override
+  String get chatRemoveBg => 'Hapus latar';
+
+  @override
+  String get chatSmartProductPhoto => 'Foto produk pintar';
+
+  @override
+  String get chatOpenEditor => 'Buka editor';
+
+  @override
+  String get chatSelectToBegin => 'Pilih gambar produk untuk mulai';
+
+  @override
+  String get homeNoProjects => 'Belum ada proyek';
+
+  @override
+  String get homeCreateFirst => 'Buat foto produk pertama Anda';
+
+  @override
+  String get homeWelcomeBack => 'Selamat datang';
+
+  @override
+  String get chatRemoveBgHint => 'Hapus latar foto ini';
+
+  @override
+  String get chatSmartPhotoHint => 'Buat foto produk pintar di perangkat ini';
+
+  @override
+  String get chatBgFailed => 'Gagal menghapus latar.';
+
+  @override
+  String get chatSmartFailed => 'Foto produk pintar gagal.';
+
+  @override
+  String get chatPickFailed => 'Gagal membuka gambar itu.';
 }

@@ -614,4 +614,181 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get editorExported => 'Экспортировано';
+
+  @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsTierLifetime => 'Пожизненная версия активна';
+
+  @override
+  String get settingsTierPro => 'Pro активна';
+
+  @override
+  String get settingsTierFree => 'Бесплатно';
+
+  @override
+  String get settingsTierLifetimeSub => 'Постоянная локальная лицензия.';
+
+  @override
+  String get settingsRestorePurchases => 'Восстановить покупки';
+
+  @override
+  String get settingsViewPlans => 'Посмотреть тарифы Pro и пожизненный';
+
+  @override
+  String get settingsSubscriptionStatus => 'Статус подписки';
+
+  @override
+  String get settingsManagePlan => 'Управление тарифом';
+
+  @override
+  String get settingsPromoCode => 'Промокод';
+
+  @override
+  String get settingsRedeemCode => 'Активировать код';
+
+  @override
+  String get settingsLocalUsage => 'Локальная статистика использования';
+
+  @override
+  String get settingsInviteFriends => 'Пригласить друзей';
+
+  @override
+  String get settingsEarnCredits => 'Получайте кредиты за приглашения';
+
+  @override
+  String get settingsSeeUpcoming => 'Будущие возможности';
+
+  @override
+  String get settingsBatchProcessing => 'Пакетная обработка';
+
+  @override
+  String get settingsModelsAndCapabilities => 'Модели и возможности';
+
+  @override
+  String get settingsPrivacyAndTerms => 'Конфиденциальность и условия';
+
+  @override
+  String get settingsReviewChecklist => 'Контрольный список';
+
+  @override
+  String get settingsGettingStarted => 'Начало работы';
+
+  @override
+  String get settingsAboutSub => 'Версия, ссылки, кредиты';
+
+  @override
+  String get settingsGetLatest => 'Получить последнюю версию';
+
+  @override
+  String get settingsYourSavedImages => 'Ваши сохранённые изображения';
+
+  @override
+  String get settingsHelpUsImprove => 'Помогите нам стать лучше';
+
+  @override
+  String get settingsEditorPresets => 'Пресеты редактора';
+
+  @override
+  String get settingsSaveCombinations => 'Сохранять комбинации операций';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify, WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => 'Голос и звук';
+
+  @override
+  String get settingsVoiceSettings => 'Настройки голоса';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'Язык, скорость, тембр';
+
+  @override
+  String get settingsVoicePresets => 'Голосовые пресеты';
+
+  @override
+  String get settingsSavedVoiceCommands => 'Сохранённые голосовые команды';
+
+  @override
+  String get settingsVoiceSearch => 'Голосовой поиск';
+
+  @override
+  String get settingsSearchByVoice => 'Поиск по истории голосом';
+
+  @override
+  String get settingsConfigureLocally => 'Настроить локально';
+
+  @override
+  String get settingsProRequired => 'Требуется Pro или пожизненная';
+
+  @override
+  String get settingsFullHistory => 'Полная история изменений';
+
+  @override
+  String get settingsLatestFive => 'Последние 5 изменений';
+
+  @override
+  String get settingsUpTo100 => 'До 100 изображений';
+
+  @override
+  String get settingsManagedByPlay => 'управляется Google Play';
+
+  @override
+  String get chatSelectImage => 'Выбрать фото товара';
+
+  @override
+  String get chatChangeImage => 'Изменить фото';
+
+  @override
+  String get chatSmartSuggestions => 'Умные подсказки';
+
+  @override
+  String get chatProEnabled => 'Pro включена';
+
+  @override
+  String get chatProEnabledSub => 'Все доступные локальные операции включены.';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'Все инструменты, $count фото в месяц • водяной знак';
+  }
+
+  @override
+  String get chatRemoveBg => 'Убрать фон';
+
+  @override
+  String get chatSmartProductPhoto => 'Умное фото товара';
+
+  @override
+  String get chatOpenEditor => 'Открыть редактор';
+
+  @override
+  String get chatSelectToBegin => 'Выберите фото товара, чтобы начать';
+
+  @override
+  String get homeNoProjects => 'Пока нет проектов';
+
+  @override
+  String get homeCreateFirst => 'Создайте первое фото товара';
+
+  @override
+  String get homeWelcomeBack => 'Добро пожаловать';
+
+  @override
+  String get chatRemoveBgHint => 'Убрать фон с этого фото';
+
+  @override
+  String get chatSmartPhotoHint =>
+      'Создать умное фото товара на этом устройстве';
+
+  @override
+  String get chatBgFailed => 'Не удалось убрать фон.';
+
+  @override
+  String get chatSmartFailed => 'Не удалось создать умное фото товара.';
+
+  @override
+  String get chatPickFailed => 'Не удалось открыть это изображение.';
 }

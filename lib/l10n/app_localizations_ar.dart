@@ -612,4 +612,180 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editorExported => 'تم التصدير';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsTierLifetime => 'النسخة الدائمة مُفعّلة';
+
+  @override
+  String get settingsTierPro => 'النسخة الاحترافية مُفعّلة';
+
+  @override
+  String get settingsTierFree => 'النسخة المجانية';
+
+  @override
+  String get settingsTierLifetimeSub => 'ترخيص دائم على الجهاز.';
+
+  @override
+  String get settingsRestorePurchases => 'استعادة المشتريات';
+
+  @override
+  String get settingsViewPlans => 'عرض خطط Pro والدائمة';
+
+  @override
+  String get settingsSubscriptionStatus => 'حالة الاشتراك';
+
+  @override
+  String get settingsManagePlan => 'إدارة خطتك';
+
+  @override
+  String get settingsPromoCode => 'رمز ترويجي';
+
+  @override
+  String get settingsRedeemCode => 'استبدل رمزاً';
+
+  @override
+  String get settingsLocalUsage => 'إحصاءات الاستخدام المحلية';
+
+  @override
+  String get settingsInviteFriends => 'ادعُ أصدقاءك';
+
+  @override
+  String get settingsEarnCredits => 'اكسب أرصدة عبر الإحالات';
+
+  @override
+  String get settingsSeeUpcoming => 'اطّلع على الميزات القادمة';
+
+  @override
+  String get settingsBatchProcessing => 'المعالجة الدفعية';
+
+  @override
+  String get settingsModelsAndCapabilities => 'النماذج والقدرات';
+
+  @override
+  String get settingsPrivacyAndTerms => 'الخصوصية والشروط';
+
+  @override
+  String get settingsReviewChecklist => 'قائمة المراجعة';
+
+  @override
+  String get settingsGettingStarted => 'البدء';
+
+  @override
+  String get settingsAboutSub => 'الإصدار والروابط والأرصدة';
+
+  @override
+  String get settingsGetLatest => 'احصل على أحدث إصدار';
+
+  @override
+  String get settingsYourSavedImages => 'صورك المحفوظة';
+
+  @override
+  String get settingsHelpUsImprove => 'ساعدنا على التحسين';
+
+  @override
+  String get settingsEditorPresets => 'إعدادات المحرر المسبقة';
+
+  @override
+  String get settingsSaveCombinations => 'احفظ توليفات العمليات';
+
+  @override
+  String get settingsMarketplaceSub => 'شوبيفاي، ووكومرس';
+
+  @override
+  String get settingsVoiceAndAudio => 'الصوت والتسجيل';
+
+  @override
+  String get settingsVoiceSettings => 'إعدادات الصوت';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'اللغة والسرعة والنبرة';
+
+  @override
+  String get settingsVoicePresets => 'أوامر صوتية محفوظة';
+
+  @override
+  String get settingsSavedVoiceCommands => 'الأوامر الصوتية المحفوظة';
+
+  @override
+  String get settingsVoiceSearch => 'البحث الصوتي';
+
+  @override
+  String get settingsSearchByVoice => 'ابحث في السجل بالصوت';
+
+  @override
+  String get settingsConfigureLocally => 'اضبط على الجهاز';
+
+  @override
+  String get settingsProRequired => 'يتطلب Pro أو النسخة الدائمة';
+
+  @override
+  String get settingsFullHistory => 'سجل التعديلات الناجحة كاملاً';
+
+  @override
+  String get settingsLatestFive => 'آخر 5 تعديلات ناجحة';
+
+  @override
+  String get settingsUpTo100 => 'حتى 100 صورة';
+
+  @override
+  String get settingsManagedByPlay => 'يُدار بواسطة Google Play';
+
+  @override
+  String get chatSelectImage => 'اختر صورة المنتج';
+
+  @override
+  String get chatChangeImage => 'تغيير الصورة';
+
+  @override
+  String get chatSmartSuggestions => 'اقتراحات ذكية';
+
+  @override
+  String get chatProEnabled => 'النسخة الاحترافية مُفعّلة';
+
+  @override
+  String get chatProEnabledSub => 'كل العمليات المحلية المتاحة مُفعّلة.';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'كل الأدوات، $count صور شهرياً • علامة مائية';
+  }
+
+  @override
+  String get chatRemoveBg => 'إزالة الخلفية';
+
+  @override
+  String get chatSmartProductPhoto => 'صورة منتج ذكية';
+
+  @override
+  String get chatOpenEditor => 'افتح المحرر';
+
+  @override
+  String get chatSelectToBegin => 'اختر صورة منتج للبدء';
+
+  @override
+  String get homeNoProjects => 'لا توجد مشاريع بعد';
+
+  @override
+  String get homeCreateFirst => 'أنشئ أول صورة منتج لك';
+
+  @override
+  String get homeWelcomeBack => 'مرحباً';
+
+  @override
+  String get chatRemoveBgHint => 'أزل خلفية هذه الصورة';
+
+  @override
+  String get chatSmartPhotoHint => 'أنشئ صورة منتج ذكية على هذا الجهاز';
+
+  @override
+  String get chatBgFailed => 'تعذّرت إزالة الخلفية.';
+
+  @override
+  String get chatSmartFailed => 'تعذّر إنشاء صورة المنتج الذكية.';
+
+  @override
+  String get chatPickFailed => 'تعذّر فتح هذه الصورة.';
 }

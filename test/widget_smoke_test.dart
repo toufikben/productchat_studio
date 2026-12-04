@@ -10,8 +10,22 @@ import 'package:productchat_studio/features/history/history_screen.dart';
 import 'package:productchat_studio/features/settings/settings_screen.dart';
 import 'package:productchat_studio/app.dart';
 import 'package:productchat_studio/core/router.dart';
+import 'package:productchat_studio/l10n/app_localizations.dart';
 import 'package:productchat_studio/services/billing_service.dart';
 import 'package:productchat_studio/services/storage_service.dart';
+
+/// A MaterialApp with the real localisation delegates installed.
+///
+/// Several screens now read their labels through AppLocalizations, and
+/// `AppLocalizations.of` returns null - then throws on its `!` - when no
+/// delegate is installed. A bare `MaterialApp(home: ...)` therefore fails to
+/// build the screen at all, and the assertions below would fail for a reason
+/// that has nothing to do with what they test.
+MaterialApp localizedApp(Widget home) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: home,
+    );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -55,9 +69,7 @@ void main() {
     final billing = BillingService(storage: StorageService());
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: SettingsScreen(billing: billing),
-      ),
+      localizedApp(SettingsScreen(billing: billing)),
     );
 
     expect(find.text('Settings'), findsOneWidget);
@@ -96,7 +108,7 @@ void main() {
       (tester) async {
     final billing = BillingService(storage: StorageService());
     await tester.pumpWidget(
-      MaterialApp(home: SettingsScreen(billing: billing)),
+      localizedApp(SettingsScreen(billing: billing)),
     );
 
     await tester.tap(find.text('Restore purchases'));
@@ -124,7 +136,11 @@ void main() {
     final container = ProviderContainer();
     final router = container.read(routerProvider);
     router.go('/settings');
-    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: router,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+    ));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
 

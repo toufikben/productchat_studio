@@ -613,4 +613,180 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get editorExported => 'خروجی گرفته شد';
+
+  @override
+  String get settingsTitle => 'تنظیمات';
+
+  @override
+  String get settingsTierLifetime => 'نسخه مادام‌العمر فعال است';
+
+  @override
+  String get settingsTierPro => 'نسخه حرفه‌ای فعال است';
+
+  @override
+  String get settingsTierFree => 'نسخه رایگان';
+
+  @override
+  String get settingsTierLifetimeSub => 'مجوز دائمی روی دستگاه.';
+
+  @override
+  String get settingsRestorePurchases => 'بازیابی خریدها';
+
+  @override
+  String get settingsViewPlans => 'مشاهده طرح‌های حرفه‌ای و مادام‌العمر';
+
+  @override
+  String get settingsSubscriptionStatus => 'وضعیت اشتراک';
+
+  @override
+  String get settingsManagePlan => 'مدیریت طرح شما';
+
+  @override
+  String get settingsPromoCode => 'کد تخفیف';
+
+  @override
+  String get settingsRedeemCode => 'کد را وارد کنید';
+
+  @override
+  String get settingsLocalUsage => 'آمار استفاده محلی';
+
+  @override
+  String get settingsInviteFriends => 'دعوت دوستان';
+
+  @override
+  String get settingsEarnCredits => 'با معرفی دوستان اعتبار بگیرید';
+
+  @override
+  String get settingsSeeUpcoming => 'ویژگی‌های آینده را ببینید';
+
+  @override
+  String get settingsBatchProcessing => 'پردازش دسته‌ای';
+
+  @override
+  String get settingsModelsAndCapabilities => 'مدل‌ها و قابلیت‌ها';
+
+  @override
+  String get settingsPrivacyAndTerms => 'حریم خصوصی و شرایط';
+
+  @override
+  String get settingsReviewChecklist => 'فهرست بازبینی';
+
+  @override
+  String get settingsGettingStarted => 'شروع کار';
+
+  @override
+  String get settingsAboutSub => 'نسخه، پیوندها، اعتبار';
+
+  @override
+  String get settingsGetLatest => 'آخرین نسخه را بگیرید';
+
+  @override
+  String get settingsYourSavedImages => 'تصاویر ذخیره‌شده شما';
+
+  @override
+  String get settingsHelpUsImprove => 'به بهبود ما کمک کنید';
+
+  @override
+  String get settingsEditorPresets => 'پیش‌تنظیم‌های ویرایشگر';
+
+  @override
+  String get settingsSaveCombinations => 'ترکیب عملیات را ذخیره کنید';
+
+  @override
+  String get settingsMarketplaceSub => 'شاپیفای، ووکامرس';
+
+  @override
+  String get settingsVoiceAndAudio => 'صدا و گفتار';
+
+  @override
+  String get settingsVoiceSettings => 'تنظیمات صدا';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'زبان، سرعت، زیروبمی';
+
+  @override
+  String get settingsVoicePresets => 'پیش‌تنظیم‌های صدا';
+
+  @override
+  String get settingsSavedVoiceCommands => 'فرمان‌های صوتی ذخیره‌شده';
+
+  @override
+  String get settingsVoiceSearch => 'جستجوی صوتی';
+
+  @override
+  String get settingsSearchByVoice => 'جستجوی تاریخچه با صدا';
+
+  @override
+  String get settingsConfigureLocally => 'به‌صورت محلی تنظیم کنید';
+
+  @override
+  String get settingsProRequired => 'نسخه حرفه‌ای یا مادام‌العمر لازم است';
+
+  @override
+  String get settingsFullHistory => 'تاریخچه کامل ویرایش‌های موفق';
+
+  @override
+  String get settingsLatestFive => '۵ ویرایش موفق آخر';
+
+  @override
+  String get settingsUpTo100 => 'تا ۱۰۰ تصویر';
+
+  @override
+  String get settingsManagedByPlay => 'توسط Google Play مدیریت می‌شود';
+
+  @override
+  String get chatSelectImage => 'تصویر محصول را انتخاب کنید';
+
+  @override
+  String get chatChangeImage => 'تغییر تصویر';
+
+  @override
+  String get chatSmartSuggestions => 'پیشنهادهای هوشمند';
+
+  @override
+  String get chatProEnabled => 'نسخه حرفه‌ای فعال';
+
+  @override
+  String get chatProEnabledSub => 'همه عملیات محلی موجود فعال هستند.';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'همه ابزارها، $count عکس در ماه • واترمارک';
+  }
+
+  @override
+  String get chatRemoveBg => 'حذف پس‌زمینه';
+
+  @override
+  String get chatSmartProductPhoto => 'عکس هوشمند محصول';
+
+  @override
+  String get chatOpenEditor => 'باز کردن ویرایشگر';
+
+  @override
+  String get chatSelectToBegin => 'برای شروع یک تصویر محصول انتخاب کنید';
+
+  @override
+  String get homeNoProjects => 'هنوز پروژه‌ای نیست';
+
+  @override
+  String get homeCreateFirst => 'اولین عکس محصول خود را بسازید';
+
+  @override
+  String get homeWelcomeBack => 'خوش آمدید';
+
+  @override
+  String get chatRemoveBgHint => 'پس‌زمینه این عکس را حذف کنید';
+
+  @override
+  String get chatSmartPhotoHint => 'ساخت عکس هوشمند محصول روی این دستگاه';
+
+  @override
+  String get chatBgFailed => 'حذف پس‌زمینه انجام نشد.';
+
+  @override
+  String get chatSmartFailed => 'ساخت عکس هوشمند محصول انجام نشد.';
+
+  @override
+  String get chatPickFailed => 'این تصویر باز نشد.';
 }

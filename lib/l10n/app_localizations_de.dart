@@ -617,4 +617,182 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get editorExported => 'Exportiert';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get settingsTierLifetime => 'Lifetime aktiv';
+
+  @override
+  String get settingsTierPro => 'Pro aktiv';
+
+  @override
+  String get settingsTierFree => 'Kostenlos';
+
+  @override
+  String get settingsTierLifetimeSub => 'Dauerhafte lokale Lizenz.';
+
+  @override
+  String get settingsRestorePurchases => 'Käufe wiederherstellen';
+
+  @override
+  String get settingsViewPlans => 'Pro- und Lifetime-Tarife ansehen';
+
+  @override
+  String get settingsSubscriptionStatus => 'Abonnementstatus';
+
+  @override
+  String get settingsManagePlan => 'Tarif verwalten';
+
+  @override
+  String get settingsPromoCode => 'Aktionscode';
+
+  @override
+  String get settingsRedeemCode => 'Code einlösen';
+
+  @override
+  String get settingsLocalUsage => 'Lokale Nutzungsstatistik';
+
+  @override
+  String get settingsInviteFriends => 'Freunde einladen';
+
+  @override
+  String get settingsEarnCredits => 'Credits durch Empfehlungen verdienen';
+
+  @override
+  String get settingsSeeUpcoming => 'Kommende Funktionen ansehen';
+
+  @override
+  String get settingsBatchProcessing => 'Stapelverarbeitung';
+
+  @override
+  String get settingsModelsAndCapabilities => 'Modelle und Funktionen';
+
+  @override
+  String get settingsPrivacyAndTerms => 'Datenschutz und AGB';
+
+  @override
+  String get settingsReviewChecklist => 'Prüfliste';
+
+  @override
+  String get settingsGettingStarted => 'Erste Schritte';
+
+  @override
+  String get settingsAboutSub => 'Version, Links, Credits';
+
+  @override
+  String get settingsGetLatest => 'Neueste Version holen';
+
+  @override
+  String get settingsYourSavedImages => 'Deine gespeicherten Bilder';
+
+  @override
+  String get settingsHelpUsImprove => 'Hilf uns, besser zu werden';
+
+  @override
+  String get settingsEditorPresets => 'Editor-Voreinstellungen';
+
+  @override
+  String get settingsSaveCombinations => 'Operationskombinationen speichern';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify, WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => 'Sprache & Audio';
+
+  @override
+  String get settingsVoiceSettings => 'Spracheinstellungen';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'Sprache, Tempo, Tonhöhe';
+
+  @override
+  String get settingsVoicePresets => 'Sprach-Voreinstellungen';
+
+  @override
+  String get settingsSavedVoiceCommands => 'Gespeicherte Sprachbefehle';
+
+  @override
+  String get settingsVoiceSearch => 'Sprachsuche';
+
+  @override
+  String get settingsSearchByVoice => 'Verlauf per Sprache durchsuchen';
+
+  @override
+  String get settingsConfigureLocally => 'Lokal einrichten';
+
+  @override
+  String get settingsProRequired => 'Pro oder Lifetime erforderlich';
+
+  @override
+  String get settingsFullHistory => 'Vollständiger Verlauf';
+
+  @override
+  String get settingsLatestFive => 'Letzte 5 erfolgreiche Bearbeitungen';
+
+  @override
+  String get settingsUpTo100 => 'Bis zu 100 Bilder';
+
+  @override
+  String get settingsManagedByPlay => 'von Google Play verwaltet';
+
+  @override
+  String get chatSelectImage => 'Produktbild wählen';
+
+  @override
+  String get chatChangeImage => 'Bild ändern';
+
+  @override
+  String get chatSmartSuggestions => 'Intelligente Vorschläge';
+
+  @override
+  String get chatProEnabled => 'Pro aktiv';
+
+  @override
+  String get chatProEnabledSub =>
+      'Alle verfügbaren lokalen Funktionen sind aktiv.';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'Alle Werkzeuge, $count Bilder im Monat • Wasserzeichen';
+  }
+
+  @override
+  String get chatRemoveBg => 'Hintergrund entfernen';
+
+  @override
+  String get chatSmartProductPhoto => 'Intelligentes Produktfoto';
+
+  @override
+  String get chatOpenEditor => 'Editor öffnen';
+
+  @override
+  String get chatSelectToBegin => 'Wähle ein Produktbild zum Starten';
+
+  @override
+  String get homeNoProjects => 'Noch keine Projekte';
+
+  @override
+  String get homeCreateFirst => 'Erstes Produktfoto erstellen';
+
+  @override
+  String get homeWelcomeBack => 'Willkommen';
+
+  @override
+  String get chatRemoveBgHint => 'Hintergrund dieses Fotos entfernen';
+
+  @override
+  String get chatSmartPhotoHint =>
+      'Intelligentes Produktfoto auf diesem Gerät erstellen';
+
+  @override
+  String get chatBgFailed => 'Hintergrund konnte nicht entfernt werden.';
+
+  @override
+  String get chatSmartFailed => 'Intelligentes Produktfoto fehlgeschlagen.';
+
+  @override
+  String get chatPickFailed => 'Dieses Bild konnte nicht geöffnet werden.';
 }

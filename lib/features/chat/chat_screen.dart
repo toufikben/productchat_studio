@@ -56,6 +56,7 @@ class _ChatScreenState extends State<ChatScreen> {
       _error = null;
       _analysisResult = null;
     });
+    final t = AppLocalizations.of(context);
     try {
       final image = await _picker.pickImage(
         source: ImageSource.gallery,
@@ -67,8 +68,8 @@ class _ChatScreenState extends State<ChatScreen> {
       setState(() => _imagePath = image.path);
       // Run smart analysis automatically after image selection.
       _runAnalysis(image.path);
-    } catch (error) {
-      if (mounted) setState(() => _error = 'Unable to select image: $error');
+    } catch (_) {
+      if (mounted) setState(() => _error = t.chatPickFailed);
     }
   }
 
@@ -109,7 +110,7 @@ class _ChatScreenState extends State<ChatScreen> {
         _error = null;
       } else {
         _error = friendlyError(result.error,
-            fallback: 'Background removal failed.');
+            fallback: AppLocalizations.of(context).chatBgFailed);
       }
     });
   }
@@ -136,21 +137,22 @@ class _ChatScreenState extends State<ChatScreen> {
         _error = null;
       } else {
         _error = friendlyError(result.error,
-            fallback: 'Smart Product Photo failed.');
+            fallback: AppLocalizations.of(context).chatSmartFailed);
       }
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final navClearance = 12.0 + NavBarClearance.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).appName),
+        title: Text(t.appName),
         actions: [
           IconButton(
             onPressed: () => context.push('/settings'),
-            tooltip: 'Settings',
+            tooltip: t.navSettings,
             icon: const Icon(Icons.settings_outlined),
           ),
         ],
@@ -168,9 +170,9 @@ class _ChatScreenState extends State<ChatScreen> {
               SizedBox(
                 height: MediaQuery.sizeOf(context).height * 0.28,
                 child: _imagePath == null
-                    ? const Center(
-                        child: Text(
-                            'Select a product image to begin Smart Analysis'))
+                    ? Center(
+                        child: Text(t.chatSelectToBegin),
+                      )
                     : ClipRRect(
                         borderRadius: BorderRadius.circular(20),
                         child:
@@ -189,8 +191,9 @@ class _ChatScreenState extends State<ChatScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Smart suggestions',
-                              style: TextStyle(fontWeight: FontWeight.w600)),
+                          Text(t.chatSmartSuggestions,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w600)),
                           const SizedBox(height: 4),
                           for (final s in _analysisResult!.suggestions)
                             Text('• ${s.title}: ${s.description}',
@@ -209,20 +212,19 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   title: Text(
                     billingService.proService.isPro
-                        ? 'Pro enabled'
-                        : 'Free tier',
+                        ? t.chatProEnabled
+                        : t.settingsTierFree,
                   ),
                   subtitle: Text(
                     billingService.proService.isPro
-                        ? 'All available local operations are enabled.'
+                        ? t.chatProEnabledSub
                         // "PatchMatch only" named a background remover the app
                         // no longer contains, and it undersold the Free tier
                         // besides: Free can run any tool except the two Pro-only
                         // ones, limited by a monthly allowance rather than by
                         // tool. Saying otherwise made the app look smaller than
                         // it is.
-                        : 'Any tool, ${AppConstants.freeMonthlyQuota} photos a '
-                            'month \u2022 watermark',
+                        : t.chatFreeSub(AppConstants.freeMonthlyQuota),
                   ),
                   trailing: billingService.proService.isPro
                       ? null
@@ -241,20 +243,20 @@ class _ChatScreenState extends State<ChatScreen> {
               Semantics(
                 button: true,
                 label: _imagePath == null
-                    ? 'Select product image'
-                    : 'Change image',
+                    ? t.chatSelectImage
+                    : t.chatChangeImage,
                 child: FilledButton.icon(
                   onPressed: _pickImage,
                   icon: const Icon(Icons.photo_library),
                   label: Text(_imagePath == null
-                      ? 'Select product image'
-                      : 'Change image'),
+                      ? t.chatSelectImage
+                      : t.chatChangeImage),
                 ),
               ),
               const SizedBox(height: 12),
               Semantics(
                 button: true,
-                label: 'Remove the background from this photo',
+                label: t.chatRemoveBgHint,
                 child: FilledButton.tonalIcon(
                   onPressed:
                       _imagePath == null || _busy ? null : _runRemoveBg,
@@ -265,19 +267,19 @@ class _ChatScreenState extends State<ChatScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.auto_fix_high),
-                  label: const Text('Remove background'),
+                  label: Text(t.chatRemoveBg),
                 ),
               ),
               const SizedBox(height: 8),
               Semantics(
                 button: true,
-                label: 'Create a local smart product photo',
+                label: t.chatSmartPhotoHint,
                 child: FilledButton.icon(
                   onPressed: _imagePath == null || _busy
                       ? null
                       : _runSmartProductPhoto,
                   icon: const Icon(Icons.auto_awesome),
-                  label: const Text('Smart Product Photo'),
+                  label: Text(t.chatSmartProductPhoto),
                 ),
               ),
               if (FeatureFlags.isBeta('recipesAutomation'))
@@ -289,7 +291,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       TextButton.icon(
                         onPressed: () => context.push('/recipes'),
                         icon: const Icon(Icons.restaurant_menu),
-                        label: const Text('Recipes'),
+                        label: Text(t.actionRecipes),
                       ),
                       BetaBadge(
                           message: FeatureFlags.flag('recipesAutomation')
@@ -300,13 +302,13 @@ class _ChatScreenState extends State<ChatScreen> {
               const SizedBox(height: 12),
               Semantics(
                 button: true,
-                label: 'Open editor',
+                label: t.chatOpenEditor,
                 child: FilledButton(
                   onPressed: _imagePath == null
                       ? null
                       : () => context.push(
                           '/editor?imagePath=${Uri.encodeComponent(_imagePath!)}'),
-                  child: const Text('Open editor'),
+                  child: Text(t.chatOpenEditor),
                 ),
               ),
             ],

@@ -613,4 +613,180 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get editorExported => 'Dışa aktarıldı';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsTierLifetime => 'Ömür boyu etkin';
+
+  @override
+  String get settingsTierPro => 'Pro etkin';
+
+  @override
+  String get settingsTierFree => 'Ücretsiz';
+
+  @override
+  String get settingsTierLifetimeSub => 'Kalıcı yerel lisans.';
+
+  @override
+  String get settingsRestorePurchases => 'Satın alımları geri yükle';
+
+  @override
+  String get settingsViewPlans => 'Pro ve ömür boyu planları gör';
+
+  @override
+  String get settingsSubscriptionStatus => 'Abonelik durumu';
+
+  @override
+  String get settingsManagePlan => 'Planınızı yönetin';
+
+  @override
+  String get settingsPromoCode => 'Promosyon kodu';
+
+  @override
+  String get settingsRedeemCode => 'Kod kullan';
+
+  @override
+  String get settingsLocalUsage => 'Yerel kullanım istatistikleri';
+
+  @override
+  String get settingsInviteFriends => 'Arkadaşlarını davet et';
+
+  @override
+  String get settingsEarnCredits => 'Davetlerle kredi kazan';
+
+  @override
+  String get settingsSeeUpcoming => 'Yaklaşan özellikleri gör';
+
+  @override
+  String get settingsBatchProcessing => 'Toplu işleme';
+
+  @override
+  String get settingsModelsAndCapabilities => 'Modeller ve yetenekler';
+
+  @override
+  String get settingsPrivacyAndTerms => 'Gizlilik ve koşullar';
+
+  @override
+  String get settingsReviewChecklist => 'Kontrol listesi';
+
+  @override
+  String get settingsGettingStarted => 'Başlangıç';
+
+  @override
+  String get settingsAboutSub => 'Sürüm, bağlantılar, krediler';
+
+  @override
+  String get settingsGetLatest => 'En son sürümü al';
+
+  @override
+  String get settingsYourSavedImages => 'Kaydedilen görselleriniz';
+
+  @override
+  String get settingsHelpUsImprove => 'Geliştirmemize yardım edin';
+
+  @override
+  String get settingsEditorPresets => 'Düzenleyici ön ayarları';
+
+  @override
+  String get settingsSaveCombinations => 'İşlem kombinasyonlarını kaydet';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify, WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => 'Ses ve ses';
+
+  @override
+  String get settingsVoiceSettings => 'Ses ayarları';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'Dil, hız, perde';
+
+  @override
+  String get settingsVoicePresets => 'Ses ön ayarları';
+
+  @override
+  String get settingsSavedVoiceCommands => 'Kaydedilen sesli komutlar';
+
+  @override
+  String get settingsVoiceSearch => 'Sesli arama';
+
+  @override
+  String get settingsSearchByVoice => 'Geçmişte sesle ara';
+
+  @override
+  String get settingsConfigureLocally => 'Yerel olarak ayarla';
+
+  @override
+  String get settingsProRequired => 'Pro veya ömür boyu gerekli';
+
+  @override
+  String get settingsFullHistory => 'Tam düzenleme geçmişi';
+
+  @override
+  String get settingsLatestFive => 'Son 5 başarılı düzenleme';
+
+  @override
+  String get settingsUpTo100 => '100 görsele kadar';
+
+  @override
+  String get settingsManagedByPlay => 'Google Play tarafından yönetilir';
+
+  @override
+  String get chatSelectImage => 'Ürün görseli seç';
+
+  @override
+  String get chatChangeImage => 'Görseli değiştir';
+
+  @override
+  String get chatSmartSuggestions => 'Akıllı öneriler';
+
+  @override
+  String get chatProEnabled => 'Pro etkin';
+
+  @override
+  String get chatProEnabledSub => 'Kullanılabilir tüm yerel işlemler etkin.';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'Tüm araçlar, ayda $count fotoğraf • filigran';
+  }
+
+  @override
+  String get chatRemoveBg => 'Arka planı kaldır';
+
+  @override
+  String get chatSmartProductPhoto => 'Akıllı ürün fotoğrafı';
+
+  @override
+  String get chatOpenEditor => 'Düzenleyiciyi aç';
+
+  @override
+  String get chatSelectToBegin => 'Başlamak için bir ürün görseli seçin';
+
+  @override
+  String get homeNoProjects => 'Henüz proje yok';
+
+  @override
+  String get homeCreateFirst => 'İlk ürün fotoğrafını oluştur';
+
+  @override
+  String get homeWelcomeBack => 'Hoş geldiniz';
+
+  @override
+  String get chatRemoveBgHint => 'Bu fotoğrafın arka planını kaldır';
+
+  @override
+  String get chatSmartPhotoHint => 'Bu cihazda akıllı ürün fotoğrafı oluştur';
+
+  @override
+  String get chatBgFailed => 'Arka plan kaldırılamadı.';
+
+  @override
+  String get chatSmartFailed => 'Akıllı ürün fotoğrafı başarısız oldu.';
+
+  @override
+  String get chatPickFailed => 'Bu görsel açılamadı.';
 }

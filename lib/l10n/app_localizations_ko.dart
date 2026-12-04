@@ -611,4 +611,180 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get editorExported => '내보냄';
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsTierLifetime => '평생 버전 활성';
+
+  @override
+  String get settingsTierPro => '프로 활성';
+
+  @override
+  String get settingsTierFree => '무료';
+
+  @override
+  String get settingsTierLifetimeSub => '기기에 영구 적용됩니다.';
+
+  @override
+  String get settingsRestorePurchases => '구매 복원';
+
+  @override
+  String get settingsViewPlans => '프로 및 평생 요금제 보기';
+
+  @override
+  String get settingsSubscriptionStatus => '구독 상태';
+
+  @override
+  String get settingsManagePlan => '요금제 관리';
+
+  @override
+  String get settingsPromoCode => '프로모 코드';
+
+  @override
+  String get settingsRedeemCode => '코드 사용';
+
+  @override
+  String get settingsLocalUsage => '기기 내 사용 통계';
+
+  @override
+  String get settingsInviteFriends => '친구 초대';
+
+  @override
+  String get settingsEarnCredits => '추천으로 크레딧 받기';
+
+  @override
+  String get settingsSeeUpcoming => '향후 기능 보기';
+
+  @override
+  String get settingsBatchProcessing => '일괄 처리';
+
+  @override
+  String get settingsModelsAndCapabilities => '모델 및 기능';
+
+  @override
+  String get settingsPrivacyAndTerms => '개인정보 및 약관';
+
+  @override
+  String get settingsReviewChecklist => '검토 목록';
+
+  @override
+  String get settingsGettingStarted => '시작하기';
+
+  @override
+  String get settingsAboutSub => '버전, 링크, 크레딧';
+
+  @override
+  String get settingsGetLatest => '최신 버전 받기';
+
+  @override
+  String get settingsYourSavedImages => '저장한 이미지';
+
+  @override
+  String get settingsHelpUsImprove => '개선을 도와주세요';
+
+  @override
+  String get settingsEditorPresets => '편집기 프리셋';
+
+  @override
+  String get settingsSaveCombinations => '작업 조합 저장';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify, WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => '음성 및 오디오';
+
+  @override
+  String get settingsVoiceSettings => '음성 설정';
+
+  @override
+  String get settingsLanguageSpeedPitch => '언어, 속도, 음높이';
+
+  @override
+  String get settingsVoicePresets => '음성 프리셋';
+
+  @override
+  String get settingsSavedVoiceCommands => '저장한 음성 명령';
+
+  @override
+  String get settingsVoiceSearch => '음성 검색';
+
+  @override
+  String get settingsSearchByVoice => '음성으로 기록 검색';
+
+  @override
+  String get settingsConfigureLocally => '기기에서 설정';
+
+  @override
+  String get settingsProRequired => '프로 또는 평생 버전 필요';
+
+  @override
+  String get settingsFullHistory => '전체 편집 기록';
+
+  @override
+  String get settingsLatestFive => '최근 편집 5건';
+
+  @override
+  String get settingsUpTo100 => '최대 100장';
+
+  @override
+  String get settingsManagedByPlay => 'Google Play에서 관리';
+
+  @override
+  String get chatSelectImage => '제품 이미지 선택';
+
+  @override
+  String get chatChangeImage => '이미지 변경';
+
+  @override
+  String get chatSmartSuggestions => '스마트 제안';
+
+  @override
+  String get chatProEnabled => '프로 활성';
+
+  @override
+  String get chatProEnabledSub => '사용 가능한 모든 기기 내 작업이 활성화되어 있습니다.';
+
+  @override
+  String chatFreeSub(int count) {
+    return '모든 도구, 월 $count장 • 워터마크';
+  }
+
+  @override
+  String get chatRemoveBg => '배경 제거';
+
+  @override
+  String get chatSmartProductPhoto => '스마트 제품 사진';
+
+  @override
+  String get chatOpenEditor => '편집기 열기';
+
+  @override
+  String get chatSelectToBegin => '시작하려면 제품 이미지를 선택하세요';
+
+  @override
+  String get homeNoProjects => '아직 프로젝트가 없습니다';
+
+  @override
+  String get homeCreateFirst => '첫 제품 사진 만들기';
+
+  @override
+  String get homeWelcomeBack => '환영합니다';
+
+  @override
+  String get chatRemoveBgHint => '이 사진의 배경 제거';
+
+  @override
+  String get chatSmartPhotoHint => '이 기기에서 스마트 제품 사진 만들기';
+
+  @override
+  String get chatBgFailed => '배경 제거에 실패했습니다.';
+
+  @override
+  String get chatSmartFailed => '스마트 제품 사진 생성에 실패했습니다.';
+
+  @override
+  String get chatPickFailed => '이 이미지를 열 수 없습니다.';
 }

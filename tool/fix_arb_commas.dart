@@ -23,26 +23,50 @@ void main() {
 
     // Only the flat key/value pairs at the top level matter here; every ARB in
     // this project is flat, so a key line is one that starts with a quote after
-    // indentation.
+    // indentation and is followed by a value.
     bool isKey(String l) {
       final t = l.trim();
       return t.startsWith('"') && t.contains('":');
     }
 
+    // A metadata block opener (`"@chatFreeSub": {`) is not a value key, so it
+    // must never receive a comma - `{,` is a syntax error. It still has to be
+    // *preceded* by a comma though, because it follows the value it describes.
+    bool isBlockStart(String l) {
+      final t = l.trim();
+      return t.startsWith('"@') && t.contains('":') && t.endsWith('{');
+    }
+
+    // True when the line before `i` needs a separating comma.
+    bool needsCommaBefore(int i) {
+      if (i >= lines.length) return false;
+      return isKey(lines[i]) || isBlockStart(lines[i]);
+    }
+
     var touched = false;
     for (var i = 0; i < lines.length - 1; i++) {
       if (!isKey(lines[i])) continue;
-      // Find the next non-empty line; if it is another key, this line must end
-      // with a comma.
+      // Find the next non-empty line; if it opens another entry - a value key
+      // or a metadata block - this line must end with a comma.
       var j = i + 1;
       while (j < lines.length && lines[j].trim().isEmpty) {
         j++;
       }
       if (j >= lines.length) continue;
-      if (!isKey(lines[j])) continue;
+      if (!needsCommaBefore(j)) continue;
       final trimmed = lines[i].trimRight();
       if (!trimmed.endsWith(',')) {
         lines[i] = '$trimmed,';
+        touched = true;
+      }
+    }
+
+    // Repair the damage an earlier version did: a comma glued straight onto a
+    // metadata opener reads `{,`, which no JSON parser accepts.
+    for (var i = 0; i < lines.length; i++) {
+      final trimmed = lines[i].trimRight();
+      if (trimmed.endsWith('{,')) {
+        lines[i] = '${trimmed.substring(0, trimmed.length - 2)}{';
         touched = true;
       }
     }

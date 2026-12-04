@@ -611,4 +611,180 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get editorExported => '已导出';
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsTierLifetime => '永久版已激活';
+
+  @override
+  String get settingsTierPro => '专业版已激活';
+
+  @override
+  String get settingsTierFree => '免费版';
+
+  @override
+  String get settingsTierLifetimeSub => '永久本地授权。';
+
+  @override
+  String get settingsRestorePurchases => '恢复购买';
+
+  @override
+  String get settingsViewPlans => '查看专业版和永久版方案';
+
+  @override
+  String get settingsSubscriptionStatus => '订阅状态';
+
+  @override
+  String get settingsManagePlan => '管理你的方案';
+
+  @override
+  String get settingsPromoCode => '优惠码';
+
+  @override
+  String get settingsRedeemCode => '兑换代码';
+
+  @override
+  String get settingsLocalUsage => '本地使用统计';
+
+  @override
+  String get settingsInviteFriends => '邀请好友';
+
+  @override
+  String get settingsEarnCredits => '通过推荐赚取积分';
+
+  @override
+  String get settingsSeeUpcoming => '查看即将推出的功能';
+
+  @override
+  String get settingsBatchProcessing => '批量处理';
+
+  @override
+  String get settingsModelsAndCapabilities => '模型与能力';
+
+  @override
+  String get settingsPrivacyAndTerms => '隐私与条款';
+
+  @override
+  String get settingsReviewChecklist => '检查清单';
+
+  @override
+  String get settingsGettingStarted => '新手上路';
+
+  @override
+  String get settingsAboutSub => '版本、链接、积分';
+
+  @override
+  String get settingsGetLatest => '获取最新版本';
+
+  @override
+  String get settingsYourSavedImages => '你保存的图片';
+
+  @override
+  String get settingsHelpUsImprove => '帮助我们改进';
+
+  @override
+  String get settingsEditorPresets => '编辑器预设';
+
+  @override
+  String get settingsSaveCombinations => '保存操作组合';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify、WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => '语音与音频';
+
+  @override
+  String get settingsVoiceSettings => '语音设置';
+
+  @override
+  String get settingsLanguageSpeedPitch => '语言、速度、音调';
+
+  @override
+  String get settingsVoicePresets => '语音预设';
+
+  @override
+  String get settingsSavedVoiceCommands => '已保存的语音指令';
+
+  @override
+  String get settingsVoiceSearch => '语音搜索';
+
+  @override
+  String get settingsSearchByVoice => '用语音搜索历史';
+
+  @override
+  String get settingsConfigureLocally => '本地配置';
+
+  @override
+  String get settingsProRequired => '需要专业版或永久版';
+
+  @override
+  String get settingsFullHistory => '完整的成功编辑记录';
+
+  @override
+  String get settingsLatestFive => '最近 5 次成功编辑';
+
+  @override
+  String get settingsUpTo100 => '最多 100 张图片';
+
+  @override
+  String get settingsManagedByPlay => '由 Google Play 管理';
+
+  @override
+  String get chatSelectImage => '选择商品图片';
+
+  @override
+  String get chatChangeImage => '更换图片';
+
+  @override
+  String get chatSmartSuggestions => '智能建议';
+
+  @override
+  String get chatProEnabled => '专业版已启用';
+
+  @override
+  String get chatProEnabledSub => '所有可用的本地操作均已启用。';
+
+  @override
+  String chatFreeSub(int count) {
+    return '全部工具，每月 $count 张 • 水印';
+  }
+
+  @override
+  String get chatRemoveBg => '移除背景';
+
+  @override
+  String get chatSmartProductPhoto => '智能商品图';
+
+  @override
+  String get chatOpenEditor => '打开编辑器';
+
+  @override
+  String get chatSelectToBegin => '选择商品图片开始';
+
+  @override
+  String get homeNoProjects => '还没有项目';
+
+  @override
+  String get homeCreateFirst => '创建你的第一张商品图';
+
+  @override
+  String get homeWelcomeBack => '欢迎';
+
+  @override
+  String get chatRemoveBgHint => '移除这张照片的背景';
+
+  @override
+  String get chatSmartPhotoHint => '在此设备上生成智能商品图';
+
+  @override
+  String get chatBgFailed => '移除背景失败。';
+
+  @override
+  String get chatSmartFailed => '智能商品图生成失败。';
+
+  @override
+  String get chatPickFailed => '无法打开这张图片。';
 }

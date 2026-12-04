@@ -611,4 +611,180 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editorExported => '書き出しました';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsTierLifetime => '買い切り版が有効です';
+
+  @override
+  String get settingsTierPro => 'Pro が有効です';
+
+  @override
+  String get settingsTierFree => '無料版';
+
+  @override
+  String get settingsTierLifetimeSub => '端末上の永続ライセンスです。';
+
+  @override
+  String get settingsRestorePurchases => '購入を復元';
+
+  @override
+  String get settingsViewPlans => 'Pro と買い切りのプランを見る';
+
+  @override
+  String get settingsSubscriptionStatus => 'サブスクリプションの状態';
+
+  @override
+  String get settingsManagePlan => 'プランを管理';
+
+  @override
+  String get settingsPromoCode => 'プロモコード';
+
+  @override
+  String get settingsRedeemCode => 'コードを使う';
+
+  @override
+  String get settingsLocalUsage => 'ローカル利用統計';
+
+  @override
+  String get settingsInviteFriends => '友だちを招待';
+
+  @override
+  String get settingsEarnCredits => '紹介でクレジットを獲得';
+
+  @override
+  String get settingsSeeUpcoming => '今後の機能を見る';
+
+  @override
+  String get settingsBatchProcessing => '一括処理';
+
+  @override
+  String get settingsModelsAndCapabilities => 'モデルと機能';
+
+  @override
+  String get settingsPrivacyAndTerms => 'プライバシーと規約';
+
+  @override
+  String get settingsReviewChecklist => 'チェックリスト';
+
+  @override
+  String get settingsGettingStarted => 'はじめに';
+
+  @override
+  String get settingsAboutSub => 'バージョン・リンク・クレジット';
+
+  @override
+  String get settingsGetLatest => '最新版を入手';
+
+  @override
+  String get settingsYourSavedImages => '保存した画像';
+
+  @override
+  String get settingsHelpUsImprove => '改善にご協力ください';
+
+  @override
+  String get settingsEditorPresets => 'エディターのプリセット';
+
+  @override
+  String get settingsSaveCombinations => '操作の組み合わせを保存';
+
+  @override
+  String get settingsMarketplaceSub => 'Shopify、WooCommerce';
+
+  @override
+  String get settingsVoiceAndAudio => '音声とオーディオ';
+
+  @override
+  String get settingsVoiceSettings => '音声設定';
+
+  @override
+  String get settingsLanguageSpeedPitch => '言語・速度・ピッチ';
+
+  @override
+  String get settingsVoicePresets => '音声プリセット';
+
+  @override
+  String get settingsSavedVoiceCommands => '保存した音声コマンド';
+
+  @override
+  String get settingsVoiceSearch => '音声検索';
+
+  @override
+  String get settingsSearchByVoice => '音声で履歴を検索';
+
+  @override
+  String get settingsConfigureLocally => '端末内で設定';
+
+  @override
+  String get settingsProRequired => 'Pro または買い切りが必要です';
+
+  @override
+  String get settingsFullHistory => '成功した編集の全履歴';
+
+  @override
+  String get settingsLatestFive => '直近の成功した編集5件';
+
+  @override
+  String get settingsUpTo100 => '最大100枚';
+
+  @override
+  String get settingsManagedByPlay => 'Google Play が管理';
+
+  @override
+  String get chatSelectImage => '商品画像を選択';
+
+  @override
+  String get chatChangeImage => '画像を変更';
+
+  @override
+  String get chatSmartSuggestions => 'スマート提案';
+
+  @override
+  String get chatProEnabled => 'Pro 有効';
+
+  @override
+  String get chatProEnabledSub => '利用可能なローカル処理はすべて有効です。';
+
+  @override
+  String chatFreeSub(int count) {
+    return '全ツール、月$count枚 • 透かし入り';
+  }
+
+  @override
+  String get chatRemoveBg => '背景を削除';
+
+  @override
+  String get chatSmartProductPhoto => 'スマート商品写真';
+
+  @override
+  String get chatOpenEditor => 'エディターを開く';
+
+  @override
+  String get chatSelectToBegin => '開始するには商品画像を選択してください';
+
+  @override
+  String get homeNoProjects => 'プロジェクトはまだありません';
+
+  @override
+  String get homeCreateFirst => '最初の商品写真を作成';
+
+  @override
+  String get homeWelcomeBack => 'ようこそ';
+
+  @override
+  String get chatRemoveBgHint => 'この写真の背景を削除';
+
+  @override
+  String get chatSmartPhotoHint => 'この端末でスマート商品写真を作成';
+
+  @override
+  String get chatBgFailed => '背景を削除できませんでした。';
+
+  @override
+  String get chatSmartFailed => 'スマート商品写真を作成できませんでした。';
+
+  @override
+  String get chatPickFailed => 'この画像を開けませんでした。';
 }

@@ -27,17 +27,25 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   int _navIndex = 0;
 
-  final _navItems = const [
-    NavItem(icon: Icons.home_outlined, activeIcon: Icons.home, label: 'Home'),
-    NavItem(icon: Icons.chat_outlined, activeIcon: Icons.chat, label: 'Chat'),
-    NavItem(icon: Icons.edit_outlined, activeIcon: Icons.edit, label: 'Editor'),
-    NavItem(
-        icon: Icons.layers_outlined, activeIcon: Icons.layers, label: 'Batch'),
-    NavItem(
-        icon: Icons.settings_outlined,
-        activeIcon: Icons.settings,
-        label: 'Settings'),
-  ];
+  List<NavItem> _navItems(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return [
+      NavItem(
+          icon: Icons.home_outlined, activeIcon: Icons.home, label: t.navHome),
+      NavItem(
+          icon: Icons.chat_outlined, activeIcon: Icons.chat, label: t.navChat),
+      NavItem(
+          icon: Icons.edit_outlined, activeIcon: Icons.edit, label: t.navEditor),
+      NavItem(
+          icon: Icons.layers_outlined,
+          activeIcon: Icons.layers,
+          label: t.navBatch),
+      NavItem(
+          icon: Icons.settings_outlined,
+          activeIcon: Icons.settings,
+          label: t.navSettings),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +64,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             FloatingNavBar(
               currentIndex: _navIndex,
               onTap: (i) => setState(() => _navIndex = i),
-              items: _navItems,
+              items: _navItems(context),
             ),
         ],
       ),
@@ -86,6 +94,7 @@ class _HomeDashboard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     final credits = ref.watch(billingProvider).credits;
     final history = historyService.all();
     // The floating bar lifts itself by the system inset, so the scrollable
@@ -105,13 +114,13 @@ class _HomeDashboard extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Welcome 👋',
+                      Text(t.homeWelcomeBack,
                           style: Theme.of(context).textTheme.bodyLarge),
                       const SizedBox(height: 4),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         alignment: Alignment.centerLeft,
-                        child: Text('ProductChat Studio',
+                        child: Text(t.appName,
                             maxLines: 1,
                             style: Theme.of(context).textTheme.displayLarge),
                       ),
@@ -257,11 +266,10 @@ class _HomeDashboard extends ConsumerWidget {
                         children: [
                           const Icon(Icons.photo_library_outlined, size: 44),
                           const SizedBox(height: 8),
-                          const Text('No projects yet'),
+                          Text(t.homeNoProjects),
                           TextButton(
                               onPressed: () => context.push('/chat'),
-                              child: const Text(
-                                  'Create your first product photo')),
+                              child: Text(t.homeCreateFirst)),
                         ],
                       ),
                     ),
@@ -323,6 +331,9 @@ class _HomeDashboard extends ConsumerWidget {
     if (picked == null) return;
     if (!context.mounted) return;
 
+    // Read before the next await: the widget may be gone by the time the
+    // snackbar is built, and a lookup then would throw.
+    final t = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = GoRouter.of(context);
 
@@ -369,7 +380,7 @@ class _HomeDashboard extends ConsumerWidget {
       messenger.showSnackBar(
         SnackBar(
             content: Text(
-                friendlyError(result.error, fallback: 'That did not work.'))),
+                friendlyError(result.error, fallback: t.errorGeneric))),
       );
       return;
     }

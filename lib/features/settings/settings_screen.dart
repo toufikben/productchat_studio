@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants.dart';
 import '../../core/feature_flags.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/billing_service.dart';
 import '../../widgets/beta_badge.dart';
 import '../../widgets/floating_nav_bar.dart';
@@ -42,12 +43,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final isPro = _billing.proService.isPro;
     final isLifetime = _billing.proService.isLifetime;
     final expiry = _billing.proService.expiry;
     final navClearance = 32.0 + NavBarClearance.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(t.settingsTitle)),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 16, 16, navClearance),
@@ -57,15 +59,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 leading: Icon(
                     isPro ? Icons.verified : Icons.account_circle_outlined),
                 title: Text(isLifetime
-                    ? 'Lifetime active'
+                    ? t.settingsTierLifetime
                     : isPro
-                        ? 'Pro active'
-                        : 'Free tier'),
+                        ? t.settingsTierPro
+                        : t.settingsTierFree),
                 subtitle: Text(
                   isLifetime
-                      ? 'Permanent local entitlement.'
+                      ? t.settingsTierLifetimeSub
                       : isPro
-                          ? 'Expires: ${expiry?.toLocal() ?? 'managed by Google Play'}'
+                          ? '${t.settingsPro}: '
+                              '${expiry?.toLocal() ?? t.settingsManagedByPlay}'
                           // The allowance comes from the constant, not from a
                           // number typed here: this string said "3" and would
                           // have kept saying 3 after the quota changed.
@@ -84,29 +87,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.restore),
-              label: const Text('Restore purchases'),
+              label: Text(t.settingsRestorePurchases),
             ),
             OutlinedButton.icon(
               onPressed: () => context.push('/paywall'),
               icon: const Icon(Icons.workspace_premium_outlined),
-              label: const Text('View Pro and Lifetime plans'),
+              label: Text(t.settingsViewPlans),
             ),
             ListTile(
               leading: const Icon(Icons.receipt_long),
-              title: const Text('Subscription Status'),
-              subtitle: const Text('Manage your plan'),
+              title: Text(t.settingsSubscriptionStatus),
+              subtitle: Text(t.settingsManagePlan),
               onTap: () => context.push('/subscription-status'),
             ),
             if (FeatureFlags.isEnabled('promoCode'))
               ListTile(
                 leading: const Icon(Icons.card_giftcard),
-                title: const Text('Promo Code'),
-                subtitle: const Text('Redeem a code'),
+                title: Text(t.settingsPromoCode),
+                subtitle: Text(t.settingsRedeemCode),
                 onTap: () => context.push('/promo-code'),
               ),
             ListTile(
               leading: const Icon(Icons.language),
-              title: const Text('Language'),
+              title: Text(t.settingsLanguage),
               subtitle:
                   Text(_languageName(localeController.locale.languageCode)),
               onTap: _chooseLanguage,
@@ -115,9 +118,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (FeatureFlags.isEnabled('brandIdentity'))
               ListTile(
                 leading: const Icon(Icons.branding_watermark_outlined),
-                title: const Text('Brand Identity'),
+                title: Text(t.settingsBrand),
                 subtitle: Text(
-                    isPro ? 'Configure locally' : 'Pro or Lifetime required'),
+                    isPro ? t.settingsConfigureLocally : t.settingsProRequired),
                 trailing: FeatureFlags.isBeta('brandIdentity')
                     ? BetaBadge(
                         message: FeatureFlags.flag('brandIdentity').betaMessage)
@@ -126,37 +129,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ListTile(
               leading: const Icon(Icons.analytics_outlined),
-              title: const Text('Analytics'),
-              subtitle: const Text('Local usage statistics'),
+              title: Text(t.settingsAnalytics),
+              subtitle: Text(t.settingsLocalUsage),
               onTap: () => context.push('/analytics'),
             ),
             if (FeatureFlags.isEnabled('referral'))
               ListTile(
                 leading: const Icon(Icons.card_giftcard_outlined),
-                title: const Text('Invite friends'),
-                subtitle: const Text('Earn credits with referrals'),
+                title: Text(t.settingsInviteFriends),
+                subtitle: Text(t.settingsEarnCredits),
                 onTap: () => context.push('/referral'),
               ),
             ListTile(
               leading: const Icon(Icons.map_outlined),
-              title: const Text('Product roadmap'),
-              subtitle: const Text('See upcoming features'),
+              title: Text(t.settingsRoadmap),
+              subtitle: Text(t.settingsSeeUpcoming),
               onTap: () => context.push('/roadmap'),
             ),
             ListTile(
               leading: const Icon(Icons.history),
-              title: const Text('History'),
+              title: Text(t.historyTitle),
               subtitle: Text(isPro
-                  ? 'Full successful edit history'
-                  : 'Latest 5 successful edits'),
+                  ? t.settingsFullHistory
+                  : t.settingsLatestFive),
               onTap: () => context.push('/history'),
             ),
             if (FeatureFlags.isEnabled('batchProcessing'))
               ListTile(
                 leading: const Icon(Icons.collections_outlined),
-                title: const Text('Batch processing'),
+                title: Text(t.settingsBatchProcessing),
                 subtitle: Text(
-                    isPro ? 'Up to 100 images' : 'Pro or Lifetime required'),
+                    isPro ? t.settingsUpTo100 : t.settingsProRequired),
                 trailing: FeatureFlags.isBeta('batchProcessing')
                     ? BetaBadge(
                         message:
@@ -167,7 +170,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             if (FeatureFlags.isEnabled('modelCenter'))
               ListTile(
                 leading: const Icon(Icons.auto_awesome_outlined),
-                title: const Text('Models and capabilities'),
+                title: Text(t.settingsModelsAndCapabilities),
                 trailing: FeatureFlags.isBeta('modelCenter')
                     ? BetaBadge(
                         message: FeatureFlags.flag('modelCenter').betaMessage)
@@ -176,97 +179,97 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ListTile(
               leading: const Icon(Icons.help_outline),
-              title: const Text('FAQ'),
+              title: Text(t.settingsFAQ),
               onTap: () => context.push('/faq'),
             ),
             ListTile(
               leading: const Icon(Icons.support_agent_outlined),
-              title: const Text('Support'),
+              title: Text(t.settingsSupport),
               onTap: () => context.push('/support'),
             ),
             ListTile(
               leading: const Icon(Icons.policy_outlined),
-              title: const Text('Privacy and Terms'),
+              title: Text(t.settingsPrivacyAndTerms),
               onTap: () => context.push('/terms'),
             ),
             ListTile(
               leading: const Icon(Icons.menu_book_outlined),
-              title: const Text('Recipes'),
+              title: Text(t.actionRecipes),
               onTap: () => context.push('/recipes'),
             ),
             ListTile(
               leading: const Icon(Icons.fact_check_outlined),
-              title: const Text('Review checklist'),
+              title: Text(t.settingsReviewChecklist),
               onTap: () => context.push('/compliance'),
             ),
             ListTile(
               leading: const Icon(Icons.play_circle_outline),
-              title: const Text('Getting started'),
+              title: Text(t.settingsGettingStarted),
               onTap: () => context.push('/onboarding'),
             ),
             const Divider(height: 28),
             ListTile(
               leading: const Icon(Icons.info_outline),
-              title: const Text('About'),
-              subtitle: const Text('Version, links, credits'),
+              title: Text(t.settingsAbout),
+              subtitle: Text(t.settingsAboutSub),
               onTap: () => context.push('/about'),
             ),
             ListTile(
               leading: const Icon(Icons.system_update),
-              title: const Text('Check for Updates'),
-              subtitle: const Text('Get the latest version'),
+              title: Text(t.settingsUpdate),
+              subtitle: Text(t.settingsGetLatest),
               onTap: () => context.push('/update'),
             ),
             ListTile(
               leading: const Icon(Icons.favorite_border),
-              title: const Text('Favorites'),
-              subtitle: const Text('Your saved images'),
+              title: Text(t.settingsFavorites),
+              subtitle: Text(t.settingsYourSavedImages),
               onTap: () => context.push('/favorites'),
             ),
             ListTile(
               leading: const Icon(Icons.share_outlined),
-              title: const Text('Send Feedback'),
-              subtitle: const Text('Help us improve'),
+              title: Text(t.settingsFeedback),
+              subtitle: Text(t.settingsHelpUsImprove),
               onTap: () => context.push('/feedback'),
             ),
             ListTile(
               leading: const Icon(Icons.tune),
-              title: const Text('Editor Presets'),
-              subtitle: const Text('Save operation combinations'),
+              title: Text(t.settingsEditorPresets),
+              subtitle: Text(t.settingsSaveCombinations),
               onTap: () => context.push('/presets'),
             ),
             if (FeatureFlags.isEnabled('marketplace'))
               ListTile(
                 leading: const Icon(Icons.store),
-                title: const Text('Marketplace Integration'),
-                subtitle: const Text('Shopify, WooCommerce'),
+                title: Text(t.settingsMarketplace),
+                subtitle: Text(t.settingsMarketplaceSub),
                 onTap: () => context.push('/marketplace'),
               ),
             if (kDebugMode)
               ListTile(
                 leading: const Icon(Icons.developer_mode),
-                title: const Text('Developer Options'),
+                title: Text(t.settingsDeveloper),
                 onTap: () => context.push('/developer'),
               ),
             const Divider(height: 28),
-            const Text('Voice & Audio',
-                style: TextStyle(fontWeight: FontWeight.w600)),
+            Text(t.settingsVoiceAndAudio,
+                style: const TextStyle(fontWeight: FontWeight.w600)),
             ListTile(
               leading: const Icon(Icons.record_voice_over),
-              title: const Text('Voice Settings'),
-              subtitle: const Text('Language, speed, pitch'),
+              title: Text(t.settingsVoiceSettings),
+              subtitle: Text(t.settingsLanguageSpeedPitch),
               onTap: () => context.push('/voice-settings'),
             ),
             ListTile(
               leading: const Icon(Icons.mic_none),
-              title: const Text('Voice Presets'),
-              subtitle: const Text('Saved voice commands'),
+              title: Text(t.settingsVoicePresets),
+              subtitle: Text(t.settingsSavedVoiceCommands),
               onTap: () => context.push('/voice-presets'),
             ),
             ListTile(
               leading: const Icon(Icons.search),
-              title: const Text('Voice Search'),
-              subtitle: const Text('Search history by voice'),
+              title: Text(t.settingsVoiceSearch),
+              subtitle: Text(t.settingsSearchByVoice),
               onTap: () => context.push('/voice-search'),
             ),
             if (_message != null)

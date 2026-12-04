@@ -1,0 +1,42 @@
+Localise the Chat and Home screens
+
+Chat and Home are the first two screens a user meets: the dashboard is the
+first thing drawn after the splash, and Chat holds the primary actions. Both
+were still English-only, so a non-English user's whole first impression was
+in the wrong language even though the editor and settings had been
+translated.
+
+Chat: every button label, both accessibility hints, the tier card and all
+three failure fallbacks now come from AppLocalizations. The hints matter
+more than they look - a Semantics label is read aloud, so an English one
+means TalkBack and VoiceOver announce a different language than the one on
+screen.
+
+Home: the five navigation labels were a `const` list built once at field
+initialisation, which is why they could not be localised before. They are
+now built per frame from the localisation lookup. The welcome line, the
+empty-projects state and the dashboard's catch-all failure snackbar follow.
+
+Keys: 5 chat strings plus 23 shared ones across all sixteen locales. The
+Free-tier subtitle carries the monthly allowance as a {count} placeholder
+rather than a literal, so it keeps tracking AppConstants.freeMonthlyQuota.
+
+Two tooling fixes came out of this:
+
+- tool/fix_arb_commas.dart treated a metadata opener (`"@key": {`) as a
+  value line and appended a comma after the brace, producing `{,` and
+  breaking the file. It now distinguishes openers from values and also
+  repairs the `{,` an earlier run left behind.
+- tool/add_chat_extra_arb.dart writes no metadata blocks at all, which is
+  what avoided repeating the same corruption.
+
+test/chat_home_l10n_test.dart guards the result in eight cases: key presence
+across locales, translation actually differing from English, native script
+for the eight locales that have one, the quota placeholder, and two
+structural rules that no chat or home label may be a literal. Verified by
+reintroducing a hard-coded label, which the suite caught.
+
+Known exception, documented in the test: the navigation labels are genuine
+loanwords in German, Spanish, Italian, Portuguese and Indonesian, so they
+legitimately match English there. The native-script case covers the locales
+where matching English would mean the key was skipped.

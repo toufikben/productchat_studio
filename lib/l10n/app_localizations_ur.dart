@@ -613,4 +613,182 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get editorExported => 'برآمد ہو گیا';
+
+  @override
+  String get settingsTitle => 'ترتیبات';
+
+  @override
+  String get settingsTierLifetime => 'لائف ٹائم فعال';
+
+  @override
+  String get settingsTierPro => 'پرو فعال';
+
+  @override
+  String get settingsTierFree => 'مفت';
+
+  @override
+  String get settingsTierLifetimeSub => 'مستقل مقامی لائسنس۔';
+
+  @override
+  String get settingsRestorePurchases => 'خریداری بحال کریں';
+
+  @override
+  String get settingsViewPlans => 'پرو اور لائف ٹائم پلانز دیکھیں';
+
+  @override
+  String get settingsSubscriptionStatus => 'سبسکرپشن کی حالت';
+
+  @override
+  String get settingsManagePlan => 'اپنا پلان منظم کریں';
+
+  @override
+  String get settingsPromoCode => 'پرومو کوڈ';
+
+  @override
+  String get settingsRedeemCode => 'کوڈ استعمال کریں';
+
+  @override
+  String get settingsLocalUsage => 'مقامی استعمال کے اعداد و شمار';
+
+  @override
+  String get settingsInviteFriends => 'دوستوں کو مدعو کریں';
+
+  @override
+  String get settingsEarnCredits => 'ریفرل سے کریڈٹس کمائیں';
+
+  @override
+  String get settingsSeeUpcoming => 'آنے والی خصوصیات دیکھیں';
+
+  @override
+  String get settingsBatchProcessing => 'بیچ پروسیسنگ';
+
+  @override
+  String get settingsModelsAndCapabilities => 'ماڈلز اور صلاحیتیں';
+
+  @override
+  String get settingsPrivacyAndTerms => 'رازداری اور شرائط';
+
+  @override
+  String get settingsReviewChecklist => 'جائزہ فہرست';
+
+  @override
+  String get settingsGettingStarted => 'شروعات';
+
+  @override
+  String get settingsAboutSub => 'ورژن، لنکس، کریڈٹس';
+
+  @override
+  String get settingsGetLatest => 'تازہ ترین ورژن حاصل کریں';
+
+  @override
+  String get settingsYourSavedImages => 'آپ کی محفوظ تصاویر';
+
+  @override
+  String get settingsHelpUsImprove => 'بہتری میں مدد کریں';
+
+  @override
+  String get settingsEditorPresets => 'ایڈیٹر پریسیٹس';
+
+  @override
+  String get settingsSaveCombinations => 'آپریشنز کے امتزاج محفوظ کریں';
+
+  @override
+  String get settingsMarketplaceSub => 'شاپفائی، ووکامرس';
+
+  @override
+  String get settingsVoiceAndAudio => 'آواز اور آڈیو';
+
+  @override
+  String get settingsVoiceSettings => 'آواز کی ترتیبات';
+
+  @override
+  String get settingsLanguageSpeedPitch => 'زبان، رفتار، پچ';
+
+  @override
+  String get settingsVoicePresets => 'آواز پریسیٹس';
+
+  @override
+  String get settingsSavedVoiceCommands => 'محفوظ صوتی کمانڈز';
+
+  @override
+  String get settingsVoiceSearch => 'صوتی تلاش';
+
+  @override
+  String get settingsSearchByVoice => 'آواز سے تاریخ تلاش کریں';
+
+  @override
+  String get settingsConfigureLocally => 'مقامی طور پر ترتیب دیں';
+
+  @override
+  String get settingsProRequired => 'پرو یا لائف ٹائم درکار';
+
+  @override
+  String get settingsFullHistory => 'مکمل کامیاب ترمیم کی تاریخ';
+
+  @override
+  String get settingsLatestFive => 'آخری 5 کامیاب ترمیمات';
+
+  @override
+  String get settingsUpTo100 => '100 تصاویر تک';
+
+  @override
+  String get settingsManagedByPlay => 'Google Play کے زیر انتظام';
+
+  @override
+  String get chatSelectImage => 'مصنوعات کی تصویر منتخب کریں';
+
+  @override
+  String get chatChangeImage => 'تصویر تبدیل کریں';
+
+  @override
+  String get chatSmartSuggestions => 'ہوشیار تجاویز';
+
+  @override
+  String get chatProEnabled => 'پرو فعال';
+
+  @override
+  String get chatProEnabledSub => 'تمام دستیاب مقامی کارروائیاں فعال ہیں۔';
+
+  @override
+  String chatFreeSub(int count) {
+    return 'تمام اوزار، ماہانہ $count تصاویر • واٹر مارک';
+  }
+
+  @override
+  String get chatRemoveBg => 'پس منظر ہٹائیں';
+
+  @override
+  String get chatSmartProductPhoto => 'ہوشیار مصنوعات کی تصویر';
+
+  @override
+  String get chatOpenEditor => 'ایڈیٹر کھولیں';
+
+  @override
+  String get chatSelectToBegin =>
+      'شروع کرنے کے لیے مصنوعات کی تصویر منتخب کریں';
+
+  @override
+  String get homeNoProjects => 'ابھی کوئی پروجیکٹ نہیں';
+
+  @override
+  String get homeCreateFirst => 'اپنی پہلی مصنوعات کی تصویر بنائیں';
+
+  @override
+  String get homeWelcomeBack => 'خوش آمدید';
+
+  @override
+  String get chatRemoveBgHint => 'اس تصویر کا پس منظر ہٹائیں';
+
+  @override
+  String get chatSmartPhotoHint =>
+      'اسی ڈیوائس پر ہوشیار مصنوعات کی تصویر بنائیں';
+
+  @override
+  String get chatBgFailed => 'پس منظر ہٹانا ناکام رہا۔';
+
+  @override
+  String get chatSmartFailed => 'ہوشیار مصنوعات کی تصویر ناکام رہی۔';
+
+  @override
+  String get chatPickFailed => 'یہ تصویر کھولنا ناکام رہا۔';
 }
