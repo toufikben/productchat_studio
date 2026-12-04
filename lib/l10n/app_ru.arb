@@ -273,5 +273,18 @@
   "suggestSmallTitle": "Товар выглядит мелко",
   "suggestSmallBody": "Товар занимает {percent}% кадра. Обрезать ближе?",
   "suggestAspectTitle": "Не квадрат",
-  "suggestAspectBody": "Маркетплейсы предпочитают 1:1"
+  "suggestAspectBody": "Маркетплейсы предпочитают 1:1",
+  "splashTagline": "ИИ на устройстве для фото товаров",
+  "batchUnderDevelopment": "Пакетная обработка пока недоступна",
+  "batchEnabled": "Пакетная обработка включена",
+  "batchRequiresPro": "Пакетная обработка требует Pro или Lifetime",
+  "batchUpTo100": "До 100 изображений за операцию.",
+  "batchChooseOperation": "Выберите операцию",
+  "batchSameOperation": "Ко всем выбранным фото применяется одна и та же операция.",
+  "batchSelectImages": "Выбрать фото",
+  "batchRetryFailed": "Повторить неудачные ({count})",
+  "batchRetryItem": "Повторить это фото",
+  "batchPause": "Приостановить",
+  "batchResume": "Продолжить",
+  "batchAddShadow": "Добавить тень"
 }

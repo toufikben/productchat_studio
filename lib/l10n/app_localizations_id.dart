@@ -488,7 +488,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get batchProcess => 'Proses semua';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total diproses';
   }
 
@@ -842,4 +842,46 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'Marketplace lebih suka 1:1';
+
+  @override
+  String get splashTagline => 'AI di perangkat untuk foto produk';
+
+  @override
+  String get batchUnderDevelopment => 'Pemrosesan batch belum tersedia';
+
+  @override
+  String get batchEnabled => 'Batch aktif';
+
+  @override
+  String get batchRequiresPro => 'Batch memerlukan Pro atau Lifetime';
+
+  @override
+  String get batchUpTo100 => 'Hingga 100 gambar per operasi.';
+
+  @override
+  String get batchChooseOperation => 'Pilih operasi';
+
+  @override
+  String get batchSameOperation =>
+      'Operasi lokal yang sama diterapkan ke setiap gambar.';
+
+  @override
+  String get batchSelectImages => 'Pilih gambar';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'Coba lagi yang gagal ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'Coba lagi gambar ini';
+
+  @override
+  String get batchPause => 'Jeda';
+
+  @override
+  String get batchResume => 'Lanjutkan';
+
+  @override
+  String get batchAddShadow => 'Tambah bayangan';
 }

@@ -485,7 +485,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get batchProcess => '모두 처리';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total 처리됨';
   }
 
@@ -839,4 +839,45 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get suggestAspectBody => '마켓플레이스는 1:1을 선호합니다';
+
+  @override
+  String get splashTagline => '기기 내 AI로 제품 사진 편집';
+
+  @override
+  String get batchUnderDevelopment => '일괄 처리는 아직 사용할 수 없습니다';
+
+  @override
+  String get batchEnabled => '일괄 처리 활성';
+
+  @override
+  String get batchRequiresPro => '일괄 처리에는 Pro 또는 평생 이용권이 필요합니다';
+
+  @override
+  String get batchUpTo100 => '한 번에 최대 100장까지.';
+
+  @override
+  String get batchChooseOperation => '작업 선택';
+
+  @override
+  String get batchSameOperation => '선택한 모든 이미지에 같은 기기 내 작업을 적용합니다.';
+
+  @override
+  String get batchSelectImages => '이미지 선택';
+
+  @override
+  String batchRetryFailed(int count) {
+    return '실패 항목 다시 시도 ($count)';
+  }
+
+  @override
+  String get batchRetryItem => '이 이미지 다시 시도';
+
+  @override
+  String get batchPause => '일시 중지';
+
+  @override
+  String get batchResume => '계속';
+
+  @override
+  String get batchAddShadow => '그림자 추가';
 }

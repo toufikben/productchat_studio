@@ -273,5 +273,18 @@
   "suggestSmallTitle": "Ürün küçük görünüyor",
   "suggestSmallBody": "Ürün karenin %{percent} kadarını dolduruyor. Daha yakın kırpılsın mı?",
   "suggestAspectTitle": "Kare değil",
-  "suggestAspectBody": "Pazaryerleri 1:1 tercih eder"
+  "suggestAspectBody": "Pazaryerleri 1:1 tercih eder",
+  "splashTagline": "Ürün fotoğrafları için cihaz içi yapay zekâ",
+  "batchUnderDevelopment": "Toplu işleme henüz kullanılamıyor",
+  "batchEnabled": "Toplu işleme etkin",
+  "batchRequiresPro": "Toplu işleme Pro veya Ömürlük gerektirir",
+  "batchUpTo100": "İşlem başına 100 görsele kadar.",
+  "batchChooseOperation": "İşlem seç",
+  "batchSameOperation": "Seçilen her görsele aynı yerel işlem uygulanır.",
+  "batchSelectImages": "Görsel seç",
+  "batchRetryFailed": "Başarısızları yeniden dene ({count})",
+  "batchRetryItem": "Bu görseli yeniden dene",
+  "batchPause": "Duraklat",
+  "batchResume": "Sürdür",
+  "batchAddShadow": "Gölge ekle"
 }

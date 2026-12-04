@@ -485,7 +485,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get batchProcess => '全部处理';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '已处理 $done/$total';
   }
 
@@ -839,4 +839,45 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get suggestAspectBody => '电商平台更偏好 1:1 方图';
+
+  @override
+  String get splashTagline => '设备端 AI，专为商品图';
+
+  @override
+  String get batchUnderDevelopment => '批量处理暂不可用';
+
+  @override
+  String get batchEnabled => '批量已启用';
+
+  @override
+  String get batchRequiresPro => '批量处理需要专业版或终身版';
+
+  @override
+  String get batchUpTo100 => '每次最多处理 100 张。';
+
+  @override
+  String get batchChooseOperation => '选择处理方式';
+
+  @override
+  String get batchSameOperation => '所有选中的图片都会执行同一种本地处理。';
+
+  @override
+  String get batchSelectImages => '选择图片';
+
+  @override
+  String batchRetryFailed(int count) {
+    return '重试失败项（$count）';
+  }
+
+  @override
+  String get batchRetryItem => '重试这张图片';
+
+  @override
+  String get batchPause => '暂停';
+
+  @override
+  String get batchResume => '继续';
+
+  @override
+  String get batchAddShadow => '添加阴影';
 }

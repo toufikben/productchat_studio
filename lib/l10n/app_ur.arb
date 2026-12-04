@@ -273,5 +273,18 @@
   "suggestSmallTitle": "مصنوعات چھوٹی لگتی ہے",
   "suggestSmallBody": "مصنوعات فریم کا {percent}% بھرتی ہے۔ قریب سے کراپ کریں؟",
   "suggestAspectTitle": "مربع نہیں",
-  "suggestAspectBody": "مارکیٹ پلیسز 1:1 پسند کرتے ہیں"
+  "suggestAspectBody": "مارکیٹ پلیسز 1:1 پسند کرتے ہیں",
+  "splashTagline": "مصنوعات کی تصاویر کے لیے ڈیوائس پر AI",
+  "batchUnderDevelopment": "بیچ پروسیسنگ ابھی دستیاب نہیں",
+  "batchEnabled": "بیچ فعال",
+  "batchRequiresPro": "بیچ کے لیے پرو یا لائف ٹائم درکار ہے",
+  "batchUpTo100": "فی کارروائی 100 تصاویر تک۔",
+  "batchChooseOperation": "کارروائی منتخب کریں",
+  "batchSameOperation": "ہر منتخب تصویر پر وہی مقامی کارروائی لاگو ہوتی ہے۔",
+  "batchSelectImages": "تصاویر منتخب کریں",
+  "batchRetryFailed": "ناکام دوبارہ آزمائیں ({count})",
+  "batchRetryItem": "اس تصویر کو دوبارہ آزمائیں",
+  "batchPause": "روکیں",
+  "batchResume": "جاری رکھیں",
+  "batchAddShadow": "سایہ شامل کریں"
 }

@@ -273,5 +273,18 @@
   "suggestSmallTitle": "商品が小さく見える",
   "suggestSmallBody": "商品が画面の{percent}%を占めています。もっと寄ってトリミングしますか？",
   "suggestAspectTitle": "正方形ではない",
-  "suggestAspectBody": "マーケットプレイスは1:1が主流です"
+  "suggestAspectBody": "マーケットプレイスは1:1が主流です",
+  "splashTagline": "端末内AIで商品写真を編集",
+  "batchUnderDevelopment": "バッチ処理はまだ利用できません",
+  "batchEnabled": "バッチ有効",
+  "batchRequiresPro": "バッチには Pro または Lifetime が必要です",
+  "batchUpTo100": "1回の処理で最大100枚。",
+  "batchChooseOperation": "処理を選択",
+  "batchSameOperation": "選んだすべての画像に同じローカル処理を適用します。",
+  "batchSelectImages": "画像を選択",
+  "batchRetryFailed": "失敗分を再試行（{count}）",
+  "batchRetryItem": "この画像を再試行",
+  "batchPause": "一時停止",
+  "batchResume": "再開",
+  "batchAddShadow": "影を追加"
 }

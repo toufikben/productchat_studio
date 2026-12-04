@@ -488,7 +488,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get batchProcess => 'Procesar todo';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total procesados';
   }
 
@@ -846,4 +846,47 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'Los marketplaces prefieren 1:1';
+
+  @override
+  String get splashTagline => 'IA en el dispositivo para fotos de producto';
+
+  @override
+  String get batchUnderDevelopment =>
+      'El procesamiento por lotes aún no está disponible';
+
+  @override
+  String get batchEnabled => 'Lotes activados';
+
+  @override
+  String get batchRequiresPro => 'Los lotes requieren Pro o Lifetime';
+
+  @override
+  String get batchUpTo100 => 'Hasta 100 imágenes por operación.';
+
+  @override
+  String get batchChooseOperation => 'Elige una operación';
+
+  @override
+  String get batchSameOperation =>
+      'Se aplica la misma operación local a todas las imágenes.';
+
+  @override
+  String get batchSelectImages => 'Elegir imágenes';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'Reintentar las fallidas ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'Reintentar esta imagen';
+
+  @override
+  String get batchPause => 'Pausar';
+
+  @override
+  String get batchResume => 'Reanudar';
+
+  @override
+  String get batchAddShadow => 'Añadir sombra';
 }

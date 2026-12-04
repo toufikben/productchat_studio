@@ -273,5 +273,18 @@
   "suggestSmallTitle": "المنتج يبدو صغيراً",
   "suggestSmallBody": "المنتج يشغل {percent}% من الإطار. تقريب القص؟",
   "suggestAspectTitle": "ليست مربعة",
-  "suggestAspectBody": "المتاجر تفضّل مربعاً 1:1"
+  "suggestAspectBody": "المتاجر تفضّل مربعاً 1:1",
+  "splashTagline": "ذكاء اصطناعي على جهازك لصور المنتجات",
+  "batchUnderDevelopment": "المعالجة بالدفعات غير متاحة بعد",
+  "batchEnabled": "الدفعات مُفعّلة",
+  "batchRequiresPro": "الدفعات تتطلب النسخة الاحترافية أو مدى الحياة",
+  "batchUpTo100": "حتى 100 صورة في العملية الواحدة.",
+  "batchChooseOperation": "اختر العملية",
+  "batchSameOperation": "تُطبَّق العملية نفسها على كل صورة مختارة.",
+  "batchSelectImages": "اختر الصور",
+  "batchRetryFailed": "أعد المحاولة للفاشلة ({count})",
+  "batchRetryItem": "أعد محاولة هذه الصورة",
+  "batchPause": "إيقاف مؤقت",
+  "batchResume": "متابعة",
+  "batchAddShadow": "أضف ظلاً"
 }

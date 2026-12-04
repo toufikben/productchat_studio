@@ -273,5 +273,18 @@
   "suggestSmallTitle": "محصول کوچک به نظر می‌رسد",
   "suggestSmallBody": "محصول {percent}% کادر را پر می‌کند. نزدیک‌تر برش بزنیم؟",
   "suggestAspectTitle": "مربعی نیست",
-  "suggestAspectBody": "بازارها نسبت ۱:۱ را ترجیح می‌دهند"
+  "suggestAspectBody": "بازارها نسبت ۱:۱ را ترجیح می‌دهند",
+  "splashTagline": "هوش مصنوعی روی دستگاه برای عکس محصول",
+  "batchUnderDevelopment": "پردازش دسته‌ای هنوز در دسترس نیست",
+  "batchEnabled": "پردازش دسته‌ای فعال",
+  "batchRequiresPro": "پردازش دسته‌ای نیازمند نسخه حرفه‌ای یا مادام‌العمر است",
+  "batchUpTo100": "تا ۱۰۰ عکس در هر عملیات.",
+  "batchChooseOperation": "یک عملیات انتخاب کنید",
+  "batchSameOperation": "همان عملیات محلی روی همه عکس‌های انتخاب‌شده اعمال می‌شود.",
+  "batchSelectImages": "انتخاب تصاویر",
+  "batchRetryFailed": "تلاش دوباره برای ناموفق‌ها ({count})",
+  "batchRetryItem": "این عکس را دوباره امتحان کنید",
+  "batchPause": "توقف موقت",
+  "batchResume": "ادامه",
+  "batchAddShadow": "افزودن سایه"
 }

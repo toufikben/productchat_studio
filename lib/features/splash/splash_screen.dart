@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/notification_service.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -55,13 +56,13 @@ class _SplashScreenState extends State<SplashScreen> {
                     .scale(duration: 600.ms, curve: Curves.easeOutBack)
                     .fadeIn(),
                 const SizedBox(height: 24),
-                Text('ProductChat Studio',
+                Text(AppLocalizations.of(c).appName,
                         style: Theme.of(c).textTheme.displayLarge)
                     .animate()
                     .fadeIn(delay: 300.ms)
                     .slideY(begin: 0.3),
                 const SizedBox(height: 8),
-                Text('Conversational AI for Product Photos',
+                Text(AppLocalizations.of(c).splashTagline,
                         style: Theme.of(c).textTheme.bodyMedium)
                     .animate()
                     .fadeIn(delay: 500.ms),

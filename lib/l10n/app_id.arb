@@ -273,5 +273,18 @@
   "suggestSmallTitle": "Produk terlihat kecil",
   "suggestSmallBody": "Produk mengisi {percent}% bingkai. Pangkas lebih dekat?",
   "suggestAspectTitle": "Tidak persegi",
-  "suggestAspectBody": "Marketplace lebih suka 1:1"
+  "suggestAspectBody": "Marketplace lebih suka 1:1",
+  "splashTagline": "AI di perangkat untuk foto produk",
+  "batchUnderDevelopment": "Pemrosesan batch belum tersedia",
+  "batchEnabled": "Batch aktif",
+  "batchRequiresPro": "Batch memerlukan Pro atau Lifetime",
+  "batchUpTo100": "Hingga 100 gambar per operasi.",
+  "batchChooseOperation": "Pilih operasi",
+  "batchSameOperation": "Operasi lokal yang sama diterapkan ke setiap gambar.",
+  "batchSelectImages": "Pilih gambar",
+  "batchRetryFailed": "Coba lagi yang gagal ({count})",
+  "batchRetryItem": "Coba lagi gambar ini",
+  "batchPause": "Jeda",
+  "batchResume": "Lanjutkan",
+  "batchAddShadow": "Tambah bayangan"
 }

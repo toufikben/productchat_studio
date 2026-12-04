@@ -486,7 +486,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get batchProcess => 'معالجة الكل';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return 'تم $done/$total';
   }
 
@@ -840,4 +840,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'المتاجر تفضّل مربعاً 1:1';
+
+  @override
+  String get splashTagline => 'ذكاء اصطناعي على جهازك لصور المنتجات';
+
+  @override
+  String get batchUnderDevelopment => 'المعالجة بالدفعات غير متاحة بعد';
+
+  @override
+  String get batchEnabled => 'الدفعات مُفعّلة';
+
+  @override
+  String get batchRequiresPro =>
+      'الدفعات تتطلب النسخة الاحترافية أو مدى الحياة';
+
+  @override
+  String get batchUpTo100 => 'حتى 100 صورة في العملية الواحدة.';
+
+  @override
+  String get batchChooseOperation => 'اختر العملية';
+
+  @override
+  String get batchSameOperation => 'تُطبَّق العملية نفسها على كل صورة مختارة.';
+
+  @override
+  String get batchSelectImages => 'اختر الصور';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'أعد المحاولة للفاشلة ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'أعد محاولة هذه الصورة';
+
+  @override
+  String get batchPause => 'إيقاف مؤقت';
+
+  @override
+  String get batchResume => 'متابعة';
+
+  @override
+  String get batchAddShadow => 'أضف ظلاً';
 }

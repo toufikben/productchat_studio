@@ -485,7 +485,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get batchProcess => 'すべて処理';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total 処理済み';
   }
 
@@ -839,4 +839,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'マーケットプレイスは1:1が主流です';
+
+  @override
+  String get splashTagline => '端末内AIで商品写真を編集';
+
+  @override
+  String get batchUnderDevelopment => 'バッチ処理はまだ利用できません';
+
+  @override
+  String get batchEnabled => 'バッチ有効';
+
+  @override
+  String get batchRequiresPro => 'バッチには Pro または Lifetime が必要です';
+
+  @override
+  String get batchUpTo100 => '1回の処理で最大100枚。';
+
+  @override
+  String get batchChooseOperation => '処理を選択';
+
+  @override
+  String get batchSameOperation => '選んだすべての画像に同じローカル処理を適用します。';
+
+  @override
+  String get batchSelectImages => '画像を選択';
+
+  @override
+  String batchRetryFailed(int count) {
+    return '失敗分を再試行（$count）';
+  }
+
+  @override
+  String get batchRetryItem => 'この画像を再試行';
+
+  @override
+  String get batchPause => '一時停止';
+
+  @override
+  String get batchResume => '再開';
+
+  @override
+  String get batchAddShadow => '影を追加';
 }

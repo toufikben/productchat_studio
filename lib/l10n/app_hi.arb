@@ -273,5 +273,18 @@
   "suggestSmallTitle": "उत्पाद छोटा दिखता है",
   "suggestSmallBody": "उत्पाद फ़्रेम का {percent}% भरता है। और पास से क्रॉप करें?",
   "suggestAspectTitle": "वर्गाकार नहीं",
-  "suggestAspectBody": "मार्केटप्लेस 1:1 पसंद करते हैं"
+  "suggestAspectBody": "मार्केटप्लेस 1:1 पसंद करते हैं",
+  "splashTagline": "उत्पाद तस्वीरों के लिए डिवाइस पर AI",
+  "batchUnderDevelopment": "बैच प्रोसेसिंग अभी उपलब्ध नहीं है",
+  "batchEnabled": "बैच सक्षम",
+  "batchRequiresPro": "बैच के लिए प्रो या लाइफटाइम चाहिए",
+  "batchUpTo100": "प्रति ऑपरेशन 100 तस्वीरों तक।",
+  "batchChooseOperation": "ऑपरेशन चुनें",
+  "batchSameOperation": "हर चुनी गई तस्वीर पर वही स्थानीय ऑपरेशन लागू होता है।",
+  "batchSelectImages": "तस्वीरें चुनें",
+  "batchRetryFailed": "विफल को दोबारा आज़माएँ ({count})",
+  "batchRetryItem": "यह तस्वीर दोबारा आज़माएँ",
+  "batchPause": "रोकें",
+  "batchResume": "जारी रखें",
+  "batchAddShadow": "छाया जोड़ें"
 }

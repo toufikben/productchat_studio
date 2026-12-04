@@ -273,5 +273,18 @@
   "suggestSmallTitle": "제품이 작아 보입니다",
   "suggestSmallBody": "제품이 화면의 {percent}%를 차지합니다. 더 가깝게 자를까요?",
   "suggestAspectTitle": "정사각형이 아닙니다",
-  "suggestAspectBody": "마켓플레이스는 1:1을 선호합니다"
+  "suggestAspectBody": "마켓플레이스는 1:1을 선호합니다",
+  "splashTagline": "기기 내 AI로 제품 사진 편집",
+  "batchUnderDevelopment": "일괄 처리는 아직 사용할 수 없습니다",
+  "batchEnabled": "일괄 처리 활성",
+  "batchRequiresPro": "일괄 처리에는 Pro 또는 평생 이용권이 필요합니다",
+  "batchUpTo100": "한 번에 최대 100장까지.",
+  "batchChooseOperation": "작업 선택",
+  "batchSameOperation": "선택한 모든 이미지에 같은 기기 내 작업을 적용합니다.",
+  "batchSelectImages": "이미지 선택",
+  "batchRetryFailed": "실패 항목 다시 시도 ({count})",
+  "batchRetryItem": "이 이미지 다시 시도",
+  "batchPause": "일시 중지",
+  "batchResume": "계속",
+  "batchAddShadow": "그림자 추가"
 }

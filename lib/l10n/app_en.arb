@@ -302,5 +302,26 @@
   "@suggestSmallBody": {
     "description": "How much of the frame the product covers, as a whole percentage.",
     "placeholders": {"percent":{"type":"String"}}
-  }
+  },
+  "splashTagline": "On-device AI for product photos",
+  "batchUnderDevelopment": "Batch processing is not available yet",
+  "batchEnabled": "Batch enabled",
+  "batchRequiresPro": "Batch requires Pro or Lifetime",
+  "batchUpTo100": "Up to 100 images per operation.",
+  "batchChooseOperation": "Choose an operation",
+  "batchSameOperation": "The same local operation is applied to every chosen image.",
+  "batchSelectImages": "Select images",
+  "batchRetryFailed": "Retry failed ({count})",
+  "batchRetryItem": "Retry this image",
+  "@batchProgress": {
+    "description": "How many of the queued images are finished.",
+    "placeholders": {"done":{"type":"int"},"total":{"type":"int"}}
+  },
+  "@batchRetryFailed": {
+    "description": "Button label on the failed-items retry action, with the count.",
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "batchPause": "Pause",
+  "batchResume": "Resume",
+  "batchAddShadow": "Add shadow"
 }

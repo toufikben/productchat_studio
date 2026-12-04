@@ -273,5 +273,18 @@
   "suggestSmallTitle": "O produto parece pequeno",
   "suggestSmallBody": "O produto ocupa {percent}% do enquadramento. Recortar mais perto?",
   "suggestAspectTitle": "Não é quadrada",
-  "suggestAspectBody": "Os marketplaces preferem 1:1"
+  "suggestAspectBody": "Os marketplaces preferem 1:1",
+  "splashTagline": "IA no aparelho para fotos de produto",
+  "batchUnderDevelopment": "O processamento em lote ainda não está disponível",
+  "batchEnabled": "Lote ativado",
+  "batchRequiresPro": "O lote exige Pro ou Vitalício",
+  "batchUpTo100": "Até 100 imagens por operação.",
+  "batchChooseOperation": "Escolher operação",
+  "batchSameOperation": "A mesma operação local é aplicada a todas as imagens.",
+  "batchSelectImages": "Escolher imagens",
+  "batchRetryFailed": "Repetir as falhadas ({count})",
+  "batchRetryItem": "Repetir esta imagem",
+  "batchPause": "Pausar",
+  "batchResume": "Retomar",
+  "batchAddShadow": "Adicionar sombra"
 }

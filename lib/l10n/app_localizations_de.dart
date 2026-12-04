@@ -489,7 +489,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get batchProcess => 'Alle verarbeiten';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total verarbeitet';
   }
 
@@ -851,4 +851,48 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'Marktplätze bevorzugen 1:1';
+
+  @override
+  String get splashTagline => 'KI direkt auf dem Gerät für Produktfotos';
+
+  @override
+  String get batchUnderDevelopment =>
+      'Stapelverarbeitung ist noch nicht verfügbar';
+
+  @override
+  String get batchEnabled => 'Stapelverarbeitung aktiv';
+
+  @override
+  String get batchRequiresPro =>
+      'Stapelverarbeitung erfordert Pro oder Lifetime';
+
+  @override
+  String get batchUpTo100 => 'Bis zu 100 Bilder pro Vorgang.';
+
+  @override
+  String get batchChooseOperation => 'Vorgang wählen';
+
+  @override
+  String get batchSameOperation =>
+      'Derselbe lokale Vorgang wird auf alle Bilder angewandt.';
+
+  @override
+  String get batchSelectImages => 'Bilder wählen';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'Fehlgeschlagene wiederholen ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'Dieses Bild wiederholen';
+
+  @override
+  String get batchPause => 'Pausieren';
+
+  @override
+  String get batchResume => 'Fortsetzen';
+
+  @override
+  String get batchAddShadow => 'Schatten hinzufügen';
 }

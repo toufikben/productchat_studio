@@ -273,5 +273,18 @@
   "suggestSmallTitle": "商品显得偏小",
   "suggestSmallBody": "商品只占画面的 {percent}%，要拉近裁切吗？",
   "suggestAspectTitle": "不是正方形",
-  "suggestAspectBody": "电商平台更偏好 1:1 方图"
+  "suggestAspectBody": "电商平台更偏好 1:1 方图",
+  "splashTagline": "设备端 AI，专为商品图",
+  "batchUnderDevelopment": "批量处理暂不可用",
+  "batchEnabled": "批量已启用",
+  "batchRequiresPro": "批量处理需要专业版或终身版",
+  "batchUpTo100": "每次最多处理 100 张。",
+  "batchChooseOperation": "选择处理方式",
+  "batchSameOperation": "所有选中的图片都会执行同一种本地处理。",
+  "batchSelectImages": "选择图片",
+  "batchRetryFailed": "重试失败项（{count}）",
+  "batchRetryItem": "重试这张图片",
+  "batchPause": "暂停",
+  "batchResume": "继续",
+  "batchAddShadow": "添加阴影"
 }

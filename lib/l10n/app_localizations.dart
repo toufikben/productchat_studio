@@ -1074,11 +1074,11 @@ abstract class AppLocalizations {
   /// **'Process All'**
   String get batchProcess;
 
-  /// No description provided for @batchProgress.
+  /// How many of the queued images are finished.
   ///
   /// In en, this message translates to:
   /// **'{done}/{total} processed'**
-  String batchProgress(Object done, Object total);
+  String batchProgress(int done, int total);
 
   /// No description provided for @batchProOnly.
   ///
@@ -1769,6 +1769,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Marketplaces prefer a 1:1 square'**
   String get suggestAspectBody;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device AI for product photos'**
+  String get splashTagline;
+
+  /// No description provided for @batchUnderDevelopment.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch processing is not available yet'**
+  String get batchUnderDevelopment;
+
+  /// No description provided for @batchEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch enabled'**
+  String get batchEnabled;
+
+  /// No description provided for @batchRequiresPro.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch requires Pro or Lifetime'**
+  String get batchRequiresPro;
+
+  /// No description provided for @batchUpTo100.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 100 images per operation.'**
+  String get batchUpTo100;
+
+  /// No description provided for @batchChooseOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an operation'**
+  String get batchChooseOperation;
+
+  /// No description provided for @batchSameOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'The same local operation is applied to every chosen image.'**
+  String get batchSameOperation;
+
+  /// No description provided for @batchSelectImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Select images'**
+  String get batchSelectImages;
+
+  /// Button label on the failed-items retry action, with the count.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry failed ({count})'**
+  String batchRetryFailed(int count);
+
+  /// No description provided for @batchRetryItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry this image'**
+  String get batchRetryItem;
+
+  /// No description provided for @batchPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get batchPause;
+
+  /// No description provided for @batchResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get batchResume;
+
+  /// No description provided for @batchAddShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add shadow'**
+  String get batchAddShadow;
 }
 
 class _AppLocalizationsDelegate

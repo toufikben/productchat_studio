@@ -487,7 +487,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get batchProcess => 'سب پروسیس کریں';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total پروسیس ہو گئے';
   }
 
@@ -843,4 +843,46 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'مارکیٹ پلیسز 1:1 پسند کرتے ہیں';
+
+  @override
+  String get splashTagline => 'مصنوعات کی تصاویر کے لیے ڈیوائس پر AI';
+
+  @override
+  String get batchUnderDevelopment => 'بیچ پروسیسنگ ابھی دستیاب نہیں';
+
+  @override
+  String get batchEnabled => 'بیچ فعال';
+
+  @override
+  String get batchRequiresPro => 'بیچ کے لیے پرو یا لائف ٹائم درکار ہے';
+
+  @override
+  String get batchUpTo100 => 'فی کارروائی 100 تصاویر تک۔';
+
+  @override
+  String get batchChooseOperation => 'کارروائی منتخب کریں';
+
+  @override
+  String get batchSameOperation =>
+      'ہر منتخب تصویر پر وہی مقامی کارروائی لاگو ہوتی ہے۔';
+
+  @override
+  String get batchSelectImages => 'تصاویر منتخب کریں';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'ناکام دوبارہ آزمائیں ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'اس تصویر کو دوبارہ آزمائیں';
+
+  @override
+  String get batchPause => 'روکیں';
+
+  @override
+  String get batchResume => 'جاری رکھیں';
+
+  @override
+  String get batchAddShadow => 'سایہ شامل کریں';
 }

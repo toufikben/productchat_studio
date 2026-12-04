@@ -487,7 +487,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get batchProcess => 'پردازش همه';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total پردازش شد';
   }
 
@@ -841,4 +841,47 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'بازارها نسبت ۱:۱ را ترجیح می‌دهند';
+
+  @override
+  String get splashTagline => 'هوش مصنوعی روی دستگاه برای عکس محصول';
+
+  @override
+  String get batchUnderDevelopment => 'پردازش دسته‌ای هنوز در دسترس نیست';
+
+  @override
+  String get batchEnabled => 'پردازش دسته‌ای فعال';
+
+  @override
+  String get batchRequiresPro =>
+      'پردازش دسته‌ای نیازمند نسخه حرفه‌ای یا مادام‌العمر است';
+
+  @override
+  String get batchUpTo100 => 'تا ۱۰۰ عکس در هر عملیات.';
+
+  @override
+  String get batchChooseOperation => 'یک عملیات انتخاب کنید';
+
+  @override
+  String get batchSameOperation =>
+      'همان عملیات محلی روی همه عکس‌های انتخاب‌شده اعمال می‌شود.';
+
+  @override
+  String get batchSelectImages => 'انتخاب تصاویر';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'تلاش دوباره برای ناموفق‌ها ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'این عکس را دوباره امتحان کنید';
+
+  @override
+  String get batchPause => 'توقف موقت';
+
+  @override
+  String get batchResume => 'ادامه';
+
+  @override
+  String get batchAddShadow => 'افزودن سایه';
 }

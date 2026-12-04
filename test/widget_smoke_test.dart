@@ -85,12 +85,12 @@ void main() {
 
   testWidgets('Batch screen renders the Pro gate for Free users', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(home: BatchScreen()),
+      ProviderScope(
+        child: localizedApp(const BatchScreen()),
       ),
     );
 
-    expect(find.text('Batch processing'), findsOneWidget);
+    expect(find.text('Batch Processing'), findsOneWidget);
     expect(find.text('Batch requires Pro or Lifetime'), findsOneWidget);
     expect(find.text('Select images'), findsOneWidget);
   });
@@ -122,7 +122,7 @@ void main() {
 
   testWidgets('Batch action is disabled for Free users', (tester) async {
     await tester.pumpWidget(
-      const ProviderScope(child: MaterialApp(home: BatchScreen())),
+      ProviderScope(child: localizedApp(const BatchScreen())),
     );
 
     final selectImages = find.text('Select images');

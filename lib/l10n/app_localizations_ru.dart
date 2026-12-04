@@ -487,7 +487,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get batchProcess => 'Обработать всё';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total обработано';
   }
 
@@ -843,4 +843,46 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'Маркетплейсы предпочитают 1:1';
+
+  @override
+  String get splashTagline => 'ИИ на устройстве для фото товаров';
+
+  @override
+  String get batchUnderDevelopment => 'Пакетная обработка пока недоступна';
+
+  @override
+  String get batchEnabled => 'Пакетная обработка включена';
+
+  @override
+  String get batchRequiresPro => 'Пакетная обработка требует Pro или Lifetime';
+
+  @override
+  String get batchUpTo100 => 'До 100 изображений за операцию.';
+
+  @override
+  String get batchChooseOperation => 'Выберите операцию';
+
+  @override
+  String get batchSameOperation =>
+      'Ко всем выбранным фото применяется одна и та же операция.';
+
+  @override
+  String get batchSelectImages => 'Выбрать фото';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'Повторить неудачные ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'Повторить это фото';
+
+  @override
+  String get batchPause => 'Приостановить';
+
+  @override
+  String get batchResume => 'Продолжить';
+
+  @override
+  String get batchAddShadow => 'Добавить тень';
 }

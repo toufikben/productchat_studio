@@ -273,5 +273,18 @@
   "suggestSmallTitle": "Produkt wirkt klein",
   "suggestSmallBody": "Produkt füllt {percent}% des Bildes. Näher zuschneiden?",
   "suggestAspectTitle": "Nicht quadratisch",
-  "suggestAspectBody": "Marktplätze bevorzugen 1:1"
+  "suggestAspectBody": "Marktplätze bevorzugen 1:1",
+  "splashTagline": "KI direkt auf dem Gerät für Produktfotos",
+  "batchUnderDevelopment": "Stapelverarbeitung ist noch nicht verfügbar",
+  "batchEnabled": "Stapelverarbeitung aktiv",
+  "batchRequiresPro": "Stapelverarbeitung erfordert Pro oder Lifetime",
+  "batchUpTo100": "Bis zu 100 Bilder pro Vorgang.",
+  "batchChooseOperation": "Vorgang wählen",
+  "batchSameOperation": "Derselbe lokale Vorgang wird auf alle Bilder angewandt.",
+  "batchSelectImages": "Bilder wählen",
+  "batchRetryFailed": "Fehlgeschlagene wiederholen ({count})",
+  "batchRetryItem": "Dieses Bild wiederholen",
+  "batchPause": "Pausieren",
+  "batchResume": "Fortsetzen",
+  "batchAddShadow": "Schatten hinzufügen"
 }

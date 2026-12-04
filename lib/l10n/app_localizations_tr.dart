@@ -487,7 +487,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get batchProcess => 'Tümünü işle';
 
   @override
-  String batchProgress(Object done, Object total) {
+  String batchProgress(int done, int total) {
     return '$done/$total işlendi';
   }
 
@@ -842,4 +842,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get suggestAspectBody => 'Pazaryerleri 1:1 tercih eder';
+
+  @override
+  String get splashTagline => 'Ürün fotoğrafları için cihaz içi yapay zekâ';
+
+  @override
+  String get batchUnderDevelopment => 'Toplu işleme henüz kullanılamıyor';
+
+  @override
+  String get batchEnabled => 'Toplu işleme etkin';
+
+  @override
+  String get batchRequiresPro => 'Toplu işleme Pro veya Ömürlük gerektirir';
+
+  @override
+  String get batchUpTo100 => 'İşlem başına 100 görsele kadar.';
+
+  @override
+  String get batchChooseOperation => 'İşlem seç';
+
+  @override
+  String get batchSameOperation =>
+      'Seçilen her görsele aynı yerel işlem uygulanır.';
+
+  @override
+  String get batchSelectImages => 'Görsel seç';
+
+  @override
+  String batchRetryFailed(int count) {
+    return 'Başarısızları yeniden dene ($count)';
+  }
+
+  @override
+  String get batchRetryItem => 'Bu görseli yeniden dene';
+
+  @override
+  String get batchPause => 'Duraklat';
+
+  @override
+  String get batchResume => 'Sürdür';
+
+  @override
+  String get batchAddShadow => 'Gölge ekle';
 }
