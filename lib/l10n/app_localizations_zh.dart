@@ -2317,4 +2317,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get homeSectionText => '文字与检查';
+
+  @override
+  String get actionPortraitCutout => '抠出人物';
+
+  @override
+  String get actionBeautyLight => '面部补光';
 }

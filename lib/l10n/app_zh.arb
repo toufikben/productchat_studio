@@ -728,5 +728,7 @@
   "homeSectionClean": "抠图与清理",
   "homeSectionLight": "光线与外形",
   "homeSectionDetail": "细节与清晰度",
-  "homeSectionText": "文字与检查"
+  "homeSectionText": "文字与检查",
+  "actionPortraitCutout": "抠出人物",
+  "actionBeautyLight": "面部补光"
 }

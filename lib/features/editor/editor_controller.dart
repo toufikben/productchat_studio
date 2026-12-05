@@ -195,6 +195,24 @@ class EditorController extends StateNotifier<EditorState> {
         params: const {'amount': 0.35},
       );
 
+  /// Cuts the person out of the frame, keeping only what the multiclass
+  /// segmenter calls them: hair, both skin classes, clothes and accessories.
+  ///
+  /// A different product from [removeBg] and named differently for that reason.
+  /// `removeBg` promises a product with a clean alpha edge and uses the matting
+  /// model; this promises a *person*, which needs the model that knows which
+  /// pixels are hair. On a photo of a person the two disagree, and on a photo of
+  /// a product this one finds nothing - which is why neither is offered as a
+  /// fallback for the other.
+  Future<void> portraitCutout() => _apply(EditOp.portraitCutout);
+
+  /// Opens the shadows on a face and on the hair, weighted by how much of each
+  /// pixel belongs to them.
+  Future<void> beautyLight() => _apply(
+        EditOp.beautyLight,
+        params: const {'maxGain': 0.45},
+      );
+
   /// Reads the text in the photo and shows it to the user.
   ///
   /// Handled here rather than through [_apply] because the result is a text

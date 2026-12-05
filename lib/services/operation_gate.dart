@@ -113,6 +113,11 @@ class OperationGate {
         // is 256KB and the lift is a lookup table, so this costs what a shadow
         // costs.
         EditOp.faceBrighten => AppConstants.creditsPerShadow,
+        // One 256px six-class pass, then a mask resample to the photo's own
+        // size. Priced with the other single-pass operations; the per-pixel
+        // compositing is arithmetic, not another inference.
+        EditOp.portraitCutout => AppConstants.creditsPerShadow,
+        EditOp.beautyLight => AppConstants.creditsPerShadow,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

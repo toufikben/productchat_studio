@@ -2382,4 +2382,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Teks dan pemeriksaan';
+
+  @override
+  String get actionPortraitCutout => 'Potong orang';
+
+  @override
+  String get actionBeautyLight => 'Cahaya wajah';
 }

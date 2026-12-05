@@ -2414,4 +2414,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Texte et vérifications';
+
+  @override
+  String get actionPortraitCutout => 'Détourer la personne';
+
+  @override
+  String get actionBeautyLight => 'Lumière du visage';
 }

@@ -728,5 +728,7 @@
   "homeSectionClean": "자르기 및 정리",
   "homeSectionLight": "빛과 형태",
   "homeSectionDetail": "세부와 선명도",
-  "homeSectionText": "텍스트와 점검"
+  "homeSectionText": "텍스트와 점검",
+  "actionPortraitCutout": "인물 누끼",
+  "actionBeautyLight": "얼굴 조명"
 }

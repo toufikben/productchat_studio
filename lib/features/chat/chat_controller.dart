@@ -391,6 +391,8 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.qualityCheck:
       case EditOp.autoFrame:
       case EditOp.faceBrighten:
+      case EditOp.portraitCutout:
+      case EditOp.beautyLight:
         return _ai.apply(path, req.op, params: req.params);
     }
   }

@@ -728,5 +728,7 @@
   "homeSectionClean": "القص والتنظيف",
   "homeSectionLight": "الإضاءة والشكل",
   "homeSectionDetail": "التفاصيل والحدّة",
-  "homeSectionText": "النصوص والفحوص"
+  "homeSectionText": "النصوص والفحوص",
+  "actionPortraitCutout": "قص الشخص",
+  "actionBeautyLight": "إضاءة الوجه"
 }

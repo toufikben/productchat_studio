@@ -728,5 +728,7 @@
   "homeSectionClean": "Freistellen und reinigen",
   "homeSectionLight": "Licht und Form",
   "homeSectionDetail": "Details und Schärfe",
-  "homeSectionText": "Text und Prüfungen"
+  "homeSectionText": "Text und Prüfungen",
+  "actionPortraitCutout": "Person freistellen",
+  "actionBeautyLight": "Gesichtslicht"
 }

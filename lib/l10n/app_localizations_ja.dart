@@ -2324,4 +2324,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get homeSectionText => 'テキストと検査';
+
+  @override
+  String get actionPortraitCutout => '人物を切り抜く';
+
+  @override
+  String get actionBeautyLight => '顔の明かり';
 }

@@ -728,5 +728,7 @@
   "homeSectionClean": "برش و پاک‌سازی",
   "homeSectionLight": "نور و شکل",
   "homeSectionDetail": "جزئیات و وضوح",
-  "homeSectionText": "متن و بررسی‌ها"
+  "homeSectionText": "متن و بررسی‌ها",
+  "actionPortraitCutout": "برش شخص",
+  "actionBeautyLight": "نور چهره"
 }

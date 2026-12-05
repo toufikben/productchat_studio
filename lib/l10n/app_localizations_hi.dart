@@ -2378,4 +2378,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeSectionText => 'पाठ और जाँच';
+
+  @override
+  String get actionPortraitCutout => 'व्यक्ति काटें';
+
+  @override
+  String get actionBeautyLight => 'चेहरे की रोशनी';
 }

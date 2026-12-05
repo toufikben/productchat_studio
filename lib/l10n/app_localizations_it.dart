@@ -2397,4 +2397,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Testo e controlli';
+
+  @override
+  String get actionPortraitCutout => 'Ritaglia persona';
+
+  @override
+  String get actionBeautyLight => 'Luce viso';
 }

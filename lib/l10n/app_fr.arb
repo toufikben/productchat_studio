@@ -728,5 +728,7 @@
   "homeSectionClean": "Détourer et nettoyer",
   "homeSectionLight": "Lumière et forme",
   "homeSectionDetail": "Détail et netteté",
-  "homeSectionText": "Texte et vérifications"
+  "homeSectionText": "Texte et vérifications",
+  "actionPortraitCutout": "Détourer la personne",
+  "actionBeautyLight": "Lumière du visage"
 }

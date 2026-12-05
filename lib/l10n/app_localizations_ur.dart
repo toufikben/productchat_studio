@@ -2377,4 +2377,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get homeSectionText => 'متن اور جانچ';
+
+  @override
+  String get actionPortraitCutout => 'شخص کاٹیں';
+
+  @override
+  String get actionBeautyLight => 'چہرے کی روشنی';
 }

@@ -2400,4 +2400,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Texto y comprobaciones';
+
+  @override
+  String get actionPortraitCutout => 'Recortar persona';
+
+  @override
+  String get actionBeautyLight => 'Luz de rostro';
 }

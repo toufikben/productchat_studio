@@ -2386,4 +2386,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Текст и проверки';
+
+  @override
+  String get actionPortraitCutout => 'Вырезать человека';
+
+  @override
+  String get actionBeautyLight => 'Свет лица';
 }

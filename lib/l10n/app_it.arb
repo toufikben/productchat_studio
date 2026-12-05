@@ -728,5 +728,7 @@
   "homeSectionClean": "Ritaglia e pulisci",
   "homeSectionLight": "Luce e forma",
   "homeSectionDetail": "Dettaglio e nitidezza",
-  "homeSectionText": "Testo e controlli"
+  "homeSectionText": "Testo e controlli",
+  "actionPortraitCutout": "Ritaglia persona",
+  "actionBeautyLight": "Luce viso"
 }

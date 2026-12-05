@@ -728,5 +728,7 @@
   "homeSectionClean": "کاٹیں اور صاف کریں",
   "homeSectionLight": "روشنی اور شکل",
   "homeSectionDetail": "تفصیل اور نفاست",
-  "homeSectionText": "متن اور جانچ"
+  "homeSectionText": "متن اور جانچ",
+  "actionPortraitCutout": "شخص کاٹیں",
+  "actionBeautyLight": "چہرے کی روشنی"
 }

@@ -2380,4 +2380,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get homeSectionText => 'متن و بررسی‌ها';
+
+  @override
+  String get actionPortraitCutout => 'برش شخص';
+
+  @override
+  String get actionBeautyLight => 'نور چهره';
 }

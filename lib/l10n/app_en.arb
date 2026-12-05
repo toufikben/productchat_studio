@@ -924,5 +924,7 @@
   "homeSectionClean": "Cut and clean",
   "homeSectionLight": "Light and shape",
   "homeSectionDetail": "Detail and sharpness",
-  "homeSectionText": "Text and checks"
+  "homeSectionText": "Text and checks",
+  "actionPortraitCutout": "Person cut-out",
+  "actionBeautyLight": "Face light"
 }

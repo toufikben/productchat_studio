@@ -728,5 +728,7 @@
   "homeSectionClean": "Kes ve temizle",
   "homeSectionLight": "Işık ve biçim",
   "homeSectionDetail": "Ayrıntı ve keskinlik",
-  "homeSectionText": "Metin ve denetim"
+  "homeSectionText": "Metin ve denetim",
+  "actionPortraitCutout": "Kişiyi kes",
+  "actionBeautyLight": "Yüz ışığı"
 }

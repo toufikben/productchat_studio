@@ -2362,4 +2362,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeSectionText => 'النصوص والفحوص';
+
+  @override
+  String get actionPortraitCutout => 'قص الشخص';
+
+  @override
+  String get actionBeautyLight => 'إضاءة الوجه';
 }

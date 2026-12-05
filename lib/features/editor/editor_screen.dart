@@ -177,6 +177,12 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           // rather than guessing when there is none - so it sits last, after
           // the tools a product shot always needs.
           _tool(t.actionFaceBrighten, c.faceBrighten),
+          // Portrait, next to face brighten because all three only do anything
+          // on a photo with a person in it. Cut-out is not a second removeBg:
+          // it keeps hair, skin and clothes and drops everything else, which is
+          // what a photo of a model needs and a photo of a product does not.
+          _tool(t.actionPortraitCutout, c.portraitCutout),
+          _tool(t.actionBeautyLight, c.beautyLight),
           _tool(t.actionReadLabel, c.readLabel),
         ]));
   }

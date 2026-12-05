@@ -728,5 +728,7 @@
   "homeSectionClean": "काटें और साफ़ करें",
   "homeSectionLight": "प्रकाश और आकार",
   "homeSectionDetail": "विवरण और स्पष्टता",
-  "homeSectionText": "पाठ और जाँच"
+  "homeSectionText": "पाठ और जाँच",
+  "actionPortraitCutout": "व्यक्ति काटें",
+  "actionBeautyLight": "चेहरे की रोशनी"
 }

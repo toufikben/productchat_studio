@@ -2413,4 +2413,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Text und Prüfungen';
+
+  @override
+  String get actionPortraitCutout => 'Person freistellen';
+
+  @override
+  String get actionBeautyLight => 'Gesichtslicht';
 }

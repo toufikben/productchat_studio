@@ -2385,4 +2385,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeSectionText => 'Metin ve denetim';
+
+  @override
+  String get actionPortraitCutout => 'Kişiyi kes';
+
+  @override
+  String get actionBeautyLight => 'Yüz ışığı';
 }

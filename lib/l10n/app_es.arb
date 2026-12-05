@@ -728,5 +728,7 @@
   "homeSectionClean": "Recortar y limpiar",
   "homeSectionLight": "Luz y forma",
   "homeSectionDetail": "Detalle y nitidez",
-  "homeSectionText": "Texto y comprobaciones"
+  "homeSectionText": "Texto y comprobaciones",
+  "actionPortraitCutout": "Recortar persona",
+  "actionBeautyLight": "Luz de rostro"
 }

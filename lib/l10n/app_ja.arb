@@ -728,5 +728,7 @@
   "homeSectionClean": "切り抜きとクリーニング",
   "homeSectionLight": "光と形",
   "homeSectionDetail": "ディテールとシャープさ",
-  "homeSectionText": "テキストと検査"
+  "homeSectionText": "テキストと検査",
+  "actionPortraitCutout": "人物を切り抜く",
+  "actionBeautyLight": "顔の明かり"
 }

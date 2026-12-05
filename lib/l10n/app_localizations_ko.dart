@@ -2326,4 +2326,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get homeSectionText => '텍스트와 점검';
+
+  @override
+  String get actionPortraitCutout => '인물 누끼';
+
+  @override
+  String get actionBeautyLight => '얼굴 조명';
 }

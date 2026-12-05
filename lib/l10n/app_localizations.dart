@@ -4499,6 +4499,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text and checks'**
   String get homeSectionText;
+
+  /// No description provided for @actionPortraitCutout.
+  ///
+  /// In en, this message translates to:
+  /// **'Person cut-out'**
+  String get actionPortraitCutout;
+
+  /// No description provided for @actionBeautyLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Face light'**
+  String get actionBeautyLight;
 }
 
 class _AppLocalizationsDelegate

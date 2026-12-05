@@ -728,5 +728,7 @@
   "homeSectionClean": "Potong dan bersihkan",
   "homeSectionLight": "Cahaya dan bentuk",
   "homeSectionDetail": "Detail dan ketajaman",
-  "homeSectionText": "Teks dan pemeriksaan"
+  "homeSectionText": "Teks dan pemeriksaan",
+  "actionPortraitCutout": "Potong orang",
+  "actionBeautyLight": "Cahaya wajah"
 }

@@ -728,5 +728,7 @@
   "homeSectionClean": "Вырезать и очистить",
   "homeSectionLight": "Свет и форма",
   "homeSectionDetail": "Детали и резкость",
-  "homeSectionText": "Текст и проверки"
+  "homeSectionText": "Текст и проверки",
+  "actionPortraitCutout": "Вырезать человека",
+  "actionBeautyLight": "Свет лица"
 }

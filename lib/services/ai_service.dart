@@ -23,6 +23,7 @@ import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
+import 'ai/portrait_engine.dart';
 import 'ai/quality_engine.dart';
 import 'ai/restoration_service.dart';
 import 'ai/upscale_service.dart';
@@ -237,6 +238,7 @@ class AiService {
   final QualityEngine _quality = const QualityEngine();
   final FrameEngine _frame = FrameEngine();
   final FaceEngine _face = FaceEngine();
+  final PortraitEngine _portrait = PortraitEngine();
 
   Future<EditResult> apply(
     String imagePath,
@@ -405,6 +407,20 @@ class AiService {
         return _face.brightenFaces(
           imagePath,
           amount: (params['amount'] as num?)?.toDouble() ?? 0.35,
+        );
+
+      // Portrait. Two products from one six-class segmenter, which is why it
+      // earns its 16MB: a product cut-out has no notion of hair or skin, so
+      // neither of these can be built on BiRefNet's alpha edge.
+      case EditOp.portraitCutout:
+        return _portrait.cutout(
+          imagePath,
+          feather: (params['feather'] as num?)?.toDouble(),
+        );
+      case EditOp.beautyLight:
+        return _portrait.beautyLight(
+          imagePath,
+          maxGain: (params['maxGain'] as num?)?.toDouble() ?? 0.45,
         );
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.
