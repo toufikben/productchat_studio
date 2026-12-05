@@ -1556,4 +1556,85 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'Se requieren dos imágenes para comparar.';
+
+  @override
+  String get historyClearTooltip => 'Borrar historial';
+
+  @override
+  String get historyEmptyEdits => 'Aún no hay ediciones correctas.';
+
+  @override
+  String get historyDeleteTooltip => 'Eliminar entrada del historial';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'La versión gratis muestra las últimas $count ediciones correctas. Pro y de por vida desbloquean todo el historial.';
+  }
+
+  @override
+  String get timelineTitle => 'Cronología';
+
+  @override
+  String get timelineAll => 'Todo';
+
+  @override
+  String get timelineEmptyTitle => 'Aún no hay actividad';
+
+  @override
+  String get timelineEmptySub =>
+      'Tus ediciones aparecerán aquí en orden cronológico';
+
+  @override
+  String get timelineToday => 'Hoy';
+
+  @override
+  String get timelineYesterday => 'Ayer';
+
+  @override
+  String get timelineUnknownDate => 'Fecha desconocida';
+
+  @override
+  String get recipesTitle => 'Recetas';
+
+  @override
+  String get recipeCleanTitle => 'Fondo limpio';
+
+  @override
+  String get recipeCleanBody =>
+      'Quita el fondo en tu dispositivo y revisa el resultado transparente.';
+
+  @override
+  String get recipeShadowTitle => 'Sombra del producto';
+
+  @override
+  String get recipeShadowBody =>
+      'Asienta el producto con una sombra derivada de su propia profundidad. Requiere Pro o de por vida.';
+
+  @override
+  String get recipeExportTitle => 'Preparar para exportar';
+
+  @override
+  String get recipeExportBody =>
+      'Elige el formato y el tamaño de salida tras revisar la edición.';
+
+  @override
+  String get presetsTitle => 'Ajustes predefinidos';
+
+  @override
+  String get presetsEmptyTitle => 'Aún no hay ajustes';
+
+  @override
+  String get presetsEmptySub =>
+      'Guarda tus combinaciones de operaciones favoritas';
+
+  @override
+  String get presetsNew => 'Nuevo ajuste';
+
+  @override
+  String get presetsNameHint => 'Nombre del ajuste';
+
+  @override
+  String presetsCount(int count) {
+    return '$count operaciones';
+  }
 }

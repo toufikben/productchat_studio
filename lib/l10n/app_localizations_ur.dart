@@ -1545,4 +1545,84 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => 'موازنے کے لیے دو تصاویر درکار ہیں۔';
+
+  @override
+  String get historyClearTooltip => 'تاریخچہ صاف کریں';
+
+  @override
+  String get historyEmptyEdits => 'ابھی کوئی کامیاب ترمیم نہیں۔';
+
+  @override
+  String get historyDeleteTooltip => 'تاریخچے کا آئٹم حذف کریں';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'مفت ورژن آخری $count کامیاب ترامیم دکھاتا ہے۔ پرو اور لائف ٹائم پورا تاریخچہ کھولتے ہیں۔';
+  }
+
+  @override
+  String get timelineTitle => 'ٹائم لائن';
+
+  @override
+  String get timelineAll => 'سب';
+
+  @override
+  String get timelineEmptyTitle => 'ابھی کوئی سرگرمی نہیں';
+
+  @override
+  String get timelineEmptySub =>
+      'آپ کی ترامیم یہاں زمانی ترتیب میں ظاہر ہوں گی';
+
+  @override
+  String get timelineToday => 'آج';
+
+  @override
+  String get timelineYesterday => 'کل';
+
+  @override
+  String get timelineUnknownDate => 'نامعلوم تاریخ';
+
+  @override
+  String get recipesTitle => 'ترکیبیں';
+
+  @override
+  String get recipeCleanTitle => 'صاف پس منظر';
+
+  @override
+  String get recipeCleanBody =>
+      'پس منظر اپنے ڈیوائس پر ہٹائیں، پھر شفاف نتیجہ دیکھیں۔';
+
+  @override
+  String get recipeShadowTitle => 'پروڈکٹ کا سایہ';
+
+  @override
+  String get recipeShadowBody =>
+      'پروڈکٹ کو اس کی گہرائی سے بنے سائے کے ساتھ زمین پر رکھیں۔ پرو یا لائف ٹائم درکار ہے۔';
+
+  @override
+  String get recipeExportTitle => 'ایکسپورٹ کے لیے تیار کریں';
+
+  @override
+  String get recipeExportBody =>
+      'ترمیم کا جائزہ لینے کے بعد آؤٹ پٹ فارمیٹ اور سائز منتخب کریں۔';
+
+  @override
+  String get presetsTitle => 'ایڈیٹر پریسیٹس';
+
+  @override
+  String get presetsEmptyTitle => 'ابھی کوئی پریسیٹ نہیں';
+
+  @override
+  String get presetsEmptySub => 'اپنے پسندیدہ آپریشنز کے امتزاج محفوظ کریں';
+
+  @override
+  String get presetsNew => 'نیا پریسیٹ';
+
+  @override
+  String get presetsNameHint => 'پریسیٹ کا نام';
+
+  @override
+  String presetsCount(int count) {
+    return '$count آپریشنز';
+  }
 }

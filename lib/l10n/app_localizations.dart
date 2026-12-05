@@ -3017,6 +3017,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Two images are required for comparison.'**
   String get routeComparisonRequired;
+
+  /// No description provided for @historyClearTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get historyClearTooltip;
+
+  /// No description provided for @historyEmptyEdits.
+  ///
+  /// In en, this message translates to:
+  /// **'No successful edits yet.'**
+  String get historyEmptyEdits;
+
+  /// No description provided for @historyDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete history item'**
+  String get historyDeleteTooltip;
+
+  /// No description provided for @historyFreeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Free shows the latest {count} successful edits. Pro and Lifetime unlock full history.'**
+  String historyFreeLimit(int count);
+
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get timelineTitle;
+
+  /// No description provided for @timelineAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get timelineAll;
+
+  /// No description provided for @timelineEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet'**
+  String get timelineEmptyTitle;
+
+  /// No description provided for @timelineEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edits will appear here in chronological order'**
+  String get timelineEmptySub;
+
+  /// No description provided for @timelineToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get timelineToday;
+
+  /// No description provided for @timelineYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get timelineYesterday;
+
+  /// No description provided for @timelineUnknownDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown date'**
+  String get timelineUnknownDate;
+
+  /// No description provided for @recipesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recipes'**
+  String get recipesTitle;
+
+  /// No description provided for @recipeCleanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean background'**
+  String get recipeCleanTitle;
+
+  /// No description provided for @recipeCleanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the background locally, then review the transparent output.'**
+  String get recipeCleanBody;
+
+  /// No description provided for @recipeShadowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product shadow'**
+  String get recipeShadowTitle;
+
+  /// No description provided for @recipeShadowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground the product with a shadow derived from its own depth. Pro or Lifetime required.'**
+  String get recipeShadowBody;
+
+  /// No description provided for @recipeExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare for export'**
+  String get recipeExportTitle;
+
+  /// No description provided for @recipeExportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose output format and size after reviewing the edit.'**
+  String get recipeExportBody;
+
+  /// No description provided for @presetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Editor Presets'**
+  String get presetsTitle;
+
+  /// No description provided for @presetsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No presets yet'**
+  String get presetsEmptyTitle;
+
+  /// No description provided for @presetsEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your favourite combinations of operations'**
+  String get presetsEmptySub;
+
+  /// No description provided for @presetsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Preset'**
+  String get presetsNew;
+
+  /// No description provided for @presetsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset name'**
+  String get presetsNameHint;
+
+  /// No description provided for @presetsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} operations'**
+  String presetsCount(int count);
 }
 
 class _AppLocalizationsDelegate

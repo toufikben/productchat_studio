@@ -1546,4 +1546,85 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'Karşılaştırma için iki görsel gerekli.';
+
+  @override
+  String get historyClearTooltip => 'Geçmişi temizle';
+
+  @override
+  String get historyEmptyEdits => 'Henüz başarılı düzenleme yok.';
+
+  @override
+  String get historyDeleteTooltip => 'Geçmiş öğesini sil';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'Ücretsiz sürüm son $count başarılı düzenlemeyi gösterir. Pro ve Ömür Boyu tüm geçmişi açar.';
+  }
+
+  @override
+  String get timelineTitle => 'Zaman Çizelgesi';
+
+  @override
+  String get timelineAll => 'Tümü';
+
+  @override
+  String get timelineEmptyTitle => 'Henüz etkinlik yok';
+
+  @override
+  String get timelineEmptySub =>
+      'Düzenlemeleriniz burada kronolojik sırayla görünecek';
+
+  @override
+  String get timelineToday => 'Bugün';
+
+  @override
+  String get timelineYesterday => 'Dün';
+
+  @override
+  String get timelineUnknownDate => 'Bilinmeyen tarih';
+
+  @override
+  String get recipesTitle => 'Tarifler';
+
+  @override
+  String get recipeCleanTitle => 'Temiz arka plan';
+
+  @override
+  String get recipeCleanBody =>
+      'Arka planı cihazınızda kaldırın, ardından saydam sonucu inceleyin.';
+
+  @override
+  String get recipeShadowTitle => 'Ürün gölgesi';
+
+  @override
+  String get recipeShadowBody =>
+      'Ürünü kendi derinliğinden türetilen bir gölgeyle zemine oturtun. Pro veya Ömür Boyu gerekir.';
+
+  @override
+  String get recipeExportTitle => 'Dışa aktarmaya hazırla';
+
+  @override
+  String get recipeExportBody =>
+      'Düzenlemeyi inceledikten sonra çıktı biçimini ve boyutunu seçin.';
+
+  @override
+  String get presetsTitle => 'Düzenleyici Ön Ayarları';
+
+  @override
+  String get presetsEmptyTitle => 'Henüz ön ayar yok';
+
+  @override
+  String get presetsEmptySub =>
+      'En sevdiğiniz işlem kombinasyonlarını kaydedin';
+
+  @override
+  String get presetsNew => 'Yeni Ön Ayar';
+
+  @override
+  String get presetsNameHint => 'Ön ayar adı';
+
+  @override
+  String presetsCount(int count) {
+    return '$count işlem';
+  }
 }

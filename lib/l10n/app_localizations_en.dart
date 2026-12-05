@@ -1545,4 +1545,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'Two images are required for comparison.';
+
+  @override
+  String get historyClearTooltip => 'Clear history';
+
+  @override
+  String get historyEmptyEdits => 'No successful edits yet.';
+
+  @override
+  String get historyDeleteTooltip => 'Delete history item';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'Free shows the latest $count successful edits. Pro and Lifetime unlock full history.';
+  }
+
+  @override
+  String get timelineTitle => 'Timeline';
+
+  @override
+  String get timelineAll => 'All';
+
+  @override
+  String get timelineEmptyTitle => 'No activity yet';
+
+  @override
+  String get timelineEmptySub =>
+      'Your edits will appear here in chronological order';
+
+  @override
+  String get timelineToday => 'Today';
+
+  @override
+  String get timelineYesterday => 'Yesterday';
+
+  @override
+  String get timelineUnknownDate => 'Unknown date';
+
+  @override
+  String get recipesTitle => 'Recipes';
+
+  @override
+  String get recipeCleanTitle => 'Clean background';
+
+  @override
+  String get recipeCleanBody =>
+      'Remove the background locally, then review the transparent output.';
+
+  @override
+  String get recipeShadowTitle => 'Product shadow';
+
+  @override
+  String get recipeShadowBody =>
+      'Ground the product with a shadow derived from its own depth. Pro or Lifetime required.';
+
+  @override
+  String get recipeExportTitle => 'Prepare for export';
+
+  @override
+  String get recipeExportBody =>
+      'Choose output format and size after reviewing the edit.';
+
+  @override
+  String get presetsTitle => 'Editor Presets';
+
+  @override
+  String get presetsEmptyTitle => 'No presets yet';
+
+  @override
+  String get presetsEmptySub =>
+      'Save your favourite combinations of operations';
+
+  @override
+  String get presetsNew => 'New Preset';
+
+  @override
+  String get presetsNameHint => 'Preset name';
+
+  @override
+  String presetsCount(int count) {
+    return '$count operations';
+  }
 }

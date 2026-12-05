@@ -1540,4 +1540,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => 'يلزم وجود صورتين للمقارنة.';
+
+  @override
+  String get historyClearTooltip => 'مسح السجل';
+
+  @override
+  String get historyEmptyEdits => 'لا توجد تعديلات ناجحة بعد.';
+
+  @override
+  String get historyDeleteTooltip => 'حذف عنصر من السجل';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'الخطة المجانية تعرض آخر $count تعديلات ناجحة. برو ومدى الحياة يفتحان السجل كاملاً.';
+  }
+
+  @override
+  String get timelineTitle => 'الخط الزمني';
+
+  @override
+  String get timelineAll => 'الكل';
+
+  @override
+  String get timelineEmptyTitle => 'لا يوجد نشاط بعد';
+
+  @override
+  String get timelineEmptySub => 'ستظهر تعديلاتك هنا بترتيب زمني';
+
+  @override
+  String get timelineToday => 'اليوم';
+
+  @override
+  String get timelineYesterday => 'أمس';
+
+  @override
+  String get timelineUnknownDate => 'تاريخ غير معروف';
+
+  @override
+  String get recipesTitle => 'الوصفات';
+
+  @override
+  String get recipeCleanTitle => 'خلفية نظيفة';
+
+  @override
+  String get recipeCleanBody => 'أزل الخلفية على جهازك، ثم راجع الناتج الشفاف.';
+
+  @override
+  String get recipeShadowTitle => 'ظل المنتج';
+
+  @override
+  String get recipeShadowBody =>
+      'ثبّت المنتج بظل مشتق من عمقه. يتطلب برو أو مدى الحياة.';
+
+  @override
+  String get recipeExportTitle => 'جهّز للتصدير';
+
+  @override
+  String get recipeExportBody => 'اختر صيغة وحجم الإخراج بعد مراجعة التعديل.';
+
+  @override
+  String get presetsTitle => 'إعدادات المحرر المسبقة';
+
+  @override
+  String get presetsEmptyTitle => 'لا توجد إعدادات محفوظة بعد';
+
+  @override
+  String get presetsEmptySub => 'احفظ توليفاتك المفضلة من العمليات';
+
+  @override
+  String get presetsNew => 'إعداد مسبق جديد';
+
+  @override
+  String get presetsNameHint => 'اسم الإعداد المسبق';
+
+  @override
+  String presetsCount(int count) {
+    return '$count عملية';
+  }
 }

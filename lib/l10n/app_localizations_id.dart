@@ -1544,4 +1544,84 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'Dua gambar diperlukan untuk perbandingan.';
+
+  @override
+  String get historyClearTooltip => 'Hapus riwayat';
+
+  @override
+  String get historyEmptyEdits => 'Belum ada suntingan yang berhasil.';
+
+  @override
+  String get historyDeleteTooltip => 'Hapus item riwayat';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'Versi gratis menampilkan $count suntingan berhasil terakhir. Pro dan Seumur Hidup membuka seluruh riwayat.';
+  }
+
+  @override
+  String get timelineTitle => 'Lini Masa';
+
+  @override
+  String get timelineAll => 'Semua';
+
+  @override
+  String get timelineEmptyTitle => 'Belum ada aktivitas';
+
+  @override
+  String get timelineEmptySub =>
+      'Suntingan Anda akan muncul di sini secara kronologis';
+
+  @override
+  String get timelineToday => 'Hari ini';
+
+  @override
+  String get timelineYesterday => 'Kemarin';
+
+  @override
+  String get timelineUnknownDate => 'Tanggal tidak diketahui';
+
+  @override
+  String get recipesTitle => 'Resep';
+
+  @override
+  String get recipeCleanTitle => 'Latar bersih';
+
+  @override
+  String get recipeCleanBody =>
+      'Hapus latar di perangkat, lalu tinjau hasil transparannya.';
+
+  @override
+  String get recipeShadowTitle => 'Bayangan produk';
+
+  @override
+  String get recipeShadowBody =>
+      'Letakkan produk dengan bayangan dari kedalamannya sendiri. Perlu Pro atau Seumur Hidup.';
+
+  @override
+  String get recipeExportTitle => 'Siapkan untuk ekspor';
+
+  @override
+  String get recipeExportBody =>
+      'Pilih format dan ukuran keluaran setelah meninjau suntingan.';
+
+  @override
+  String get presetsTitle => 'Preset Editor';
+
+  @override
+  String get presetsEmptyTitle => 'Belum ada preset';
+
+  @override
+  String get presetsEmptySub => 'Simpan kombinasi operasi favorit Anda';
+
+  @override
+  String get presetsNew => 'Preset Baru';
+
+  @override
+  String get presetsNameHint => 'Nama preset';
+
+  @override
+  String presetsCount(int count) {
+    return '$count operasi';
+  }
 }

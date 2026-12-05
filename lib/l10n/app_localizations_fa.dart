@@ -1543,4 +1543,85 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => 'برای مقایسه دو تصویر لازم است.';
+
+  @override
+  String get historyClearTooltip => 'پاک کردن تاریخچه';
+
+  @override
+  String get historyEmptyEdits => 'هنوز ویرایش موفقیت‌آمیزی نیست.';
+
+  @override
+  String get historyDeleteTooltip => 'حذف مورد از تاریخچه';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'نسخه رایگان $count ویرایش موفق آخر را نشان می‌دهد. پرو و مادام‌العمر تاریخچه کامل را باز می‌کنند.';
+  }
+
+  @override
+  String get timelineTitle => 'خط زمانی';
+
+  @override
+  String get timelineAll => 'همه';
+
+  @override
+  String get timelineEmptyTitle => 'هنوز فعالیتی نیست';
+
+  @override
+  String get timelineEmptySub =>
+      'ویرایش‌های شما به ترتیب زمانی اینجا نمایش داده می‌شوند';
+
+  @override
+  String get timelineToday => 'امروز';
+
+  @override
+  String get timelineYesterday => 'دیروز';
+
+  @override
+  String get timelineUnknownDate => 'تاریخ نامشخص';
+
+  @override
+  String get recipesTitle => 'دستورها';
+
+  @override
+  String get recipeCleanTitle => 'پس‌زمینه تمیز';
+
+  @override
+  String get recipeCleanBody =>
+      'پس‌زمینه را روی دستگاه حذف کنید و سپس خروجی شفاف را بررسی کنید.';
+
+  @override
+  String get recipeShadowTitle => 'سایه محصول';
+
+  @override
+  String get recipeShadowBody =>
+      'محصول را با سایه‌ای برگرفته از عمق خودش روی زمین بنشانید. پرو یا مادام‌العمر لازم است.';
+
+  @override
+  String get recipeExportTitle => 'آماده‌سازی برای خروجی';
+
+  @override
+  String get recipeExportBody =>
+      'پس از بررسی ویرایش، قالب و اندازه خروجی را انتخاب کنید.';
+
+  @override
+  String get presetsTitle => 'پیش‌تنظیم‌های ویرایشگر';
+
+  @override
+  String get presetsEmptyTitle => 'هنوز پیش‌تنظیمی نیست';
+
+  @override
+  String get presetsEmptySub =>
+      'ترکیب‌های موردعلاقه خود از عملیات را ذخیره کنید';
+
+  @override
+  String get presetsNew => 'پیش‌تنظیم جدید';
+
+  @override
+  String get presetsNameHint => 'نام پیش‌تنظیم';
+
+  @override
+  String presetsCount(int count) {
+    return '$count عملیات';
+  }
 }

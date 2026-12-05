@@ -1568,4 +1568,85 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'Deux images sont requises pour la comparaison.';
+
+  @override
+  String get historyClearTooltip => 'Effacer l\'historique';
+
+  @override
+  String get historyEmptyEdits => 'Aucune modification réussie pour le moment.';
+
+  @override
+  String get historyDeleteTooltip => 'Supprimer l\'élément';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'La version gratuite affiche les $count dernières modifications réussies. Pro et À vie débloquent tout l’historique.';
+  }
+
+  @override
+  String get timelineTitle => 'Chronologie';
+
+  @override
+  String get timelineAll => 'Tout';
+
+  @override
+  String get timelineEmptyTitle => 'Aucune activité pour le moment';
+
+  @override
+  String get timelineEmptySub =>
+      'Vos modifications apparaîtront ici par ordre chronologique';
+
+  @override
+  String get timelineToday => 'Aujourd\'hui';
+
+  @override
+  String get timelineYesterday => 'Hier';
+
+  @override
+  String get timelineUnknownDate => 'Date inconnue';
+
+  @override
+  String get recipesTitle => 'Recettes';
+
+  @override
+  String get recipeCleanTitle => 'Fond net';
+
+  @override
+  String get recipeCleanBody =>
+      'Retirez le fond sur votre appareil, puis vérifiez le résultat transparent.';
+
+  @override
+  String get recipeShadowTitle => 'Ombre du produit';
+
+  @override
+  String get recipeShadowBody =>
+      'Ancrez le produit avec une ombre tirée de sa propre profondeur. Pro ou À vie requis.';
+
+  @override
+  String get recipeExportTitle => 'Préparer l\'export';
+
+  @override
+  String get recipeExportBody =>
+      'Choisissez le format et la taille de sortie après avoir vérifié la modification.';
+
+  @override
+  String get presetsTitle => 'Préréglages de l\'éditeur';
+
+  @override
+  String get presetsEmptyTitle => 'Aucun préréglage';
+
+  @override
+  String get presetsEmptySub =>
+      'Enregistrez vos combinaisons d’opérations préférées';
+
+  @override
+  String get presetsNew => 'Nouveau préréglage';
+
+  @override
+  String get presetsNameHint => 'Nom du préréglage';
+
+  @override
+  String presetsCount(int count) {
+    return '$count opérations';
+  }
 }

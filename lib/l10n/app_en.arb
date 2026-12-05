@@ -590,5 +590,35 @@
   "routeGoHome": "Go Home",
   "routeUnableToOpen": "Unable to open",
   "routeImageRequired": "An image is required.",
-  "routeComparisonRequired": "Two images are required for comparison."
+  "routeComparisonRequired": "Two images are required for comparison.",
+  "historyClearTooltip": "Clear history",
+  "historyEmptyEdits": "No successful edits yet.",
+  "historyDeleteTooltip": "Delete history item",
+  "historyFreeLimit": "Free shows the latest {count} successful edits. Pro and Lifetime unlock full history.",
+  "timelineTitle": "Timeline",
+  "timelineAll": "All",
+  "timelineEmptyTitle": "No activity yet",
+  "timelineEmptySub": "Your edits will appear here in chronological order",
+  "timelineToday": "Today",
+  "timelineYesterday": "Yesterday",
+  "timelineUnknownDate": "Unknown date",
+  "recipesTitle": "Recipes",
+  "recipeCleanTitle": "Clean background",
+  "recipeCleanBody": "Remove the background locally, then review the transparent output.",
+  "recipeShadowTitle": "Product shadow",
+  "recipeShadowBody": "Ground the product with a shadow derived from its own depth. Pro or Lifetime required.",
+  "recipeExportTitle": "Prepare for export",
+  "recipeExportBody": "Choose output format and size after reviewing the edit.",
+  "presetsTitle": "Editor Presets",
+  "presetsEmptyTitle": "No presets yet",
+  "presetsEmptySub": "Save your favourite combinations of operations",
+  "presetsNew": "New Preset",
+  "presetsNameHint": "Preset name",
+  "presetsCount": "{count} operations",
+  "@historyFreeLimit": {
+    "placeholders": {"count":{"type":"int"}}
+  },
+  "@presetsCount": {
+    "placeholders": {"count":{"type":"int"}}
+  }
 }

@@ -1552,4 +1552,84 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'São necessárias duas imagens para comparar.';
+
+  @override
+  String get historyClearTooltip => 'Limpar histórico';
+
+  @override
+  String get historyEmptyEdits => 'Ainda não há edições bem-sucedidas.';
+
+  @override
+  String get historyDeleteTooltip => 'Excluir item do histórico';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'O plano grátis mostra as últimas $count edições bem-sucedidas. Pro e Vitalício liberam o histórico completo.';
+  }
+
+  @override
+  String get timelineTitle => 'Linha do tempo';
+
+  @override
+  String get timelineAll => 'Tudo';
+
+  @override
+  String get timelineEmptyTitle => 'Ainda sem atividade';
+
+  @override
+  String get timelineEmptySub =>
+      'Suas edições aparecerão aqui em ordem cronológica';
+
+  @override
+  String get timelineToday => 'Hoje';
+
+  @override
+  String get timelineYesterday => 'Ontem';
+
+  @override
+  String get timelineUnknownDate => 'Data desconhecida';
+
+  @override
+  String get recipesTitle => 'Receitas';
+
+  @override
+  String get recipeCleanTitle => 'Fundo limpo';
+
+  @override
+  String get recipeCleanBody =>
+      'Remova o fundo no dispositivo e revise o resultado transparente.';
+
+  @override
+  String get recipeShadowTitle => 'Sombra do produto';
+
+  @override
+  String get recipeShadowBody =>
+      'Assente o produto com uma sombra derivada da própria profundidade. Requer Pro ou Vitalício.';
+
+  @override
+  String get recipeExportTitle => 'Preparar para exportar';
+
+  @override
+  String get recipeExportBody =>
+      'Escolha o formato e o tamanho de saída após revisar a edição.';
+
+  @override
+  String get presetsTitle => 'Predefinições do editor';
+
+  @override
+  String get presetsEmptyTitle => 'Ainda sem predefinições';
+
+  @override
+  String get presetsEmptySub => 'Salve suas combinações de operações favoritas';
+
+  @override
+  String get presetsNew => 'Nova predefinição';
+
+  @override
+  String get presetsNameHint => 'Nome da predefinição';
+
+  @override
+  String presetsCount(int count) {
+    return '$count operações';
+  }
 }

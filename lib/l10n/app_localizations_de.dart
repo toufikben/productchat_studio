@@ -1566,4 +1566,85 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get routeComparisonRequired =>
       'Für den Vergleich sind zwei Bilder erforderlich.';
+
+  @override
+  String get historyClearTooltip => 'Verlauf löschen';
+
+  @override
+  String get historyEmptyEdits => 'Noch keine erfolgreichen Bearbeitungen.';
+
+  @override
+  String get historyDeleteTooltip => 'Eintrag löschen';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'Kostenlos zeigt die letzten $count erfolgreichen Bearbeitungen. Pro und Lifetime schalten den vollen Verlauf frei.';
+  }
+
+  @override
+  String get timelineTitle => 'Zeitleiste';
+
+  @override
+  String get timelineAll => 'Alle';
+
+  @override
+  String get timelineEmptyTitle => 'Noch keine Aktivität';
+
+  @override
+  String get timelineEmptySub =>
+      'Deine Bearbeitungen erscheinen hier chronologisch';
+
+  @override
+  String get timelineToday => 'Heute';
+
+  @override
+  String get timelineYesterday => 'Gestern';
+
+  @override
+  String get timelineUnknownDate => 'Unbekanntes Datum';
+
+  @override
+  String get recipesTitle => 'Rezepte';
+
+  @override
+  String get recipeCleanTitle => 'Sauberer Hintergrund';
+
+  @override
+  String get recipeCleanBody =>
+      'Entferne den Hintergrund lokal und prüfe dann das transparente Ergebnis.';
+
+  @override
+  String get recipeShadowTitle => 'Produktschatten';
+
+  @override
+  String get recipeShadowBody =>
+      'Verankere das Produkt mit einem aus seiner Tiefe abgeleiteten Schatten. Pro oder Lifetime erforderlich.';
+
+  @override
+  String get recipeExportTitle => 'Für den Export vorbereiten';
+
+  @override
+  String get recipeExportBody =>
+      'Wähle Format und Größe der Ausgabe, nachdem du die Bearbeitung geprüft hast.';
+
+  @override
+  String get presetsTitle => 'Editor-Voreinstellungen';
+
+  @override
+  String get presetsEmptyTitle => 'Noch keine Voreinstellungen';
+
+  @override
+  String get presetsEmptySub =>
+      'Speichere deine liebsten Kombinationen von Vorgängen';
+
+  @override
+  String get presetsNew => 'Neue Voreinstellung';
+
+  @override
+  String get presetsNameHint => 'Name der Voreinstellung';
+
+  @override
+  String presetsCount(int count) {
+    return '$count Vorgänge';
+  }
 }

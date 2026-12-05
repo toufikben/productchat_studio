@@ -1547,4 +1547,84 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => 'Для сравнения нужны два изображения.';
+
+  @override
+  String get historyClearTooltip => 'Очистить историю';
+
+  @override
+  String get historyEmptyEdits => 'Успешных правок пока нет.';
+
+  @override
+  String get historyDeleteTooltip => 'Удалить запись';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'Бесплатная версия показывает последние $count успешных правок. Pro и «Навсегда» открывают всю историю.';
+  }
+
+  @override
+  String get timelineTitle => 'Хронология';
+
+  @override
+  String get timelineAll => 'Все';
+
+  @override
+  String get timelineEmptyTitle => 'Активности пока нет';
+
+  @override
+  String get timelineEmptySub =>
+      'Ваши правки появятся здесь в хронологическом порядке';
+
+  @override
+  String get timelineToday => 'Сегодня';
+
+  @override
+  String get timelineYesterday => 'Вчера';
+
+  @override
+  String get timelineUnknownDate => 'Дата неизвестна';
+
+  @override
+  String get recipesTitle => 'Рецепты';
+
+  @override
+  String get recipeCleanTitle => 'Чистый фон';
+
+  @override
+  String get recipeCleanBody =>
+      'Удалите фон на устройстве, затем проверьте прозрачный результат.';
+
+  @override
+  String get recipeShadowTitle => 'Тень товара';
+
+  @override
+  String get recipeShadowBody =>
+      'Поставьте товар на поверхность с тенью, построенной по его глубине. Нужен Pro или «Навсегда».';
+
+  @override
+  String get recipeExportTitle => 'Подготовка к экспорту';
+
+  @override
+  String get recipeExportBody =>
+      'Выберите формат и размер вывода после проверки правки.';
+
+  @override
+  String get presetsTitle => 'Пресеты редактора';
+
+  @override
+  String get presetsEmptyTitle => 'Пресетов пока нет';
+
+  @override
+  String get presetsEmptySub => 'Сохраняйте любимые сочетания операций';
+
+  @override
+  String get presetsNew => 'Новый пресет';
+
+  @override
+  String get presetsNameHint => 'Название пресета';
+
+  @override
+  String presetsCount(int count) {
+    return 'Операций: $count';
+  }
 }

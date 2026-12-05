@@ -1516,4 +1516,80 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => '比較には画像が2枚必要です。';
+
+  @override
+  String get historyClearTooltip => '履歴を消去';
+
+  @override
+  String get historyEmptyEdits => '成功した編集はまだありません。';
+
+  @override
+  String get historyDeleteTooltip => '履歴項目を削除';
+
+  @override
+  String historyFreeLimit(int count) {
+    return '無料版では直近$count件の成功した編集を表示します。Pro と永久版で全履歴を解放します。';
+  }
+
+  @override
+  String get timelineTitle => 'タイムライン';
+
+  @override
+  String get timelineAll => 'すべて';
+
+  @override
+  String get timelineEmptyTitle => 'まだアクティビティがありません';
+
+  @override
+  String get timelineEmptySub => '編集内容が時系列でここに表示されます';
+
+  @override
+  String get timelineToday => '今日';
+
+  @override
+  String get timelineYesterday => '昨日';
+
+  @override
+  String get timelineUnknownDate => '不明な日付';
+
+  @override
+  String get recipesTitle => 'レシピ';
+
+  @override
+  String get recipeCleanTitle => '背景を整える';
+
+  @override
+  String get recipeCleanBody => '端末上で背景を削除し、透過した結果を確認します。';
+
+  @override
+  String get recipeShadowTitle => '商品の影';
+
+  @override
+  String get recipeShadowBody => '商品自身の奥行きから作った影で地面に置きます。Pro または永久版が必要です。';
+
+  @override
+  String get recipeExportTitle => '書き出しの準備';
+
+  @override
+  String get recipeExportBody => '編集結果を確認してから、出力形式とサイズを選びます。';
+
+  @override
+  String get presetsTitle => 'エディタのプリセット';
+
+  @override
+  String get presetsEmptyTitle => 'プリセットはまだありません';
+
+  @override
+  String get presetsEmptySub => 'よく使う操作の組み合わせを保存できます';
+
+  @override
+  String get presetsNew => '新しいプリセット';
+
+  @override
+  String get presetsNameHint => 'プリセット名';
+
+  @override
+  String presetsCount(int count) {
+    return '$count個の操作';
+  }
 }

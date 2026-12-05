@@ -1512,4 +1512,80 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => '对比需要两张图片。';
+
+  @override
+  String get historyClearTooltip => '清除历史';
+
+  @override
+  String get historyEmptyEdits => '还没有成功的编辑。';
+
+  @override
+  String get historyDeleteTooltip => '删除历史项';
+
+  @override
+  String historyFreeLimit(int count) {
+    return '免费版显示最近 $count 次成功的编辑。Pro 和永久版可解锁完整历史。';
+  }
+
+  @override
+  String get timelineTitle => '时间线';
+
+  @override
+  String get timelineAll => '全部';
+
+  @override
+  String get timelineEmptyTitle => '还没有活动';
+
+  @override
+  String get timelineEmptySub => '你的编辑将按时间顺序显示在这里';
+
+  @override
+  String get timelineToday => '今天';
+
+  @override
+  String get timelineYesterday => '昨天';
+
+  @override
+  String get timelineUnknownDate => '日期未知';
+
+  @override
+  String get recipesTitle => '配方';
+
+  @override
+  String get recipeCleanTitle => '干净背景';
+
+  @override
+  String get recipeCleanBody => '在设备上去除背景，然后检查透明结果。';
+
+  @override
+  String get recipeShadowTitle => '商品阴影';
+
+  @override
+  String get recipeShadowBody => '用根据商品自身深度生成的阴影把它放到地面上。需要 Pro 或永久版。';
+
+  @override
+  String get recipeExportTitle => '准备导出';
+
+  @override
+  String get recipeExportBody => '检查编辑结果后选择输出格式和尺寸。';
+
+  @override
+  String get presetsTitle => '编辑器预设';
+
+  @override
+  String get presetsEmptyTitle => '还没有预设';
+
+  @override
+  String get presetsEmptySub => '保存你常用的操作组合';
+
+  @override
+  String get presetsNew => '新建预设';
+
+  @override
+  String get presetsNameHint => '预设名称';
+
+  @override
+  String presetsCount(int count) {
+    return '$count 个操作';
+  }
 }

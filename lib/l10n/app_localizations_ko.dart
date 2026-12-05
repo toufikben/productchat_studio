@@ -1516,4 +1516,81 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => '비교하려면 이미지 두 장이 필요합니다.';
+
+  @override
+  String get historyClearTooltip => '기록 지우기';
+
+  @override
+  String get historyEmptyEdits => '아직 성공한 편집이 없습니다.';
+
+  @override
+  String get historyDeleteTooltip => '기록 항목 삭제';
+
+  @override
+  String historyFreeLimit(int count) {
+    return '무료 버전은 최근 성공한 편집 $count개를 표시합니다. 프로와 평생 이용권은 전체 기록을 엽니다.';
+  }
+
+  @override
+  String get timelineTitle => '타임라인';
+
+  @override
+  String get timelineAll => '전체';
+
+  @override
+  String get timelineEmptyTitle => '아직 활동이 없습니다';
+
+  @override
+  String get timelineEmptySub => '편집 내역이 시간순으로 여기에 표시됩니다';
+
+  @override
+  String get timelineToday => '오늘';
+
+  @override
+  String get timelineYesterday => '어제';
+
+  @override
+  String get timelineUnknownDate => '알 수 없는 날짜';
+
+  @override
+  String get recipesTitle => '레시피';
+
+  @override
+  String get recipeCleanTitle => '배경 정리';
+
+  @override
+  String get recipeCleanBody => '기기에서 배경을 지운 뒤 투명한 결과를 확인하세요.';
+
+  @override
+  String get recipeShadowTitle => '제품 그림자';
+
+  @override
+  String get recipeShadowBody =>
+      '제품 자체의 깊이에서 만든 그림자로 바닥에 놓습니다. 프로 또는 평생 이용권이 필요합니다.';
+
+  @override
+  String get recipeExportTitle => '내보내기 준비';
+
+  @override
+  String get recipeExportBody => '편집 결과를 확인한 뒤 출력 형식과 크기를 선택하세요.';
+
+  @override
+  String get presetsTitle => '편집기 프리셋';
+
+  @override
+  String get presetsEmptyTitle => '아직 프리셋이 없습니다';
+
+  @override
+  String get presetsEmptySub => '자주 쓰는 작업 조합을 저장하세요';
+
+  @override
+  String get presetsNew => '새 프리셋';
+
+  @override
+  String get presetsNameHint => '프리셋 이름';
+
+  @override
+  String presetsCount(int count) {
+    return '작업 $count개';
+  }
 }

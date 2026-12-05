@@ -1542,4 +1542,83 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get routeComparisonRequired => 'तुलना के लिए दो छवियाँ आवश्यक हैं।';
+
+  @override
+  String get historyClearTooltip => 'इतिहास साफ़ करें';
+
+  @override
+  String get historyEmptyEdits => 'अभी कोई सफल संपादन नहीं।';
+
+  @override
+  String get historyDeleteTooltip => 'इतिहास आइटम हटाएँ';
+
+  @override
+  String historyFreeLimit(int count) {
+    return 'निःशुल्क संस्करण अंतिम $count सफल संपादन दिखाता है। प्रो और लाइफ़टाइम पूरा इतिहास खोलते हैं।';
+  }
+
+  @override
+  String get timelineTitle => 'समयरेखा';
+
+  @override
+  String get timelineAll => 'सभी';
+
+  @override
+  String get timelineEmptyTitle => 'अभी कोई गतिविधि नहीं';
+
+  @override
+  String get timelineEmptySub => 'आपके संपादन यहाँ समय के क्रम में दिखेंगे';
+
+  @override
+  String get timelineToday => 'आज';
+
+  @override
+  String get timelineYesterday => 'कल';
+
+  @override
+  String get timelineUnknownDate => 'अज्ञात तिथि';
+
+  @override
+  String get recipesTitle => 'रेसिपी';
+
+  @override
+  String get recipeCleanTitle => 'साफ़ पृष्ठभूमि';
+
+  @override
+  String get recipeCleanBody =>
+      'पृष्ठभूमि को डिवाइस पर हटाएँ, फिर पारदर्शी परिणाम की जाँच करें।';
+
+  @override
+  String get recipeShadowTitle => 'उत्पाद छाया';
+
+  @override
+  String get recipeShadowBody =>
+      'उत्पाद को उसकी गहराई से बनी छाया से ज़मीन पर टिकाएँ। प्रो या लाइफ़टाइम आवश्यक।';
+
+  @override
+  String get recipeExportTitle => 'निर्यात के लिए तैयार करें';
+
+  @override
+  String get recipeExportBody =>
+      'संपादन की जाँच के बाद आउटपुट प्रारूप और आकार चुनें।';
+
+  @override
+  String get presetsTitle => 'एडिटर प्रीसेट';
+
+  @override
+  String get presetsEmptyTitle => 'अभी कोई प्रीसेट नहीं';
+
+  @override
+  String get presetsEmptySub => 'अपने पसंदीदा संचालन संयोजन सहेजें';
+
+  @override
+  String get presetsNew => 'नया प्रीसेट';
+
+  @override
+  String get presetsNameHint => 'प्रीसेट का नाम';
+
+  @override
+  String presetsCount(int count) {
+    return '$count संचालन';
+  }
 }

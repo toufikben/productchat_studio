@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../services/billing_service.dart';
 import '../../services/history_service.dart';
+import 'history_l10n.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -16,15 +18,16 @@ class HistoryScreen extends StatefulWidget {
 class _HistoryScreenState extends State<HistoryScreen> {
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final isPro = billingService.proService.isPro;
     final entries = historyService.visible(isPro: isPro);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('History'),
+        title: Text(t?.historyTitle ?? 'History'),
         actions: [
           if (entries.isNotEmpty)
             IconButton(
-              tooltip: 'Clear history',
+              tooltip: t?.historyClearTooltip ?? 'Clear history',
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: () async {
                 await historyService.clear();
@@ -34,7 +37,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ],
       ),
       body: entries.isEmpty
-          ? const Center(child: Text('No successful edits yet.'))
+          ? Center(
+              child: Text(t?.historyEmptyEdits ?? 'No successful edits yet.'))
           : ListView.builder(
               padding: const EdgeInsets.all(12),
               itemCount: entries.length,
@@ -43,12 +47,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 return Card(
                   child: ListTile(
                     leading: File(entry.path).existsSync()
-                        ? Image.file(File(entry.path), width: 56, height: 56, fit: BoxFit.cover)
+                        ? Image.file(File(entry.path),
+                            width: 56, height: 56, fit: BoxFit.cover)
                         : const Icon(Icons.broken_image_outlined),
-                    title: Text(entry.operation),
+                    // The stored operation is an id (`removeBg`), not prose.
+                    title: Text(t != null
+                        ? t.historyOpLabel(entry.operation)
+                        : entry.operation),
                     subtitle: Text(entry.createdAt.toLocal().toString()),
                     trailing: IconButton(
-                      tooltip: 'Delete history item',
+                      tooltip:
+                          t?.historyDeleteTooltip ?? 'Delete history item',
                       icon: const Icon(Icons.delete_outline),
                       onPressed: () async {
                         await historyService.delete(entry);
@@ -64,10 +73,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
       bottomNavigationBar: isPro
           ? null
-          : const Padding(
-              padding: EdgeInsets.all(12),
+          : Padding(
+              padding: const EdgeInsets.all(12),
               child: Text(
-                'Free shows the latest 5 successful edits. Pro and Lifetime unlock full history.',
+                t?.historyFreeLimit(HistoryService.freeVisibleLimit) ??
+                    'Free shows the latest '
+                        '${HistoryService.freeVisibleLimit} successful edits. '
+                        'Pro and Lifetime unlock full history.',
                 textAlign: TextAlign.center,
               ),
             ),
