@@ -1530,4 +1530,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'ProductChat ٹیم نے توجہ سے بنایا';
+
+  @override
+  String get routePageNotFound => 'صفحہ نہیں ملا';
+
+  @override
+  String get routeGoHome => 'ہوم پر جائیں';
+
+  @override
+  String get routeUnableToOpen => 'کھولا نہیں جا سکا';
+
+  @override
+  String get routeImageRequired => 'ایک تصویر درکار ہے۔';
+
+  @override
+  String get routeComparisonRequired => 'موازنے کے لیے دو تصاویر درکار ہیں۔';
 }

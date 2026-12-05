@@ -1532,4 +1532,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'Сделано с заботой командой ProductChat';
+
+  @override
+  String get routePageNotFound => 'Страница не найдена';
+
+  @override
+  String get routeGoHome => 'На главную';
+
+  @override
+  String get routeUnableToOpen => 'Не удалось открыть';
+
+  @override
+  String get routeImageRequired => 'Требуется изображение.';
+
+  @override
+  String get routeComparisonRequired => 'Для сравнения нужны два изображения.';
 }

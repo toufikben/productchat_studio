@@ -476,5 +476,10 @@
   "aboutOpenSource": "المصدر المفتوح",
   "aboutModelLicenses": "تراخيص النماذج",
   "aboutView": "عرض",
-  "aboutMadeWith": "صُنع بعناية بواسطة فريق ProductChat"
+  "aboutMadeWith": "صُنع بعناية بواسطة فريق ProductChat",
+  "routePageNotFound": "الصفحة غير موجودة",
+  "routeGoHome": "العودة للرئيسية",
+  "routeUnableToOpen": "تعذّر الفتح",
+  "routeImageRequired": "يلزم وجود صورة.",
+  "routeComparisonRequired": "يلزم وجود صورتين للمقارنة."
 }

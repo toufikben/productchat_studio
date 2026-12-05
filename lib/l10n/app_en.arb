@@ -585,5 +585,10 @@
   "aboutMadeWith": "Made with care by the ProductChat Team",
   "@aboutVersion": {
     "placeholders": {"version":{"type":"String"},"build":{"type":"String"}}
-  }
+  },
+  "routePageNotFound": "Page not found",
+  "routeGoHome": "Go Home",
+  "routeUnableToOpen": "Unable to open",
+  "routeImageRequired": "An image is required.",
+  "routeComparisonRequired": "Two images are required for comparison."
 }

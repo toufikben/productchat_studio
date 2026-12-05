@@ -1501,4 +1501,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'ProductChat チームが心を込めて制作';
+
+  @override
+  String get routePageNotFound => 'ページが見つかりません';
+
+  @override
+  String get routeGoHome => 'ホームへ戻る';
+
+  @override
+  String get routeUnableToOpen => '開けませんでした';
+
+  @override
+  String get routeImageRequired => '画像が必要です。';
+
+  @override
+  String get routeComparisonRequired => '比較には画像が2枚必要です。';
 }

@@ -1525,4 +1525,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'صُنع بعناية بواسطة فريق ProductChat';
+
+  @override
+  String get routePageNotFound => 'الصفحة غير موجودة';
+
+  @override
+  String get routeGoHome => 'العودة للرئيسية';
+
+  @override
+  String get routeUnableToOpen => 'تعذّر الفتح';
+
+  @override
+  String get routeImageRequired => 'يلزم وجود صورة.';
+
+  @override
+  String get routeComparisonRequired => 'يلزم وجود صورتين للمقارنة.';
 }

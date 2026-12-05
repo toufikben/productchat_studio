@@ -1540,4 +1540,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'Hecho con cuidado por el equipo de ProductChat';
+
+  @override
+  String get routePageNotFound => 'Página no encontrada';
+
+  @override
+  String get routeGoHome => 'Ir al inicio';
+
+  @override
+  String get routeUnableToOpen => 'No se pudo abrir';
+
+  @override
+  String get routeImageRequired => 'Se requiere una imagen.';
+
+  @override
+  String get routeComparisonRequired =>
+      'Se requieren dos imágenes para comparar.';
 }

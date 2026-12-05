@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'theme.dart';
+import '../l10n/app_localizations.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/home/home_screen.dart';
@@ -77,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) {
           final path = _stringExtra(s.extra);
           return path == null
-              ? const _InvalidRouteScreen(message: 'An image is required.')
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : MaskPainterScreen(imagePath: path);
         },
       ),
@@ -87,7 +88,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) {
           final path = _stringExtra(s.extra);
           return path == null
-              ? const _InvalidRouteScreen(message: 'An image is required.')
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : FiltersScreen(imagePath: path);
         },
       ),
@@ -98,7 +99,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           final before = args?['before'];
           final after = args?['after'];
           if (before == null || after == null) {
-            return const _InvalidRouteScreen(message: 'Comparison images are required.');
+            return const _InvalidRouteScreen(message: 'ROUTE_COMPARISON_REQUIRED');
           }
           return CompareScreen(
             beforePath: before,
@@ -113,7 +114,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) {
           final path = _stringExtra(s.extra);
           return path == null
-              ? const _InvalidRouteScreen(message: 'An image is required.')
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : AIDescriptionScreen(imagePath: path);
         },
       ),
@@ -185,11 +186,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           children: [
             const Icon(Icons.error_outline, size: 64, color: AppColors.danger),
             const SizedBox(height: 16),
-            Text('Page not found', style: Theme.of(c).textTheme.titleLarge),
+            Text(AppLocalizations.of(c)?.routePageNotFound ?? 'Page not found',
+                style: Theme.of(c).textTheme.titleLarge),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => c.go('/home'),
-              child: const Text('Go Home'),
+              child: Text(AppLocalizations.of(c)?.routeGoHome ?? 'Go Home'),
             ),
           ],
         ),
@@ -215,9 +217,31 @@ class _InvalidRouteScreen extends StatelessWidget {
   final String message;
   const _InvalidRouteScreen({required this.message});
 
+  /// Resolves the route's token into the user's language.
+  ///
+  /// The route table writes `ROUTE_IMAGE_REQUIRED`, not a sentence: a builder
+  /// in the route table has no BuildContext, so a finished string there could
+  /// never be translated. Anything that is not a known token passes through
+  /// unchanged, so a route added later with a real message still renders.
+  String _resolve(BuildContext context, String token) {
+    final t = AppLocalizations.of(context);
+    if (t == null) return token;
+    switch (token) {
+      case 'ROUTE_IMAGE_REQUIRED':
+        return t.routeImageRequired;
+      case 'ROUTE_COMPARISON_REQUIRED':
+        return t.routeComparisonRequired;
+      default:
+        return token;
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Unable to open')),
-        body: Center(child: Text(message)),
+        appBar: AppBar(
+            title: Text(
+                AppLocalizations.of(context)?.routeUnableToOpen ??
+                    'Unable to open')),
+        body: Center(child: Text(_resolve(context, message))),
       );
 }

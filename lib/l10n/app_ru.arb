@@ -476,5 +476,10 @@
   "aboutOpenSource": "Открытый код",
   "aboutModelLicenses": "Лицензии моделей",
   "aboutView": "Открыть",
-  "aboutMadeWith": "Сделано с заботой командой ProductChat"
+  "aboutMadeWith": "Сделано с заботой командой ProductChat",
+  "routePageNotFound": "Страница не найдена",
+  "routeGoHome": "На главную",
+  "routeUnableToOpen": "Не удалось открыть",
+  "routeImageRequired": "Требуется изображение.",
+  "routeComparisonRequired": "Для сравнения нужны два изображения."
 }

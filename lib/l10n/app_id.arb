@@ -476,5 +476,10 @@
   "aboutOpenSource": "Sumber Terbuka",
   "aboutModelLicenses": "Lisensi Model",
   "aboutView": "Lihat",
-  "aboutMadeWith": "Dibuat dengan teliti oleh Tim ProductChat"
+  "aboutMadeWith": "Dibuat dengan teliti oleh Tim ProductChat",
+  "routePageNotFound": "Halaman tidak ditemukan",
+  "routeGoHome": "Ke Beranda",
+  "routeUnableToOpen": "Tidak dapat dibuka",
+  "routeImageRequired": "Gambar diperlukan.",
+  "routeComparisonRequired": "Dua gambar diperlukan untuk perbandingan."
 }

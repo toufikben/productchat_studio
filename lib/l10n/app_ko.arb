@@ -476,5 +476,10 @@
   "aboutOpenSource": "오픈 소스",
   "aboutModelLicenses": "모델 라이선스",
   "aboutView": "보기",
-  "aboutMadeWith": "ProductChat 팀이 정성을 담아 만들었습니다"
+  "aboutMadeWith": "ProductChat 팀이 정성을 담아 만들었습니다",
+  "routePageNotFound": "페이지를 찾을 수 없습니다",
+  "routeGoHome": "홈으로 가기",
+  "routeUnableToOpen": "열 수 없습니다",
+  "routeImageRequired": "이미지가 필요합니다.",
+  "routeComparisonRequired": "비교하려면 이미지 두 장이 필요합니다."
 }

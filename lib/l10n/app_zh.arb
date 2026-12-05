@@ -476,5 +476,10 @@
   "aboutOpenSource": "开源",
   "aboutModelLicenses": "模型许可",
   "aboutView": "查看",
-  "aboutMadeWith": "由 ProductChat 团队用心制作"
+  "aboutMadeWith": "由 ProductChat 团队用心制作",
+  "routePageNotFound": "找不到页面",
+  "routeGoHome": "返回首页",
+  "routeUnableToOpen": "无法打开",
+  "routeImageRequired": "需要一张图片。",
+  "routeComparisonRequired": "对比需要两张图片。"
 }

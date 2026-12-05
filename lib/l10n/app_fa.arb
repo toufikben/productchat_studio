@@ -476,5 +476,10 @@
   "aboutOpenSource": "متن‌باز",
   "aboutModelLicenses": "مجوزهای مدل",
   "aboutView": "مشاهده",
-  "aboutMadeWith": "با دقت توسط تیم ProductChat ساخته شده"
+  "aboutMadeWith": "با دقت توسط تیم ProductChat ساخته شده",
+  "routePageNotFound": "صفحه پیدا نشد",
+  "routeGoHome": "بازگشت به خانه",
+  "routeUnableToOpen": "باز کردن ممکن نشد",
+  "routeImageRequired": "یک تصویر لازم است.",
+  "routeComparisonRequired": "برای مقایسه دو تصویر لازم است."
 }

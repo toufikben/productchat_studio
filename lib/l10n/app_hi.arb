@@ -476,5 +476,10 @@
   "aboutOpenSource": "ओपन सोर्स",
   "aboutModelLicenses": "मॉडल लाइसेंस",
   "aboutView": "देखें",
-  "aboutMadeWith": "ProductChat टीम द्वारा सावधानी से बनाया गया"
+  "aboutMadeWith": "ProductChat टीम द्वारा सावधानी से बनाया गया",
+  "routePageNotFound": "पेज नहीं मिला",
+  "routeGoHome": "होम पर जाएँ",
+  "routeUnableToOpen": "खोलने में असमर्थ",
+  "routeImageRequired": "एक छवि आवश्यक है।",
+  "routeComparisonRequired": "तुलना के लिए दो छवियाँ आवश्यक हैं।"
 }

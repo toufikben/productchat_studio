@@ -476,5 +476,10 @@
   "aboutOpenSource": "Código aberto",
   "aboutModelLicenses": "Licenças de modelos",
   "aboutView": "Ver",
-  "aboutMadeWith": "Feito com cuidado pela equipe ProductChat"
+  "aboutMadeWith": "Feito com cuidado pela equipe ProductChat",
+  "routePageNotFound": "Página não encontrada",
+  "routeGoHome": "Ir para o início",
+  "routeUnableToOpen": "Não foi possível abrir",
+  "routeImageRequired": "É necessária uma imagem.",
+  "routeComparisonRequired": "São necessárias duas imagens para comparar."
 }

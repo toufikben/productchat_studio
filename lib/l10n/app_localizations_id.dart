@@ -1528,4 +1528,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'Dibuat dengan teliti oleh Tim ProductChat';
+
+  @override
+  String get routePageNotFound => 'Halaman tidak ditemukan';
+
+  @override
+  String get routeGoHome => 'Ke Beranda';
+
+  @override
+  String get routeUnableToOpen => 'Tidak dapat dibuka';
+
+  @override
+  String get routeImageRequired => 'Gambar diperlukan.';
+
+  @override
+  String get routeComparisonRequired =>
+      'Dua gambar diperlukan untuk perbandingan.';
 }

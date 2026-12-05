@@ -2987,6 +2987,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made with care by the ProductChat Team'**
   String get aboutMadeWith;
+
+  /// No description provided for @routePageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get routePageNotFound;
+
+  /// No description provided for @routeGoHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Home'**
+  String get routeGoHome;
+
+  /// No description provided for @routeUnableToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open'**
+  String get routeUnableToOpen;
+
+  /// No description provided for @routeImageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'An image is required.'**
+  String get routeImageRequired;
+
+  /// No description provided for @routeComparisonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Two images are required for comparison.'**
+  String get routeComparisonRequired;
 }
 
 class _AppLocalizationsDelegate

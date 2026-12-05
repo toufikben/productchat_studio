@@ -1527,4 +1527,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'ProductChat टीम द्वारा सावधानी से बनाया गया';
+
+  @override
+  String get routePageNotFound => 'पेज नहीं मिला';
+
+  @override
+  String get routeGoHome => 'होम पर जाएँ';
+
+  @override
+  String get routeUnableToOpen => 'खोलने में असमर्थ';
+
+  @override
+  String get routeImageRequired => 'एक छवि आवश्यक है।';
+
+  @override
+  String get routeComparisonRequired => 'तुलना के लिए दो छवियाँ आवश्यक हैं।';
 }

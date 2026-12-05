@@ -1501,4 +1501,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'ProductChat 팀이 정성을 담아 만들었습니다';
+
+  @override
+  String get routePageNotFound => '페이지를 찾을 수 없습니다';
+
+  @override
+  String get routeGoHome => '홈으로 가기';
+
+  @override
+  String get routeUnableToOpen => '열 수 없습니다';
+
+  @override
+  String get routeImageRequired => '이미지가 필요합니다.';
+
+  @override
+  String get routeComparisonRequired => '비교하려면 이미지 두 장이 필요합니다.';
 }

@@ -476,5 +476,10 @@
   "aboutOpenSource": "Açık Kaynak",
   "aboutModelLicenses": "Model Lisansları",
   "aboutView": "Görüntüle",
-  "aboutMadeWith": "ProductChat ekibi tarafından özenle yapıldı"
+  "aboutMadeWith": "ProductChat ekibi tarafından özenle yapıldı",
+  "routePageNotFound": "Sayfa bulunamadı",
+  "routeGoHome": "Ana Sayfaya Dön",
+  "routeUnableToOpen": "Açılamadı",
+  "routeImageRequired": "Bir görsel gerekli.",
+  "routeComparisonRequired": "Karşılaştırma için iki görsel gerekli."
 }

@@ -1530,4 +1530,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'ProductChat ekibi tarafından özenle yapıldı';
+
+  @override
+  String get routePageNotFound => 'Sayfa bulunamadı';
+
+  @override
+  String get routeGoHome => 'Ana Sayfaya Dön';
+
+  @override
+  String get routeUnableToOpen => 'Açılamadı';
+
+  @override
+  String get routeImageRequired => 'Bir görsel gerekli.';
+
+  @override
+  String get routeComparisonRequired =>
+      'Karşılaştırma için iki görsel gerekli.';
 }

@@ -1497,4 +1497,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutMadeWith => '由 ProductChat 团队用心制作';
+
+  @override
+  String get routePageNotFound => '找不到页面';
+
+  @override
+  String get routeGoHome => '返回首页';
+
+  @override
+  String get routeUnableToOpen => '无法打开';
+
+  @override
+  String get routeImageRequired => '需要一张图片。';
+
+  @override
+  String get routeComparisonRequired => '对比需要两张图片。';
 }

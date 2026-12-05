@@ -1528,4 +1528,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get aboutMadeWith => 'با دقت توسط تیم ProductChat ساخته شده';
+
+  @override
+  String get routePageNotFound => 'صفحه پیدا نشد';
+
+  @override
+  String get routeGoHome => 'بازگشت به خانه';
+
+  @override
+  String get routeUnableToOpen => 'باز کردن ممکن نشد';
+
+  @override
+  String get routeImageRequired => 'یک تصویر لازم است.';
+
+  @override
+  String get routeComparisonRequired => 'برای مقایسه دو تصویر لازم است.';
 }
