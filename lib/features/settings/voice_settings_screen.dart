@@ -61,7 +61,8 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
           SwitchListTile(
             secondary: const Icon(Icons.volume_up, color: AppColors.primary),
             title: Text(t?.voiceFeedback ?? 'Voice Feedback'),
-            subtitle: Text(t?.voiceFeedbackSub ?? 'Confirm operations with voice'),
+            subtitle:
+                Text(t?.voiceFeedbackSub ?? 'Confirm operations with voice'),
             value: settings.voiceFeedback,
             onChanged: (v) =>
                 ref.read(voiceProvider.notifier).toggleVoiceFeedback(v),

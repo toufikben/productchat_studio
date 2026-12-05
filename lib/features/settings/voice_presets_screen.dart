@@ -67,7 +67,9 @@ class VoicePresetsScreen extends ConsumerWidget {
                       style: const TextStyle(
                           fontSize: 18, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  Text(t?.voicePresetsEmptySub ?? 'Save your common voice commands',
+                  Text(
+                      t?.voicePresetsEmptySub ??
+                          'Save your common voice commands',
                       style: const TextStyle(color: AppColors.textSecondary)),
                   const SizedBox(height: 24),
                   FilledButton.icon(

@@ -195,10 +195,12 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
                 children: [
                   Text(name, style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 2),
-                  Text(connected
-                      ? '✓ ${AppLocalizations.of(context)?.marketplaceConnectedState ?? 'Connected'}'
-                      : AppLocalizations.of(context)?.marketplaceNotConnected ??
-                          'Not connected',
+                  Text(
+                      connected
+                          ? '✓ ${AppLocalizations.of(context)?.marketplaceConnectedState ?? 'Connected'}'
+                          : AppLocalizations.of(context)
+                                  ?.marketplaceNotConnected ??
+                              'Not connected',
                       style: TextStyle(
                           color: connected
                               ? AppColors.success

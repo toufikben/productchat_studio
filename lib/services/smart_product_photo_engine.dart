@@ -230,8 +230,8 @@ class SmartProductPhotoEngine {
     }
 
     if (processingPlan.removeBackground) {
-      final failure = await step(
-          'remove_bg', () => _backgroundRemover.removeBg(current));
+      final failure =
+          await step('remove_bg', () => _backgroundRemover.removeBg(current));
       if (failure != null) return failure;
     }
     if (processingPlan.replaceBackground) {
@@ -260,23 +260,19 @@ class SmartProductPhotoEngine {
       if (failure != null) return failure;
     }
     if (processingPlan.relight) {
-      final failure =
-          await step('relight', () => _lighting.relight(current));
+      final failure = await step('relight', () => _lighting.relight(current));
       if (failure != null) return failure;
     }
     if (processingPlan.generateShadow) {
-      final failure = await step(
-          'shadow', () => _lighting.shadow(current));
+      final failure = await step('shadow', () => _lighting.shadow(current));
       if (failure != null) return failure;
     }
     if (processingPlan.crop) {
-      final failure =
-          await step('crop', () => _cropToSquare(current));
+      final failure = await step('crop', () => _cropToSquare(current));
       if (failure != null) return failure;
     }
     if (processingPlan.enhance) {
-      final failure =
-          await step('enhance', () => _enhancer.enhance(current));
+      final failure = await step('enhance', () => _enhancer.enhance(current));
       if (failure != null) return failure;
     }
 

@@ -73,7 +73,8 @@ class PromoCodeService {
       return const PromoResult(ok: false, message: 'PROMO_EMPTY');
     }
 
-    final used = List<String>.from(Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List);
+    final used = List<String>.from(
+        Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List);
     if (used.contains(normalized)) {
       return const PromoResult(ok: false, message: 'PROMO_USED');
     }
@@ -133,7 +134,8 @@ class PromoCodeService {
   }
 
   int getUsedCount() =>
-      (Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List).length;
+      (Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List)
+          .length;
 
   Future<void> clearHistory() async {
     await Hive.box<dynamic>('settings').put(_usedKey, <String>[]);

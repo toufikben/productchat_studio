@@ -277,9 +277,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
               Semantics(
                 button: true,
-                label: _imagePath == null
-                    ? t.chatSelectImage
-                    : t.chatChangeImage,
+                label:
+                    _imagePath == null ? t.chatSelectImage : t.chatChangeImage,
                 child: FilledButton.icon(
                   onPressed: _pickImage,
                   icon: const Icon(Icons.photo_library),
@@ -293,8 +292,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 button: true,
                 label: t.chatRemoveBgHint,
                 child: FilledButton.tonalIcon(
-                  onPressed:
-                      _imagePath == null || _busy ? null : _runRemoveBg,
+                  onPressed: _imagePath == null || _busy ? null : _runRemoveBg,
                   icon: _busy
                       ? const SizedBox(
                           width: 18,

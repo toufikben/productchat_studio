@@ -22,7 +22,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   // Category ids, not labels. The stored ticket keeps the id so a report filed
   // in Arabic still reads as "bug" to whoever triages it; the label is resolved
   // per locale at render time.
-  static const _categoryIds = ['bug', 'suggestion', 'ui', 'performance', 'other'];
+  static const _categoryIds = [
+    'bug',
+    'suggestion',
+    'ui',
+    'performance',
+    'other'
+  ];
 
   @override
   void dispose() {
@@ -42,7 +48,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Future<void> _submit() async {
     final t = AppLocalizations.of(context);
     if (_messageCtrl.text.trim().isEmpty) {
-      showErrorSnack(context, t?.feedbackEmptyMessage ?? 'Please enter your feedback');
+      showErrorSnack(
+          context, t?.feedbackEmptyMessage ?? 'Please enter your feedback');
       return;
     }
     final ticket = {
@@ -93,8 +100,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             dropdownColor: AppColors.surfaceAlt,
             decoration: const InputDecoration(),
             items: _categoryIds
-                .map((id) => DropdownMenuItem(
-                    value: id, child: Text(_labelFor(t, id))))
+                .map((id) =>
+                    DropdownMenuItem(value: id, child: Text(_labelFor(t, id))))
                 .toList(),
             onChanged: (v) => setState(() => _category = v!),
           ),

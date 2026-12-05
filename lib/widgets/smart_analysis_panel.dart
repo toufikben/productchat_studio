@@ -19,7 +19,8 @@ class SmartAnalysisPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!result.ok || result.suggestions.isEmpty) return const SizedBox.shrink();
+    if (!result.ok || result.suggestions.isEmpty)
+      return const SizedBox.shrink();
     final t = AppLocalizations.of(context)!;
 
     return Container(
@@ -43,7 +44,8 @@ class SmartAnalysisPanel extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: AppColors.primary, size: 20),
+              const Icon(Icons.auto_awesome,
+                  color: AppColors.primary, size: 20),
               const SizedBox(width: 8),
               Text(t.smartAnalysisTitle,
                   style: const TextStyle(
@@ -53,7 +55,8 @@ class SmartAnalysisPanel extends StatelessWidget {
                   )),
               const Spacer(),
               IconButton(
-                icon: const Icon(Icons.close, size: 18, color: AppColors.textTertiary),
+                icon: const Icon(Icons.close,
+                    size: 18, color: AppColors.textTertiary),
                 onPressed: onDismiss,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),

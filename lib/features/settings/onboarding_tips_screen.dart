@@ -217,13 +217,11 @@ class _TipPage extends StatelessWidget {
         children: [
           AppIcons.circle(tip.icon, size: 120),
           const SizedBox(height: 32),
-          Text(
-              t?.tipTitleFor(tip.id, tip.title) ?? tip.title,
+          Text(t?.tipTitleFor(tip.id, tip.title) ?? tip.title,
               style: Theme.of(context).textTheme.displayLarge,
               textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          Text(
-              t?.tipBodyFor(tip.id, tip.body) ?? tip.body,
+          Text(t?.tipBodyFor(tip.id, tip.body) ?? tip.body,
               style: Theme.of(context).textTheme.bodyLarge,
               textAlign: TextAlign.center),
         ],
@@ -234,5 +232,6 @@ class _TipPage extends StatelessWidget {
 
 /// Utility to check if tips should be shown.
 bool shouldShowTips() {
-  return !(Hive.box<dynamic>('settings').get('tips_seen', defaultValue: false) as bool);
+  return !(Hive.box<dynamic>('settings').get('tips_seen', defaultValue: false)
+      as bool);
 }

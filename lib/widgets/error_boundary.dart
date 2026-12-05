@@ -26,7 +26,8 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
     _previousErrorWidgetBuilder = ErrorWidget.builder;
     ErrorWidget.builder = (details) {
       _logError(details.exception, details.stack);
-      return widget.fallback ?? _buildFallback(details.exception, details.stack);
+      return widget.fallback ??
+          _buildFallback(details.exception, details.stack);
     };
   }
 
@@ -40,7 +41,11 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
 
   void _logError(Object error, StackTrace? stack) {
     CrashReportingService.recordError(error, stack, context: 'widget');
-    if (mounted) setState(() { _error = error; _stackTrace = stack; });
+    if (mounted)
+      setState(() {
+        _error = error;
+        _stackTrace = stack;
+      });
   }
 
   Widget _buildFallback(Object? error, StackTrace? stack) {
@@ -49,20 +54,37 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
     final t = AppLocalizations.of(context);
     return Material(
       color: AppColors.bg,
-      child: Center(child: Padding(
+      child: Center(
+          child: Padding(
         padding: const EdgeInsets.all(32),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          AppIcons.circle(Icons.error_outline, size: 88, color: AppColors.danger),
+          AppIcons.circle(Icons.error_outline,
+              size: 88, color: AppColors.danger),
           const SizedBox(height: 24),
-          Text(t?.errorBoundaryTitle ?? 'Something went wrong', style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
+          Text(t?.errorBoundaryTitle ?? 'Something went wrong',
+              style: Theme.of(context).textTheme.headlineMedium,
+              textAlign: TextAlign.center),
           const SizedBox(height: 12),
-          Text(t?.errorBoundaryBody ?? 'We recorded the error. You can try again or restart the app.', style: Theme.of(context).textTheme.bodyMedium, textAlign: TextAlign.center),
+          Text(
+              t?.errorBoundaryBody ??
+                  'We recorded the error. You can try again or restart the app.',
+              style: Theme.of(context).textTheme.bodyMedium,
+              textAlign: TextAlign.center),
           const SizedBox(height: 24),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            OutlinedButton.icon(onPressed: () => setState(() { _error = null; _stackTrace = null; }), icon: const Icon(Icons.refresh), label: Text(t?.retry ?? 'Retry')),
+            OutlinedButton.icon(
+                onPressed: () => setState(() {
+                      _error = null;
+                      _stackTrace = null;
+                    }),
+                icon: const Icon(Icons.refresh),
+                label: Text(t?.retry ?? 'Retry')),
             if (kDebugMode) ...[
               const SizedBox(width: 12),
-              FilledButton.icon(onPressed: () => _showDetails(error, stack), icon: const Icon(Icons.bug_report), label: Text(t?.debugDetails ?? 'Details')),
+              FilledButton.icon(
+                  onPressed: () => _showDetails(error, stack),
+                  icon: const Icon(Icons.bug_report),
+                  label: Text(t?.debugDetails ?? 'Details')),
             ],
           ]),
         ]),
@@ -76,12 +98,20 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
       context: context,
       builder: (_) => AlertDialog(
         title: Text(t?.errorDetails ?? 'Error Details'),
-        content: SingleChildScrollView(child: SelectableText('${error ?? t?.errorUnknown ?? "Unknown"}\n\n${stack ?? t?.errorNoStack ?? "No stack trace"}', style: const TextStyle(fontSize: 11, fontFamily: 'monospace'))),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(t?.close ?? 'Close'))],
+        content: SingleChildScrollView(
+            child: SelectableText(
+                '${error ?? t?.errorUnknown ?? "Unknown"}\n\n${stack ?? t?.errorNoStack ?? "No stack trace"}',
+                style: const TextStyle(fontSize: 11, fontFamily: 'monospace'))),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(t?.close ?? 'Close'))
+        ],
       ),
     );
   }
 
   @override
-  Widget build(BuildContext context) => _error == null ? widget.child : _buildFallback(_error, _stackTrace);
+  Widget build(BuildContext context) =>
+      _error == null ? widget.child : _buildFallback(_error, _stackTrace);
 }

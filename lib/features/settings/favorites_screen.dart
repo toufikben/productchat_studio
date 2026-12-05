@@ -7,11 +7,14 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
-final favoritesProvider = StateNotifierProvider<FavoritesNotifier, List<String>>(
-  (_) => FavoritesNotifier());
+final favoritesProvider =
+    StateNotifierProvider<FavoritesNotifier, List<String>>(
+        (_) => FavoritesNotifier());
 
 class FavoritesNotifier extends StateNotifier<List<String>> {
-  FavoritesNotifier() : super([]) { _load(); }
+  FavoritesNotifier() : super([]) {
+    _load();
+  }
 
   void _load() {
     final box = Hive.box<dynamic>('favorites');

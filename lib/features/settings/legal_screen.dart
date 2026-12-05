@@ -32,8 +32,8 @@ class LegalScreen extends StatelessWidget {
                   'Public policy: $_privacyPolicyUrl',
               style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 8),
-          _PrivacyPolicyLink(label: t?.legalOpenPolicy ??
-              'Open public privacy policy'),
+          _PrivacyPolicyLink(
+              label: t?.legalOpenPolicy ?? 'Open public privacy policy'),
           const SizedBox(height: 24),
           Text(t?.legalTerms ?? 'Terms of Use',
               style:

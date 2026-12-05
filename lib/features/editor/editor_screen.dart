@@ -204,7 +204,8 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).editorExportFailed)),
+        SnackBar(
+            content: Text(AppLocalizations.of(context).editorExportFailed)),
       );
     }
   }

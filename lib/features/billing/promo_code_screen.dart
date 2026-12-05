@@ -46,10 +46,12 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
       _ctrl.clear();
       // The service speaks in tokens; only the UI knows the user's language.
       final t = AppLocalizations.of(context);
-      showSuccessSnack(context, t?.promoMessage(result.message) ?? result.message);
+      showSuccessSnack(
+          context, t?.promoMessage(result.message) ?? result.message);
     } else {
       final t = AppLocalizations.of(context);
-      showErrorSnack(context, t?.promoMessage(result.message) ?? result.message);
+      showErrorSnack(
+          context, t?.promoMessage(result.message) ?? result.message);
     }
   }
 
@@ -126,7 +128,8 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
                   fontWeight: FontWeight.w600,
                 )),
             const SizedBox(height: 8),
-            _exampleCode('WELCOME10', t?.promoCreditsAdded(10) ?? '+10 credits'),
+            _exampleCode(
+                'WELCOME10', t?.promoCreditsAdded(10) ?? '+10 credits'),
             _exampleCode('LAUNCH50', t?.promoCreditsAdded(50) ?? '+50 credits'),
             _exampleCode('PRO7DAY', t?.promoProActivated(7) ?? '7 days Pro'),
           ],

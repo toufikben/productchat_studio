@@ -16,7 +16,8 @@ class ComplianceScreen extends StatelessWidget {
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            color: Theme.of(context).colorScheme.tertiary.withValues(alpha: 0.1),
+            color:
+                Theme.of(context).colorScheme.tertiary.withValues(alpha: 0.1),
             child: Row(
               children: [
                 const Icon(Icons.info_outline, size: 14),

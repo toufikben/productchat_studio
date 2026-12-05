@@ -92,11 +92,10 @@ class _ReferralScreenState extends State<ReferralScreen> {
                       icon: const Icon(Icons.copy, color: Colors.white),
                     ),
                     FilledButton.icon(
-                      onPressed: () => Share.share(
-                          t?.referralShareMessage(
-                                  ReferralService.inviteLink()) ??
-                              'Try ProductChat Studio! '
-                                  '${ReferralService.inviteLink()}'),
+                      onPressed: () => Share.share(t?.referralShareMessage(
+                              ReferralService.inviteLink()) ??
+                          'Try ProductChat Studio! '
+                              '${ReferralService.inviteLink()}'),
                       icon: const Icon(Icons.share),
                       label: Text(t?.referralShare ?? 'Share'),
                     ),

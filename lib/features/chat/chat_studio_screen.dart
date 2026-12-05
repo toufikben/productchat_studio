@@ -85,8 +85,7 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
                       child: TextField(
                         controller: _ctrl,
                         decoration: InputDecoration(
-                          hintText:
-                              t?.chatStudioType ?? 'Type your command...',
+                          hintText: t?.chatStudioType ?? 'Type your command...',
                           border: InputBorder.none,
                           contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 12),

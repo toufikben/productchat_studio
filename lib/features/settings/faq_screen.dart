@@ -44,7 +44,8 @@ class FAQScreen extends StatelessWidget {
             ],
           ),
           ExpansionTile(
-            title: Text(t?.faqRestoreTitle ?? 'What does Restore purchases do?'),
+            title:
+                Text(t?.faqRestoreTitle ?? 'What does Restore purchases do?'),
             children: [
               Padding(
                 padding: const EdgeInsets.all(16),

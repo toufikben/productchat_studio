@@ -75,8 +75,8 @@ class AnalyticsScreen extends ConsumerWidget {
                 EmptyState(
                   icon: Icons.analytics_outlined,
                   title: t?.analyticsEmptyTitle ?? 'No events yet',
-                  subtitle:
-                      t?.analyticsEmptySub ?? 'Usage statistics will appear here',
+                  subtitle: t?.analyticsEmptySub ??
+                      'Usage statistics will appear here',
                 ),
             ],
           );

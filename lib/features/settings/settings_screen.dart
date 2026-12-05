@@ -148,17 +148,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ListTile(
               leading: const Icon(Icons.history),
               title: Text(t.historyTitle),
-              subtitle: Text(isPro
-                  ? t.settingsFullHistory
-                  : t.settingsLatestFive),
+              subtitle:
+                  Text(isPro ? t.settingsFullHistory : t.settingsLatestFive),
               onTap: () => context.push('/history'),
             ),
             if (FeatureFlags.isEnabled('batchProcessing'))
               ListTile(
                 leading: const Icon(Icons.collections_outlined),
                 title: Text(t.settingsBatchProcessing),
-                subtitle: Text(
-                    isPro ? t.settingsUpTo100 : t.settingsProRequired),
+                subtitle:
+                    Text(isPro ? t.settingsUpTo100 : t.settingsProRequired),
                 trailing: FeatureFlags.isBeta('batchProcessing')
                     ? BetaBadge(flagKey: 'batchProcessing')
                     : null,

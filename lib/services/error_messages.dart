@@ -261,8 +261,8 @@ ClassifiedError classifyError(String? raw) {
   // label. `WEIRD_INTERNAL_LABEL` has no colon, starts with a capital and is
   // long enough, so it satisfied the shape test and was printed at the user
   // verbatim - the exact failure this function exists to prevent.
-  final looksLikeSentence =
-      text.length >= 12 && RegExp(r'^[A-Z][^:]*[a-z][^:]*[.!?]?$').hasMatch(text);
+  final looksLikeSentence = text.length >= 12 &&
+      RegExp(r'^[A-Z][^:]*[a-z][^:]*[.!?]?$').hasMatch(text);
   if (looksLikeSentence) {
     return ClassifiedError(ErrorKind.passthrough, ErrorDetail(sentence: text));
   }

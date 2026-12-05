@@ -70,7 +70,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/editor',
         builder: (_, s) => EditorScreen(
-          imagePath: _stringExtra(s.extra) ?? _stringExtra(s.uri.queryParameters['imagePath']),
+          imagePath: _stringExtra(s.extra) ??
+              _stringExtra(s.uri.queryParameters['imagePath']),
         ),
       ),
       GoRoute(
@@ -99,7 +100,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           final before = args?['before'];
           final after = args?['after'];
           if (before == null || after == null) {
-            return const _InvalidRouteScreen(message: 'ROUTE_COMPARISON_REQUIRED');
+            return const _InvalidRouteScreen(
+                message: 'ROUTE_COMPARISON_REQUIRED');
           }
           return CompareScreen(
             beforePath: before,
@@ -200,7 +202,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-String? _stringExtra(Object? extra) => extra is String && extra.trim().isNotEmpty ? extra : null;
+String? _stringExtra(Object? extra) =>
+    extra is String && extra.trim().isNotEmpty ? extra : null;
 
 Map<String, String>? _stringMapExtra(Object? extra) {
   if (extra is! Map) return null;
@@ -239,9 +242,8 @@ class _InvalidRouteScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
-            title: Text(
-                AppLocalizations.of(context)?.routeUnableToOpen ??
-                    'Unable to open')),
+            title: Text(AppLocalizations.of(context)?.routeUnableToOpen ??
+                'Unable to open')),
         body: Center(child: Text(_resolve(context, message))),
       );
 }

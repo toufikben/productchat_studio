@@ -34,7 +34,8 @@ class RatingPromptDialog extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             t.ratingBody,
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
+            style:
+                const TextStyle(color: AppColors.textSecondary, fontSize: 14),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 24),

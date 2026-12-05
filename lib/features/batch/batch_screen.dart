@@ -104,7 +104,8 @@ class BatchScreen extends ConsumerWidget {
                                 p.paused ? service.resume : service.pause,
                             icon:
                                 Icon(p.paused ? Icons.play_arrow : Icons.pause),
-                            label: Text(p.paused ? t.batchResume : t.batchPause),
+                            label:
+                                Text(p.paused ? t.batchResume : t.batchPause),
                           ),
                         ),
                         const SizedBox(width: 8),

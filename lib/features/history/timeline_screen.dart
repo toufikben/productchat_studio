@@ -21,9 +21,8 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final all = StorageService().getHistory();
-    final items = _filter == 'all'
-        ? all
-        : all.where((i) => i['op'] == _filter).toList();
+    final items =
+        _filter == 'all' ? all : all.where((i) => i['op'] == _filter).toList();
 
     // Group by date
     final grouped = <String, List<Map<String, dynamic>>>{};
@@ -42,8 +41,7 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
             icon: const Icon(Icons.filter_list),
             onSelected: (v) => setState(() => _filter = v),
             itemBuilder: (_) => [
-              PopupMenuItem(
-                  value: 'all', child: Text(t?.timelineAll ?? 'All')),
+              PopupMenuItem(value: 'all', child: Text(t?.timelineAll ?? 'All')),
               // Built from the operations the app can still produce. The old
               // list was hard-coded and still offered Shadow, Relight and
               // Colorize, so a user could filter for something no newer entry
@@ -232,19 +230,19 @@ class _TimelineItem extends StatelessWidget {
   }
 
   IconData _iconFor(String op) => switch (op) {
-    'removeBg' => Icons.content_cut,
-    'enhance' => Icons.high_quality,
-    'shadow' => Icons.brightness_4,
-    'relight' => Icons.light_mode,
-    'colorize' => Icons.color_lens,
-    'autoWhiteBalance' => Icons.tonality,
-    'deblur' => Icons.blur_on,
-    'lowLight' => Icons.nightlight_round,
-    'upscaleCrisp' || 'upscaleFaithful' => Icons.zoom_out_map,
-    'portraitBlur' => Icons.portrait,
-    'faceBrighten' => Icons.face_retouching_natural,
-    'autoStraighten' || 'perspectiveFix' => Icons.straighten,
-    'inpaint' => Icons.healing,
-    _ => Icons.image,
-  };
+        'removeBg' => Icons.content_cut,
+        'enhance' => Icons.high_quality,
+        'shadow' => Icons.brightness_4,
+        'relight' => Icons.light_mode,
+        'colorize' => Icons.color_lens,
+        'autoWhiteBalance' => Icons.tonality,
+        'deblur' => Icons.blur_on,
+        'lowLight' => Icons.nightlight_round,
+        'upscaleCrisp' || 'upscaleFaithful' => Icons.zoom_out_map,
+        'portraitBlur' => Icons.portrait,
+        'faceBrighten' => Icons.face_retouching_natural,
+        'autoStraighten' || 'perspectiveFix' => Icons.straighten,
+        'inpaint' => Icons.healing,
+        _ => Icons.image,
+      };
 }

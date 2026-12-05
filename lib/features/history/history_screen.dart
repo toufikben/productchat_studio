@@ -56,8 +56,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         : entry.operation),
                     subtitle: Text(entry.createdAt.toLocal().toString()),
                     trailing: IconButton(
-                      tooltip:
-                          t?.historyDeleteTooltip ?? 'Delete history item',
+                      tooltip: t?.historyDeleteTooltip ?? 'Delete history item',
                       icon: const Icon(Icons.delete_outline),
                       onPressed: () async {
                         await historyService.delete(entry);

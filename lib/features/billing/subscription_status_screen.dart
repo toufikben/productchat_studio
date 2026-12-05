@@ -108,7 +108,8 @@ class SubscriptionStatusScreen extends ConsumerWidget {
               title: Text(
                 t?.subCreditsCount(billing.credits) ??
                     '${billing.credits} credits',
-                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
               ),
               trailing: TextButton(
                 onPressed: () => context.push('/paywall'),
@@ -170,45 +171,47 @@ class SubscriptionStatusScreen extends ConsumerWidget {
             )
           else
             ...history.take(10).map((r) => Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    r.status == 'refunded'
-                        ? Icons.replay
-                        : Icons.check_circle,
-                    color: r.status == 'refunded'
-                        ? AppColors.warning
-                        : AppColors.success,
-                    size: 20,
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppColors.border),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(r.productName,
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-                        Text('${r.date.day}/${r.date.month}/${r.date.year}',
-                            style: const TextStyle(
-                                color: AppColors.textTertiary, fontSize: 11)),
-                      ],
-                    ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        r.status == 'refunded'
+                            ? Icons.replay
+                            : Icons.check_circle,
+                        color: r.status == 'refunded'
+                            ? AppColors.warning
+                            : AppColors.success,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(r.productName,
+                                style: const TextStyle(
+                                    fontSize: 13, fontWeight: FontWeight.w600)),
+                            Text('${r.date.day}/${r.date.month}/${r.date.year}',
+                                style: const TextStyle(
+                                    color: AppColors.textTertiary,
+                                    fontSize: 11)),
+                          ],
+                        ),
+                      ),
+                      Text('\$${r.amount.toStringAsFixed(2)}',
+                          style: const TextStyle(
+                              color: AppColors.success,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14)),
+                    ],
                   ),
-                  Text('\$${r.amount.toStringAsFixed(2)}',
-                      style: const TextStyle(
-                          color: AppColors.success,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 14)),
-                ],
-              ),
-            )),
+                )),
 
           const SizedBox(height: 24),
 
@@ -224,8 +227,8 @@ class SubscriptionStatusScreen extends ConsumerWidget {
                 if (billingService.error != null) {
                   showErrorSnack(context, billingService.error!);
                 } else {
-                  showSuccessSnack(context,
-                      t?.subPurchasesRestored ?? 'Purchases restored');
+                  showSuccessSnack(
+                      context, t?.subPurchasesRestored ?? 'Purchases restored');
                 }
               },
             ),
@@ -237,7 +240,8 @@ class SubscriptionStatusScreen extends ConsumerWidget {
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.cancel_outlined, color: AppColors.danger),
+              leading:
+                  const Icon(Icons.cancel_outlined, color: AppColors.danger),
               title: Text(t?.subCancelSubscription ?? 'Cancel Subscription'),
               onTap: () => _showCancelDialog(context),
             ),
@@ -248,42 +252,44 @@ class SubscriptionStatusScreen extends ConsumerWidget {
   }
 
   Widget _card(String title, List<Widget> children) => Container(
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: AppColors.surface,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: AppColors.border),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title.toUpperCase(),
-            style: const TextStyle(
-              color: AppColors.textTertiary,
-              fontSize: 11,
-              letterSpacing: 0.8,
-              fontWeight: FontWeight.w600,
-            )),
-        const SizedBox(height: 12),
-        ...children,
-      ],
-    ),
-  );
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title.toUpperCase(),
+                style: const TextStyle(
+                  color: AppColors.textTertiary,
+                  fontSize: 11,
+                  letterSpacing: 0.8,
+                  fontWeight: FontWeight.w600,
+                )),
+            const SizedBox(height: 12),
+            ...children,
+          ],
+        ),
+      );
 
   Widget _row(String label, String value) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Row(
-      children: [
-        Expanded(child: Text(label,
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
-        Text(value,
-            style: const TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 13,
-                fontWeight: FontWeight.w600)),
-      ],
-    ),
-  );
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            Expanded(
+                child: Text(label,
+                    style: const TextStyle(
+                        color: AppColors.textSecondary, fontSize: 13))),
+            Text(value,
+                style: const TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600)),
+          ],
+        ),
+      );
 
   void _showCancelDialog(BuildContext context) {
     final t = AppLocalizations.of(context);

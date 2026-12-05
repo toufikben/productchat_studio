@@ -101,7 +101,8 @@ class _S extends ConsumerState<AIDescriptionScreen> {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => setState(() => _language = _language == 'ar' ? 'en' : 'ar'),
+                onPressed: () =>
+                    setState(() => _language = _language == 'ar' ? 'en' : 'ar'),
                 icon: const Icon(Icons.language),
                 label: Text(_language == 'ar'
                     ? t?.aiDescSwitchToEnglish ?? 'Switch to English'
@@ -116,8 +117,7 @@ class _S extends ConsumerState<AIDescriptionScreen> {
 
   void _copy(String text) {
     Clipboard.setData(ClipboardData(text: text));
-    showSuccessSnack(
-        context, AppLocalizations.of(context)?.copied ?? 'Copied');
+    showSuccessSnack(context, AppLocalizations.of(context)?.copied ?? 'Copied');
   }
 }
 
@@ -160,7 +160,8 @@ class _Section extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            SelectableText(content, style: Theme.of(context).textTheme.bodyLarge),
+            SelectableText(content,
+                style: Theme.of(context).textTheme.bodyLarge),
           ],
         ),
       );
@@ -174,33 +175,36 @@ class _TagsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l?.aiDescTagsLabel ?? 'Tags',
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                )),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: tags.map((t) => Chip(
-                    label: Text(t),
-                    backgroundColor: AppColors.primary.withValues(alpha: 0.15),
-                    labelStyle: const TextStyle(color: AppColors.primary),
-                  )).toList(),
-            ),
-          ],
-        ),
-      );
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l?.aiDescTagsLabel ?? 'Tags',
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              )),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: tags
+                .map((t) => Chip(
+                      label: Text(t),
+                      backgroundColor:
+                          AppColors.primary.withValues(alpha: 0.15),
+                      labelStyle: const TextStyle(color: AppColors.primary),
+                    ))
+                .toList(),
+          ),
+        ],
+      ),
+    );
   }
 }

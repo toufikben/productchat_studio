@@ -35,7 +35,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       NavItem(
           icon: Icons.chat_outlined, activeIcon: Icons.chat, label: t.navChat),
       NavItem(
-          icon: Icons.edit_outlined, activeIcon: Icons.edit, label: t.navEditor),
+          icon: Icons.edit_outlined,
+          activeIcon: Icons.edit,
+          label: t.navEditor),
       NavItem(
           icon: Icons.layers_outlined,
           activeIcon: Icons.layers,
@@ -379,8 +381,8 @@ class _HomeDashboard extends ConsumerWidget {
     if (!result.ok || result.outputPath == null) {
       messenger.showSnackBar(
         SnackBar(
-            content: Text(localisedError(result.error, t,
-                fallback: t.errorGeneric))),
+            content: Text(
+                localisedError(result.error, t, fallback: t.errorGeneric))),
       );
       return;
     }

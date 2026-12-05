@@ -29,23 +29,21 @@ class RefundPolicyScreen extends StatelessWidget {
                 style: const TextStyle(
                     color: AppColors.textTertiary, fontSize: 12)),
             const SizedBox(height: 12),
-            _precedenceNotice(
-                t?.refundPrecedence ??
-                    'This translation is provided for convenience. '
-                        'If it differs from the English version, the English '
-                        'version governs.'),
+            _precedenceNotice(t?.refundPrecedence ??
+                'This translation is provided for convenience. '
+                    'If it differs from the English version, the English '
+                    'version governs.'),
             const SizedBox(height: 24),
-            _section(t?.refundS1Title ?? '1. Overview',
-                t?.refundS1Body ?? ''),
-            _section(t?.refundS2Title ?? '2. Subscriptions',
-                t?.refundS2Body ?? ''),
+            _section(t?.refundS1Title ?? '1. Overview', t?.refundS1Body ?? ''),
+            _section(
+                t?.refundS2Title ?? '2. Subscriptions', t?.refundS2Body ?? ''),
             _section(t?.refundS3Title ?? '3. Credits', t?.refundS3Body ?? ''),
             _section(t?.refundS4Title ?? '4. Lifetime Purchase',
                 t?.refundS4Body ?? ''),
             _section(t?.refundS5Title ?? '5. Chargeback Policy',
                 t?.refundS5Body ?? ''),
-            _section(t?.refundS6Title ?? '6. Free Trial',
-                t?.refundS6Body ?? ''),
+            _section(
+                t?.refundS6Title ?? '6. Free Trial', t?.refundS6Body ?? ''),
             _section(t?.refundS7Title ?? '7. Contact', t?.refundS7Body ?? ''),
           ],
         ),
@@ -94,9 +92,7 @@ class RefundPolicyScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text(body,
                 style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 14,
-                    height: 1.7)),
+                    color: AppColors.textSecondary, fontSize: 14, height: 1.7)),
           ],
         ),
       );

@@ -140,7 +140,8 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
         content: TextField(
           controller: ctrl,
           decoration: InputDecoration(
-            hintText: AppLocalizations.of(c)?.presetsNameHint ?? 'Preset name'),
+              hintText:
+                  AppLocalizations.of(c)?.presetsNameHint ?? 'Preset name'),
         ),
         actions: [
           TextButton(

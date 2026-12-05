@@ -42,8 +42,8 @@ class RoadmapScreen extends StatelessWidget {
                 Text(
                     t?.roadmapComingSoonSub ??
                         'Features we are working on for future releases',
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 13)),
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 13)),
               ],
             ),
           ),
@@ -100,11 +100,11 @@ class RoadmapScreen extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: AppColors.warning.withValues(alpha: 0.15),
+                                color:
+                                    AppColors.warning.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: Text(
-                                  t?.roadmapPlanned ?? 'Planned',
+                              child: Text(t?.roadmapPlanned ?? 'Planned',
                                   style: const TextStyle(
                                     color: AppColors.warning,
                                     fontSize: 10,
