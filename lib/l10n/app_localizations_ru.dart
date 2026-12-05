@@ -2368,4 +2368,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Интенсивность';
+
+  @override
+  String get actionRemoveText => 'Стереть текст';
+
+  @override
+  String get actionSearchableExport => 'Изображение с текстом';
+
+  @override
+  String get homeSectionClean => 'Вырезать и очистить';
+
+  @override
+  String get homeSectionLight => 'Свет и форма';
+
+  @override
+  String get homeSectionDetail => 'Детали и резкость';
+
+  @override
+  String get homeSectionText => 'Текст и проверки';
 }

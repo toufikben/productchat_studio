@@ -2395,4 +2395,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Stärke';
+
+  @override
+  String get actionRemoveText => 'Text löschen';
+
+  @override
+  String get actionSearchableExport => 'Durchsuchbares Bild';
+
+  @override
+  String get homeSectionClean => 'Freistellen und reinigen';
+
+  @override
+  String get homeSectionLight => 'Licht und Form';
+
+  @override
+  String get homeSectionDetail => 'Details und Schärfe';
+
+  @override
+  String get homeSectionText => 'Text und Prüfungen';
 }

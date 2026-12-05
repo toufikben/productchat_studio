@@ -722,5 +722,11 @@
   "complianceNeedsWork": "{platform} के लिए कुछ सुधारने योग्य है",
   "compareTitle": "तुलना करें",
   "filtersTitle": "फ़िल्टर",
-  "filtersIntensity": "तीव्रता"
+  "filtersIntensity": "तीव्रता",
+  "actionRemoveText": "पाठ मिटाएँ",
+  "actionSearchableExport": "खोजने योग्य छवि",
+  "homeSectionClean": "काटें और साफ़ करें",
+  "homeSectionLight": "प्रकाश और आकार",
+  "homeSectionDetail": "विवरण और स्पष्टता",
+  "homeSectionText": "पाठ और जाँच"
 }

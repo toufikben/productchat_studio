@@ -84,7 +84,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the dashboard does not overflow a 360x780 phone', (tester) async {
+  testWidgets('the dashboard does not overflow a 360x780 phone',
+      (tester) async {
     await pumpHome(tester, smallPhone);
 
     // A RenderFlex overflow is reported through FlutterError, which the test
@@ -128,38 +129,63 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('three quick actions share one row on a 320dp phone',
+  testWidgets('action tiles never overrun their row on a 320dp phone',
       (tester) async {
     // A 320dp phone is the narrowest width this app supports. The dashboard
-    // pads 20dp a side and the row spaces its tiles 12dp apart, so three tiles
-    // get (320 - 40 - 24) / 3 = 85.3dp each. The old formula clamped that to a
-    // floor of 88dp, which needs 88*3 + 12*2 = 288 inside 280 available - so
-    // the third tile silently dropped to a second row and the grid stopped
-    // being a grid.
+    // pads 20dp a side, leaving 280dp for the tiles.
+    //
+    // The failure this guards against is not a crash: `Wrap` happily moves an
+    // over-wide tile to the next run, so a formula that asks for more width
+    // than exists silently produces a ragged one-tile-per-row list instead of
+    // a grid. Nothing throws, nothing overflows, and the dashboard just looks
+    // broken. Four 64dp tiles plus three 10dp gaps need 286dp, which is six
+    // more than there is - so on this width the layout has to drop to three
+    // columns, and the tiles have to stay inside the padding.
     await pumpHome(tester, const Size(320, 780));
 
     final tiles = find.byWidgetPredicate(
       (w) => w.runtimeType.toString() == '_QuickActionTile',
     );
-    expect(tiles, findsNWidgets(7));
+    expect(tiles, findsWidgets,
+        reason: 'the dashboard renders no action tiles at all');
 
-    // Compare the vertical centre of the first three tiles. If they share a
-    // row their centres match; if the third wrapped, it sits lower.
+    // Every tile must sit inside the 20dp page padding. A tile that crosses it
+    // is the signature of the old fixed-column formula.
+    final screenWidth = 320.0;
+    for (var i = 0; i < tester.widgetList(tiles).length; i++) {
+      final rect = tester.getRect(tiles.at(i));
+      expect(rect.left, greaterThanOrEqualTo(19.5),
+          reason: 'tile $i starts left of the page padding');
+      expect(rect.right, lessThanOrEqualTo(screenWidth - 19.5),
+          reason: 'tile $i overruns the page padding, so the row is wider '
+              'than the screen and Wrap will break it onto its own line');
+    }
+
+    // And the rows must be full: the first three tiles share a row, which is
+    // the property that failed when the width formula over-asked.
     final first = tester.getCenter(tiles.at(0));
     final second = tester.getCenter(tiles.at(1));
     final third = tester.getCenter(tiles.at(2));
-
     expect(second.dy, closeTo(first.dy, 0.5),
         reason: 'the second tile is not on the same row as the first');
     expect(third.dy, closeTo(first.dy, 0.5),
         reason: 'the third tile wrapped to its own row, so the tiles are no '
-            'longer a three-column grid');
+            'longer a grid');
+  });
 
-    // And they must still fit: the third tile's right edge has to stay inside
-    // the 20dp page padding.
-    final thirdRight = tester.getRect(tiles.at(2)).right;
-    expect(thirdRight, lessThanOrEqualTo(320 - 20 + 0.5),
-        reason: 'the third tile overruns the page padding, which is what '
-            'forced it to wrap in the first place');
+  testWidgets('the dashboard advertises the whole implemented feature set',
+      (tester) async {
+    // The dashboard used to surface seven actions against twenty-one
+    // implemented operations. Most of what the app can do was reachable only
+    // from the editor toolbar, so the first screen undersold it. The count is
+    // asserted loosely on purpose - adding an action should not require
+    // editing a number here - but it must not regress to the old handful.
+    await pumpHome(tester, const Size(360, 780));
+
+    final tiles = find.byWidgetPredicate(
+      (w) => w.runtimeType.toString() == '_QuickActionTile',
+    );
+    expect(tester.widgetList(tiles).length, greaterThanOrEqualTo(18),
+        reason: 'the dashboard has fewer actions than the app implements');
   });
 }

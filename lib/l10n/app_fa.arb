@@ -722,5 +722,11 @@
   "complianceNeedsWork": "چند مورد برای {platform} باید اصلاح شود",
   "compareTitle": "مقایسه",
   "filtersTitle": "فیلترها",
-  "filtersIntensity": "شدت"
+  "filtersIntensity": "شدت",
+  "actionRemoveText": "پاک کردن متن",
+  "actionSearchableExport": "تصویر قابل جست‌وجو",
+  "homeSectionClean": "برش و پاک‌سازی",
+  "homeSectionLight": "نور و شکل",
+  "homeSectionDetail": "جزئیات و وضوح",
+  "homeSectionText": "متن و بررسی‌ها"
 }

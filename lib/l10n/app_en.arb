@@ -918,5 +918,11 @@
   },
   "compareTitle": "Compare",
   "filtersTitle": "Filters",
-  "filtersIntensity": "Intensity"
+  "filtersIntensity": "Intensity",
+  "actionRemoveText": "Erase text",
+  "actionSearchableExport": "Searchable image",
+  "homeSectionClean": "Cut and clean",
+  "homeSectionLight": "Light and shape",
+  "homeSectionDetail": "Detail and sharpness",
+  "homeSectionText": "Text and checks"
 }

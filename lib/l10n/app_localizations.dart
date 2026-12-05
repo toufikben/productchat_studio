@@ -4463,6 +4463,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Intensity'**
   String get filtersIntensity;
+
+  /// No description provided for @actionRemoveText.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase text'**
+  String get actionRemoveText;
+
+  /// No description provided for @actionSearchableExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Searchable image'**
+  String get actionSearchableExport;
+
+  /// No description provided for @homeSectionClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut and clean'**
+  String get homeSectionClean;
+
+  /// No description provided for @homeSectionLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light and shape'**
+  String get homeSectionLight;
+
+  /// No description provided for @homeSectionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Detail and sharpness'**
+  String get homeSectionDetail;
+
+  /// No description provided for @homeSectionText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text and checks'**
+  String get homeSectionText;
 }
 
 class _AppLocalizationsDelegate

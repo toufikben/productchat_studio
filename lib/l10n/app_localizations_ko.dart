@@ -2308,4 +2308,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get filtersIntensity => '강도';
+
+  @override
+  String get actionRemoveText => '텍스트 지우기';
+
+  @override
+  String get actionSearchableExport => '검색 가능한 이미지';
+
+  @override
+  String get homeSectionClean => '자르기 및 정리';
+
+  @override
+  String get homeSectionLight => '빛과 형태';
+
+  @override
+  String get homeSectionDetail => '세부와 선명도';
+
+  @override
+  String get homeSectionText => '텍스트와 점검';
 }

@@ -722,5 +722,11 @@
   "complianceNeedsWork": "{platform} کے لیے کچھ درست کرنا ہے",
   "compareTitle": "موازنہ",
   "filtersTitle": "فلٹرز",
-  "filtersIntensity": "شدت"
+  "filtersIntensity": "شدت",
+  "actionRemoveText": "متن مٹائیں",
+  "actionSearchableExport": "تلاش کرنے کے قابل تصویر",
+  "homeSectionClean": "کاٹیں اور صاف کریں",
+  "homeSectionLight": "روشنی اور شکل",
+  "homeSectionDetail": "تفصیل اور نفاست",
+  "homeSectionText": "متن اور جانچ"
 }

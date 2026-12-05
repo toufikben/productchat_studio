@@ -2376,4 +2376,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Intensidade';
+
+  @override
+  String get actionRemoveText => 'Apagar texto';
+
+  @override
+  String get actionSearchableExport => 'Imagem pesquisável';
+
+  @override
+  String get homeSectionClean => 'Recortar e limpar';
+
+  @override
+  String get homeSectionLight => 'Luz e forma';
+
+  @override
+  String get homeSectionDetail => 'Detalhe e nitidez';
+
+  @override
+  String get homeSectionText => 'Texto e verificações';
 }

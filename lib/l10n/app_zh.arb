@@ -722,5 +722,11 @@
   "complianceNeedsWork": "有需要为 {platform} 修正的地方",
   "compareTitle": "对比",
   "filtersTitle": "滤镜",
-  "filtersIntensity": "强度"
+  "filtersIntensity": "强度",
+  "actionRemoveText": "擦除文字",
+  "actionSearchableExport": "可搜索图片",
+  "homeSectionClean": "抠图与清理",
+  "homeSectionLight": "光线与外形",
+  "homeSectionDetail": "细节与清晰度",
+  "homeSectionText": "文字与检查"
 }

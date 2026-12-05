@@ -2364,4 +2364,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Intensitas';
+
+  @override
+  String get actionRemoveText => 'Hapus teks';
+
+  @override
+  String get actionSearchableExport => 'Gambar dapat dicari';
+
+  @override
+  String get homeSectionClean => 'Potong dan bersihkan';
+
+  @override
+  String get homeSectionLight => 'Cahaya dan bentuk';
+
+  @override
+  String get homeSectionDetail => 'Detail dan ketajaman';
+
+  @override
+  String get homeSectionText => 'Teks dan pemeriksaan';
 }

@@ -2367,4 +2367,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Yoğunluk';
+
+  @override
+  String get actionRemoveText => 'Metni sil';
+
+  @override
+  String get actionSearchableExport => 'Aranabilir görsel';
+
+  @override
+  String get homeSectionClean => 'Kes ve temizle';
+
+  @override
+  String get homeSectionLight => 'Işık ve biçim';
+
+  @override
+  String get homeSectionDetail => 'Ayrıntı ve keskinlik';
+
+  @override
+  String get homeSectionText => 'Metin ve denetim';
 }

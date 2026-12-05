@@ -2359,4 +2359,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'شدت';
+
+  @override
+  String get actionRemoveText => 'متن مٹائیں';
+
+  @override
+  String get actionSearchableExport => 'تلاش کرنے کے قابل تصویر';
+
+  @override
+  String get homeSectionClean => 'کاٹیں اور صاف کریں';
+
+  @override
+  String get homeSectionLight => 'روشنی اور شکل';
+
+  @override
+  String get homeSectionDetail => 'تفصیل اور نفاست';
+
+  @override
+  String get homeSectionText => 'متن اور جانچ';
 }

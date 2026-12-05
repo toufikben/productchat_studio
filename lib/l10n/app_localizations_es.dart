@@ -2382,4 +2382,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Intensidad';
+
+  @override
+  String get actionRemoveText => 'Borrar texto';
+
+  @override
+  String get actionSearchableExport => 'Imagen con búsqueda';
+
+  @override
+  String get homeSectionClean => 'Recortar y limpiar';
+
+  @override
+  String get homeSectionLight => 'Luz y forma';
+
+  @override
+  String get homeSectionDetail => 'Detalle y nitidez';
+
+  @override
+  String get homeSectionText => 'Texto y comprobaciones';
 }

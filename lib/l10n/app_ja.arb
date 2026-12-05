@@ -722,5 +722,11 @@
   "complianceNeedsWork": "{platform} 向けに修正が必要です",
   "compareTitle": "比較",
   "filtersTitle": "フィルター",
-  "filtersIntensity": "強さ"
+  "filtersIntensity": "強さ",
+  "actionRemoveText": "テキストを消す",
+  "actionSearchableExport": "検索できる画像",
+  "homeSectionClean": "切り抜きとクリーニング",
+  "homeSectionLight": "光と形",
+  "homeSectionDetail": "ディテールとシャープさ",
+  "homeSectionText": "テキストと検査"
 }

@@ -2360,4 +2360,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'तीव्रता';
+
+  @override
+  String get actionRemoveText => 'पाठ मिटाएँ';
+
+  @override
+  String get actionSearchableExport => 'खोजने योग्य छवि';
+
+  @override
+  String get homeSectionClean => 'काटें और साफ़ करें';
+
+  @override
+  String get homeSectionLight => 'प्रकाश और आकार';
+
+  @override
+  String get homeSectionDetail => 'विवरण और स्पष्टता';
+
+  @override
+  String get homeSectionText => 'पाठ और जाँच';
 }

@@ -2306,4 +2306,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get filtersIntensity => '強さ';
+
+  @override
+  String get actionRemoveText => 'テキストを消す';
+
+  @override
+  String get actionSearchableExport => '検索できる画像';
+
+  @override
+  String get homeSectionClean => '切り抜きとクリーニング';
+
+  @override
+  String get homeSectionLight => '光と形';
+
+  @override
+  String get homeSectionDetail => 'ディテールとシャープさ';
+
+  @override
+  String get homeSectionText => 'テキストと検査';
 }

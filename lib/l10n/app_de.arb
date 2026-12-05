@@ -722,5 +722,11 @@
   "complianceNeedsWork": "Einiges für {platform} zu korrigieren",
   "compareTitle": "Vergleichen",
   "filtersTitle": "Filter",
-  "filtersIntensity": "Stärke"
+  "filtersIntensity": "Stärke",
+  "actionRemoveText": "Text löschen",
+  "actionSearchableExport": "Durchsuchbares Bild",
+  "homeSectionClean": "Freistellen und reinigen",
+  "homeSectionLight": "Licht und Form",
+  "homeSectionDetail": "Details und Schärfe",
+  "homeSectionText": "Text und Prüfungen"
 }

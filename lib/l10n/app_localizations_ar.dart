@@ -2344,4 +2344,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'الشدة';
+
+  @override
+  String get actionRemoveText => 'امسح النص';
+
+  @override
+  String get actionSearchableExport => 'صورة قابلة للبحث';
+
+  @override
+  String get homeSectionClean => 'القص والتنظيف';
+
+  @override
+  String get homeSectionLight => 'الإضاءة والشكل';
+
+  @override
+  String get homeSectionDetail => 'التفاصيل والحدّة';
+
+  @override
+  String get homeSectionText => 'النصوص والفحوص';
 }

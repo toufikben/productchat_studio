@@ -722,5 +722,11 @@
   "complianceNeedsWork": "{platform} için düzeltilecekler var",
   "compareTitle": "Karşılaştır",
   "filtersTitle": "Filtreler",
-  "filtersIntensity": "Yoğunluk"
+  "filtersIntensity": "Yoğunluk",
+  "actionRemoveText": "Metni sil",
+  "actionSearchableExport": "Aranabilir görsel",
+  "homeSectionClean": "Kes ve temizle",
+  "homeSectionLight": "Işık ve biçim",
+  "homeSectionDetail": "Ayrıntı ve keskinlik",
+  "homeSectionText": "Metin ve denetim"
 }

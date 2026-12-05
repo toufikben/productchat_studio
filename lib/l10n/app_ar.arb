@@ -722,5 +722,11 @@
   "complianceNeedsWork": "أمور تحتاج إصلاحاً من أجل {platform}",
   "compareTitle": "مقارنة",
   "filtersTitle": "الفلاتر",
-  "filtersIntensity": "الشدة"
+  "filtersIntensity": "الشدة",
+  "actionRemoveText": "امسح النص",
+  "actionSearchableExport": "صورة قابلة للبحث",
+  "homeSectionClean": "القص والتنظيف",
+  "homeSectionLight": "الإضاءة والشكل",
+  "homeSectionDetail": "التفاصيل والحدّة",
+  "homeSectionText": "النصوص والفحوص"
 }

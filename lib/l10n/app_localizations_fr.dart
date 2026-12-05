@@ -2396,4 +2396,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Intensité';
+
+  @override
+  String get actionRemoveText => 'Effacer le texte';
+
+  @override
+  String get actionSearchableExport => 'Image consultable';
+
+  @override
+  String get homeSectionClean => 'Détourer et nettoyer';
+
+  @override
+  String get homeSectionLight => 'Lumière et forme';
+
+  @override
+  String get homeSectionDetail => 'Détail et netteté';
+
+  @override
+  String get homeSectionText => 'Texte et vérifications';
 }

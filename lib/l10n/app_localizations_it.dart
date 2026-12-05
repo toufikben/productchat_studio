@@ -2379,4 +2379,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'Intensità';
+
+  @override
+  String get actionRemoveText => 'Cancella testo';
+
+  @override
+  String get actionSearchableExport => 'Immagine ricercabile';
+
+  @override
+  String get homeSectionClean => 'Ritaglia e pulisci';
+
+  @override
+  String get homeSectionLight => 'Luce e forma';
+
+  @override
+  String get homeSectionDetail => 'Dettaglio e nitidezza';
+
+  @override
+  String get homeSectionText => 'Testo e controlli';
 }

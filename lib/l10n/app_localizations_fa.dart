@@ -2362,4 +2362,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get filtersIntensity => 'شدت';
+
+  @override
+  String get actionRemoveText => 'پاک کردن متن';
+
+  @override
+  String get actionSearchableExport => 'تصویر قابل جست‌وجو';
+
+  @override
+  String get homeSectionClean => 'برش و پاک‌سازی';
+
+  @override
+  String get homeSectionLight => 'نور و شکل';
+
+  @override
+  String get homeSectionDetail => 'جزئیات و وضوح';
+
+  @override
+  String get homeSectionText => 'متن و بررسی‌ها';
 }

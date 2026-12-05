@@ -2299,4 +2299,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get filtersIntensity => '强度';
+
+  @override
+  String get actionRemoveText => '擦除文字';
+
+  @override
+  String get actionSearchableExport => '可搜索图片';
+
+  @override
+  String get homeSectionClean => '抠图与清理';
+
+  @override
+  String get homeSectionLight => '光线与外形';
+
+  @override
+  String get homeSectionDetail => '细节与清晰度';
+
+  @override
+  String get homeSectionText => '文字与检查';
 }

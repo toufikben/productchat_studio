@@ -722,5 +722,11 @@
   "complianceNeedsWork": "Ada yang perlu diperbaiki untuk {platform}",
   "compareTitle": "Bandingkan",
   "filtersTitle": "Filter",
-  "filtersIntensity": "Intensitas"
+  "filtersIntensity": "Intensitas",
+  "actionRemoveText": "Hapus teks",
+  "actionSearchableExport": "Gambar dapat dicari",
+  "homeSectionClean": "Potong dan bersihkan",
+  "homeSectionLight": "Cahaya dan bentuk",
+  "homeSectionDetail": "Detail dan ketajaman",
+  "homeSectionText": "Teks dan pemeriksaan"
 }

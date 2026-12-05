@@ -722,5 +722,11 @@
   "complianceNeedsWork": "{platform}에 맞게 수정할 항목이 있습니다",
   "compareTitle": "비교",
   "filtersTitle": "필터",
-  "filtersIntensity": "강도"
+  "filtersIntensity": "강도",
+  "actionRemoveText": "텍스트 지우기",
+  "actionSearchableExport": "검색 가능한 이미지",
+  "homeSectionClean": "자르기 및 정리",
+  "homeSectionLight": "빛과 형태",
+  "homeSectionDetail": "세부와 선명도",
+  "homeSectionText": "텍스트와 점검"
 }

@@ -722,5 +722,11 @@
   "complianceNeedsWork": "Есть что исправить для {platform}",
   "compareTitle": "Сравнить",
   "filtersTitle": "Фильтры",
-  "filtersIntensity": "Интенсивность"
+  "filtersIntensity": "Интенсивность",
+  "actionRemoveText": "Стереть текст",
+  "actionSearchableExport": "Изображение с текстом",
+  "homeSectionClean": "Вырезать и очистить",
+  "homeSectionLight": "Свет и форма",
+  "homeSectionDetail": "Детали и резкость",
+  "homeSectionText": "Текст и проверки"
 }

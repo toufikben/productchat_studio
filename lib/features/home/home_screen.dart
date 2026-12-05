@@ -155,92 +155,82 @@ class _HomeDashboard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 28),
-            Text(AppLocalizations.of(context).homeQuickActions,
+            Text(t.homeQuickActions,
                 style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
-              AppLocalizations.of(context).homePickHint,
+              t.homePickHint,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textTertiary,
                   ),
             ),
-            const SizedBox(height: 12),
-            // Every action here used to be a plain navigation to `/editor` or
-            // `/chat` with no image and no operation attached. Tapping "Shadow"
-            // opened the editor, which then said "Upload an image from chat
-            // first" — a dead end with no way to load a photo from it. The
-            // label promised a result and delivered a screen.
+            const SizedBox(height: 16),
+            // Every action picks its own photo and runs its own operation, so
+            // the label is a description of what will happen rather than a
+            // navigation to a screen that then has nothing to work on.
             //
-            // Each action now picks its own photo and performs its own
-            // operation, so the label is a description of what will happen.
-            // The tile width has to come from the box the Wrap actually gets,
-            // not from the screen. `MediaQuery.sizeOf` reports the window, so
-            // any padding between the window and this row is invisible to it -
-            // and the old formula subtracted a hard-coded 40 that only matched
-            // the dashboard's own padding by coincidence. On a 320dp phone the
-            // 88dp floor then forced 3x88 + 2x12 = 288 into 280 available and
-            // silently dropped the third tile onto its own row.
-            LayoutBuilder(
-              builder: (context, constraints) {
-                const gap = 12.0;
-                final side =
-                    ((constraints.maxWidth - gap * 2) / 3).clamp(72.0, 132.0);
-                return Wrap(
-                  spacing: gap,
-                  runSpacing: gap,
-                  children: [
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.content_cut,
-                      label: AppLocalizations.of(context).actionRemoveBg,
-                      color: AppColors.primary,
-                      onTap: () => _run(context, ref, EditOp.removeBg),
-                    ),
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.auto_awesome,
-                      label: AppLocalizations.of(context).actionEnhance,
-                      color: AppColors.success,
-                      onTap: () => _run(context, ref, EditOp.enhance),
-                    ),
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.blur_on,
-                      label: AppLocalizations.of(context).actionPortraitBlur,
-                      color: AppColors.primaryGlow,
-                      onTap: () => _run(context, ref, EditOp.portraitBlur),
-                    ),
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.brightness_4,
-                      label: AppLocalizations.of(context).actionShadow,
-                      color: AppColors.warning,
-                      onTap: () => _run(context, ref, EditOp.shadow),
-                    ),
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.light_mode,
-                      label: AppLocalizations.of(context).actionRelight,
-                      color: AppColors.warning,
-                      onTap: () => _run(context, ref, EditOp.relight),
-                    ),
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.wb_sunny_outlined,
-                      label: AppLocalizations.of(context).actionWhiteBalance,
-                      color: AppColors.primary,
-                      onTap: () => _run(context, ref, EditOp.autoWhiteBalance),
-                    ),
-                    _QuickActionTile(
-                      side: side,
-                      icon: Icons.memory,
-                      label: AppLocalizations.of(context).actionModelPacks,
-                      color: AppColors.textSecondary,
-                      onTap: () => context.push('/models'),
-                    ),
-                  ],
-                );
-              },
+            // The dashboard used to show seven tiles against twenty-one
+            // implemented operations, which undersold the app badly: most of
+            // what it can do was reachable only from the editor toolbar. The
+            // groups below mirror the four download packs, so the dashboard and
+            // the Models screen describe the same app.
+            _ActionSection(
+              title: t.homeSectionClean,
+              actions: [
+                _HomeAction(Icons.content_cut, t.actionRemoveBg,
+                    AppColors.primary, EditOp.removeBg),
+                _HomeAction(Icons.auto_fix_high, t.actionEnhance,
+                    AppColors.success, EditOp.enhance),
+                _HomeAction(Icons.blur_on, t.actionPortraitBlur,
+                    AppColors.primaryGlow, EditOp.portraitBlur),
+                _HomeAction(Icons.crop_free, t.actionAutoFrame,
+                    AppColors.primaryGlow, EditOp.autoFrame),
+              ],
+            ),
+            _ActionSection(
+              title: t.homeSectionLight,
+              actions: [
+                _HomeAction(Icons.brightness_4, t.actionShadow,
+                    AppColors.warning, EditOp.shadow),
+                _HomeAction(Icons.light_mode, t.actionRelight,
+                    AppColors.warning, EditOp.relight),
+                _HomeAction(Icons.wb_sunny_outlined, t.actionWhiteBalance,
+                    AppColors.primary, EditOp.autoWhiteBalance),
+                _HomeAction(Icons.face_retouching_natural, t.actionFaceBrighten,
+                    AppColors.success, EditOp.faceBrighten),
+                _HomeAction(Icons.straighten, t.actionStraighten,
+                    AppColors.textSecondary, EditOp.autoStraighten),
+                _HomeAction(Icons.rotate_right, t.actionFixAngle,
+                    AppColors.textSecondary, EditOp.perspectiveFix),
+              ],
+            ),
+            _ActionSection(
+              title: t.homeSectionDetail,
+              actions: [
+                _HomeAction(Icons.auto_awesome, t.actionDeblur,
+                    AppColors.success, EditOp.deblur),
+                _HomeAction(Icons.nightlight_round, t.actionLowLight,
+                    AppColors.primaryGlow, EditOp.lowLight),
+                _HomeAction(Icons.hd_outlined, t.actionUpscaleFaithful,
+                    AppColors.primary, EditOp.upscaleFaithful),
+                _HomeAction(Icons.auto_awesome_motion, t.actionUpscaleCrisp,
+                    AppColors.primaryGlow, EditOp.upscaleCrisp),
+              ],
+            ),
+            _ActionSection(
+              title: t.homeSectionText,
+              actions: [
+                _HomeAction(Icons.text_fields, t.actionReadLabel,
+                    AppColors.warning, EditOp.readLabel),
+                _HomeAction(Icons.format_color_reset, t.actionRemoveText,
+                    AppColors.danger, EditOp.removeText),
+                _HomeAction(Icons.manage_search, t.actionSearchableExport,
+                    AppColors.primary, EditOp.searchableExport),
+                _HomeAction(Icons.grade_outlined, t.actionQuality,
+                    AppColors.success, EditOp.qualityCheck),
+                _HomeAction(Icons.memory, t.actionModelPacks,
+                    AppColors.textSecondary, null),
+              ],
             ),
             const SizedBox(height: 28),
             Row(
@@ -314,80 +304,6 @@ class _HomeDashboard extends ConsumerWidget {
       ),
     );
   }
-
-  /// Picks a photo, runs [op] on it, and opens the editor on the result.
-  ///
-  /// The failure path matters as much as the success path: every native AI
-  /// service returns an `EditResult` with `ok == false` rather than throwing,
-  /// so a caller that only checks for an exception reports success on a
-  /// no-op. This shows the service's own message instead.
-  Future<void> _run(
-    BuildContext context,
-    WidgetRef ref,
-    EditOp op,
-  ) async {
-    final picked = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 95,
-    );
-    if (picked == null) return;
-    if (!context.mounted) return;
-
-    // Read before the next await: the widget may be gone by the time the
-    // snackbar is built, and a lookup then would throw.
-    final t = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final navigator = GoRouter.of(context);
-
-    // Inline progress: the graph compile plus inference can take seconds on a
-    // mid-range phone, and a frozen screen reads as a crash. Not `const`,
-    // because the label comes from the localisation lookup.
-    final progress = showDialog<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => Center(
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-                const SizedBox(width: 14),
-                Text(AppLocalizations.of(context).homeWorking),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-
-    // Routed through the gate, not straight to AiService: the dashboard actions
-    // bypassed billing entirely, so every one of them was free for every user
-    // while the same operation from the editor charged. Same operation, two
-    // prices, depending on which button was pressed.
-    final result = await OperationGate().run(picked.path, op);
-
-    // Close the progress dialog by its own route, not the router: the dialog is
-    // pushed on the Navigator, and calling `GoRouter.pop` here would pop the
-    // page underneath it instead.
-    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
-    await progress;
-
-    if (!result.ok || result.outputPath == null) {
-      messenger.showSnackBar(
-        SnackBar(
-            content: Text(
-                localisedError(result.error, t, fallback: t.errorGeneric))),
-      );
-      return;
-    }
-    navigator.push('/editor', extra: result.outputPath);
-  }
 }
 
 class _QuickActionTile extends StatelessWidget {
@@ -451,4 +367,160 @@ class _QuickActionTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One action on the dashboard: an icon, a label, a colour, and either an
+/// operation to run or null for a plain navigation.
+class _HomeAction {
+  final IconData icon;
+  final String label;
+  final Color color;
+
+  /// The operation to run, or null when the tile only navigates.
+  final EditOp? op;
+
+  const _HomeAction(this.icon, this.label, this.color, this.op);
+}
+
+/// A titled group of action tiles.
+///
+/// The tile width comes from the box this row is actually given, never from
+/// `MediaQuery.sizeOf`: the latter reports the window, so any padding between
+/// window and row is invisible to it, which is how three tiles once ended up
+/// too wide for their own row on a 320dp phone and wrapped one per line.
+class _ActionSection extends ConsumerWidget {
+  const _ActionSection({required this.title, required this.actions});
+
+  final String title;
+  final List<_HomeAction> actions;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: AppColors.textTertiary,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: .4,
+                ),
+          ),
+        ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = 10.0;
+
+            // Four columns when they fit, three when they do not. The width is
+            // solved for the column count rather than clamped afterwards: a
+            // 320dp phone leaves 280dp after the page padding, and four 64dp
+            // tiles plus three 10dp gaps need 286, so a fixed four-column
+            // formula would push the last tile onto its own row and turn the
+            // grid back into a ragged list. Dropping to three columns keeps
+            // every row full at every width the app supports.
+            var columns = 4;
+            var side = (constraints.maxWidth - gap * (columns - 1)) / columns;
+            while (side < 64 && columns > 2) {
+              columns--;
+              side = (constraints.maxWidth - gap * (columns - 1)) / columns;
+            }
+            side = side.clamp(64.0, 110.0).toDouble();
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final a in actions)
+                  _QuickActionTile(
+                    side: side,
+                    icon: a.icon,
+                    label: a.label,
+                    color: a.color,
+                    onTap: () => a.op == null
+                        ? context.push('/models')
+                        : _run(context, a.op!),
+                  ),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+}
+
+/// Picks a photo, runs [op] on it, and opens the editor on the result.
+///
+/// The failure path matters as much as the success path: every native AI
+/// service returns an `EditResult` with `ok == false` rather than throwing,
+/// so a caller that only checks for an exception reports success on a
+/// no-op. This shows the service's own message instead.
+Future<void> _run(
+  BuildContext context,
+  EditOp op,
+) async {
+  final picked = await ImagePicker().pickImage(
+    source: ImageSource.gallery,
+    imageQuality: 95,
+  );
+  if (picked == null) return;
+  if (!context.mounted) return;
+
+  // Read before the next await: the widget may be gone by the time the
+  // snackbar is built, and a lookup then would throw.
+  final t = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = GoRouter.of(context);
+
+  // Inline progress: the graph compile plus inference can take seconds on a
+  // mid-range phone, and a frozen screen reads as a crash. Not `const`,
+  // because the label comes from the localisation lookup.
+  final progress = showDialog<void>(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => Center(
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: 14),
+              Text(AppLocalizations.of(context).homeWorking),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  // Routed through the gate, not straight to AiService: the dashboard actions
+  // bypassed billing entirely, so every one of them was free for every user
+  // while the same operation from the editor charged. Same operation, two
+  // prices, depending on which button was pressed.
+  final result = await OperationGate().run(picked.path, op);
+
+  // Close the progress dialog by its own route, not the router: the dialog is
+  // pushed on the Navigator, and calling `GoRouter.pop` here would pop the
+  // page underneath it instead.
+  if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+  await progress;
+
+  if (!result.ok || result.outputPath == null) {
+    messenger.showSnackBar(
+      SnackBar(
+          content:
+              Text(localisedError(result.error, t, fallback: t.errorGeneric))),
+    );
+    return;
+  }
+  navigator.push('/editor', extra: result.outputPath);
 }
