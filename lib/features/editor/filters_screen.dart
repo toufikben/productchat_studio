@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/filters_service.dart';
 import '../../widgets/app_widgets.dart';
 
@@ -39,15 +40,16 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Filters'),
+        title: Text(t.filtersTitle),
         actions: [
           TextButton(
             onPressed: _previewPath == null
                 ? null
                 : () => Navigator.pop(context, _previewPath),
-            child: const Text('Apply'),
+            child: Text(t.apply),
           ),
         ],
       ),
@@ -68,7 +70,8 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
                   Container(
                     color: Colors.black54,
                     child: const Center(
-                      child: CircularProgressIndicator(color: AppColors.primary),
+                      child:
+                          CircularProgressIndicator(color: AppColors.primary),
                     ),
                   ),
               ],
@@ -84,8 +87,9 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
               children: [
                 Row(
                   children: [
-                    const Text('Intensity',
-                        style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                    Text(t.filtersIntensity,
+                        style: const TextStyle(
+                            color: AppColors.textSecondary, fontSize: 12)),
                     Expanded(
                       child: Slider(
                         value: _intensity,
@@ -120,7 +124,9 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
                                 : AppColors.surfaceAlt,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: selected ? AppColors.primary : AppColors.border,
+                              color: selected
+                                  ? AppColors.primary
+                                  : AppColors.border,
                             ),
                           ),
                           child: Center(
@@ -129,8 +135,12 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 11,
-                                color: selected ? AppColors.primary : AppColors.textPrimary,
-                                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                                color: selected
+                                    ? AppColors.primary
+                                    : AppColors.textPrimary,
+                                fontWeight: selected
+                                    ? FontWeight.w600
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -149,21 +159,36 @@ class _FiltersScreenState extends ConsumerState<FiltersScreen> {
 
   String _label(FilterPreset p) {
     switch (p) {
-      case FilterPreset.none: return 'None';
-      case FilterPreset.vivid: return 'Vivid';
-      case FilterPreset.vintage: return 'Vintage';
-      case FilterPreset.mono: return 'Mono';
-      case FilterPreset.sepia: return 'Sepia';
-      case FilterPreset.cool: return 'Cool';
-      case FilterPreset.warm: return 'Warm';
-      case FilterPreset.dramatic: return 'Dramatic';
-      case FilterPreset.fade: return 'Fade';
-      case FilterPreset.blackWhite: return 'B&W';
-      case FilterPreset.film: return 'Film';
-      case FilterPreset.cinematic: return 'Cinema';
-      case FilterPreset.matte: return 'Matte';
-      case FilterPreset.sunny: return 'Sunny';
-      case FilterPreset.cold: return 'Cold';
+      case FilterPreset.none:
+        return 'None';
+      case FilterPreset.vivid:
+        return 'Vivid';
+      case FilterPreset.vintage:
+        return 'Vintage';
+      case FilterPreset.mono:
+        return 'Mono';
+      case FilterPreset.sepia:
+        return 'Sepia';
+      case FilterPreset.cool:
+        return 'Cool';
+      case FilterPreset.warm:
+        return 'Warm';
+      case FilterPreset.dramatic:
+        return 'Dramatic';
+      case FilterPreset.fade:
+        return 'Fade';
+      case FilterPreset.blackWhite:
+        return 'B&W';
+      case FilterPreset.film:
+        return 'Film';
+      case FilterPreset.cinematic:
+        return 'Cinema';
+      case FilterPreset.matte:
+        return 'Matte';
+      case FilterPreset.sunny:
+        return 'Sunny';
+      case FilterPreset.cold:
+        return 'Cold';
     }
   }
 }

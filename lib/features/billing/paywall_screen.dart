@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/constants.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/billing_service.dart';
 import '../../services/trial_service.dart';
 
@@ -45,151 +46,155 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     ref.listen<TrialState>(trialProvider, (_, __) => _refresh());
     return Scaffold(
-        appBar: AppBar(title: const Text('Unlock ProductChat Studio')),
-        body: SafeArea(
-          child: RefreshIndicator(
-            onRefresh: _billing.retry,
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
-              children: [
-                if (_billing.loading && !_billing.available)
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 16),
-                    child: LinearProgressIndicator(),
+      appBar: AppBar(title: Text(t.paywallTitle)),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: _billing.retry,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 36),
+            children: [
+              if (_billing.loading && !_billing.available)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 16),
+                  child: LinearProgressIndicator(),
+                ),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.bolt),
+                  title: Text(t.paywallAvailableCredits),
+                  trailing: Text(
+                    '${_billing.credits}',
+                    style: const TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
+                ),
+              ),
+              if (!_billing.proService.isPro) ...[
+                const SizedBox(height: 8),
                 Card(
                   child: ListTile(
-                    leading: const Icon(Icons.bolt),
-                    title: const Text('Available credits'),
+                    leading: const Icon(Icons.photo_outlined),
+                    title: Text(t.paywallFreeMonthly),
+                    subtitle: Text(t.paywallFreeAnyTool),
                     trailing: Text(
-                      '${_billing.credits}',
+                      '${_billing.freeQuota.remaining}/${AppConstants.freeMonthlyQuota}',
                       style: const TextStyle(
-                        fontSize: 22,
+                        fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                 ),
-                if (!_billing.proService.isPro) ...[
-                  const SizedBox(height: 8),
-                  Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.photo_outlined),
-                      title: const Text('Free monthly images'),
-                      subtitle: const Text(
-                        'PatchMatch-only tier with watermark',
-                      ),
-                      trailing: Text(
-                        '${_billing.freeQuota.remaining}/${AppConstants.freeMonthlyQuota}',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-                if (!_billing.proService.isPro &&
-                    !ref.watch(trialProvider).hasUsedTrial)
-                  Container(
-                    margin: const EdgeInsets.only(top: 16),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [AppColors.warning, Color(0xFFFF9500)],
-                      ),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.timer, color: Colors.white, size: 32),
-                        const SizedBox(width: 14),
-                        const Expanded(
-                          child: Text(
-                              'Try Pro Free for 7 Days\nNo credit card required',
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w600)),
-                        ),
-                        FilledButton(
-                          onPressed: () async {
-                            await _trial.startTrial();
-                            if (mounted) setState(() {});
-                          },
-                          child: const Text('Start'),
-                        ),
-                      ],
-                    ),
-                  ),
-                TextButton.icon(
-                  onPressed: () => context.push('/promo-code'),
-                  icon: const Icon(Icons.card_giftcard, size: 18),
-                  label: const Text('Have a promo code?'),
-                ),
-                const SizedBox(height: 20),
-                const _SectionTitle('Lifetime'),
-                _productSection(CreditProducts.lifetime),
-                const SizedBox(height: 12),
-                const _SectionTitle('Subscriptions'),
-                _productSection(CreditProducts.monthly),
-                _productSection(CreditProducts.yearly),
-                const SizedBox(height: 12),
-                const _SectionTitle('Credits'),
-                _productSection(CreditProducts.starter),
-                _productSection(CreditProducts.standard),
-                _productSection(CreditProducts.largePack),
-                if (!_billing.available && _billing.error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 12),
-                    child: Text(
-                      _billing.error!,
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                  ),
-                if (_billing.loading) const LinearProgressIndicator(),
-                if (_billing.available && _billing.products.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 12),
-                    child:
-                        Text('Products are not configured in Google Play yet.'),
-                  ),
-                if (!_billing.available && !_billing.loading)
-                  OutlinedButton.icon(
-                    onPressed: _billing.retry,
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Retry Google Play connection'),
-                  ),
-                const SizedBox(height: 12),
-                OutlinedButton.icon(
-                  onPressed:
-                      _billing.available ? _billing.restorePurchases : null,
-                  icon: const Icon(Icons.restore),
-                  label: const Text('Restore purchases'),
-                ),
-                const SizedBox(height: 16),
-                const Text(
-                  'Google Play prices are shown when available. Credits are not added for pending, failed, or restored consumable purchases. Pro access requires verified entitlement.',
-                ),
               ],
-            ),
+              if (!_billing.proService.isPro &&
+                  !ref.watch(trialProvider).hasUsedTrial)
+                Container(
+                  margin: const EdgeInsets.only(top: 16),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [AppColors.warning, Color(0xFFFF9500)],
+                    ),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.timer, color: Colors.white, size: 32),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(t.paywallTrialTitle,
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w600)),
+                            const SizedBox(height: 2),
+                            Text(t.paywallTrialSub,
+                                style: const TextStyle(
+                                    color: Colors.white, fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                      FilledButton(
+                        onPressed: () async {
+                          await _trial.startTrial();
+                          if (mounted) setState(() {});
+                        },
+                        child: Text(t.paywallStart),
+                      ),
+                    ],
+                  ),
+                ),
+              TextButton.icon(
+                onPressed: () => context.push('/promo-code'),
+                icon: const Icon(Icons.card_giftcard, size: 18),
+                label: Text(t.paywallHavePromo),
+              ),
+              const SizedBox(height: 20),
+              _SectionTitle(t.paywallSectionLifetime),
+              _productSection(CreditProducts.lifetime, t),
+              const SizedBox(height: 12),
+              _SectionTitle(t.paywallSectionSubscriptions),
+              _productSection(CreditProducts.monthly, t),
+              _productSection(CreditProducts.yearly, t),
+              const SizedBox(height: 12),
+              _SectionTitle(t.paywallSectionCredits),
+              _productSection(CreditProducts.starter, t),
+              _productSection(CreditProducts.standard, t),
+              _productSection(CreditProducts.largePack, t),
+              if (!_billing.available && _billing.error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(
+                    _billing.error!,
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error),
+                  ),
+                ),
+              if (_billing.loading) const LinearProgressIndicator(),
+              if (_billing.available && _billing.products.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(t.paywallNotConfigured),
+                ),
+              if (!_billing.available && !_billing.loading)
+                OutlinedButton.icon(
+                  onPressed: _billing.retry,
+                  icon: const Icon(Icons.refresh),
+                  label: Text(t.paywallRetryPlay),
+                ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed:
+                    _billing.available ? _billing.restorePurchases : null,
+                icon: const Icon(Icons.restore),
+                label: Text(t.settingsRestorePurchases),
+              ),
+              const SizedBox(height: 16),
+              Text(t.paywallFinePrint),
+            ],
           ),
         ),
+      ),
     );
   }
 
-  Widget _productSection(String productId) {
+  Widget _productSection(String productId, AppLocalizations t) {
     final matches = _billing.products.where((p) => p.id == productId);
     if (matches.isEmpty) return const SizedBox.shrink();
-    return _productTile(matches.first);
+    return _productTile(matches.first, t);
   }
 
-  Widget _productTile(ProductDetails product) => Card(
+  Widget _productTile(ProductDetails product, AppLocalizations t) => Card(
         child: ListTile(
-          title: Text(_titleFor(product)),
-          subtitle: Text(_subtitleFor(product)),
+          title: Text(_titleFor(product, t)),
+          subtitle: Text(_subtitleFor(product, t)),
           trailing: FilledButton(
             onPressed: _billing.loading ? null : () => _billing.buy(product),
             child: Text(product.price),
@@ -197,22 +202,22 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
         ),
       );
 
-  String _titleFor(ProductDetails product) {
-    if (product.id == CreditProducts.lifetime) return 'Lifetime Pro';
+  String _titleFor(ProductDetails product, AppLocalizations t) {
+    if (product.id == CreditProducts.lifetime) return t.paywallLifetimeTitle;
     if (CreditProducts.isSubscription(product.id)) {
-      return '${product.title} — Pro subscription';
+      return t.paywallSubTitle(product.title);
     }
     return product.title;
   }
 
-  String _subtitleFor(ProductDetails product) {
+  String _subtitleFor(ProductDetails product, AppLocalizations t) {
     if (product.id == CreditProducts.lifetime) {
-      return 'All available Pro features forever';
+      return t.paywallLifetimeSub;
     }
     if (CreditProducts.isSubscription(product.id)) {
-      return 'Pro entitlement; verified separately';
+      return t.paywallSubSub;
     }
-    return '${CreditProducts.amounts[product.id] ?? 0} credits';
+    return t.paywallCreditsCount(CreditProducts.amounts[product.id] ?? 0);
   }
 }
 

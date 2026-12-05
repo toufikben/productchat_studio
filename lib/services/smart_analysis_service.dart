@@ -10,6 +10,18 @@ class AnalysisSuggestion {
   final String action; // 'removeBg', 'enhance', 'shadow', 'crop', 'export'
   final int priority;
 
+  /// The measurements a translated sentence needs.
+  ///
+  /// Two of these suggestions quote a number: the photo's pixel size and how
+  /// much of the frame the product covers. Those numbers cannot be baked into
+  /// the English sentence and then translated, because every language puts them
+  /// somewhere else in the clause - Turkish even writes the percent sign before
+  /// the number. So the service reports the numbers and the UI passes them to
+  /// the localised message, which places them correctly per language.
+  final int? imageWidth;
+  final int? imageHeight;
+  final int? percent;
+
   const AnalysisSuggestion({
     required this.id,
     required this.title,
@@ -17,6 +29,9 @@ class AnalysisSuggestion {
     required this.iconName,
     required this.action,
     required this.priority,
+    this.imageWidth,
+    this.imageHeight,
+    this.percent,
   });
 }
 
@@ -40,7 +55,8 @@ class SmartAnalysisService {
       final bytes = await File(imagePath).readAsBytes();
       final im = img.decodeImage(bytes);
       if (im == null) {
-        return const AnalysisResult(ok: false, error: 'Decode failed', suggestions: []);
+        return const AnalysisResult(
+            ok: false, error: 'Decode failed', suggestions: []);
       }
 
       final suggestions = <AnalysisSuggestion>[];
@@ -76,6 +92,8 @@ class SmartAnalysisService {
           iconName: 'high_quality',
           action: 'enhance',
           priority: 95,
+          imageWidth: im.width,
+          imageHeight: im.height,
         ));
       }
 
@@ -119,10 +137,12 @@ class SmartAnalysisService {
         suggestions.add(AnalysisSuggestion(
           id: 'small_product',
           title: 'Product appears small',
-          description: 'Product fills ${(coverage * 100).toStringAsFixed(0)}%. Crop closer?',
+          description:
+              'Product fills ${(coverage * 100).toStringAsFixed(0)}%. Crop closer?',
           iconName: 'crop',
           action: 'crop',
           priority: 65,
+          percent: (coverage * 100).round(),
         ));
       }
 
@@ -176,22 +196,45 @@ class SmartAnalysisService {
     final top = math.min(5, im.height - 1);
     final bottom = math.max(0, im.height - 6);
     for (var x = 0; x < im.width; x += step) {
-      samples.add([im.getPixel(x, top).r.toInt(), im.getPixel(x, top).g.toInt(), im.getPixel(x, top).b.toInt()]);
-      samples.add([im.getPixel(x, bottom).r.toInt(), im.getPixel(x, bottom).g.toInt(), im.getPixel(x, bottom).b.toInt()]);
+      samples.add([
+        im.getPixel(x, top).r.toInt(),
+        im.getPixel(x, top).g.toInt(),
+        im.getPixel(x, top).b.toInt()
+      ]);
+      samples.add([
+        im.getPixel(x, bottom).r.toInt(),
+        im.getPixel(x, bottom).g.toInt(),
+        im.getPixel(x, bottom).b.toInt()
+      ]);
     }
     final left = math.min(5, im.width - 1);
     final right = math.max(0, im.width - 6);
     for (var y = 0; y < im.height; y += step) {
-      samples.add([im.getPixel(left, y).r.toInt(), im.getPixel(left, y).g.toInt(), im.getPixel(left, y).b.toInt()]);
-      samples.add([im.getPixel(right, y).r.toInt(), im.getPixel(right, y).g.toInt(), im.getPixel(right, y).b.toInt()]);
+      samples.add([
+        im.getPixel(left, y).r.toInt(),
+        im.getPixel(left, y).g.toInt(),
+        im.getPixel(left, y).b.toInt()
+      ]);
+      samples.add([
+        im.getPixel(right, y).r.toInt(),
+        im.getPixel(right, y).g.toInt(),
+        im.getPixel(right, y).b.toInt()
+      ]);
     }
     if (samples.isEmpty) return 0;
     var r = 0.0, g = 0.0, b = 0.0;
-    for (final s in samples) { r += s[0]; g += s[1]; b += s[2]; }
-    r /= samples.length; g /= samples.length; b /= samples.length;
+    for (final s in samples) {
+      r += s[0];
+      g += s[1];
+      b += s[2];
+    }
+    r /= samples.length;
+    g /= samples.length;
+    b /= samples.length;
     var v = 0.0;
     for (final s in samples) {
-      v += math.pow(s[0] - r, 2) + math.pow(s[1] - g, 2) + math.pow(s[2] - b, 2);
+      v +=
+          math.pow(s[0] - r, 2) + math.pow(s[1] - g, 2) + math.pow(s[2] - b, 2);
     }
     v /= samples.length * 3;
     return math.sqrt(v) / 128.0;
@@ -229,8 +272,8 @@ class SmartAnalysisService {
         final p = im.getPixel(x, y);
         final dist = math.sqrt(
           math.pow(p.r - borderColor[0], 2) +
-          math.pow(p.g - borderColor[1], 2) +
-          math.pow(p.b - borderColor[2], 2),
+              math.pow(p.g - borderColor[1], 2) +
+              math.pow(p.b - borderColor[2], 2),
         );
         if (dist > 60) productPixels++;
         totalPixels++;

@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../l10n/app_localizations.dart';
+
 class PermissionService {
   static Future<void> requestInitialPermissions(BuildContext context) async {
     final status = await Permission.photos.status;
     if (status.isGranted || status.isLimited) return;
     if (!context.mounted) return;
 
+    final t = AppLocalizations.of(context);
     final proceed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Photo access'),
-        content: const Text(
-          'ProductChat Studio needs access to your photos so you can select a product image for editing. You can change this permission later in Android Settings.',
-        ),
+        title: Text(t.permPhotoTitle),
+        content: Text(t.permPhotoBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Not now'),
+            child: Text(t.permNotNow),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Continue'),
+            child: Text(t.permContinue),
           ),
         ],
       ),
@@ -34,21 +35,19 @@ class PermissionService {
       await showDialog<void>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Photo access is disabled'),
-          content: const Text(
-            'Enable Photos permission in Android Settings to choose product images.',
-          ),
+          title: Text(t.permDisabledTitle),
+          content: Text(t.permDisabledBody),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Close'),
+              child: Text(t.close),
             ),
             FilledButton(
               onPressed: () async {
                 Navigator.pop(dialogContext);
                 await openAppSettings();
               },
-              child: const Text('Open settings'),
+              child: Text(t.permOpenSettings),
             ),
           ],
         ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:file_picker/file_picker.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/batch_service.dart';
 import '../../services/billing_service.dart';
 import '../../core/feature_flags.dart';
@@ -9,17 +10,17 @@ class BatchScreen extends ConsumerWidget {
   const BatchScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     final p = ref.watch(batchProvider);
     final service = ref.read(batchProvider.notifier);
     if (!FeatureFlags.batchProcessing) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Batch processing')),
-        body:
-            const Center(child: Text('Batch processing is under development')),
+        appBar: AppBar(title: Text(t.batchTitle)),
+        body: Center(child: Text(t.batchUnderDevelopment)),
       );
     }
     return Scaffold(
-        appBar: AppBar(title: const Text('Batch processing')),
+        appBar: AppBar(title: Text(t.batchTitle)),
         body: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -34,10 +35,10 @@ class BatchScreen extends ConsumerWidget {
                       ),
                       title: Text(
                         billingService.proService.isPro
-                            ? 'Batch enabled'
-                            : 'Batch requires Pro or Lifetime',
+                            ? t.batchEnabled
+                            : t.batchRequiresPro,
                       ),
-                      subtitle: const Text('Up to 100 images per operation.'),
+                      subtitle: Text(t.batchUpTo100),
                     ),
                   ),
                   FilledButton.icon(
@@ -57,20 +58,18 @@ class BatchScreen extends ConsumerWidget {
                                 final addShadow = await showDialog<bool>(
                                   context: context,
                                   builder: (dialogContext) => AlertDialog(
-                                    title: const Text('Choose batch operation'),
-                                    content: const Text(
-                                      'Select the same local operation for all chosen images.',
-                                    ),
+                                    title: Text(t.batchChooseOperation),
+                                    content: Text(t.batchSameOperation),
                                     actions: [
                                       TextButton(
                                         onPressed: () =>
                                             Navigator.pop(dialogContext, false),
-                                        child: const Text('Remove background'),
+                                        child: Text(t.chatRemoveBg),
                                       ),
                                       FilledButton(
                                         onPressed: () =>
                                             Navigator.pop(dialogContext, true),
-                                        child: const Text('Add shadow'),
+                                        child: Text(t.batchAddShadow),
                                       ),
                                     ],
                                   ),
@@ -82,7 +81,7 @@ class BatchScreen extends ConsumerWidget {
                               }
                             },
                       icon: const Icon(Icons.add_photo_alternate),
-                      label: const Text('Select images')),
+                      label: Text(t.batchSelectImages)),
                   if (p.jobs.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     LinearProgressIndicator(value: p.fraction),
@@ -95,7 +94,7 @@ class BatchScreen extends ConsumerWidget {
                           TextStyle(color: Theme.of(context).colorScheme.error),
                     ),
                   if (p.jobs.isNotEmpty)
-                    Text('${p.completed} / ${p.jobs.length} completed'),
+                    Text(t.batchProgress(p.completed, p.jobs.length)),
                   if (p.running)
                     Row(
                       children: [
@@ -105,7 +104,8 @@ class BatchScreen extends ConsumerWidget {
                                 p.paused ? service.resume : service.pause,
                             icon:
                                 Icon(p.paused ? Icons.play_arrow : Icons.pause),
-                            label: Text(p.paused ? 'Resume' : 'Pause'),
+                            label:
+                                Text(p.paused ? t.batchResume : t.batchPause),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -113,7 +113,7 @@ class BatchScreen extends ConsumerWidget {
                           child: OutlinedButton.icon(
                             onPressed: service.cancel,
                             icon: const Icon(Icons.cancel_outlined),
-                            label: const Text('Cancel'),
+                            label: Text(t.cancel),
                           ),
                         ),
                       ],
@@ -122,7 +122,7 @@ class BatchScreen extends ConsumerWidget {
                     OutlinedButton.icon(
                       onPressed: service.retryFailed,
                       icon: const Icon(Icons.refresh),
-                      label: Text('Retry failed (${p.failedCount})'),
+                      label: Text(t.batchRetryFailed(p.failedCount)),
                     ),
                   const SizedBox(height: 16),
                   Expanded(
@@ -142,7 +142,7 @@ class BatchScreen extends ConsumerWidget {
                                 trailing: !p.running &&
                                         j.status.name == 'failed'
                                     ? IconButton(
-                                        tooltip: 'Retry item',
+                                        tooltip: t.batchRetryItem,
                                         onPressed: () => service.retrySingle(i),
                                         icon: const Icon(Icons.refresh),
                                       )
@@ -150,7 +150,7 @@ class BatchScreen extends ConsumerWidget {
                           })),
                   if (p.jobs.isNotEmpty && !p.running)
                     OutlinedButton(
-                        onPressed: service.reset, child: const Text('Clear'))
+                        onPressed: service.reset, child: Text(t.clear))
                 ])));
   }
 }

@@ -38,9 +38,8 @@ class FreeQuotaService extends StateNotifier<QuotaState> {
       _reset(now);
       return;
     }
-    final used =
-        (_storage.get(_kUsed) as int? ?? 0)
-            .clamp(0, AppConstants.freeMonthlyQuota);
+    final used = (_storage.get(_kUsed) as int? ?? 0)
+        .clamp(0, AppConstants.freeMonthlyQuota);
     state = QuotaState(used: used, lastReset: _parseMonth(raw));
   }
 
@@ -94,6 +93,18 @@ class FreeQuotaService extends StateNotifier<QuotaState> {
     return true;
   }
 
+  /// Gives back one operation whose result the user never received.
+  ///
+  /// A failed edit used to keep its slot: the charge happened before the work,
+  /// so a native failure cost the user one of three monthly operations and
+  /// produced nothing. Clamped at zero because the count must never go
+  /// negative — a negative used value would silently grant extra operations.
+  Future<void> refundOne() async {
+    final next = (used - 1).clamp(0, AppConstants.freeMonthlyQuota);
+    await _storage.set(_kUsed, next);
+    state = state.copyWith(used: next);
+  }
+
   Future<void> forceReset() async {
     final now = DateTime.now();
     await _storage.set(_kUsed, 0);
@@ -102,10 +113,8 @@ class FreeQuotaService extends StateNotifier<QuotaState> {
   }
 
   int get used => state.used;
-  int get remaining =>
-      (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
-  String get month =>
-      '${state.lastReset.year.toString().padLeft(4, '0')}-'
+  int get remaining => (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
+  String get month => '${state.lastReset.year.toString().padLeft(4, '0')}-'
       '${state.lastReset.month.toString().padLeft(2, '0')}';
   DateTime get nextReset {
     final now = DateTime.now();
@@ -125,8 +134,7 @@ class QuotaState {
   // ثابت آمن بدل _EpochDate التي كانت تُعيد noSuchMethod.
   static final DateTime _kEpoch = DateTime.utc(1970);
 
-  int get remaining =>
-      (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
+  int get remaining => (AppConstants.freeMonthlyQuota - used).clamp(0, 999);
   DateTime get nextReset {
     final now = DateTime.now();
     return DateTime(now.year, now.month + 1, 1);
@@ -138,6 +146,5 @@ class QuotaState {
       );
 }
 
-final freeQuotaProvider =
-    StateNotifierProvider<FreeQuotaService, QuotaState>(
-        (_) => billingService.freeQuota);
+final freeQuotaProvider = StateNotifierProvider<FreeQuotaService, QuotaState>(
+    (_) => billingService.freeQuota);

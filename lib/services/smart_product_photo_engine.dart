@@ -4,7 +4,8 @@ import 'dart:io';
 import 'package:image/image.dart' as img;
 import '../models/edit_request.dart';
 import '../models/platform_spec.dart';
-import 'ai_service.dart' hide ExportService;
+import 'ai_service.dart';
+import 'ai/lighting_engine.dart';
 import 'compliance_service.dart';
 import 'history_service.dart';
 import 'product_fidelity_service.dart';
@@ -41,6 +42,13 @@ class SmartProcessingPlan {
   final bool inpaint;
   final bool fidelityCheck;
   final bool complianceCheck;
+
+  /// The marketplace whose image rules the compliance step checks against.
+  ///
+  /// Defaults to Amazon: it has the strictest rules of the five, so an image
+  /// that passes there passes elsewhere, and a wrong default should over-ask
+  /// rather than under-check.
+  final PlatformSpec platform;
   final List<String> reasons;
   final List<OperationPlanStep> steps;
 
@@ -54,6 +62,7 @@ class SmartProcessingPlan {
     required this.inpaint,
     required this.fidelityCheck,
     required this.complianceCheck,
+    this.platform = PlatformSpec.amazon,
     required this.reasons,
     this.steps = const [],
   });
@@ -111,7 +120,8 @@ class SmartPlanResult {
   final SmartProcessingPlan? plan;
   final String? error;
 
-  const SmartPlanResult({this.ok = false, this.analysis, this.plan, this.error});
+  const SmartPlanResult(
+      {this.ok = false, this.analysis, this.plan, this.error});
 }
 
 /// Offline-first orchestration for the flagship product-photo workflow.
@@ -121,40 +131,39 @@ class SmartProductPhotoEngine {
   SmartProductPhotoEngine({
     SmartAnalysisService? analysis,
     ProductFidelityService? fidelity,
-    ExportService? exporter,
+    ComplianceExportService? exporter,
     HistoryService? history,
     BorderCutService? backgroundRemover,
     BasicEnhanceService? enhancer,
-    ShadowService? shadow,
-    RelightService? relight,
+    LightingEngine? lighting,
     SeikaService? inpainting,
   })  : _analysis = analysis ?? SmartAnalysisService(),
         _fidelity = fidelity ?? ProductFidelityService(),
-        _exporter = exporter ?? ExportService(),
+        _exporter = exporter ?? ComplianceExportService(),
         _history = history ?? historyService,
         _backgroundRemover = backgroundRemover ?? BorderCutService(),
         _enhancer = enhancer ?? BasicEnhanceService(),
-        _shadow = shadow ?? ShadowService(),
-        _relight = relight ?? RelightService(),
+        _lighting = lighting ?? LightingEngine(),
         _inpainting = inpainting ?? SeikaService();
 
   final SmartAnalysisService _analysis;
   final ProductFidelityService _fidelity;
-  final ExportService _exporter;
+  final ComplianceExportService _exporter;
   final HistoryService _history;
   final BorderCutService _backgroundRemover;
   final BasicEnhanceService _enhancer;
-  final ShadowService _shadow;
-  final RelightService _relight;
+  final LightingEngine _lighting;
   final SeikaService _inpainting;
 
   Future<SmartPlanResult> plan(String inputPath) async {
     if (inputPath.trim().isEmpty || !await File(inputPath).exists()) {
-      return const SmartPlanResult(error: 'Image file was not found');
+      // Tokens, not sentences: `classifyError` turns these into the user's
+      // language. A sentence written here could only ever be English.
+      return const SmartPlanResult(error: 'SMART_NO_INPUT');
     }
     final analyzed = await _analysis.analyze(inputPath);
     if (!analyzed.ok) {
-      return SmartPlanResult(error: analyzed.error ?? 'Image analysis failed');
+      return SmartPlanResult(error: analyzed.error ?? 'SMART_ANALYSIS_FAILED');
     }
     final image = _toAnalysis(analyzed);
     return SmartPlanResult(
@@ -186,7 +195,8 @@ class SmartProductPhotoEngine {
   }) async {
     final decision = await plan(inputPath);
     if (!decision.ok || decision.analysis == null) {
-      return SmartProductPhotoResult(ok: false, error: decision.error ?? 'Image analysis failed');
+      return SmartProductPhotoResult(
+          ok: false, error: decision.error ?? 'SMART_ANALYSIS_FAILED');
     }
     final image = decision.analysis!;
     final processingPlan = _plan(image,
@@ -195,19 +205,32 @@ class SmartProductPhotoEngine {
         forceRelight: forceRelight,
         forceShadow: forceShadow,
         replaceBackground: backgroundColor != null,
-        inpaint: inpaintMaskPath != null && await File(inpaintMaskPath).exists());
+        inpaint:
+            inpaintMaskPath != null && await File(inpaintMaskPath).exists());
     final completed = <String>[];
     var current = inputPath;
     FidelityResult? fidelity;
     ComplianceResult? compliance;
 
     Future<bool> cancelled() async => isCancelled?.call() ?? false;
-    Future<SmartProductPhotoResult?> step(String name, Future<EditResult> Function() action) async {
-      if (await cancelled()) return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, completedSteps: completed, error: 'Operation cancelled');
+    Future<SmartProductPhotoResult?> step(
+        String name, Future<EditResult> Function() action) async {
+      if (await cancelled())
+        return SmartProductPhotoResult(
+            ok: false,
+            analysis: image,
+            plan: processingPlan,
+            completedSteps: completed,
+            error: 'SMART_CANCELLED');
       onStep?.call(name);
       final result = await action();
       if (!result.ok || result.outputPath == null) {
-        return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, completedSteps: completed, error: result.error ?? '$name failed');
+        return SmartProductPhotoResult(
+            ok: false,
+            analysis: image,
+            plan: processingPlan,
+            completedSteps: completed,
+            error: result.error ?? 'SMART_STEP_FAILED:$name');
       }
       current = result.outputPath!;
       completed.add(name);
@@ -215,7 +238,8 @@ class SmartProductPhotoEngine {
     }
 
     if (processingPlan.removeBackground) {
-      final failure = await step('Removing background', () => _backgroundRemover.removeBg(current));
+      final failure =
+          await step('remove_bg', () => _backgroundRemover.removeBg(current));
       if (failure != null) return failure;
     }
     if (processingPlan.replaceBackground) {
@@ -230,59 +254,79 @@ class SmartProductPhotoEngine {
           analysis: image,
           plan: processingPlan,
           completedSteps: completed,
-          error: replacement.error ?? 'Background replacement failed',
+          error: replacement.error ?? 'SMART_STEP_FAILED:replace_background',
         );
       }
       current = replacement.outputPath!;
-      completed.add('Replacing background');
+      completed.add('replace_background');
     }
     if (processingPlan.inpaint && inpaintMaskPath != null) {
       final failure = await step(
-        'Inpainting masked area',
+        'inpaint',
         () => _inpainting.inpaint(current, inpaintMaskPath),
       );
       if (failure != null) return failure;
     }
     if (processingPlan.relight) {
-      final failure = await step('Correcting lighting', () => _relight.relight(current));
+      final failure = await step('relight', () => _lighting.relight(current));
       if (failure != null) return failure;
     }
     if (processingPlan.generateShadow) {
-      final failure = await step('Creating product shadow', () => _shadow.addShadow(current));
+      final failure = await step('shadow', () => _lighting.shadow(current));
       if (failure != null) return failure;
     }
     if (processingPlan.crop) {
-      final failure = await step('Cropping composition', () => _cropToSquare(current));
+      final failure = await step('crop', () => _cropToSquare(current));
       if (failure != null) return failure;
     }
     if (processingPlan.enhance) {
-      final failure = await step('Enhancing details', () => _enhancer.enhance(current));
+      final failure = await step('enhance', () => _enhancer.enhance(current));
       if (failure != null) return failure;
     }
 
     if (await cancelled()) {
-      return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, completedSteps: completed, error: 'Operation cancelled');
+      return SmartProductPhotoResult(
+          ok: false,
+          analysis: image,
+          plan: processingPlan,
+          completedSteps: completed,
+          error: 'SMART_CANCELLED');
     }
-    onStep?.call('Checking product fidelity');
-    fidelity = await _fidelity.check(originalPath: inputPath, editedPath: current);
-    completed.add('Checking product fidelity');
+    onStep?.call('fidelity');
+    fidelity =
+        await _fidelity.check(originalPath: inputPath, editedPath: current);
+    completed.add('fidelity');
     if (fidelity.status == FidelityStatus.reject) {
-      return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, fidelity: fidelity, completedSteps: completed, error: 'Product fidelity check rejected the result');
+      return SmartProductPhotoResult(
+          ok: false,
+          analysis: image,
+          plan: processingPlan,
+          fidelity: fidelity,
+          completedSteps: completed,
+          error: 'SMART_FIDELITY_REJECTED');
     }
     if (processingPlan.complianceCheck) {
-      onStep?.call('Checking export compliance');
+      onStep?.call('compliance');
       compliance = await ComplianceService().check(
         current,
-        const PlatformSpec('Catalog', 512, recommendedSize: 2000),
+        processingPlan.platform,
       );
-      completed.add('Checking export compliance');
+      completed.add('compliance');
     }
-    onStep?.call('Exporting result');
-    final output = await _exporter.export(current, format: exportFormat, size: exportSize);
+    onStep?.call('export');
+    final output =
+        await _exporter.export(current, format: exportFormat, size: exportSize);
     if (!await output.exists()) {
-      return SmartProductPhotoResult(ok: false, analysis: image, plan: processingPlan, fidelity: fidelity, compliance: compliance, completedSteps: completed, error: 'Export did not create a file');
+      return SmartProductPhotoResult(
+          ok: false,
+          analysis: image,
+          plan: processingPlan,
+          fidelity: fidelity,
+          compliance: compliance,
+          completedSteps: completed,
+          error: 'SMART_EXPORT_EMPTY');
     }
-    completed.add('Exporting result');
+    completed.add('export');
     await _history.record(
       path: output.path,
       originalPath: inputPath,
@@ -302,15 +346,25 @@ class SmartProductPhotoEngine {
       width: image.width,
       height: image.height,
     );
-    return SmartProductPhotoResult(ok: true, outputPath: output.path, analysis: image, plan: processingPlan, fidelity: fidelity, compliance: compliance, completedSteps: completed);
+    return SmartProductPhotoResult(
+        ok: true,
+        outputPath: output.path,
+        analysis: image,
+        plan: processingPlan,
+        fidelity: fidelity,
+        compliance: compliance,
+        completedSteps: completed);
   }
 
   SmartImageAnalysis _toAnalysis(AnalysisResult result) {
     final m = result.metadata;
     final width = (m['width'] as num?)?.toInt() ?? 0;
     final height = (m['height'] as num?)?.toInt() ?? 0;
-    final background = (((m['bg_complexity'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0)).toDouble();
-    final coverage = (((m['coverage'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0)).toDouble();
+    final background =
+        (((m['bg_complexity'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0))
+            .toDouble();
+    final coverage =
+        (((m['coverage'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0)).toDouble();
     final brightness = (m['brightness'] as num?)?.toDouble() ?? 128;
     return SmartImageAnalysis(
       width: width,
@@ -335,17 +389,28 @@ class SmartProductPhotoEngine {
     bool inpaint = false,
   }) {
     final reasons = <String>[];
-    final remove = forceBackgroundRemoval || replaceBackground || image.backgroundCoverage > .25 || image.productCoverage < .35;
-    final enhance = forceEnhancement || image.width < 1000 || image.height < 1000;
-    final relight = forceRelight || image.brightness < 90 || image.brightness > 220;
-    final shadow = forceShadow || image.productCoverage > .25 && image.backgroundCoverage < .30;
-    if (remove) reasons.add('Background complexity or product coverage requires isolation');
+    final remove = forceBackgroundRemoval ||
+        replaceBackground ||
+        image.backgroundCoverage > .25 ||
+        image.productCoverage < .35;
+    final enhance =
+        forceEnhancement || image.width < 1000 || image.height < 1000;
+    final relight =
+        forceRelight || image.brightness < 90 || image.brightness > 220;
+    final shadow = forceShadow ||
+        image.productCoverage > .25 && image.backgroundCoverage < .30;
+    if (remove)
+      reasons
+          .add('Background complexity or product coverage requires isolation');
     if (enhance) reasons.add('Image resolution suggests local enhancement');
     if (relight) reasons.add('Brightness is outside the studio range');
     if (shadow) reasons.add('Product appears suitable for a contact shadow');
-    if (replaceBackground) reasons.add('A deterministic local background was explicitly requested');
-    if (inpaint) reasons.add('A real mask was supplied and passed to LaMa');
-    if (!remove && !enhance && !relight && !shadow) reasons.add('Image is already suitable; expensive stages are skipped');
+    if (replaceBackground)
+      reasons.add('A deterministic local background was explicitly requested');
+    if (inpaint)
+      reasons.add('A real mask was supplied and passed to inpainting');
+    if (!remove && !enhance && !relight && !shadow)
+      reasons.add('Image is already suitable; expensive stages are skipped');
     return SmartProcessingPlan(
       removeBackground: remove,
       replaceBackground: replaceBackground,
@@ -358,12 +423,54 @@ class SmartProductPhotoEngine {
       complianceCheck: true,
       reasons: reasons,
       steps: [
-        OperationPlanStep(operation: 'remove_background', enabled: remove, reason: remove ? 'Complex background or low coverage' : 'Background is acceptable', confidence: image.confidence, dependencies: const ['image_analysis'], estimatedCost: remove ? 1 : 0),
-        OperationPlanStep(operation: 'replace_background', enabled: replaceBackground, reason: replaceBackground ? 'Explicit deterministic background request' : 'No replacement requested', confidence: replaceBackground ? .99 : .95, dependencies: replaceBackground ? const ['remove_background'] : const []),
-        OperationPlanStep(operation: 'inpaint', enabled: inpaint, reason: inpaint ? 'Real mask available' : 'No trusted mask available', confidence: inpaint ? .9 : .99, dependencies: const ['mask'], estimatedCost: inpaint ? 3 : 0),
-        OperationPlanStep(operation: 'relight', enabled: relight, reason: relight ? 'Brightness is outside range' : 'Lighting is acceptable', confidence: image.confidence, estimatedCost: relight ? 1 : 0),
-        OperationPlanStep(operation: 'shadow', enabled: shadow, reason: shadow ? 'Product appears suitable' : 'Shadow not needed', confidence: image.confidence, estimatedCost: shadow ? 1 : 0),
-        OperationPlanStep(operation: 'enhance', enabled: enhance, reason: enhance ? 'Resolution suggests enhancement' : 'Resolution is acceptable', confidence: image.confidence, estimatedCost: enhance ? 2 : 0),
+        OperationPlanStep(
+            operation: 'remove_background',
+            enabled: remove,
+            reason: remove
+                ? 'Complex background or low coverage'
+                : 'Background is acceptable',
+            confidence: image.confidence,
+            dependencies: const ['image_analysis'],
+            estimatedCost: remove ? 1 : 0),
+        OperationPlanStep(
+            operation: 'replace_background',
+            enabled: replaceBackground,
+            reason: replaceBackground
+                ? 'Explicit deterministic background request'
+                : 'No replacement requested',
+            confidence: replaceBackground ? .99 : .95,
+            dependencies:
+                replaceBackground ? const ['remove_background'] : const []),
+        OperationPlanStep(
+            operation: 'inpaint',
+            enabled: inpaint,
+            reason:
+                inpaint ? 'Real mask available' : 'No trusted mask available',
+            confidence: inpaint ? .9 : .99,
+            dependencies: const ['mask'],
+            estimatedCost: inpaint ? 3 : 0),
+        OperationPlanStep(
+            operation: 'relight',
+            enabled: relight,
+            reason: relight
+                ? 'Brightness is outside range'
+                : 'Lighting is acceptable',
+            confidence: image.confidence,
+            estimatedCost: relight ? 1 : 0),
+        OperationPlanStep(
+            operation: 'shadow',
+            enabled: shadow,
+            reason: shadow ? 'Product appears suitable' : 'Shadow not needed',
+            confidence: image.confidence,
+            estimatedCost: shadow ? 1 : 0),
+        OperationPlanStep(
+            operation: 'enhance',
+            enabled: enhance,
+            reason: enhance
+                ? 'Resolution suggests enhancement'
+                : 'Resolution is acceptable',
+            confidence: image.confidence,
+            estimatedCost: enhance ? 2 : 0),
       ],
     );
   }
@@ -375,7 +482,8 @@ class SmartProductPhotoEngine {
       final side = source.width < source.height ? source.width : source.height;
       final left = (source.width - side) ~/ 2;
       final top = (source.height - side) ~/ 2;
-      final cropped = img.copyCrop(source, x: left, y: top, width: side, height: side);
+      final cropped =
+          img.copyCrop(source, x: left, y: top, width: side, height: side);
       final path = nextOutputPath(inputPath, '_cropped');
       await File(path).writeAsBytes(img.encodePng(cropped));
       return EditResult.success(outputPath: path, creditsUsed: 0);
@@ -391,10 +499,12 @@ class SmartProductPhotoEngine {
   }) async {
     try {
       final source = img.decodeImage(await File(inputPath).readAsBytes());
-      if (source == null) return const EditResult.failure('Background replacement decode failed');
+      if (source == null)
+        return const EditResult.failure('Background replacement decode failed');
       final start = _parseColor(backgroundColor);
       final end = _parseColor(gradientEnd ?? backgroundColor);
-      final canvas = img.Image(width: source.width, height: source.height, numChannels: 4);
+      final canvas =
+          img.Image(width: source.width, height: source.height, numChannels: 4);
       for (var y = 0; y < canvas.height; y++) {
         final t = canvas.height <= 1 ? 0.0 : y / (canvas.height - 1);
         final color = img.ColorRgb8(

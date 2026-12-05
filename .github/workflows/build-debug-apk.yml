@@ -13,6 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
+      # The runner image ships several toolchains this build never touches, and
+      # the APK is 235MB with NDK 28 plus the ONNX and LiteRT native libraries.
+      # A 7-minute assemble died in `stripDebugDebugSymbols` with "No space left
+      # on device", which reads like a build error but is a disk that filled up.
+      # Removing the unused preinstalled SDKs is the difference between a build
+      # that completes and one that fails on a different task each run.
+      # The NDK is deliberately kept: `stripDebugDebugSymbols` runs the NDK's
+      # strip binary, and deleting the toolchain here would move the failure to
+      # a different task while also re-downloading ~1GB of NDK 28.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /usr/local/lib/R/site-library \
+            /usr/lib/R/site-library /usr/share/swift /opt/az \
+            /usr/local/share/powershell /usr/local/lib/android/sdk/system-images \
+            /usr/local/lib/android/sdk/emulator
+          sudo apt-get clean
+          rm -rf ~/.cache/ms-playwright ~/.gradle/caches/*/transforms
+          df -h /
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Java
@@ -42,4 +62,10 @@ jobs:
           name: productchat-studio-debug-apk-${{ github.sha }}
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          # 114MB per build, and a private repo's artifact allowance is 500MB
+          # total - four retained builds and every later upload fails with
+          # "Artifact storage quota has been hit", which reads like a build
+          # failure and is not one. Three days is longer than any review needs
+          # and keeps at most two builds alive given the push rate.
+          retention-days: 3
+          compression-level: 9

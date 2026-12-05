@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/app_widgets.dart';
+import 'history_l10n.dart';
 
 class TimelineScreen extends ConsumerStatefulWidget {
   const TimelineScreen({super.key});
@@ -17,43 +19,48 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final all = StorageService().getHistory();
-    final items = _filter == 'all'
-        ? all
-        : all.where((i) => i['op'] == _filter).toList();
+    final items =
+        _filter == 'all' ? all : all.where((i) => i['op'] == _filter).toList();
 
     // Group by date
     final grouped = <String, List<Map<String, dynamic>>>{};
     for (final item in items) {
       final ts = item['ts'] as String? ?? '';
-      final date = ts.isNotEmpty ? ts.substring(0, 10) : 'Unknown';
+      final date = ts.isNotEmpty ? ts.substring(0, 10) : _unknownKey;
       grouped.putIfAbsent(date, () => []).add(item);
     }
     final sortedDates = grouped.keys.toList()..sort((a, b) => b.compareTo(a));
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Timeline'),
+        title: Text(t?.timelineTitle ?? 'Timeline'),
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.filter_list),
             onSelected: (v) => setState(() => _filter = v),
             itemBuilder: (_) => [
-              const PopupMenuItem(value: 'all', child: Text('All')),
-              const PopupMenuItem(value: 'removeBg', child: Text('Remove BG')),
-              const PopupMenuItem(value: 'enhance', child: Text('Enhance')),
-              const PopupMenuItem(value: 'shadow', child: Text('Shadow')),
-              const PopupMenuItem(value: 'relight', child: Text('Relight')),
-              const PopupMenuItem(value: 'colorize', child: Text('Colorize')),
+              PopupMenuItem(value: 'all', child: Text(t?.timelineAll ?? 'All')),
+              // Built from the operations the app can still produce. The old
+              // list was hard-coded and still offered Shadow, Relight and
+              // Colorize, so a user could filter for something no newer entry
+              // would ever match and conclude their edits had been lost.
+              for (final op in HistoryOpL10n.filterableOps)
+                PopupMenuItem(
+                  value: op,
+                  child: Text(t != null ? t.historyOpLabel(op) : op),
+                ),
             ],
           ),
         ],
       ),
       body: items.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.timeline,
-              title: 'No activity yet',
-              subtitle: 'Your edits will appear here in chronological order',
+              title: t?.timelineEmptyTitle ?? 'No activity yet',
+              subtitle: t?.timelineEmptySub ??
+                  'Your edits will appear here in chronological order',
             )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
@@ -61,20 +68,37 @@ class _TimelineScreenState extends ConsumerState<TimelineScreen> {
               itemBuilder: (_, dateIndex) {
                 final date = sortedDates[dateIndex];
                 final dateItems = grouped[date]!;
-                return _DateGroup(date: date, items: dateItems);
+                return _DateGroup(
+                  date: date,
+                  items: dateItems,
+                  unknown: date == _unknownKey,
+                );
               },
             ),
     );
   }
+
+  /// Placeholder key for entries with no timestamp.
+  ///
+  /// A sentinel rather than the English word "Unknown": the grouping key is
+  /// compared, sorted and only later turned into text, so it must not be
+  /// language-dependent.
+  static const _unknownKey = '__unknown__';
 }
 
 class _DateGroup extends StatelessWidget {
   final String date;
   final List<Map<String, dynamic>> items;
-  const _DateGroup({required this.date, required this.items});
+  final bool unknown;
+  const _DateGroup({
+    required this.date,
+    required this.items,
+    this.unknown = false,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -92,7 +116,7 @@ class _DateGroup extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                _formatDate(date),
+                _formatDate(date, t),
                 style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,
@@ -118,19 +142,23 @@ class _DateGroup extends StatelessWidget {
     );
   }
 
-  String _formatDate(String iso) {
+  String _formatDate(String iso, AppLocalizations? t) {
+    if (unknown) return t?.timelineUnknownDate ?? 'Unknown date';
     try {
       final dt = DateTime.parse(iso);
       final now = DateTime.now();
       if (dt.year == now.year && dt.month == now.month && dt.day == now.day) {
-        return 'Today';
+        return t?.timelineToday ?? 'Today';
       }
       final yesterday = now.subtract(const Duration(days: 1));
       if (dt.year == yesterday.year &&
           dt.month == yesterday.month &&
           dt.day == yesterday.day) {
-        return 'Yesterday';
+        return t?.timelineYesterday ?? 'Yesterday';
       }
+      // Day/month/year order is not universal, but a numeric date with a
+      // four-digit year is unambiguous enough and avoids inventing a locale
+      // date format the app does not otherwise ship.
       return '${dt.day}/${dt.month}/${dt.year}';
     } catch (_) {
       return iso;
@@ -144,6 +172,7 @@ class _TimelineItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final output = item['output'] as String?;
     final op = item['op'] as String? ?? '';
     final ts = item['ts'] as String? ?? '';
@@ -177,9 +206,11 @@ class _TimelineItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(_labelFor(op),
-                    style: const TextStyle(
-                        fontSize: 13, fontWeight: FontWeight.w600)),
+                Text(
+                  t != null ? t.historyOpLabel(op) : op,
+                  style: const TextStyle(
+                      fontSize: 13, fontWeight: FontWeight.w600),
+                ),
                 Text(
                   ts.length > 11 ? ts.substring(11, 16) : '',
                   style: const TextStyle(
@@ -199,22 +230,19 @@ class _TimelineItem extends StatelessWidget {
   }
 
   IconData _iconFor(String op) => switch (op) {
-    'removeBg' => Icons.content_cut,
-    'enhance' => Icons.high_quality,
-    'shadow' => Icons.brightness_4,
-    'relight' => Icons.light_mode,
-    'colorize' => Icons.color_lens,
-    'inpaint' => Icons.healing,
-    _ => Icons.image,
-  };
-
-  String _labelFor(String op) => switch (op) {
-    'removeBg' => 'Background Removed',
-    'enhance' => 'Enhanced',
-    'shadow' => 'Shadow Added',
-    'relight' => 'Lighting Adjusted',
-    'colorize' => 'Colorized',
-    'inpaint' => 'Object Removed',
-    _ => op,
-  };
+        'removeBg' => Icons.content_cut,
+        'enhance' => Icons.high_quality,
+        'shadow' => Icons.brightness_4,
+        'relight' => Icons.light_mode,
+        'colorize' => Icons.color_lens,
+        'autoWhiteBalance' => Icons.tonality,
+        'deblur' => Icons.blur_on,
+        'lowLight' => Icons.nightlight_round,
+        'upscaleCrisp' || 'upscaleFaithful' => Icons.zoom_out_map,
+        'portraitBlur' => Icons.portrait,
+        'faceBrighten' => Icons.face_retouching_natural,
+        'autoStraighten' || 'perspectiveFix' => Icons.straighten,
+        'inpaint' => Icons.healing,
+        _ => Icons.image,
+      };
 }

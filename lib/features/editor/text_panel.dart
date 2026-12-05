@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../l10n/app_localizations.dart';
 import 'editor_controller.dart';
 
 class TextPanel extends ConsumerStatefulWidget {
@@ -38,10 +39,12 @@ class _TextPanelState extends ConsumerState<TextPanel> {
                   controller: _controller,
                   onSubmitted: (v) =>
                       ref.read(editorProvider.notifier).updateText(i, v),
-                  decoration: const InputDecoration(labelText: 'Text'))),
+                  decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context).actionText))),
           IconButton(
-              onPressed: () =>
-                  ref.read(editorProvider.notifier).updateText(i, _controller.text),
+              onPressed: () => ref
+                  .read(editorProvider.notifier)
+                  .updateText(i, _controller.text),
               icon: const Icon(Icons.check))
         ]));
   }

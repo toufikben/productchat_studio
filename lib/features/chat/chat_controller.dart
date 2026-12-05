@@ -2,17 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:uuid/uuid.dart';
-import '../../core/constants.dart';
 import '../../models/edit_request.dart';
-import '../../services/ai_service.dart' hide ExportService;
-import '../../services/ai/relight_service.dart';
-import '../../services/ai/colorize_service.dart';
-import '../../services/compliance_service.dart';
+import '../../services/ai/lighting_engine.dart';
+import '../../services/ai_service.dart';
+import '../../services/billing_service.dart';
+import '../../services/operation_gate.dart';
 import '../../services/product_fidelity_service.dart';
+import '../../services/seika_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/storage_service.dart';
-import '../../services/seika_service.dart';
-import '../../services/billing_service.dart';
 
 class ChatMessage {
   final String id, role, text;
@@ -70,12 +68,11 @@ class ChatController extends StateNotifier<ChatState> {
   }
 
   final BillingService _billing;
+  final _gate = OperationGate();
   final _border = BorderCutService();
   final _seika = SeikaService();
-  final _upscale = UpscaleService();
-  final _shadow = ShadowService();
-  final _relight = RelightService();
-  final _colorize = ColorizeService();
+  final _ai = AiService();
+  final _lighting = LightingEngine();
   final _fidelity = ProductFidelityService();
   final _export = ExportService();
   final _smart = SmartAnalysisService();
@@ -151,12 +148,17 @@ class ChatController extends StateNotifier<ChatState> {
     }
 
     final req = _parse(text);
-    final cost = _creditCost(req.op);
 
-    if (!_canUseFeature(req.op, cost)) {
+    // Same gate the editor and the dashboard use. Previously the chat checked
+    // `credits`, which a free user never has, so its gate silently never fired
+    // on the free path and the failure surfaced later as "credits changed
+    // before the operation completed" — a message about a race that never
+    // happened.
+    final block = _gate.blockReason(req.op);
+    if (block != null) {
       state = state.copyWith(messages: [
         ...state.messages,
-        ChatMessage(role: 'assistant', text: _gateMessage(req.op, cost)),
+        ChatMessage(role: 'assistant', text: block),
       ]);
       return;
     }
@@ -164,17 +166,37 @@ class ChatController extends StateNotifier<ChatState> {
     state = state.copyWith(busy: true, lastError: null);
     final isPro = _isPro;
     var charged = false;
-    if (!isPro && cost > 0) {
-      charged = await _billing.spend(cost);
-      state = state.copyWith(credits: _billing.credits);
-      if (!charged) {
+    var chargedFree = false;
+    var cost = 0;
+    if (isPro) {
+      cost = OperationGate.costOf(req.op);
+      if (cost > 0) {
+        charged = await _billing.spend(cost);
+        state = state.copyWith(credits: _billing.credits);
+        if (!charged) {
+          state = state.copyWith(
+            busy: false,
+            messages: [
+              ...state.messages,
+              ChatMessage(
+                  role: 'assistant',
+                  text: 'Need $cost credits. You have ${_billing.credits}.'),
+            ],
+          );
+          return;
+        }
+      }
+    } else {
+      chargedFree = await _billing.freeQuota.consume();
+      if (!chargedFree) {
         state = state.copyWith(
           busy: false,
           messages: [
             ...state.messages,
             ChatMessage(
                 role: 'assistant',
-                text: 'Need $cost credits. You have ${_billing.credits}.'),
+                text: 'Free monthly quota is exhausted. '
+                    'Upgrade to Pro to continue.'),
           ],
         );
         return;
@@ -211,7 +233,12 @@ class ChatController extends StateNotifier<ChatState> {
           ],
         );
       } else {
-        if (charged) await _billing.grantCredits(cost);
+        await _refund(
+          isPro: isPro,
+          charged: charged,
+          cost: cost,
+          chargedFree: chargedFree,
+        );
         state = state.copyWith(
           credits: _billing.credits,
           lastError: res.error,
@@ -224,13 +251,36 @@ class ChatController extends StateNotifier<ChatState> {
         );
       }
     } catch (e) {
-      if (charged) await _billing.grantCredits(cost);
+      await _refund(
+        isPro: isPro,
+        charged: charged,
+        cost: cost,
+        chargedFree: chargedFree,
+      );
       state = state.copyWith(
         lastError: '$e',
         credits: _billing.credits,
       );
     } finally {
       state = state.copyWith(busy: false);
+    }
+  }
+
+  /// Returns whatever was charged for an operation that then failed.
+  ///
+  /// Both currencies have to come back, not just credits: a free user's failed
+  /// edit used to consume one of their three monthly operations for no result.
+  Future<void> _refund({
+    required bool isPro,
+    required bool charged,
+    required int cost,
+    required bool chargedFree,
+  }) async {
+    if (isPro && charged && cost > 0) {
+      await _billing.grantCredits(cost);
+    }
+    if (chargedFree) {
+      await _billing.freeQuota.refundOne();
     }
   }
 
@@ -251,8 +301,21 @@ class ChatController extends StateNotifier<ChatState> {
                       : 'studio';
       return EditRequest(op: EditOp.relight, params: {'style': style});
     }
-    if (s.contains('colorize') || s.contains('تلوين') || s.contains('color')) {
-      return const EditRequest(op: EditOp.colorize);
+    // The intent people actually type is "the colour is wrong", not "colourise".
+    // A seller under a warm bulb says the shirt looks yellow or that the photo
+    // needs its colour fixed; nobody asks for a sepia ramp. The old branch
+    // matched on 'colorize'/'color' and produced a sepia image, which is the
+    // opposite of the correction being asked for.
+    if (s.contains('white balance') ||
+        s.contains('توازن') ||
+        s.contains('اللون') ||
+        s.contains('لون') ||
+        s.contains('yellow') ||
+        s.contains('أصفر') ||
+        s.contains('warm') ||
+        s.contains('colour cast') ||
+        s.contains('color cast')) {
+      return const EditRequest(op: EditOp.autoWhiteBalance);
     }
     if (s.contains('enhance') ||
         s.contains('upscale') ||
@@ -269,62 +332,30 @@ class ChatController extends StateNotifier<ChatState> {
     return EditRequest(op: EditOp.conversational, prompt: t);
   }
 
-  int _creditCost(EditOp op) => switch (op) {
-        EditOp.removeBg => AppConstants.creditsPerBackgroundFast,
-        EditOp.enhance => AppConstants.creditsPerEnhance,
-        EditOp.shadow => AppConstants.creditsPerShadow,
-        EditOp.relight => AppConstants.creditsPerRelight,
-        EditOp.colorize => AppConstants.creditsPerColorize,
-        EditOp.conversational => AppConstants.creditsPerConversational,
-        EditOp.inpaint => AppConstants.creditsPerInpaint,
-        EditOp.export => AppConstants.creditsPerExport,
-        EditOp.recipe => AppConstants.creditsPerConversational,
-        EditOp.batch => AppConstants.creditsPerShadow,
-      };
-
-  static const _proOnlyOps = {
-    EditOp.conversational,
-    EditOp.inpaint,
-    EditOp.relight,
-    EditOp.colorize,
-  };
-
-  bool _canUseFeature(EditOp op, int cost) {
-    if (_isPro) return true;
-    if (_proOnlyOps.contains(op)) return false;
-    return _billing.credits >= cost;
-  }
-
-  String _gateMessage(EditOp op, int cost) {
-    if (!_isPro) {
-      if (_proOnlyOps.contains(op)) {
-        return 'This feature requires Pro. Tap the pill to upgrade.';
-      }
-      if (_billing.credits < cost) {
-        return 'Need $cost credits. You have ${_billing.credits}.';
-      }
-    }
-    return 'Cannot perform operation.';
-  }
-
   Future<EditResult> _dispatch(EditRequest req) async {
     final path = state.imagePath!;
     switch (req.op) {
       case EditOp.removeBg:
         return _border.removeBg(path);
       case EditOp.enhance:
-        return _upscale.upscale(path, factor: 4);
+        // One intent, one result. The chat used to call UpscaleService(factor:4)
+        // while AiService.apply used BasicEnhanceService, so "enhance" meant two
+        // different operations depending on which screen you tapped it from.
+        return _ai.apply(path, EditOp.enhance);
       case EditOp.shadow:
-        return _shadow.addShadow(path,
+        return _lighting.shadow(path,
             type: req.params['type'] as String? ?? 'natural');
       case EditOp.relight:
-        return _relight.relight(path,
+        return _lighting.relight(path,
             style: req.params['style'] as String? ?? 'studio');
-      case EditOp.colorize:
-        return _colorize.colorize(path);
+      case EditOp.autoWhiteBalance:
+        return _ai.apply(path, EditOp.autoWhiteBalance);
       case EditOp.export:
-        final f = await _export.export(path, format: 'jpg', size: 2000);
-        return EditResult.success(outputPath: f.path, creditsUsed: 0);
+        // Same ExportService AiService uses (exportImage), so both paths
+        // flatten onto white rather than one of them emitting black-backed
+        // JPEGs from transparent cut-outs.
+        final f = await _export.exportImage(path, format: 'jpg', quality: 92);
+        return f;
       case EditOp.inpaint:
         final maskPath = req.params['maskPath'] as String?;
         if (maskPath == null || maskPath.isEmpty) {
@@ -338,6 +369,29 @@ class ChatController extends StateNotifier<ChatState> {
         );
       case EditOp.batch:
         return EditResult.failure('Batch processing not supported here');
+      case EditOp.portraitBlur:
+        // Routed through AiService so the chat cannot drift into a second
+        // blur implementation; the depth engine is the only one there is.
+        return _ai.apply(
+          path,
+          EditOp.portraitBlur,
+          params: req.params,
+        );
+      // The remaining pixel operations all go through AiService for the same
+      // reason: one dispatcher, one implementation of each operation.
+      case EditOp.deblur:
+      case EditOp.lowLight:
+      case EditOp.upscaleFaithful:
+      case EditOp.upscaleCrisp:
+      case EditOp.readLabel:
+      case EditOp.removeText:
+      case EditOp.searchableExport:
+      case EditOp.autoStraighten:
+      case EditOp.perspectiveFix:
+      case EditOp.qualityCheck:
+      case EditOp.autoFrame:
+      case EditOp.faceBrighten:
+        return _ai.apply(path, req.op, params: req.params);
     }
   }
 

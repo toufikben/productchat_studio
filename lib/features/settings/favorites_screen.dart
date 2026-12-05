@@ -4,13 +4,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
-final favoritesProvider = StateNotifierProvider<FavoritesNotifier, List<String>>(
-  (_) => FavoritesNotifier());
+final favoritesProvider =
+    StateNotifierProvider<FavoritesNotifier, List<String>>(
+        (_) => FavoritesNotifier());
 
 class FavoritesNotifier extends StateNotifier<List<String>> {
-  FavoritesNotifier() : super([]) { _load(); }
+  FavoritesNotifier() : super([]) {
+    _load();
+  }
 
   void _load() {
     final box = Hive.box<dynamic>('favorites');
@@ -35,15 +39,17 @@ class FavoritesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     final favorites = ref.watch(favoritesProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar: AppBar(title: Text(t?.favoritesTitle ?? 'Favorites')),
       body: favorites.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.favorite_border,
-              title: 'No favorites yet',
-              subtitle: 'Tap the heart icon to save your best images',
+              title: t?.favoritesEmptyTitle ?? 'No favorites yet',
+              subtitle: t?.favoritesEmptySub ??
+                  'Tap the heart icon to save your best images',
             )
           : GridView.builder(
               padding: const EdgeInsets.all(16),

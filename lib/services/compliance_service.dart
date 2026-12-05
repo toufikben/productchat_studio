@@ -1,4 +1,4 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:typed_data';
 import 'dart:math' as math;
 import 'package:flutter_image_compress/flutter_image_compress.dart';
@@ -20,16 +20,29 @@ class ComplianceResult {
   });
 }
 
+/// One finding from a marketplace check.
+///
+/// The fields are data, not prose: [code] says what was found and the numeric
+/// fields carry the measurement. `ComplianceL10n` builds the sentence in the
+/// user's language, because a sentence assembled here could only be English.
+/// [fix] is likewise a fix id, resolved the same way.
 class ComplianceIssue {
   final String code;
-  final String message;
   final String severity; // 'error' | 'warning' | 'info'
   final String? fix;
+
+  /// Measured numbers for this finding, keyed by what they are.
+  ///
+  /// `DIMENSIONS` carries `width`/`height`/`minSize`; `FILE_SIZE` carries `mb`;
+  /// `LOW_COVERAGE` carries `percent`; `FORMAT` carries `expected`/`got`. A code
+  /// with no numbers simply passes an empty map.
+  final Map<String, Object?> data;
+
   const ComplianceIssue({
     required this.code,
-    required this.message,
     required this.severity,
     this.fix,
+    this.data = const {},
   });
 }
 
@@ -45,10 +58,7 @@ class ComplianceService {
       return const ComplianceResult(
         passed: false,
         issues: [
-          ComplianceIssue(
-              code: 'DECODE',
-              message: 'Failed to decode image',
-              severity: 'error'),
+          ComplianceIssue(code: 'DECODE', severity: 'error'),
         ],
       );
     }
@@ -59,18 +69,22 @@ class ComplianceService {
     if (im.width < spec.minSize || im.height < spec.minSize) {
       issues.add(ComplianceIssue(
         code: 'DIMENSIONS',
-        message:
-            'Current: ${im.width}×${im.height}. Required ≥${spec.minSize}px.',
         severity: 'error',
-        fix: 'Resize to ${spec.recommendedSize}×${spec.recommendedSize}',
+        fix: 'resize',
+        data: {
+          'width': im.width,
+          'height': im.height,
+          'minSize': spec.minSize,
+          'recommended': spec.recommendedSize,
+        },
       ));
     } else if (im.width < spec.recommendedSize ||
         im.height < spec.recommendedSize) {
       issues.add(ComplianceIssue(
         code: 'DIMENSIONS_SUBOPTIMAL',
-        message: 'Recommended: ${spec.recommendedSize}px.',
         severity: 'warning',
-        fix: 'Upscale to ${spec.recommendedSize}×${spec.recommendedSize}',
+        fix: 'upscale',
+        data: {'recommended': spec.recommendedSize},
       ));
     }
 
@@ -78,9 +92,8 @@ class ComplianceService {
     if (spec.squareOnly && im.width != im.height) {
       issues.add(const ComplianceIssue(
         code: 'NOT_SQUARE',
-        message: 'Square (1:1) aspect ratio preferred.',
         severity: 'warning',
-        fix: 'Crop to square',
+        fix: 'crop_square',
       ));
     }
 
@@ -100,35 +113,38 @@ class ComplianceService {
       if (!isWhite) {
         issues.add(const ComplianceIssue(
           code: 'BG_NOT_WHITE',
-          message: 'Background is not pure white (255,255,255).',
           severity: 'error',
-          fix: 'Remove or replace background',
+          fix: 'replace_background',
         ));
       }
     }
 
     // ─── 4. Product coverage (Amazon only) ───
-    if (spec.name == 'Amazon') {
+    // Every spec carries a coverage floor, so the check follows the spec
+    // instead of the marketplace's name.
+    if (spec.minCoverage > 0) {
       final cov = _coverage(im);
-      if (cov < 0.85) {
+      if (cov < spec.minCoverage) {
         issues.add(ComplianceIssue(
           code: 'LOW_COVERAGE',
-          message:
-              'Product fills ${(cov * 100).toStringAsFixed(0)}%. Amazon requires 85%+.',
           severity: 'warning',
-          fix: 'Crop closer or enlarge product',
+          fix: 'crop_closer',
+          data: {
+            'percent': (cov * 100).round(),
+            'required': (spec.minCoverage * 100).round(),
+          },
         ));
       }
     }
 
     // ─── 5. File size ───
     final sizeMB = fileSize / (1024 * 1024);
-    if (sizeMB > 10) {
+    if (sizeMB > spec.maxFileMb) {
       issues.add(ComplianceIssue(
         code: 'FILE_SIZE',
-        message: 'File is ${sizeMB.toStringAsFixed(1)} MB. Recommended <10 MB.',
         severity: 'warning',
-        fix: 'Compress image',
+        fix: 'compress',
+        data: {'mb': sizeMB.toStringAsFixed(1), 'limit': spec.maxFileMb},
       ));
     }
 
@@ -137,10 +153,12 @@ class ComplianceService {
     if (spec.format == 'jpg' && ext != 'jpg' && ext != 'jpeg') {
       issues.add(ComplianceIssue(
         code: 'FORMAT',
-        message:
-            'Expected format: ${spec.format.toUpperCase()}, got: ${ext.toUpperCase()}.',
         severity: 'warning',
-        fix: 'Export as ${spec.format.toUpperCase()}',
+        fix: 'reformat',
+        data: {
+          'expected': spec.format.toUpperCase(),
+          'got': ext.toUpperCase(),
+        },
       ));
     }
 
@@ -159,10 +177,8 @@ class ComplianceService {
         if (total > 0 && alphaCount / total > 0.1) {
           issues.add(const ComplianceIssue(
             code: 'TRANSPARENT_BG',
-            message:
-                'PNG has transparent areas — not compatible with white BG requirement.',
             severity: 'warning',
-            fix: 'Flatten with white background',
+            fix: 'flatten_white',
           ));
         }
       }
@@ -241,7 +257,7 @@ class ComplianceService {
 // ═══════════════════════════════════════════════════════════════
 // Export Service (Complete)
 // ═══════════════════════════════════════════════════════════════
-class ExportService {
+class ComplianceExportService {
   Future<File> export(
     String inputPath, {
     required String format,
