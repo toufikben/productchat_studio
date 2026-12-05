@@ -3161,6 +3161,1116 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} operations'**
   String presetsCount(int count);
+
+  /// No description provided for @brandPrimaryColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Color'**
+  String get brandPrimaryColor;
+
+  /// No description provided for @brandSecondaryColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Secondary Color'**
+  String get brandSecondaryColor;
+
+  /// No description provided for @brandSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand saved'**
+  String get brandSaved;
+
+  /// No description provided for @brandUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get brandUpload;
+
+  /// No description provided for @complianceReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Checklist'**
+  String get complianceReviewTitle;
+
+  /// No description provided for @complianceGuidelinesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidelines only — not legal certification'**
+  String get complianceGuidelinesOnly;
+
+  /// No description provided for @complianceReviewBeforeUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before commercial use'**
+  String get complianceReviewBeforeUse;
+
+  /// No description provided for @complianceItemOwnership.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm you own or may edit the source image.'**
+  String get complianceItemOwnership;
+
+  /// No description provided for @complianceItemEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Review edges, text, logos, and generated shadows.'**
+  String get complianceItemEdges;
+
+  /// No description provided for @complianceItemLicence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the selected model and output are permitted for your use.'**
+  String get complianceItemLicence;
+
+  /// No description provided for @complianceDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This checklist is guidance, not legal advice. The app does not certify rights, licenses, or regulatory compliance.'**
+  String get complianceDisclaimer;
+
+  /// No description provided for @analyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analytics'**
+  String get analyticsTitle;
+
+  /// No description provided for @analyticsTotalEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Total events'**
+  String get analyticsTotalEvents;
+
+  /// No description provided for @analyticsEventTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Event types'**
+  String get analyticsEventTypes;
+
+  /// No description provided for @analyticsTopEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Top events'**
+  String get analyticsTopEvents;
+
+  /// No description provided for @analyticsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get analyticsEmptyTitle;
+
+  /// No description provided for @analyticsEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage statistics will appear here'**
+  String get analyticsEmptySub;
+
+  /// No description provided for @roadmapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Roadmap'**
+  String get roadmapTitle;
+
+  /// No description provided for @roadmapComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon'**
+  String get roadmapComingSoon;
+
+  /// No description provided for @roadmapComingSoonSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Features we are working on for future releases'**
+  String get roadmapComingSoonSub;
+
+  /// No description provided for @roadmapPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase {count}'**
+  String roadmapPhase(int count);
+
+  /// No description provided for @roadmapPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get roadmapPlanned;
+
+  /// No description provided for @roadmapVirtualModelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Virtual Models'**
+  String get roadmapVirtualModelsTitle;
+
+  /// No description provided for @roadmapVirtualModelsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace mannequin with AI-generated human model'**
+  String get roadmapVirtualModelsBody;
+
+  /// No description provided for @roadmapImageToVideoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Image to Video'**
+  String get roadmapImageToVideoTitle;
+
+  /// No description provided for @roadmapImageToVideoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a product photo into a short video'**
+  String get roadmapImageToVideoBody;
+
+  /// No description provided for @roadmapColorChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Color Change'**
+  String get roadmapColorChangeTitle;
+
+  /// No description provided for @roadmapColorChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change product colors without re-shooting'**
+  String get roadmapColorChangeBody;
+
+  /// No description provided for @roadmapLifestyleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle Scenes'**
+  String get roadmapLifestyleTitle;
+
+  /// No description provided for @roadmapLifestyleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Place the product on a wooden table, marble and more'**
+  String get roadmapLifestyleBody;
+
+  /// No description provided for @roadmapAbTestingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A/B Testing'**
+  String get roadmapAbTestingTitle;
+
+  /// No description provided for @roadmapAbTestingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two images to find the better one'**
+  String get roadmapAbTestingBody;
+
+  /// No description provided for @roadmapCompetitorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Competitor Analysis'**
+  String get roadmapCompetitorTitle;
+
+  /// No description provided for @roadmapCompetitorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See how your images compare to competitors'**
+  String get roadmapCompetitorBody;
+
+  /// No description provided for @roadmap3dTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Product Visualization'**
+  String get roadmap3dTitle;
+
+  /// No description provided for @roadmap3dBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert a photo into a 3D model'**
+  String get roadmap3dBody;
+
+  /// No description provided for @roadmapArTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AR Preview'**
+  String get roadmapArTitle;
+
+  /// No description provided for @roadmapArBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the product in a real space'**
+  String get roadmapArBody;
+
+  /// No description provided for @roadmapB2bTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'B2B API'**
+  String get roadmapB2bTitle;
+
+  /// No description provided for @roadmapB2bBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with Shopify or WooCommerce'**
+  String get roadmapB2bBody;
+
+  /// No description provided for @roadmapCloudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud Sync'**
+  String get roadmapCloudTitle;
+
+  /// No description provided for @roadmapCloudBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync between your devices'**
+  String get roadmapCloudBody;
+
+  /// No description provided for @voiceSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search... e.g. \"background today\"'**
+  String get voiceSearchHint;
+
+  /// No description provided for @voiceListeningWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening: \"{text}\"'**
+  String voiceListeningWith(String text);
+
+  /// No description provided for @voiceNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results — try a different search'**
+  String get voiceNoResults;
+
+  /// No description provided for @aiDescriptionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Description'**
+  String get aiDescriptionTitle;
+
+  /// No description provided for @aiDescriptionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {message}'**
+  String aiDescriptionError(String message);
+
+  /// No description provided for @aiDescTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get aiDescTitleLabel;
+
+  /// No description provided for @aiDescBodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get aiDescBodyLabel;
+
+  /// No description provided for @aiDescTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get aiDescTagsLabel;
+
+  /// No description provided for @aiDescSwitchToEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to English'**
+  String get aiDescSwitchToEnglish;
+
+  /// No description provided for @aiDescSwitchToArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Arabic'**
+  String get aiDescSwitchToArabic;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the heart icon to save your best images'**
+  String get favoritesEmptySub;
+
+  /// No description provided for @voicePresetsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No presets yet'**
+  String get voicePresetsEmptyTitle;
+
+  /// No description provided for @voicePresetsEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your common voice commands'**
+  String get voicePresetsEmptySub;
+
+  /// No description provided for @voicePresetsLoadDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Defaults'**
+  String get voicePresetsLoadDefaults;
+
+  /// No description provided for @voicePresetNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Voice Preset'**
+  String get voicePresetNew;
+
+  /// No description provided for @voicePresetPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice phrase'**
+  String get voicePresetPhrase;
+
+  /// No description provided for @voicePresetPhraseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'remove background'**
+  String get voicePresetPhraseHint;
+
+  /// No description provided for @voicePresetOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation'**
+  String get voicePresetOperation;
+
+  /// No description provided for @voiceFeedbackSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm operations with voice'**
+  String get voiceFeedbackSub;
+
+  /// No description provided for @voiceAutoSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-speak results'**
+  String get voiceAutoSpeak;
+
+  /// No description provided for @voiceAutoSpeakSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Read results out loud'**
+  String get voiceAutoSpeakSub;
+
+  /// No description provided for @voiceWakeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake word'**
+  String get voiceWakeWord;
+
+  /// No description provided for @voiceWakeWordSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get voiceWakeWordSub;
+
+  /// No description provided for @voiceSectionFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get voiceSectionFeatures;
+
+  /// No description provided for @voiceSectionLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get voiceSectionLanguage;
+
+  /// No description provided for @voiceSectionSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech'**
+  String get voiceSectionSpeech;
+
+  /// No description provided for @voiceSectionTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get voiceSectionTest;
+
+  /// No description provided for @voiceSectionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Voices'**
+  String get voiceSectionAvailable;
+
+  /// No description provided for @voiceTestText.
+  ///
+  /// In en, this message translates to:
+  /// **'Test text'**
+  String get voiceTestText;
+
+  /// No description provided for @voiceTestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type something to speak'**
+  String get voiceTestHint;
+
+  /// No description provided for @tipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips & Tricks'**
+  String get tipsTitle;
+
+  /// No description provided for @tipsGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get tipsGetStarted;
+
+  /// No description provided for @tipsChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with your image'**
+  String get tipsChatTitle;
+
+  /// No description provided for @tipsChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type \"remove background\" or \"add shadow\" and the AI does the rest.'**
+  String get tipsChatBody;
+
+  /// No description provided for @tipsAnalysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let AI suggest improvements'**
+  String get tipsAnalysisTitle;
+
+  /// No description provided for @tipsAnalysisBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload an image and it is analyzed automatically with up to 5 suggestions.'**
+  String get tipsAnalysisBody;
+
+  /// No description provided for @tipsVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use voice commands'**
+  String get tipsVoiceTitle;
+
+  /// No description provided for @tipsVoiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic and speak your command in 17 languages.'**
+  String get tipsVoiceBody;
+
+  /// No description provided for @tipsBatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Process 100 images at once'**
+  String get tipsBatchTitle;
+
+  /// No description provided for @tipsBatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Process many images in one go with automatic background removal.'**
+  String get tipsBatchBody;
+
+  /// No description provided for @tipsBrandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your brand'**
+  String get tipsBrandTitle;
+
+  /// No description provided for @tipsBrandBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply your logo, colors, and fonts to every export.'**
+  String get tipsBrandBody;
+
+  /// No description provided for @tipsComplianceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check marketplace compliance'**
+  String get tipsComplianceTitle;
+
+  /// No description provided for @tipsComplianceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your image against Amazon, Etsy, and Shopify requirements.'**
+  String get tipsComplianceBody;
+
+  /// No description provided for @tipsModelsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download AI models'**
+  String get tipsModelsTitle;
+
+  /// No description provided for @tipsModelsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Install the packs you need, from background removal to text recognition.'**
+  String get tipsModelsBody;
+
+  /// No description provided for @tipsPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos stay private'**
+  String get tipsPrivacyTitle;
+
+  /// No description provided for @tipsPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All processing happens on your device. Nothing is uploaded.'**
+  String get tipsPrivacyBody;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get supportTitle;
+
+  /// No description provided for @supportBeforeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before contacting support'**
+  String get supportBeforeTitle;
+
+  /// No description provided for @supportBeforeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Note the app version, Android version, device model, the operation you ran, and whether the issue still happens with a smaller image.'**
+  String get supportBeforeBody;
+
+  /// No description provided for @supportPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy note'**
+  String get supportPrivacyTitle;
+
+  /// No description provided for @supportPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not send product images or purchase tokens in a support request unless you have reviewed the privacy implications.'**
+  String get supportPrivacyBody;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get faqTitle;
+
+  /// No description provided for @faqWhereTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are images processed?'**
+  String get faqWhereTitle;
+
+  /// No description provided for @faqWhereBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Local editing operations run on the device. Images are not uploaded by the local pipeline.'**
+  String get faqWhereBody;
+
+  /// No description provided for @faqFreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What does Free include?'**
+  String get faqFreeTitle;
+
+  /// No description provided for @faqFreeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Free includes any tool except the two Pro-only ones, for {count} images per UTC month, with a Free watermark.'**
+  String faqFreeBody(int count);
+
+  /// No description provided for @faqRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What does Restore purchases do?'**
+  String get faqRestoreTitle;
+
+  /// No description provided for @faqRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore asks Google Play to resend eligible subscription or Lifetime purchase events. Consumable Credits are not restored.'**
+  String get faqRestoreBody;
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and Terms'**
+  String get legalTitle;
+
+  /// No description provided for @legalPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get legalPrivacyPolicy;
+
+  /// No description provided for @legalPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'ProductChat Studio processes the product images you select on the device itself when you use local AI features. The local editing pipeline does not upload images. Model downloads use the configured model repository.'**
+  String get legalPrivacyBody;
+
+  /// No description provided for @legalPublicPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Public policy: {url}'**
+  String legalPublicPolicy(String url);
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get legalTerms;
+
+  /// No description provided for @legalTermsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are responsible for the images you edit and export. AI results are provided as editing assistance and should be reviewed before commercial use. Billing and store terms apply when purchases are enabled.'**
+  String get legalTermsBody;
+
+  /// No description provided for @legalRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data retention'**
+  String get legalRetentionTitle;
+
+  /// No description provided for @legalRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected images and local AI outputs stay on the device unless you explicitly share or export them. Durable settings and a bounded local History are stored on-device with versioned metadata. Deleting a History item deletes its recorded output when the file is still available; clearing History removes recorded outputs. The operating system may also remove cache files.'**
+  String get legalRetentionBody;
+
+  /// No description provided for @legalOpenPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Open public privacy policy'**
+  String get legalOpenPolicy;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for Updates'**
+  String get updateTitle;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates...'**
+  String get updateChecking;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Available!'**
+  String get updateAvailable;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You are up to date'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateAvailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {latest} is available. Current: {current}'**
+  String updateAvailableBody(String latest, String current);
+
+  /// No description provided for @updateCurrentVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Current version: {current}'**
+  String updateCurrentVersion(String current);
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNow;
+
+  /// No description provided for @updateCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Again'**
+  String get updateCheckAgain;
+
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback helps us improve'**
+  String get feedbackIntro;
+
+  /// No description provided for @feedbackCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get feedbackCategory;
+
+  /// No description provided for @feedbackBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug Report'**
+  String get feedbackBug;
+
+  /// No description provided for @feedbackSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature Suggestion'**
+  String get feedbackSuggestion;
+
+  /// No description provided for @feedbackUi.
+  ///
+  /// In en, this message translates to:
+  /// **'UI/UX Feedback'**
+  String get feedbackUi;
+
+  /// No description provided for @feedbackPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance Issue'**
+  String get feedbackPerformance;
+
+  /// No description provided for @feedbackOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feedbackOther;
+
+  /// No description provided for @feedbackRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your experience'**
+  String get feedbackRate;
+
+  /// No description provided for @feedbackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get feedbackMessage;
+
+  /// No description provided for @feedbackMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe your feedback in detail...'**
+  String get feedbackMessageHint;
+
+  /// No description provided for @feedbackEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get feedbackEmail;
+
+  /// No description provided for @feedbackEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@example.com'**
+  String get feedbackEmailHint;
+
+  /// No description provided for @feedbackSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get feedbackSubmit;
+
+  /// No description provided for @feedbackEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your feedback'**
+  String get feedbackEmptyMessage;
+
+  /// No description provided for @feedbackThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your feedback!'**
+  String get feedbackThanks;
+
+  /// No description provided for @referralTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Friends'**
+  String get referralTitle;
+
+  /// No description provided for @referralYourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal code'**
+  String get referralYourCode;
+
+  /// No description provided for @referralShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get referralShare;
+
+  /// No description provided for @referralSuccesses.
+  ///
+  /// In en, this message translates to:
+  /// **'Successful invites: {count}'**
+  String referralSuccesses(int count);
+
+  /// No description provided for @referralApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get referralApply;
+
+  /// No description provided for @referralShareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try ProductChat Studio! {link}'**
+  String referralShareMessage(String link);
+
+  /// No description provided for @marketplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace Integration'**
+  String get marketplaceTitle;
+
+  /// No description provided for @marketplaceStoreUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Store URL'**
+  String get marketplaceStoreUrl;
+
+  /// No description provided for @marketplaceAccessToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Token'**
+  String get marketplaceAccessToken;
+
+  /// No description provided for @marketplaceConsumerKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumer Key'**
+  String get marketplaceConsumerKey;
+
+  /// No description provided for @marketplaceConsumerSecret.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumer Secret'**
+  String get marketplaceConsumerSecret;
+
+  /// No description provided for @marketplaceConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get marketplaceConnect;
+
+  /// No description provided for @marketplaceDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get marketplaceDisconnect;
+
+  /// No description provided for @marketplaceConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} connected'**
+  String marketplaceConnected(String name);
+
+  /// No description provided for @referralStatusSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Code applied. {count} credits added.'**
+  String referralStatusSuccess(int count);
+
+  /// No description provided for @referralStatusInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not valid.'**
+  String get referralStatusInvalid;
+
+  /// No description provided for @referralStatusAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already used that code.'**
+  String get referralStatusAlreadyUsed;
+
+  /// No description provided for @referralStatusOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That is your own code.'**
+  String get referralStatusOwnCode;
+
+  /// No description provided for @referralStatusLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the referral limit.'**
+  String get referralStatusLimitReached;
+
+  /// No description provided for @marketplaceConnectedState.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get marketplaceConnectedState;
+
+  /// No description provided for @marketplaceNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get marketplaceNotConnected;
+
+  /// No description provided for @marketplaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get marketplaceNote;
+
+  /// No description provided for @marketplaceNoteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'After connecting, you can upload images directly from the editor. All credentials are stored locally on your device only.'**
+  String get marketplaceNoteBody;
+
+  /// No description provided for @marketplaceSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get marketplaceSave;
+
+  /// No description provided for @permPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access'**
+  String get permPhotoTitle;
+
+  /// No description provided for @permPhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'ProductChat Studio needs access to your photos so you can select a product image for editing. You can change this permission later in Android Settings.'**
+  String get permPhotoBody;
+
+  /// No description provided for @permNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get permNotNow;
+
+  /// No description provided for @permContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get permContinue;
+
+  /// No description provided for @permDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo access is disabled'**
+  String get permDisabledTitle;
+
+  /// No description provided for @permDisabledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Photos permission in Android Settings to choose product images.'**
+  String get permDisabledBody;
+
+  /// No description provided for @permOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permOpenSettings;
+
+  /// No description provided for @smartStepRemoveBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing background'**
+  String get smartStepRemoveBg;
+
+  /// No description provided for @smartStepReplaceBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacing background'**
+  String get smartStepReplaceBg;
+
+  /// No description provided for @smartStepInpaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filling the masked area'**
+  String get smartStepInpaint;
+
+  /// No description provided for @smartStepRelight.
+  ///
+  /// In en, this message translates to:
+  /// **'Correcting lighting'**
+  String get smartStepRelight;
+
+  /// No description provided for @smartStepShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating product shadow'**
+  String get smartStepShadow;
+
+  /// No description provided for @smartStepCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Framing the product'**
+  String get smartStepCrop;
+
+  /// No description provided for @smartStepEnhance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enhancing detail'**
+  String get smartStepEnhance;
+
+  /// No description provided for @smartStepFidelity.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the product still looks right'**
+  String get smartStepFidelity;
+
+  /// No description provided for @smartStepCompliance.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking marketplace requirements'**
+  String get smartStepCompliance;
+
+  /// No description provided for @smartStepExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting the result'**
+  String get smartStepExport;
+
+  /// No description provided for @smartErrCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The run was cancelled.'**
+  String get smartErrCancelled;
+
+  /// No description provided for @smartErrNoInput.
+  ///
+  /// In en, this message translates to:
+  /// **'That image could not be opened. Pick it again.'**
+  String get smartErrNoInput;
+
+  /// No description provided for @smartErrAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be analysed.'**
+  String get smartErrAnalysis;
+
+  /// No description provided for @smartErrFidelity.
+  ///
+  /// In en, this message translates to:
+  /// **'The result changed the product too much, so it was not saved. Try a smaller edit.'**
+  String get smartErrFidelity;
+
+  /// No description provided for @smartErrExport.
+  ///
+  /// In en, this message translates to:
+  /// **'The export did not produce a file.'**
+  String get smartErrExport;
+
+  /// No description provided for @smartErrStep.
+  ///
+  /// In en, this message translates to:
+  /// **'A step in the pipeline failed: {step}'**
+  String smartErrStep(String step);
 }
 
 class _AppLocalizationsDelegate

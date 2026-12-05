@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/voice_service.dart';
 
 class ChatStudioScreen extends ConsumerStatefulWidget {
@@ -20,12 +21,13 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final voice = ref.watch(voiceProvider);
 
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
-        title: const Text('Chat Studio'),
+        title: Text(t?.chatStudioTitle ?? 'Chat Studio'),
         actions: [
           if (voice.isSpeaking)
             IconButton(
@@ -41,9 +43,10 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                children: const [
+                children: [
                   _ChatBubble(
-                    text: 'Welcome! Upload an image and type your command.',
+                    text: t?.chatStudioWelcome ??
+                        'Welcome! Upload an image and type your command.',
                     isUser: false,
                   ),
                 ],
@@ -81,10 +84,11 @@ class _ChatStudioScreenState extends ConsumerState<ChatStudioScreen> {
                       ),
                       child: TextField(
                         controller: _ctrl,
-                        decoration: const InputDecoration(
-                          hintText: 'Type your command...',
+                        decoration: InputDecoration(
+                          hintText:
+                              t?.chatStudioType ?? 'Type your command...',
                           border: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(
+                          contentPadding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 12),
                         ),
                       ),

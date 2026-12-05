@@ -60,6 +60,12 @@ void main() {
         'NO_COLOR_CAST': ErrorKind.noColorCast,
         'NO_FACE_FOUND': ErrorKind.noFaceFound,
         'FACE_FAILED': ErrorKind.faceFailed,
+        'SMART_CANCELLED': ErrorKind.smartCancelled,
+        'SMART_NO_INPUT': ErrorKind.smartNoInput,
+        'SMART_ANALYSIS_FAILED': ErrorKind.smartAnalysisFailed,
+        'SMART_FIDELITY_REJECTED': ErrorKind.smartFidelityRejected,
+        'SMART_EXPORT_EMPTY': ErrorKind.smartExportEmpty,
+        'SMART_STEP_FAILED:remove_bg': ErrorKind.smartStepFailed,
         '$gateProRequired': ErrorKind.gateProRequired,
         '$gateCredits': ErrorKind.gateCredits,
       };
@@ -91,6 +97,37 @@ void main() {
       // tier subtitle follows.
       expect(e.detail.count, isNotNull);
       expect(e.detail.count, greaterThan(0));
+    });
+
+    test('the pipeline step token carries the step id', () {
+      final e = classifyError('SMART_STEP_FAILED:remove_bg');
+      expect(e.kind, ErrorKind.smartStepFailed);
+      // The id is what the sentence names the step with; losing it would leave
+      // the user with "a step failed" and no idea which.
+      expect(e.detail.stepId, 'remove_bg');
+    });
+
+    test('a step token with no id classifies without a step', () {
+      final e = classifyError('SMART_STEP_FAILED');
+      expect(e.kind, ErrorKind.smartStepFailed);
+      expect(e.detail.stepId, isNull);
+    });
+
+    test('the pipeline never emits an English sentence', () {
+      // Each of these used to be a finished sentence, and the chat screen put
+      // them in the error slot verbatim. Tokens keep them translatable.
+      for (final raw in [
+        'SMART_CANCELLED',
+        'SMART_NO_INPUT',
+        'SMART_ANALYSIS_FAILED',
+        'SMART_FIDELITY_REJECTED',
+        'SMART_EXPORT_EMPTY',
+        'SMART_STEP_FAILED:crop',
+      ]) {
+        final e = classifyError(raw);
+        expect(e.kind, isNot(ErrorKind.passthrough), reason: raw);
+        expect(e.kind, isNot(ErrorKind.unknown), reason: raw);
+      }
     });
 
     test('out of memory is recognised through several spellings', () {

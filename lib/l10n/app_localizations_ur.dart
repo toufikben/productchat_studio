@@ -1625,4 +1625,610 @@ class AppLocalizationsUr extends AppLocalizations {
   String presetsCount(int count) {
     return '$count آپریشنز';
   }
+
+  @override
+  String get brandPrimaryColor => 'بنیادی رنگ';
+
+  @override
+  String get brandSecondaryColor => 'ثانوی رنگ';
+
+  @override
+  String get brandSaved => 'برانڈ محفوظ ہو گیا';
+
+  @override
+  String get brandUpload => 'اپ لوڈ کریں';
+
+  @override
+  String get complianceReviewTitle => 'جائزہ فہرست';
+
+  @override
+  String get complianceGuidelinesOnly => 'صرف رہنمائی — قانونی تصدیق نہیں';
+
+  @override
+  String get complianceReviewBeforeUse => 'تجارتی استعمال سے پہلے جائزہ لیں';
+
+  @override
+  String get complianceItemOwnership =>
+      'تصدیق کریں کہ اصل تصویر آپ کی ہے یا آپ اس میں ترمیم کر سکتے ہیں۔';
+
+  @override
+  String get complianceItemEdges =>
+      'کنارے، متن، لوگو اور بنائے گئے سائے کا جائزہ لیں۔';
+
+  @override
+  String get complianceItemLicence =>
+      'تصدیق کریں کہ منتخب ماڈل اور نتیجہ آپ کے استعمال کے لیے جائز ہیں۔';
+
+  @override
+  String get complianceDisclaimer =>
+      'یہ فہرست رہنمائی ہے، قانونی مشورہ نہیں۔ ایپ حقوق، لائسنس یا ضابطوں کی تعمیل کی تصدیق نہیں کرتی۔';
+
+  @override
+  String get analyticsTitle => 'اعداد و شمار';
+
+  @override
+  String get analyticsTotalEvents => 'کل واقعات';
+
+  @override
+  String get analyticsEventTypes => 'واقعات کی اقسام';
+
+  @override
+  String get analyticsTopEvents => 'اہم واقعات';
+
+  @override
+  String get analyticsEmptyTitle => 'ابھی کوئی واقعہ نہیں';
+
+  @override
+  String get analyticsEmptySub => 'استعمال کے اعداد و شمار یہاں ظاہر ہوں گے';
+
+  @override
+  String get roadmapTitle => 'پروڈکٹ روڈ میپ';
+
+  @override
+  String get roadmapComingSoon => 'جلد آ رہا ہے';
+
+  @override
+  String get roadmapComingSoonSub =>
+      'وہ خصوصیات جن پر ہم آئندہ ریلیز کے لیے کام کر رہے ہیں';
+
+  @override
+  String roadmapPhase(int count) {
+    return 'مرحلہ $count';
+  }
+
+  @override
+  String get roadmapPlanned => 'منصوبہ بند';
+
+  @override
+  String get roadmapVirtualModelsTitle => 'اے آئی ورچوئل ماڈلز';
+
+  @override
+  String get roadmapVirtualModelsBody =>
+      'مینیکن کو اے آئی سے بنائے گئے انسانی ماڈل سے بدلیں';
+
+  @override
+  String get roadmapImageToVideoTitle => 'تصویر سے ویڈیو';
+
+  @override
+  String get roadmapImageToVideoBody => 'پروڈکٹ تصویر کو مختصر ویڈیو میں بدلیں';
+
+  @override
+  String get roadmapColorChangeTitle => 'پروڈکٹ کا رنگ بدلیں';
+
+  @override
+  String get roadmapColorChangeBody =>
+      'دوبارہ تصویر لیے بغیر پروڈکٹ کے رنگ بدلیں';
+
+  @override
+  String get roadmapLifestyleTitle => 'لائف اسٹائل مناظر';
+
+  @override
+  String get roadmapLifestyleBody => 'پروڈکٹ کو لکڑی، سنگ مرمر وغیرہ پر رکھیں';
+
+  @override
+  String get roadmapAbTestingTitle => 'اے/بی ٹیسٹنگ';
+
+  @override
+  String get roadmapAbTestingBody => 'دو تصاویر موازنہ کر کے بہتر منتخب کریں';
+
+  @override
+  String get roadmapCompetitorTitle => 'حریفوں کا تجزیہ';
+
+  @override
+  String get roadmapCompetitorBody => 'دیکھیں آپ کی تصاویر حریفوں سے کیسی ہیں';
+
+  @override
+  String get roadmap3dTitle => 'تھری ڈی پروڈکٹ نمائش';
+
+  @override
+  String get roadmap3dBody => 'تصویر کو تھری ڈی ماڈل میں بدلیں';
+
+  @override
+  String get roadmapArTitle => 'اے آر پیش نظارہ';
+
+  @override
+  String get roadmapArBody => 'پروڈکٹ کو حقیقی جگہ میں دیکھیں';
+
+  @override
+  String get roadmapB2bTitle => 'بی ٹو بی اے پی آئی';
+
+  @override
+  String get roadmapB2bBody => 'شاپیفائی یا ووکامرس سے جڑیں';
+
+  @override
+  String get roadmapCloudTitle => 'کلاؤڈ ہم آہنگی';
+
+  @override
+  String get roadmapCloudBody => 'اپنے ڈیوائسز کے درمیان ہم آہنگ کریں';
+
+  @override
+  String get voiceSearchHint => 'تلاش کریں... مثلاً \"آج کا پس منظر\"';
+
+  @override
+  String voiceListeningWith(String text) {
+    return 'سن رہے ہیں: \"$text\"';
+  }
+
+  @override
+  String get voiceNoResults => 'کوئی نتیجہ نہیں — دوسری تلاش آزمائیں';
+
+  @override
+  String get aiDescriptionTitle => 'اے آئی تفصیل';
+
+  @override
+  String aiDescriptionError(String message) {
+    return 'خرابی: $message';
+  }
+
+  @override
+  String get aiDescTitleLabel => 'عنوان';
+
+  @override
+  String get aiDescBodyLabel => 'تفصیل';
+
+  @override
+  String get aiDescTagsLabel => 'ٹیگز';
+
+  @override
+  String get aiDescSwitchToEnglish => 'انگریزی میں بدلیں';
+
+  @override
+  String get aiDescSwitchToArabic => 'عربی میں بدلیں';
+
+  @override
+  String get copied => 'نقل ہو گیا';
+
+  @override
+  String get favoritesTitle => 'پسندیدہ';
+
+  @override
+  String get favoritesEmptyTitle => 'ابھی کوئی پسندیدہ نہیں';
+
+  @override
+  String get favoritesEmptySub =>
+      'اپنی بہترین تصاویر محفوظ کرنے کے لیے دل پر ٹیپ کریں';
+
+  @override
+  String get voicePresetsEmptyTitle => 'ابھی کوئی پیش سیٹ نہیں';
+
+  @override
+  String get voicePresetsEmptySub => 'اپنے عام صوتی احکامات محفوظ کریں';
+
+  @override
+  String get voicePresetsLoadDefaults => 'ڈیفالٹ لوڈ کریں';
+
+  @override
+  String get voicePresetNew => 'نیا صوتی پیش سیٹ';
+
+  @override
+  String get voicePresetPhrase => 'صوتی جملہ';
+
+  @override
+  String get voicePresetPhraseHint => 'پس منظر ہٹائیں';
+
+  @override
+  String get voicePresetOperation => 'عمل';
+
+  @override
+  String get voiceFeedbackSub => 'آواز سے کارروائیوں کی تصدیق کریں';
+
+  @override
+  String get voiceAutoSpeak => 'نتائج خودکار سنائیں';
+
+  @override
+  String get voiceAutoSpeakSub => 'نتائج بلند آواز میں پڑھیں';
+
+  @override
+  String get voiceWakeWord => 'بیداری کا لفظ';
+
+  @override
+  String get voiceWakeWordSub => 'جلد آ رہا ہے';
+
+  @override
+  String get voiceSectionFeatures => 'خصوصیات';
+
+  @override
+  String get voiceSectionLanguage => 'زبان';
+
+  @override
+  String get voiceSectionSpeech => 'گفتار';
+
+  @override
+  String get voiceSectionTest => 'آزمائش';
+
+  @override
+  String get voiceSectionAvailable => 'دستیاب آوازیں';
+
+  @override
+  String get voiceTestText => 'آزمائشی متن';
+
+  @override
+  String get voiceTestHint => 'سنانے کے لیے کچھ لکھیں';
+
+  @override
+  String get tipsTitle => 'نصائح و ترکیبیں';
+
+  @override
+  String get tipsGetStarted => 'شروع کریں';
+
+  @override
+  String get tipsChatTitle => 'اپنی تصویر سے بات کریں';
+
+  @override
+  String get tipsChatBody =>
+      '\"پس منظر ہٹائیں\" یا \"سایہ شامل کریں\" لکھیں، باقی اے آئی کر دے گا۔';
+
+  @override
+  String get tipsAnalysisTitle => 'اے آئی کو بہتری تجویز کرنے دیں';
+
+  @override
+  String get tipsAnalysisBody =>
+      'تصویر اپ لوڈ کریں، اسے خودکار طور پر 5 تجاویز تک کے ساتھ تجزیہ کیا جائے گا۔';
+
+  @override
+  String get tipsVoiceTitle => 'صوتی احکامات استعمال کریں';
+
+  @override
+  String get tipsVoiceBody =>
+      'مائیک پر ٹیپ کریں اور اپنا حکم 17 زبانوں میں بولیں۔';
+
+  @override
+  String get tipsBatchTitle => 'ایک وقت میں 100 تصاویر پر کارروائی کریں';
+
+  @override
+  String get tipsBatchBody =>
+      'خودکار پس منظر ہٹانے کے ساتھ بہت سی تصاویر ایک ساتھ پر کارروائی کریں۔';
+
+  @override
+  String get tipsBrandTitle => 'اپنا برانڈ محفوظ کریں';
+
+  @override
+  String get tipsBrandBody =>
+      'اپنا لوگو، رنگ اور فونٹ ہر ایکسپورٹ پر لاگو کریں۔';
+
+  @override
+  String get tipsComplianceTitle => 'مارکیٹ پلیس کی تعمیل جانچیں';
+
+  @override
+  String get tipsComplianceBody =>
+      'اپنی تصویر کو Amazon، Etsy اور Shopify کی شرائط پر جانچیں۔';
+
+  @override
+  String get tipsModelsTitle => 'اے آئی ماڈلز ڈاؤن لوڈ کریں';
+
+  @override
+  String get tipsModelsBody =>
+      'پس منظر ہٹانے سے متن کی شناخت تک ضروری پیک انسٹال کریں۔';
+
+  @override
+  String get tipsPrivacyTitle => 'آپ کی تصاویر نجی رہتی ہیں';
+
+  @override
+  String get tipsPrivacyBody =>
+      'تمام پروسیسنگ آپ کے ڈیوائس پر ہوتی ہے۔ کچھ اپ لوڈ نہیں ہوتا۔';
+
+  @override
+  String get supportTitle => 'معاونت';
+
+  @override
+  String get supportBeforeTitle => 'معاونت سے رابطہ کرنے سے پہلے';
+
+  @override
+  String get supportBeforeBody =>
+      'ایپ کا ورژن، اینڈرائیڈ کا ورژن، ڈیوائس ماڈل، کی گئی کارروائی اور یہ کہ کیا چھوٹی تصویر کے ساتھ مسئلہ دوبارہ ہوتا ہے، نوٹ کریں۔';
+
+  @override
+  String get supportPrivacyTitle => 'رازداری کا نوٹ';
+
+  @override
+  String get supportPrivacyBody =>
+      'رازداری کے اثرات کا جائزہ لیے بغیر معاونت کی درخواست میں پروڈکٹ تصاویر یا خریداری ٹوکن نہ بھیجیں۔';
+
+  @override
+  String get faqTitle => 'عام سوالات';
+
+  @override
+  String get faqWhereTitle => 'تصاویر کہاں پر کارروائی ہوتی ہیں؟';
+
+  @override
+  String get faqWhereBody =>
+      'مقامی ترمیم کی کارروائیاں ڈیوائس پر چلتی ہیں۔ مقامی پائپ لائن تصاویر اپ لوڈ نہیں کرتی۔';
+
+  @override
+  String get faqFreeTitle => 'مفت پلان میں کیا شامل ہے؟';
+
+  @override
+  String faqFreeBody(int count) {
+    return 'مفت میں دو پرو مخصوص ٹولز کے سوا ہر ٹول شامل ہے، فی UTC ماہ $count تصاویر تک، واٹر مارک کے ساتھ۔';
+  }
+
+  @override
+  String get faqRestoreTitle => '\"خریداریاں بحال کریں\" کیا کرتا ہے؟';
+
+  @override
+  String get faqRestoreBody =>
+      'بحال کریں Google Play سے کہتا ہے کہ اہل سبسکرپشن یا تاحیات خریداری کے واقعات دوبارہ بھیجے۔ قابلِ استعمال کریڈٹس بحال نہیں ہوتے۔';
+
+  @override
+  String get legalTitle => 'رازداری اور شرائط';
+
+  @override
+  String get legalPrivacyPolicy => 'رازداری کی پالیسی';
+
+  @override
+  String get legalPrivacyBody =>
+      'ProductChat Studio مقامی اے آئی خصوصیات استعمال کرتے وقت آپ کی منتخب کردہ پروڈکٹ تصاویر کو خود ڈیوائس پر پر کارروائی کرتا ہے۔ مقامی ترمیم کی پائپ لائن تصاویر اپ لوڈ نہیں کرتی۔ ماڈل ڈاؤن لوڈز ترتیب شدہ ماڈل ریپوزٹری استعمال کرتے ہیں۔';
+
+  @override
+  String legalPublicPolicy(String url) {
+    return 'عوامی پالیسی: $url';
+  }
+
+  @override
+  String get legalTerms => 'استعمال کی شرائط';
+
+  @override
+  String get legalTermsBody =>
+      'آپ جن تصاویر میں ترمیم اور ایکسپورٹ کرتے ہیں اُن کے ذمہ دار آپ ہیں۔ اے آئی نتائج ترمیم میں مدد ہیں اور تجارتی استعمال سے پہلے اُن کا جائزہ لیا جانا چاہیے۔ خریداری فعال ہونے پر بلنگ اور اسٹور کی شرائط لاگو ہوں گی۔';
+
+  @override
+  String get legalRetentionTitle => 'ڈیٹا کی حفاظت';
+
+  @override
+  String get legalRetentionBody =>
+      'منتخب تصاویر اور مقامی اے آئی نتائج ڈیوائس پر رہتے ہیں جب تک آپ اُنہیں واضح طور پر شیئر یا ایکسپورٹ نہ کریں۔ پائیدار ترتیبات اور محدود مقامی تاریخ ورژن شدہ میٹا ڈیٹا کے ساتھ ڈیوائس پر محفوظ ہوتی ہیں۔ تاریخ کا کوئی آئٹم حذف کرنے سے اس کا ریکارڈ شدہ نتیجہ حذف ہو جاتا ہے اگر فائل اب بھی دستیاب ہو؛ تاریخ صاف کرنے سے ریکارڈ شدہ نتائج ہٹ جاتے ہیں۔ آپریٹنگ سسٹم کیش فائلیں بھی حذف کر سکتا ہے۔';
+
+  @override
+  String get legalOpenPolicy => 'عوامی رازداری کی پالیسی کھولیں';
+
+  @override
+  String get updateTitle => 'اپ ڈیٹس جانچیں';
+
+  @override
+  String get updateChecking => 'اپ ڈیٹس جانچی جا رہی ہیں...';
+
+  @override
+  String get updateAvailable => 'اپ ڈیٹ دستیاب ہے!';
+
+  @override
+  String get updateUpToDate => 'آپ تازہ ترین پر ہیں';
+
+  @override
+  String updateAvailableBody(String latest, String current) {
+    return 'ورژن $latest دستیاب ہے۔ موجودہ: $current';
+  }
+
+  @override
+  String updateCurrentVersion(String current) {
+    return 'موجودہ ورژن: $current';
+  }
+
+  @override
+  String get updateNow => 'ابھی اپ ڈیٹ کریں';
+
+  @override
+  String get updateCheckAgain => 'دوبارہ جانچیں';
+
+  @override
+  String get feedbackTitle => 'رائے بھیجیں';
+
+  @override
+  String get feedbackIntro => 'آپ کی رائے ہمیں بہتر بنانے میں مدد دیتی ہے';
+
+  @override
+  String get feedbackCategory => 'زمرہ';
+
+  @override
+  String get feedbackBug => 'خرابی کی رپورٹ';
+
+  @override
+  String get feedbackSuggestion => 'خصوصیت کی تجویز';
+
+  @override
+  String get feedbackUi => 'انٹرفیس پر رائے';
+
+  @override
+  String get feedbackPerformance => 'کارکردگی کا مسئلہ';
+
+  @override
+  String get feedbackOther => 'دیگر';
+
+  @override
+  String get feedbackRate => 'اپنے تجربے کو درجہ دیں';
+
+  @override
+  String get feedbackMessage => 'آپ کا پیغام';
+
+  @override
+  String get feedbackMessageHint => 'اپنی رائے تفصیل سے لکھیں...';
+
+  @override
+  String get feedbackEmail => 'ای میل (اختیاری)';
+
+  @override
+  String get feedbackEmailHint => 'you@example.com';
+
+  @override
+  String get feedbackSubmit => 'جمع کرائیں';
+
+  @override
+  String get feedbackEmptyMessage => 'براہ کرم اپنی رائے لکھیں';
+
+  @override
+  String get feedbackThanks => 'آپ کی رائے کا شکریہ!';
+
+  @override
+  String get referralTitle => 'دوستوں کو مدعو کریں';
+
+  @override
+  String get referralYourCode => 'آپ کا ذاتی کوڈ';
+
+  @override
+  String get referralShare => 'شیئر کریں';
+
+  @override
+  String referralSuccesses(int count) {
+    return 'کامیاب دعوتیں: $count';
+  }
+
+  @override
+  String get referralApply => 'لاگو کریں';
+
+  @override
+  String referralShareMessage(String link) {
+    return 'ProductChat Studio آزمائیں! $link';
+  }
+
+  @override
+  String get marketplaceTitle => 'مارکیٹ پلیس انضمام';
+
+  @override
+  String get marketplaceStoreUrl => 'اسٹور کا یو آر ایل';
+
+  @override
+  String get marketplaceAccessToken => 'رسائی ٹوکن';
+
+  @override
+  String get marketplaceConsumerKey => 'صارف کی کلید';
+
+  @override
+  String get marketplaceConsumerSecret => 'صارف کا خفیہ';
+
+  @override
+  String get marketplaceConnect => 'جوڑیں';
+
+  @override
+  String get marketplaceDisconnect => 'منقطع کریں';
+
+  @override
+  String marketplaceConnected(String name) {
+    return '$name جڑ گیا';
+  }
+
+  @override
+  String referralStatusSuccess(int count) {
+    return 'کوڈ لاگو ہو گیا۔ $count کریڈٹس شامل کیے گئے۔';
+  }
+
+  @override
+  String get referralStatusInvalid => 'یہ کوڈ درست نہیں ہے۔';
+
+  @override
+  String get referralStatusAlreadyUsed => 'آپ یہ کوڈ پہلے استعمال کر چکے ہیں۔';
+
+  @override
+  String get referralStatusOwnCode => 'یہ آپ کا اپنا کوڈ ہے۔';
+
+  @override
+  String get referralStatusLimitReached => 'آپ ریفرل کی حد تک پہنچ گئے ہیں۔';
+
+  @override
+  String get marketplaceConnectedState => 'جڑا ہوا';
+
+  @override
+  String get marketplaceNotConnected => 'جڑا نہیں';
+
+  @override
+  String get marketplaceNote => 'نوٹ';
+
+  @override
+  String get marketplaceNoteBody =>
+      'جوڑنے کے بعد آپ براہ راست ایڈیٹر سے تصاویر اپ لوڈ کر سکتے ہیں۔ تمام اسناد صرف آپ کے ڈیوائس پر مقامی طور پر محفوظ ہوتی ہیں۔';
+
+  @override
+  String get marketplaceSave => 'محفوظ کریں';
+
+  @override
+  String get permPhotoTitle => 'تصاویر تک رسائی';
+
+  @override
+  String get permPhotoBody =>
+      'ProductChat Studio کو آپ کی تصاویر تک رسائی درکار ہے تاکہ آپ ترمیم کے لیے پروڈکٹ تصویر منتخب کر سکیں۔ یہ اجازت آپ بعد میں اینڈرائیڈ کی ترتیبات میں بدل سکتے ہیں۔';
+
+  @override
+  String get permNotNow => 'ابھی نہیں';
+
+  @override
+  String get permContinue => 'جاری رکھیں';
+
+  @override
+  String get permDisabledTitle => 'تصاویر تک رسائی بند ہے';
+
+  @override
+  String get permDisabledBody =>
+      'پروڈکٹ تصاویر منتخب کرنے کے لیے اینڈرائیڈ کی ترتیبات میں تصاویر کی اجازت فعال کریں۔';
+
+  @override
+  String get permOpenSettings => 'ترتیبات کھولیں';
+
+  @override
+  String get smartStepRemoveBg => 'پس منظر ہٹایا جا رہا ہے';
+
+  @override
+  String get smartStepReplaceBg => 'پس منظر تبدیل کیا جا رہا ہے';
+
+  @override
+  String get smartStepInpaint => 'منتخب حصے کو بھرا جا رہا ہے';
+
+  @override
+  String get smartStepRelight => 'روشنی درست کی جا رہی ہے';
+
+  @override
+  String get smartStepShadow => 'پروڈکٹ کا سایہ بنایا جا رہا ہے';
+
+  @override
+  String get smartStepCrop => 'پروڈکٹ کی فریمنگ ہو رہی ہے';
+
+  @override
+  String get smartStepEnhance => 'تفصیلات بہتر کی جا رہی ہیں';
+
+  @override
+  String get smartStepFidelity => 'جانچ کہ پروڈکٹ ویسا ہی ہے';
+
+  @override
+  String get smartStepCompliance => 'مارکیٹ پلیس کی شرائط جانچی جا رہی ہیں';
+
+  @override
+  String get smartStepExport => 'نتیجہ ایکسپورٹ ہو رہا ہے';
+
+  @override
+  String get smartErrCancelled => 'کارروائی منسوخ کر دی گئی۔';
+
+  @override
+  String get smartErrNoInput => 'تصویر کھل نہیں سکی۔ دوبارہ منتخب کریں۔';
+
+  @override
+  String get smartErrAnalysis => 'تصویر کا تجزیہ نہیں ہو سکا۔';
+
+  @override
+  String get smartErrFidelity =>
+      'نتیجے نے پروڈکٹ کو بہت بدل دیا، اس لیے محفوظ نہیں کیا گیا۔ چھوٹی ترمیم آزمائیں۔';
+
+  @override
+  String get smartErrExport => 'ایکسپورٹ سے کوئی فائل نہیں بنی۔';
+
+  @override
+  String smartErrStep(String step) {
+    return 'کارروائی کا ایک مرحلہ ناکام ہوا: $step';
+  }
 }

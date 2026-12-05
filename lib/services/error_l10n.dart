@@ -87,6 +87,24 @@ extension ClassifiedErrorL10n on ClassifiedError {
       case ErrorKind.fileGone:
         return t.errFileGone;
 
+      case ErrorKind.smartCancelled:
+        return t.smartErrCancelled;
+      case ErrorKind.smartNoInput:
+        return t.smartErrNoInput;
+      case ErrorKind.smartAnalysisFailed:
+        return t.smartErrAnalysis;
+      case ErrorKind.smartFidelityRejected:
+        return t.smartErrFidelity;
+      case ErrorKind.smartExportEmpty:
+        return t.smartErrExport;
+      case ErrorKind.smartStepFailed:
+        // The step id is data; the label is ours. An unknown id names no step
+        // rather than leaking the raw id into the sentence.
+        final step = _smartStepLabel(t, detail.stepId);
+        return step == null
+            ? (fallback ?? t.errFallback)
+            : t.smartErrStep(step);
+
       case ErrorKind.gateProRequired:
         return t.errGatePro;
       case ErrorKind.gateQuotaExhausted:
@@ -109,6 +127,31 @@ extension ClassifiedErrorL10n on ClassifiedError {
     }
   }
 }
+
+/// The progress/label wording for a Smart Product Photo step id.
+///
+/// Shared by the classifier and the progress line, so a step cannot read one
+/// way while running and another way when it fails.
+String? _smartStepLabel(AppLocalizations t, String? id) => switch (id) {
+      'remove_bg' => t.smartStepRemoveBg,
+      'replace_background' => t.smartStepReplaceBg,
+      'inpaint' => t.smartStepInpaint,
+      'relight' => t.smartStepRelight,
+      'shadow' => t.smartStepShadow,
+      'crop' => t.smartStepCrop,
+      'enhance' => t.smartStepEnhance,
+      'fidelity' => t.smartStepFidelity,
+      'compliance' => t.smartStepCompliance,
+      'export' => t.smartStepExport,
+      _ => null,
+    };
+
+/// Public entry point for the progress line in the chat screen.
+///
+/// Returns null for an id this build does not know, so the caller can leave the
+/// previous line alone rather than print a bare id.
+String? smartStepLabel(AppLocalizations t, String? id) =>
+    _smartStepLabel(t, id);
 
 /// Convenience for the common shape: classify a raw service string and word it.
 ///

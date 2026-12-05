@@ -54,6 +54,19 @@ enum ErrorKind {
   noFaceFound,
   faceFailed,
 
+  /// Smart Product Photo pipeline failures. These are their own kinds rather
+  /// than one generic failure because they say different things: a cancelled
+  /// run is not a fault, and a fidelity rejection is the safety net doing its
+  /// job rather than the tool breaking.
+  smartCancelled,
+  smartNoInput,
+  smartAnalysisFailed,
+  smartFidelityRejected,
+  smartExportEmpty,
+
+  /// One named step of the pipeline failed. [ErrorDetail.stepId] names it.
+  smartStepFailed,
+
   outOfMemory,
   delegateFailure,
   permissionDenied,
@@ -91,6 +104,12 @@ class ErrorDetail {
   /// The original sentence, when the kind is [ErrorKind.passthrough].
   final String? sentence;
 
+  /// The pipeline step id, when the kind is [ErrorKind.smartStepFailed].
+  ///
+  /// Carried as the engine's own id (`remove_bg`, `inpaint`, ...) so the UI can
+  /// name the step in the user's language instead of echoing a sentence.
+  final String? stepId;
+
   /// The monthly allowance, when the kind is [ErrorKind.gateQuotaExhausted].
   ///
   /// Carried rather than read from [AppConstants] here, because the gate that
@@ -98,7 +117,7 @@ class ErrorDetail {
   /// guess a second copy of it.
   final int? count;
 
-  const ErrorDetail({this.packName, this.sentence, this.count});
+  const ErrorDetail({this.packName, this.sentence, this.count, this.stepId});
 }
 
 /// A classified failure.
@@ -140,6 +159,12 @@ const _families = <String, ErrorKind>{
   'NO_COLOR_CAST': ErrorKind.noColorCast,
   'NO_FACE_FOUND': ErrorKind.noFaceFound,
   'FACE_FAILED': ErrorKind.faceFailed,
+  'SMART_CANCELLED': ErrorKind.smartCancelled,
+  'SMART_NO_INPUT': ErrorKind.smartNoInput,
+  'SMART_ANALYSIS_FAILED': ErrorKind.smartAnalysisFailed,
+  'SMART_FIDELITY_REJECTED': ErrorKind.smartFidelityRejected,
+  'SMART_EXPORT_EMPTY': ErrorKind.smartExportEmpty,
+  'SMART_STEP_FAILED': ErrorKind.smartStepFailed,
 };
 
 /// Classifies a service error into a [ClassifiedError].
@@ -189,6 +214,16 @@ ClassifiedError classifyError(String? raw) {
                 : int.tryParse(match.group(1)!) ??
                     AppConstants.freeMonthlyQuota,
           ),
+        );
+      }
+      if (kind == ErrorKind.smartStepFailed) {
+        // "SMART_STEP_FAILED:remove_bg" - the step id travels with the token so
+        // the sentence can name the step in the reader's language.
+        final detail = text.substring(prefix.length).trim();
+        final id = detail.startsWith(':') ? detail.substring(1).trim() : '';
+        return ClassifiedError(
+          kind,
+          ErrorDetail(stepId: id.isEmpty ? null : id),
         );
       }
       return ClassifiedError(kind);

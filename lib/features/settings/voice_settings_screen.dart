@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/voice_service.dart';
 import '../../widgets/app_widgets.dart';
 
@@ -14,6 +15,10 @@ class VoiceSettingsScreen extends ConsumerStatefulWidget {
 class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
   final _testCtrl = TextEditingController(text: 'Hello, this is a test');
 
+  // Endonyms, not translations: a language picker shows each language in its
+  // own script so a speaker can find theirs without reading the app's current
+  // language. Translating "Deutsch" into "German" for an English UI would make
+  // it harder, not easier, for the person who needs it.
   static const _languages = [
     {'code': 'ar-SA', 'name': 'العربية'},
     {'code': 'en-US', 'name': 'English (US)'},
@@ -42,20 +47,21 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final voice = ref.watch(voiceProvider);
     final settings = voice.settings;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Voice Settings')),
+      appBar: AppBar(title: Text(t?.voiceSettings ?? 'Voice Settings')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           // ─── Toggles ───
-          _section('Features'),
+          _section(t?.voiceSectionFeatures ?? 'Features'),
           SwitchListTile(
             secondary: const Icon(Icons.volume_up, color: AppColors.primary),
-            title: const Text('Voice Feedback'),
-            subtitle: const Text('Confirm operations with voice'),
+            title: Text(t?.voiceFeedback ?? 'Voice Feedback'),
+            subtitle: Text(t?.voiceFeedbackSub ?? 'Confirm operations with voice'),
             value: settings.voiceFeedback,
             onChanged: (v) =>
                 ref.read(voiceProvider.notifier).toggleVoiceFeedback(v),
@@ -63,25 +69,25 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
           SwitchListTile(
             secondary:
                 const Icon(Icons.record_voice_over, color: AppColors.primary),
-            title: const Text('Auto-speak results'),
-            subtitle: const Text('Read results out loud'),
+            title: Text(t?.voiceAutoSpeak ?? 'Auto-speak results'),
+            subtitle: Text(t?.voiceAutoSpeakSub ?? 'Read results out loud'),
             value: settings.autoSpeak,
             onChanged: (v) =>
                 ref.read(voiceProvider.notifier).toggleAutoSpeak(v),
           ),
           SwitchListTile(
             secondary: const Icon(Icons.hearing, color: AppColors.primary),
-            title: const Text('Wake word'),
-            subtitle: const Text('Coming soon'),
+            title: Text(t?.voiceWakeWord ?? 'Wake word'),
+            subtitle: Text(t?.voiceWakeWordSub ?? 'Coming soon'),
             value: settings.wakeWordEnabled,
             onChanged: null, // disabled
           ),
 
           // ─── Language ───
-          _section('Language'),
+          _section(t?.voiceSectionLanguage ?? 'Language'),
           ListTile(
             leading: const Icon(Icons.language, color: AppColors.primary),
-            title: const Text('Voice Language'),
+            title: Text(t?.voiceLanguage ?? 'Voice Language'),
             subtitle: Text(
               _languages.firstWhere(
                 (l) => l['code'] == settings.language,
@@ -93,10 +99,10 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
           ),
 
           // ─── Speech Rate ───
-          _section('Speech'),
+          _section(t?.voiceSectionSpeech ?? 'Speech'),
           ListTile(
             leading: const Icon(Icons.speed, color: AppColors.primary),
-            title: const Text('Speech Rate'),
+            title: Text(t?.voiceSpeed ?? 'Speech Rate'),
             subtitle: Slider(
               value: settings.speechRate,
               min: 0.1,
@@ -109,7 +115,7 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
           ),
           ListTile(
             leading: const Icon(Icons.tune, color: AppColors.primary),
-            title: const Text('Pitch'),
+            title: Text(t?.voicePitch ?? 'Pitch'),
             subtitle: Slider(
               value: settings.pitch,
               min: 0.5,
@@ -121,16 +127,16 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
           ),
 
           // ─── Test ───
-          _section('Test'),
+          _section(t?.voiceSectionTest ?? 'Test'),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
                 TextField(
                   controller: _testCtrl,
-                  decoration: const InputDecoration(
-                    labelText: 'Test text',
-                    hintText: 'Type something to speak',
+                  decoration: InputDecoration(
+                    labelText: t?.voiceTestText ?? 'Test text',
+                    hintText: t?.voiceTestHint ?? 'Type something to speak',
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -142,7 +148,7 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
                             .read(voiceProvider.notifier)
                             .speak(_testCtrl.text),
                         icon: const Icon(Icons.play_arrow),
-                        label: const Text('Speak'),
+                        label: Text(t?.voiceSpeak ?? 'Speak'),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -151,7 +157,7 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
                         onPressed: () =>
                             ref.read(voiceProvider.notifier).stopSpeaking(),
                         icon: const Icon(Icons.stop),
-                        label: const Text('Stop'),
+                        label: Text(t?.voiceStop ?? 'Stop'),
                       ),
                     ),
                   ],
@@ -161,7 +167,7 @@ class _VoiceSettingsScreenState extends ConsumerState<VoiceSettingsScreen> {
           ),
 
           // ─── Available voices ───
-          _section('Available Voices'),
+          _section(t?.voiceSectionAvailable ?? 'Available Voices'),
           FutureBuilder<List<String>>(
             future: ref.read(voiceProvider.notifier).getAvailableLanguages(),
             builder: (context, snap) {

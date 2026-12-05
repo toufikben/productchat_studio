@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
 class MarketplaceScreen extends ConsumerStatefulWidget {
@@ -33,7 +34,10 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
       'token': _shopifyToken.text,
     });
     if (mounted) {
-      showSuccessSnack(context, 'Shopify connected');
+      showSuccessSnack(
+          context,
+          AppLocalizations.of(context)?.marketplaceConnected('Shopify') ??
+              'Shopify connected');
       setState(() {});
     }
   }
@@ -47,7 +51,10 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
       'secret': _wooSecret.text,
     });
     if (mounted) {
-      showSuccessSnack(context, 'WooCommerce connected');
+      showSuccessSnack(
+          context,
+          AppLocalizations.of(context)?.marketplaceConnected('WooCommerce') ??
+              'WooCommerce connected');
       setState(() {});
     }
   }
@@ -70,8 +77,10 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Marketplace Integration')),
+      appBar:
+          AppBar(title: Text(t?.marketplaceTitle ?? 'Marketplace Integration')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -83,11 +92,11 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
             fields: [
               _Field(
                   controller: _shopifyShop,
-                  label: 'Store URL',
+                  label: t?.marketplaceStoreUrl ?? 'Store URL',
                   hint: 'mystore.myshopify.com'),
               _Field(
                   controller: _shopifyToken,
-                  label: 'Access Token',
+                  label: t?.marketplaceAccessToken ?? 'Access Token',
                   hint: 'shpat_...',
                   obscure: true),
             ],
@@ -103,16 +112,16 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
             fields: [
               _Field(
                   controller: _wooUrl,
-                  label: 'Store URL',
+                  label: t?.marketplaceStoreUrl ?? 'Store URL',
                   hint: 'https://mystore.com'),
               _Field(
                   controller: _wooKey,
-                  label: 'Consumer Key',
+                  label: t?.marketplaceConsumerKey ?? 'Consumer Key',
                   hint: 'ck_...',
                   obscure: true),
               _Field(
                   controller: _wooSecret,
-                  label: 'Consumer Secret',
+                  label: t?.marketplaceConsumerSecret ?? 'Consumer Secret',
                   hint: 'cs_...',
                   obscure: true),
             ],
@@ -127,19 +136,21 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Note',
-                    style: TextStyle(
+                Text(t?.marketplaceNote ?? 'Note',
+                    style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                         fontSize: 13)),
                 SizedBox(height: 8),
                 Text(
-                    'After connecting, you can upload images directly from the editor. '
-                    'All credentials are stored locally on your device only.',
-                    style: TextStyle(
+                    t?.marketplaceNoteBody ??
+                        'After connecting, you can upload images directly '
+                            'from the editor. All credentials are stored '
+                            'locally on your device only.',
+                    style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
                         height: 1.6)),
@@ -184,7 +195,10 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
                 children: [
                   Text(name, style: Theme.of(context).textTheme.titleLarge),
                   const SizedBox(height: 2),
-                  Text(connected ? '✓ Connected' : 'Not connected',
+                  Text(connected
+                      ? '✓ ${AppLocalizations.of(context)?.marketplaceConnectedState ?? 'Connected'}'
+                      : AppLocalizations.of(context)?.marketplaceNotConnected ??
+                          'Not connected',
                       style: TextStyle(
                           color: connected
                               ? AppColors.success
@@ -196,8 +210,11 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
               if (connected)
                 TextButton(
                   onPressed: onDisconnect,
-                  child: const Text('Disconnect',
-                      style: TextStyle(color: AppColors.danger, fontSize: 12)),
+                  child: Text(
+                      AppLocalizations.of(context)?.marketplaceDisconnect ??
+                          'Disconnect',
+                      style: const TextStyle(
+                          color: AppColors.danger, fontSize: 12)),
                 ),
             ]),
             if (!connected) ...[
@@ -218,7 +235,8 @@ class _MarketplaceScreenState extends ConsumerState<MarketplaceScreen> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: onSave,
-                  child: const Text('Save'),
+                  child: Text(
+                      AppLocalizations.of(context)?.marketplaceSave ?? 'Save'),
                 ),
               ),
             ],

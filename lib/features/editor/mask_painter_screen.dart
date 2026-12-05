@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 
 class MaskPainterScreen extends StatefulWidget {
   final String imagePath;
@@ -79,21 +80,24 @@ class _MaskPainterScreenState extends State<MaskPainterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Draw Mask'),
+        title: Text(t.maskPainterTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.undo),
+            tooltip: t.maskPainterUndo,
             onPressed: _strokes.isNotEmpty ? _undo : null,
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
+            tooltip: t.maskPainterClear,
             onPressed: _strokes.isNotEmpty ? _clear : null,
           ),
           TextButton(
             onPressed: _strokes.isEmpty ? null : _saveAndReturn,
-            child: const Text('Apply'),
+            child: Text(t.maskPainterApply),
           ),
         ],
       ),
@@ -142,7 +146,10 @@ class _MaskPainterScreenState extends State<MaskPainterScreen> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.brush, color: AppColors.primary),
+                Tooltip(
+                  message: t.maskPainterBrushSize,
+                  child: const Icon(Icons.brush, color: AppColors.primary),
+                ),
                 Expanded(
                   child: Slider(
                     value: _brushSize,

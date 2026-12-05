@@ -29,6 +29,13 @@ class _ChatScreenState extends State<ChatScreen> {
   final _analysis = SmartAnalysisService();
   String? _imagePath;
   String? _error;
+
+  /// The pipeline step currently running, as an id (`remove_bg`, `inpaint`...).
+  ///
+  /// This used to share `_error`, which painted every progress message in the
+  /// error colour: a pipeline working exactly as intended looked like it was
+  /// failing the whole time.
+  String? _step;
   bool _busy = false;
   AnalysisResult? _analysisResult;
 
@@ -122,16 +129,18 @@ class _ChatScreenState extends State<ChatScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _step = null;
     });
     final result = await SmartProductPhotoEngine().run(
       image,
       onStep: (step) {
-        if (mounted) setState(() => _error = step);
+        if (mounted) setState(() => _step = step);
       },
     );
     if (!mounted) return;
     setState(() {
       _busy = false;
+      _step = null;
       if (result.ok && result.outputPath != null) {
         _imagePath = result.outputPath;
         _analysisResult = null;
@@ -242,6 +251,29 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: Text(_error!,
                       style: TextStyle(
                           color: Theme.of(context).colorScheme.error)),
+                ),
+              // Progress, not a failure: same slot, different colour, and the
+              // step is worded here rather than by the service.
+              if (_busy && _step != null && _error == null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    children: [
+                      const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          smartStepLabel(t, _step) ?? t.processing,
+                          style: TextStyle(
+                              color: Theme.of(context).colorScheme.onSurface),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               Semantics(
                 button: true,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/feature_roadmap_service.dart';
+import 'roadmap_l10n.dart';
 import '../../widgets/app_widgets.dart';
 
 class RoadmapScreen extends StatelessWidget {
@@ -8,13 +10,14 @@ class RoadmapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final grouped = <int, List<RoadmapFeature>>{};
     for (final f in FeatureRoadmapService.features) {
       grouped.putIfAbsent(f.phase, () => []).add(f);
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Product Roadmap')),
+      appBar: AppBar(title: Text(t?.roadmapTitle ?? 'Product Roadmap')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -26,18 +29,21 @@ class RoadmapScreen extends StatelessWidget {
               ),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Coming Soon',
-                    style: TextStyle(
+                Text(t?.roadmapComingSoon ?? 'Coming Soon',
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                     )),
                 SizedBox(height: 8),
-                Text('Features we are working on for future releases',
-                    style: TextStyle(color: Colors.white70, fontSize: 13)),
+                Text(
+                    t?.roadmapComingSoonSub ??
+                        'Features we are working on for future releases',
+                    style: const TextStyle(
+                        color: Colors.white70, fontSize: 13)),
               ],
             ),
           ),
@@ -47,7 +53,7 @@ class RoadmapScreen extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: Text('Phase ${e.key}',
+                    child: Text(t?.roadmapPhase(e.key) ?? 'Phase ${e.key}',
                         style: const TextStyle(
                           color: AppColors.textTertiary,
                           fontSize: 12,
@@ -71,14 +77,18 @@ class RoadmapScreen extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(f.title,
+                                  Text(
+                                      t?.roadmapTitleFor(f.id, f.title) ??
+                                          f.title,
                                       style: const TextStyle(
                                         color: AppColors.textPrimary,
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                       )),
                                   const SizedBox(height: 2),
-                                  Text(f.description,
+                                  Text(
+                                      t?.roadmapBodyFor(f.id, f.description) ??
+                                          f.description,
                                       style: const TextStyle(
                                         color: AppColors.textSecondary,
                                         fontSize: 11,
@@ -93,8 +103,9 @@ class RoadmapScreen extends StatelessWidget {
                                 color: AppColors.warning.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Text('Planned',
-                                  style: TextStyle(
+                              child: Text(
+                                  t?.roadmapPlanned ?? 'Planned',
+                                  style: const TextStyle(
                                     color: AppColors.warning,
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,

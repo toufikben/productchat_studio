@@ -1588,4 +1588,589 @@ class AppLocalizationsZh extends AppLocalizations {
   String presetsCount(int count) {
     return '$count 个操作';
   }
+
+  @override
+  String get brandPrimaryColor => '主色';
+
+  @override
+  String get brandSecondaryColor => '辅色';
+
+  @override
+  String get brandSaved => '品牌已保存';
+
+  @override
+  String get brandUpload => '上传';
+
+  @override
+  String get complianceReviewTitle => '检查清单';
+
+  @override
+  String get complianceGuidelinesOnly => '仅供参考 — 并非法律认证';
+
+  @override
+  String get complianceReviewBeforeUse => '商业使用前请检查';
+
+  @override
+  String get complianceItemOwnership => '确认你拥有原图或有权编辑它。';
+
+  @override
+  String get complianceItemEdges => '检查边缘、文字、标志和生成的阴影。';
+
+  @override
+  String get complianceItemLicence => '确认所选模型和输出在你的使用范围内被允许。';
+
+  @override
+  String get complianceDisclaimer => '本清单仅供参考，不构成法律意见。应用不认证权利、许可或法规合规性。';
+
+  @override
+  String get analyticsTitle => '统计';
+
+  @override
+  String get analyticsTotalEvents => '事件总数';
+
+  @override
+  String get analyticsEventTypes => '事件类型';
+
+  @override
+  String get analyticsTopEvents => '高频事件';
+
+  @override
+  String get analyticsEmptyTitle => '还没有事件';
+
+  @override
+  String get analyticsEmptySub => '使用统计将显示在这里';
+
+  @override
+  String get roadmapTitle => '产品路线图';
+
+  @override
+  String get roadmapComingSoon => '即将推出';
+
+  @override
+  String get roadmapComingSoonSub => '我们正在为后续版本开发的功能';
+
+  @override
+  String roadmapPhase(int count) {
+    return '第 $count 阶段';
+  }
+
+  @override
+  String get roadmapPlanned => '计划中';
+
+  @override
+  String get roadmapVirtualModelsTitle => 'AI 虚拟模特';
+
+  @override
+  String get roadmapVirtualModelsBody => '用人像生成模型替换假人模特';
+
+  @override
+  String get roadmapImageToVideoTitle => '图片转视频';
+
+  @override
+  String get roadmapImageToVideoBody => '把商品照片变成短视频';
+
+  @override
+  String get roadmapColorChangeTitle => '更换商品颜色';
+
+  @override
+  String get roadmapColorChangeBody => '无需重新拍摄即可更换商品颜色';
+
+  @override
+  String get roadmapLifestyleTitle => '生活场景';
+
+  @override
+  String get roadmapLifestyleBody => '把商品放在木桌、大理石等材质上';
+
+  @override
+  String get roadmapAbTestingTitle => 'A/B 测试';
+
+  @override
+  String get roadmapAbTestingBody => '对比两张图片，挑出更好的那张';
+
+  @override
+  String get roadmapCompetitorTitle => '竞品分析';
+
+  @override
+  String get roadmapCompetitorBody => '看看你的图片与竞品的差距';
+
+  @override
+  String get roadmap3dTitle => '3D 商品展示';
+
+  @override
+  String get roadmap3dBody => '把照片转成 3D 模型';
+
+  @override
+  String get roadmapArTitle => 'AR 预览';
+
+  @override
+  String get roadmapArBody => '在真实空间里预览商品';
+
+  @override
+  String get roadmapB2bTitle => 'B2B API';
+
+  @override
+  String get roadmapB2bBody => '连接 Shopify 或 WooCommerce';
+
+  @override
+  String get roadmapCloudTitle => '云端同步';
+
+  @override
+  String get roadmapCloudBody => '在你的设备之间同步';
+
+  @override
+  String get voiceSearchHint => '搜索...例如\"今天的背景\"';
+
+  @override
+  String voiceListeningWith(String text) {
+    return '正在聆听：\"$text\"';
+  }
+
+  @override
+  String get voiceNoResults => '没有结果 — 试试其他搜索词';
+
+  @override
+  String get aiDescriptionTitle => 'AI 描述';
+
+  @override
+  String aiDescriptionError(String message) {
+    return '错误：$message';
+  }
+
+  @override
+  String get aiDescTitleLabel => '标题';
+
+  @override
+  String get aiDescBodyLabel => '描述';
+
+  @override
+  String get aiDescTagsLabel => '标签';
+
+  @override
+  String get aiDescSwitchToEnglish => '切换到英语';
+
+  @override
+  String get aiDescSwitchToArabic => '切换到阿拉伯语';
+
+  @override
+  String get copied => '已复制';
+
+  @override
+  String get favoritesTitle => '收藏';
+
+  @override
+  String get favoritesEmptyTitle => '还没有收藏';
+
+  @override
+  String get favoritesEmptySub => '点按爱心图标保存你最好的图片';
+
+  @override
+  String get voicePresetsEmptyTitle => '还没有预设';
+
+  @override
+  String get voicePresetsEmptySub => '保存你常用的语音指令';
+
+  @override
+  String get voicePresetsLoadDefaults => '加载默认值';
+
+  @override
+  String get voicePresetNew => '新建语音预设';
+
+  @override
+  String get voicePresetPhrase => '语音短语';
+
+  @override
+  String get voicePresetPhraseHint => '移除背景';
+
+  @override
+  String get voicePresetOperation => '操作';
+
+  @override
+  String get voiceFeedbackSub => '用语音确认操作';
+
+  @override
+  String get voiceAutoSpeak => '自动朗读结果';
+
+  @override
+  String get voiceAutoSpeakSub => '大声朗读结果';
+
+  @override
+  String get voiceWakeWord => '唤醒词';
+
+  @override
+  String get voiceWakeWordSub => '即将推出';
+
+  @override
+  String get voiceSectionFeatures => '功能';
+
+  @override
+  String get voiceSectionLanguage => '语言';
+
+  @override
+  String get voiceSectionSpeech => '语音';
+
+  @override
+  String get voiceSectionTest => '测试';
+
+  @override
+  String get voiceSectionAvailable => '可用语音';
+
+  @override
+  String get voiceTestText => '测试文本';
+
+  @override
+  String get voiceTestHint => '输入要朗读的内容';
+
+  @override
+  String get tipsTitle => '技巧与提示';
+
+  @override
+  String get tipsGetStarted => '开始体验';
+
+  @override
+  String get tipsChatTitle => '和你的图片对话';
+
+  @override
+  String get tipsChatBody => '输入\"移除背景\"或\"添加阴影\"，剩下的交给 AI。';
+
+  @override
+  String get tipsAnalysisTitle => '让 AI 给出改进建议';
+
+  @override
+  String get tipsAnalysisBody => '上传图片，自动分析并给出最多 5 条建议。';
+
+  @override
+  String get tipsVoiceTitle => '使用语音指令';
+
+  @override
+  String get tipsVoiceBody => '点按麦克风，用 17 种语言说出指令。';
+
+  @override
+  String get tipsBatchTitle => '一次处理 100 张图片';
+
+  @override
+  String get tipsBatchBody => '自动移除背景，一次处理多张图片。';
+
+  @override
+  String get tipsBrandTitle => '保存你的品牌';
+
+  @override
+  String get tipsBrandBody => '把标志、颜色和字体应用到每次导出。';
+
+  @override
+  String get tipsComplianceTitle => '检查电商平台要求';
+
+  @override
+  String get tipsComplianceBody => '对照 Amazon、Etsy 和 Shopify 的要求检查图片。';
+
+  @override
+  String get tipsModelsTitle => '下载 AI 模型';
+
+  @override
+  String get tipsModelsBody => '安装你需要的模型包，从移除背景到文字识别。';
+
+  @override
+  String get tipsPrivacyTitle => '你的照片保持私密';
+
+  @override
+  String get tipsPrivacyBody => '所有处理都在你的设备上完成，不会上传任何内容。';
+
+  @override
+  String get supportTitle => '支持';
+
+  @override
+  String get supportBeforeTitle => '联系支持之前';
+
+  @override
+  String get supportBeforeBody =>
+      '记录应用版本、Android 版本、设备型号、执行的操作，以及用更小的图片是否仍会重现问题。';
+
+  @override
+  String get supportPrivacyTitle => '隐私说明';
+
+  @override
+  String get supportPrivacyBody => '在评估隐私影响之前，请勿在支持请求中发送商品图片或购买令牌。';
+
+  @override
+  String get faqTitle => '常见问题';
+
+  @override
+  String get faqWhereTitle => '图片在哪里处理？';
+
+  @override
+  String get faqWhereBody => '本地编辑操作在设备上运行。本地处理流程不会上传图片。';
+
+  @override
+  String get faqFreeTitle => '免费版包含什么？';
+
+  @override
+  String faqFreeBody(int count) {
+    return '免费版包含除两个 Pro 专属工具外的所有工具，每 UTC 月 $count 张，带水印。';
+  }
+
+  @override
+  String get faqRestoreTitle => '\"恢复购买\"有什么作用？';
+
+  @override
+  String get faqRestoreBody =>
+      '\"恢复购买\"会请求 Google Play 重新发送符合条件的订阅或永久购买事件。消耗型积分不会恢复。';
+
+  @override
+  String get legalTitle => '隐私与条款';
+
+  @override
+  String get legalPrivacyPolicy => '隐私政策';
+
+  @override
+  String get legalPrivacyBody =>
+      '使用本地 AI 功能时，ProductChat Studio 会在设备本身上处理你选择的商品图片。本地编辑流程不会上传图片。模型下载使用已配置的模型仓库。';
+
+  @override
+  String legalPublicPolicy(String url) {
+    return '公开政策：$url';
+  }
+
+  @override
+  String get legalTerms => '使用条款';
+
+  @override
+  String get legalTermsBody =>
+      '你对自己编辑和导出的图片负责。AI 结果只是编辑辅助，商业使用前应自行检查。启用购买后将适用结算与商店条款。';
+
+  @override
+  String get legalRetentionTitle => '数据保留';
+
+  @override
+  String get legalRetentionBody =>
+      '除非你明确分享或导出，所选图片和本地 AI 输出都留在设备上。持久设置和有上限的本地历史记录以带版本的元数据存储在设备上。删除某条历史记录时，若文件仍在，其记录的输出也会被删除；清空历史记录会移除记录的输出。操作系统也可能删除缓存文件。';
+
+  @override
+  String get legalOpenPolicy => '打开公开隐私政策';
+
+  @override
+  String get updateTitle => '检查更新';
+
+  @override
+  String get updateChecking => '正在检查更新...';
+
+  @override
+  String get updateAvailable => '有可用更新！';
+
+  @override
+  String get updateUpToDate => '已是最新版本';
+
+  @override
+  String updateAvailableBody(String latest, String current) {
+    return '版本 $latest 可用。当前：$current';
+  }
+
+  @override
+  String updateCurrentVersion(String current) {
+    return '当前版本：$current';
+  }
+
+  @override
+  String get updateNow => '立即更新';
+
+  @override
+  String get updateCheckAgain => '重新检查';
+
+  @override
+  String get feedbackTitle => '发送反馈';
+
+  @override
+  String get feedbackIntro => '你的反馈能帮助我们改进';
+
+  @override
+  String get feedbackCategory => '类别';
+
+  @override
+  String get feedbackBug => '错误报告';
+
+  @override
+  String get feedbackSuggestion => '功能建议';
+
+  @override
+  String get feedbackUi => '界面体验反馈';
+
+  @override
+  String get feedbackPerformance => '性能问题';
+
+  @override
+  String get feedbackOther => '其他';
+
+  @override
+  String get feedbackRate => '为你的体验评分';
+
+  @override
+  String get feedbackMessage => '你的留言';
+
+  @override
+  String get feedbackMessageHint => '详细描述你的反馈...';
+
+  @override
+  String get feedbackEmail => '邮箱（可选）';
+
+  @override
+  String get feedbackEmailHint => 'you@example.com';
+
+  @override
+  String get feedbackSubmit => '提交';
+
+  @override
+  String get feedbackEmptyMessage => '请填写你的反馈';
+
+  @override
+  String get feedbackThanks => '感谢你的反馈！';
+
+  @override
+  String get referralTitle => '邀请好友';
+
+  @override
+  String get referralYourCode => '你的专属邀请码';
+
+  @override
+  String get referralShare => '分享';
+
+  @override
+  String referralSuccesses(int count) {
+    return '成功邀请：$count';
+  }
+
+  @override
+  String get referralApply => '应用';
+
+  @override
+  String referralShareMessage(String link) {
+    return '试试 ProductChat Studio！$link';
+  }
+
+  @override
+  String get marketplaceTitle => '电商平台集成';
+
+  @override
+  String get marketplaceStoreUrl => '店铺网址';
+
+  @override
+  String get marketplaceAccessToken => '访问令牌';
+
+  @override
+  String get marketplaceConsumerKey => '消费者密钥';
+
+  @override
+  String get marketplaceConsumerSecret => '消费者密钥密文';
+
+  @override
+  String get marketplaceConnect => '连接';
+
+  @override
+  String get marketplaceDisconnect => '断开';
+
+  @override
+  String marketplaceConnected(String name) {
+    return '$name 已连接';
+  }
+
+  @override
+  String referralStatusSuccess(int count) {
+    return '邀请码已应用，已增加 $count 积分。';
+  }
+
+  @override
+  String get referralStatusInvalid => '该邀请码无效。';
+
+  @override
+  String get referralStatusAlreadyUsed => '你已使用过该邀请码。';
+
+  @override
+  String get referralStatusOwnCode => '这是你自己的邀请码。';
+
+  @override
+  String get referralStatusLimitReached => '你已达到邀请上限。';
+
+  @override
+  String get marketplaceConnectedState => '已连接';
+
+  @override
+  String get marketplaceNotConnected => '未连接';
+
+  @override
+  String get marketplaceNote => '说明';
+
+  @override
+  String get marketplaceNoteBody => '连接后可直接从编辑器上传图片。所有凭据仅保存在你的设备本地。';
+
+  @override
+  String get marketplaceSave => '保存';
+
+  @override
+  String get permPhotoTitle => '照片访问权限';
+
+  @override
+  String get permPhotoBody =>
+      'ProductChat Studio 需要访问你的照片，以便你选择要编辑的商品图片。你可以稍后在 Android 设置中更改此权限。';
+
+  @override
+  String get permNotNow => '以后再说';
+
+  @override
+  String get permContinue => '继续';
+
+  @override
+  String get permDisabledTitle => '照片访问权限已关闭';
+
+  @override
+  String get permDisabledBody => '请在 Android 设置中启用照片权限，以选择商品图片。';
+
+  @override
+  String get permOpenSettings => '打开设置';
+
+  @override
+  String get smartStepRemoveBg => '正在移除背景';
+
+  @override
+  String get smartStepReplaceBg => '正在替换背景';
+
+  @override
+  String get smartStepInpaint => '正在填充蒙版区域';
+
+  @override
+  String get smartStepRelight => '正在校正光照';
+
+  @override
+  String get smartStepShadow => '正在生成商品阴影';
+
+  @override
+  String get smartStepCrop => '正在调整商品构图';
+
+  @override
+  String get smartStepEnhance => '正在增强细节';
+
+  @override
+  String get smartStepFidelity => '正在检查商品是否保持原样';
+
+  @override
+  String get smartStepCompliance => '正在检查电商平台要求';
+
+  @override
+  String get smartStepExport => '正在导出结果';
+
+  @override
+  String get smartErrCancelled => '处理已取消。';
+
+  @override
+  String get smartErrNoInput => '无法打开该图片，请重新选择。';
+
+  @override
+  String get smartErrAnalysis => '无法分析该图片。';
+
+  @override
+  String get smartErrFidelity => '结果对商品的改动过大，因此没有保存。请尝试更小的编辑。';
+
+  @override
+  String get smartErrExport => '导出没有生成文件。';
+
+  @override
+  String smartErrStep(String step) {
+    return '处理中的某个步骤失败：$step';
+  }
 }

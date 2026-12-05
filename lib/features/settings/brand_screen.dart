@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/brand_service.dart';
 
 final brandServiceProvider = Provider<BrandService>((_) => BrandService());
@@ -55,21 +56,29 @@ class _BrandScreenState extends ConsumerState<BrandScreen> {
     await ref.read(brandServiceProvider).save(_profile);
     if (mounted) {
       setState(() => _dirty = false);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Brand saved'), backgroundColor: AppColors.success));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(
+              AppLocalizations.of(context)?.brandSaved ?? 'Brand saved'),
+          backgroundColor: AppColors.success));
     }
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('Brand Identity'), actions: [
-        if (_dirty) TextButton(onPressed: _save, child: const Text('Save'))
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(
+          title: Text(t?.brandTitle ?? 'Brand Identity'),
+          actions: [
+            if (_dirty)
+              TextButton(
+                  onPressed: _save, child: Text(t?.save ?? 'Save'))
       ]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         _logo(),
         const SizedBox(height: 20),
         _colorsRow(
-            'Primary Color',
+            t?.brandPrimaryColor ?? 'Primary Color',
             _profile.primaryColor,
             (v) => setState(() {
                   _profile = _profile.copyWith(primaryColor: v);
@@ -77,14 +86,14 @@ class _BrandScreenState extends ConsumerState<BrandScreen> {
                 })),
         const SizedBox(height: 18),
         _colorsRow(
-            'Secondary Color',
+            t?.brandSecondaryColor ?? 'Secondary Color',
             _profile.secondaryColor,
             (v) => setState(() {
                   _profile = _profile.copyWith(secondaryColor: v);
                   _dirty = true;
                 })),
         const SizedBox(height: 18),
-        const Text('Font Family'),
+        Text(t?.brandFont ?? 'Font Family'),
         ..._fonts.map((f) => RadioListTile<String>(
             value: f,
             groupValue: _profile.fontFamily,
@@ -94,20 +103,24 @@ class _BrandScreenState extends ConsumerState<BrandScreen> {
                   _dirty = true;
                 }))),
         TextField(
-            decoration: const InputDecoration(labelText: 'Tagline (optional)'),
+            decoration: InputDecoration(
+                labelText: t?.brandTagline ?? 'Tagline (optional)'),
             onChanged: (v) {
               _profile = _profile.copyWith(tagline: v.isEmpty ? null : v);
               _dirty = true;
             }),
         SwitchListTile(
-            title: const Text('Show watermark'),
+            title: Text(t?.brandWatermark ?? 'Show watermark'),
             value: _profile.showWatermark,
             onChanged: (v) => setState(() {
                   _profile = _profile.copyWith(showWatermark: v);
                   _dirty = true;
                 }))
       ]));
-  Widget _logo() => Row(children: [
+  }
+  Widget _logo() {
+    final t = AppLocalizations.of(context);
+    return Row(children: [
         Container(
             width: 72,
             height: 72,
@@ -125,14 +138,15 @@ class _BrandScreenState extends ConsumerState<BrandScreen> {
         Expanded(
             child:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('Your Logo'),
+          Text(t?.brandLogo ?? 'Your Logo'),
           const SizedBox(height: 8),
           FilledButton.tonalIcon(
               onPressed: _pickLogo,
               icon: const Icon(Icons.upload),
-              label: const Text('Upload'))
+              label: Text(t?.brandUpload ?? 'Upload'))
         ]))
       ]);
+  }
   Widget _colorsRow(
           String title, String selected, ValueChanged<String> onSelect) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

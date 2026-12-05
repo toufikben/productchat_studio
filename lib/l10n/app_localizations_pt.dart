@@ -1632,4 +1632,617 @@ class AppLocalizationsPt extends AppLocalizations {
   String presetsCount(int count) {
     return '$count operações';
   }
+
+  @override
+  String get brandPrimaryColor => 'Cor principal';
+
+  @override
+  String get brandSecondaryColor => 'Cor secundária';
+
+  @override
+  String get brandSaved => 'Marca salva';
+
+  @override
+  String get brandUpload => 'Enviar';
+
+  @override
+  String get complianceReviewTitle => 'Lista de verificação';
+
+  @override
+  String get complianceGuidelinesOnly =>
+      'Apenas orientações — não é certificação legal';
+
+  @override
+  String get complianceReviewBeforeUse => 'Revise antes do uso comercial';
+
+  @override
+  String get complianceItemOwnership =>
+      'Confirme que você é dono da imagem original ou pode editá-la.';
+
+  @override
+  String get complianceItemEdges =>
+      'Revise bordas, texto, logotipos e sombras geradas.';
+
+  @override
+  String get complianceItemLicence =>
+      'Confirme que o modelo escolhido e o resultado são permitidos para o seu uso.';
+
+  @override
+  String get complianceDisclaimer =>
+      'Esta lista é orientativa e não é aconselhamento jurídico. O app não certifica direitos, licenças ou conformidade regulatória.';
+
+  @override
+  String get analyticsTitle => 'Estatísticas';
+
+  @override
+  String get analyticsTotalEvents => 'Total de eventos';
+
+  @override
+  String get analyticsEventTypes => 'Tipos de evento';
+
+  @override
+  String get analyticsTopEvents => 'Principais eventos';
+
+  @override
+  String get analyticsEmptyTitle => 'Ainda sem eventos';
+
+  @override
+  String get analyticsEmptySub => 'As estatísticas de uso aparecerão aqui';
+
+  @override
+  String get roadmapTitle => 'Roteiro do produto';
+
+  @override
+  String get roadmapComingSoon => 'Em breve';
+
+  @override
+  String get roadmapComingSoonSub =>
+      'Recursos em desenvolvimento para versões futuras';
+
+  @override
+  String roadmapPhase(int count) {
+    return 'Fase $count';
+  }
+
+  @override
+  String get roadmapPlanned => 'Planejado';
+
+  @override
+  String get roadmapVirtualModelsTitle => 'Modelos virtuais com IA';
+
+  @override
+  String get roadmapVirtualModelsBody =>
+      'Substitua o manequim por um modelo humano gerado';
+
+  @override
+  String get roadmapImageToVideoTitle => 'Imagem para vídeo';
+
+  @override
+  String get roadmapImageToVideoBody =>
+      'Transforme uma foto de produto em vídeo curto';
+
+  @override
+  String get roadmapColorChangeTitle => 'Alterar a cor do produto';
+
+  @override
+  String get roadmapColorChangeBody =>
+      'Mude as cores do produto sem fotografar de novo';
+
+  @override
+  String get roadmapLifestyleTitle => 'Cenas de estilo de vida';
+
+  @override
+  String get roadmapLifestyleBody =>
+      'Coloque o produto em madeira, mármore e mais';
+
+  @override
+  String get roadmapAbTestingTitle => 'Testes A/B';
+
+  @override
+  String get roadmapAbTestingBody =>
+      'Compare duas imagens para escolher a melhor';
+
+  @override
+  String get roadmapCompetitorTitle => 'Análise da concorrência';
+
+  @override
+  String get roadmapCompetitorBody =>
+      'Veja como suas imagens se comparam à concorrência';
+
+  @override
+  String get roadmap3dTitle => 'Visualização 3D do produto';
+
+  @override
+  String get roadmap3dBody => 'Converta uma foto em modelo 3D';
+
+  @override
+  String get roadmapArTitle => 'Prévia em RA';
+
+  @override
+  String get roadmapArBody => 'Pré-visualize o produto em um espaço real';
+
+  @override
+  String get roadmapB2bTitle => 'API B2B';
+
+  @override
+  String get roadmapB2bBody => 'Conecte-se ao Shopify ou WooCommerce';
+
+  @override
+  String get roadmapCloudTitle => 'Sincronização na nuvem';
+
+  @override
+  String get roadmapCloudBody => 'Sincronize entre seus dispositivos';
+
+  @override
+  String get voiceSearchHint => 'Pesquisar... ex. «fundo hoje»';
+
+  @override
+  String voiceListeningWith(String text) {
+    return 'Ouvindo: «$text»';
+  }
+
+  @override
+  String get voiceNoResults => 'Sem resultados — tente outra pesquisa';
+
+  @override
+  String get aiDescriptionTitle => 'Descrição com IA';
+
+  @override
+  String aiDescriptionError(String message) {
+    return 'Erro: $message';
+  }
+
+  @override
+  String get aiDescTitleLabel => 'Título';
+
+  @override
+  String get aiDescBodyLabel => 'Descrição';
+
+  @override
+  String get aiDescTagsLabel => 'Etiquetas';
+
+  @override
+  String get aiDescSwitchToEnglish => 'Mudar para inglês';
+
+  @override
+  String get aiDescSwitchToArabic => 'Mudar para árabe';
+
+  @override
+  String get copied => 'Copiado';
+
+  @override
+  String get favoritesTitle => 'Favoritos';
+
+  @override
+  String get favoritesEmptyTitle => 'Ainda sem favoritos';
+
+  @override
+  String get favoritesEmptySub =>
+      'Toque no coração para guardar suas melhores imagens';
+
+  @override
+  String get voicePresetsEmptyTitle => 'Ainda sem predefinições';
+
+  @override
+  String get voicePresetsEmptySub => 'Guarde seus comandos de voz mais usados';
+
+  @override
+  String get voicePresetsLoadDefaults => 'Carregar padrões';
+
+  @override
+  String get voicePresetNew => 'Nova predefinição de voz';
+
+  @override
+  String get voicePresetPhrase => 'Frase de voz';
+
+  @override
+  String get voicePresetPhraseHint => 'remover o fundo';
+
+  @override
+  String get voicePresetOperation => 'Operação';
+
+  @override
+  String get voiceFeedbackSub => 'Confirme as operações por voz';
+
+  @override
+  String get voiceAutoSpeak => 'Ler resultados em voz alta';
+
+  @override
+  String get voiceAutoSpeakSub => 'Leia os resultados em voz alta';
+
+  @override
+  String get voiceWakeWord => 'Palavra de ativação';
+
+  @override
+  String get voiceWakeWordSub => 'Em breve';
+
+  @override
+  String get voiceSectionFeatures => 'Recursos';
+
+  @override
+  String get voiceSectionLanguage => 'Idioma';
+
+  @override
+  String get voiceSectionSpeech => 'Fala';
+
+  @override
+  String get voiceSectionTest => 'Teste';
+
+  @override
+  String get voiceSectionAvailable => 'Vozes disponíveis';
+
+  @override
+  String get voiceTestText => 'Texto de teste';
+
+  @override
+  String get voiceTestHint => 'Digite algo para ler';
+
+  @override
+  String get tipsTitle => 'Dicas e truques';
+
+  @override
+  String get tipsGetStarted => 'Começar';
+
+  @override
+  String get tipsChatTitle => 'Converse com sua imagem';
+
+  @override
+  String get tipsChatBody =>
+      'Digite «remover o fundo» ou «adicionar sombra» e a IA faz o resto.';
+
+  @override
+  String get tipsAnalysisTitle => 'Deixe a IA sugerir melhorias';
+
+  @override
+  String get tipsAnalysisBody =>
+      'Envie uma imagem e ela é analisada automaticamente com até 5 sugestões.';
+
+  @override
+  String get tipsVoiceTitle => 'Use comandos de voz';
+
+  @override
+  String get tipsVoiceBody =>
+      'Toque no microfone e diga o comando em 17 idiomas.';
+
+  @override
+  String get tipsBatchTitle => 'Processe 100 imagens de uma vez';
+
+  @override
+  String get tipsBatchBody =>
+      'Processe muitas imagens de uma vez com remoção automática de fundo.';
+
+  @override
+  String get tipsBrandTitle => 'Guarde sua marca';
+
+  @override
+  String get tipsBrandBody =>
+      'Aplique seu logo, cores e fontes a cada exportação.';
+
+  @override
+  String get tipsComplianceTitle => 'Verifique a conformidade com marketplaces';
+
+  @override
+  String get tipsComplianceBody =>
+      'Revise sua imagem frente aos requisitos de Amazon, Etsy e Shopify.';
+
+  @override
+  String get tipsModelsTitle => 'Baixe os modelos de IA';
+
+  @override
+  String get tipsModelsBody =>
+      'Instale os pacotes que precisar, de remoção de fundo a reconhecimento de texto.';
+
+  @override
+  String get tipsPrivacyTitle => 'Suas fotos ficam privadas';
+
+  @override
+  String get tipsPrivacyBody =>
+      'Todo o processamento acontece no seu dispositivo. Nada é enviado.';
+
+  @override
+  String get supportTitle => 'Suporte';
+
+  @override
+  String get supportBeforeTitle => 'Antes de contatar o suporte';
+
+  @override
+  String get supportBeforeBody =>
+      'Anote a versão do app, a do Android, o modelo do aparelho, a operação executada e se o problema persiste com uma imagem menor.';
+
+  @override
+  String get supportPrivacyTitle => 'Nota de privacidade';
+
+  @override
+  String get supportPrivacyBody =>
+      'Não envie imagens de produto nem tokens de compra em um pedido de suporte sem ter avaliado as implicações de privacidade.';
+
+  @override
+  String get faqTitle => 'Perguntas frequentes';
+
+  @override
+  String get faqWhereTitle => 'Onde as imagens são processadas?';
+
+  @override
+  String get faqWhereBody =>
+      'As operações de edição local rodam no aparelho. O fluxo local não envia imagens.';
+
+  @override
+  String get faqFreeTitle => 'O que o plano gratuito inclui?';
+
+  @override
+  String faqFreeBody(int count) {
+    return 'O gratuito inclui todas as ferramentas exceto as duas exclusivas do Pro, para $count imagens por mês UTC, com marca d’água.';
+  }
+
+  @override
+  String get faqRestoreTitle => 'O que faz «Restaurar compras»?';
+
+  @override
+  String get faqRestoreBody =>
+      'Restaurar pede ao Google Play para reenviar compras de assinatura ou vitalícias elegíveis. Créditos consumíveis não são restaurados.';
+
+  @override
+  String get legalTitle => 'Privacidade e termos';
+
+  @override
+  String get legalPrivacyPolicy => 'Política de privacidade';
+
+  @override
+  String get legalPrivacyBody =>
+      'O ProductChat Studio processa no próprio aparelho as imagens de produto que você seleciona ao usar recursos de IA local. O fluxo de edição local não envia imagens. Os downloads de modelos usam o repositório de modelos configurado.';
+
+  @override
+  String legalPublicPolicy(String url) {
+    return 'Política pública: $url';
+  }
+
+  @override
+  String get legalTerms => 'Termos de uso';
+
+  @override
+  String get legalTermsBody =>
+      'Você é responsável pelas imagens que edita e exporta. Os resultados de IA são auxílio de edição e devem ser revisados antes do uso comercial. Aplicam-se os termos de cobrança e da loja quando as compras estão ativas.';
+
+  @override
+  String get legalRetentionTitle => 'Retenção de dados';
+
+  @override
+  String get legalRetentionBody =>
+      'As imagens selecionadas e os resultados de IA local ficam no aparelho a menos que você os compartilhe ou exporte explicitamente. Configurações duradouras e um Histórico local limitado são guardados no aparelho com metadados versionados. Excluir um item do Histórico apaga seu resultado registrado se o arquivo ainda existir; limpar o Histórico remove os resultados registrados. O sistema operacional também pode apagar arquivos de cache.';
+
+  @override
+  String get legalOpenPolicy => 'Abrir a política de privacidade pública';
+
+  @override
+  String get updateTitle => 'Verificar atualizações';
+
+  @override
+  String get updateChecking => 'Verificando atualizações...';
+
+  @override
+  String get updateAvailable => 'Atualização disponível!';
+
+  @override
+  String get updateUpToDate => 'Você está atualizado';
+
+  @override
+  String updateAvailableBody(String latest, String current) {
+    return 'A versão $latest está disponível. Atual: $current';
+  }
+
+  @override
+  String updateCurrentVersion(String current) {
+    return 'Versão atual: $current';
+  }
+
+  @override
+  String get updateNow => 'Atualizar agora';
+
+  @override
+  String get updateCheckAgain => 'Verificar de novo';
+
+  @override
+  String get feedbackTitle => 'Enviar comentários';
+
+  @override
+  String get feedbackIntro => 'Seus comentários nos ajudam a melhorar';
+
+  @override
+  String get feedbackCategory => 'Categoria';
+
+  @override
+  String get feedbackBug => 'Relatar bug';
+
+  @override
+  String get feedbackSuggestion => 'Sugerir recurso';
+
+  @override
+  String get feedbackUi => 'Comentários de UI/UX';
+
+  @override
+  String get feedbackPerformance => 'Problema de desempenho';
+
+  @override
+  String get feedbackOther => 'Outro';
+
+  @override
+  String get feedbackRate => 'Avalie sua experiência';
+
+  @override
+  String get feedbackMessage => 'Sua mensagem';
+
+  @override
+  String get feedbackMessageHint => 'Descreva seus comentários em detalhe...';
+
+  @override
+  String get feedbackEmail => 'E-mail (opcional)';
+
+  @override
+  String get feedbackEmailHint => 'voce@exemplo.com';
+
+  @override
+  String get feedbackSubmit => 'Enviar';
+
+  @override
+  String get feedbackEmptyMessage => 'Digite seus comentários';
+
+  @override
+  String get feedbackThanks => 'Obrigado pelos seus comentários!';
+
+  @override
+  String get referralTitle => 'Convide amigos';
+
+  @override
+  String get referralYourCode => 'Seu código pessoal';
+
+  @override
+  String get referralShare => 'Compartilhar';
+
+  @override
+  String referralSuccesses(int count) {
+    return 'Convites bem-sucedidos: $count';
+  }
+
+  @override
+  String get referralApply => 'Aplicar';
+
+  @override
+  String referralShareMessage(String link) {
+    return 'Experimente o ProductChat Studio! $link';
+  }
+
+  @override
+  String get marketplaceTitle => 'Integração com marketplaces';
+
+  @override
+  String get marketplaceStoreUrl => 'URL da loja';
+
+  @override
+  String get marketplaceAccessToken => 'Token de acesso';
+
+  @override
+  String get marketplaceConsumerKey => 'Chave do consumidor';
+
+  @override
+  String get marketplaceConsumerSecret => 'Segredo do consumidor';
+
+  @override
+  String get marketplaceConnect => 'Conectar';
+
+  @override
+  String get marketplaceDisconnect => 'Desconectar';
+
+  @override
+  String marketplaceConnected(String name) {
+    return '$name conectado';
+  }
+
+  @override
+  String referralStatusSuccess(int count) {
+    return 'Código aplicado. $count créditos adicionados.';
+  }
+
+  @override
+  String get referralStatusInvalid => 'Esse código não é válido.';
+
+  @override
+  String get referralStatusAlreadyUsed => 'Você já usou esse código.';
+
+  @override
+  String get referralStatusOwnCode => 'Esse é o seu próprio código.';
+
+  @override
+  String get referralStatusLimitReached =>
+      'Você atingiu o limite de indicações.';
+
+  @override
+  String get marketplaceConnectedState => 'Conectado';
+
+  @override
+  String get marketplaceNotConnected => 'Não conectado';
+
+  @override
+  String get marketplaceNote => 'Observação';
+
+  @override
+  String get marketplaceNoteBody =>
+      'Depois de conectar, você pode enviar imagens direto do editor. Todas as credenciais são guardadas apenas localmente no aparelho.';
+
+  @override
+  String get marketplaceSave => 'Salvar';
+
+  @override
+  String get permPhotoTitle => 'Acesso às fotos';
+
+  @override
+  String get permPhotoBody =>
+      'O ProductChat Studio precisa de acesso às suas fotos para que você possa escolher uma imagem de produto para editar. Você pode alterar essa permissão depois nas Configurações do Android.';
+
+  @override
+  String get permNotNow => 'Agora não';
+
+  @override
+  String get permContinue => 'Continuar';
+
+  @override
+  String get permDisabledTitle => 'O acesso às fotos está desativado';
+
+  @override
+  String get permDisabledBody =>
+      'Ative a permissão de Fotos nas Configurações do Android para escolher imagens de produto.';
+
+  @override
+  String get permOpenSettings => 'Abrir configurações';
+
+  @override
+  String get smartStepRemoveBg => 'Removendo o fundo';
+
+  @override
+  String get smartStepReplaceBg => 'Substituindo o fundo';
+
+  @override
+  String get smartStepInpaint => 'Preenchendo a área mascarada';
+
+  @override
+  String get smartStepRelight => 'Corrigindo a iluminação';
+
+  @override
+  String get smartStepShadow => 'Criando a sombra do produto';
+
+  @override
+  String get smartStepCrop => 'Enquadrando o produto';
+
+  @override
+  String get smartStepEnhance => 'Melhorando o detalhe';
+
+  @override
+  String get smartStepFidelity => 'Verificando se o produto continua igual';
+
+  @override
+  String get smartStepCompliance => 'Verificando os requisitos do marketplace';
+
+  @override
+  String get smartStepExport => 'Exportando o resultado';
+
+  @override
+  String get smartErrCancelled => 'O processamento foi cancelado.';
+
+  @override
+  String get smartErrNoInput =>
+      'Não foi possível abrir a imagem. Escolha novamente.';
+
+  @override
+  String get smartErrAnalysis => 'Não foi possível analisar a imagem.';
+
+  @override
+  String get smartErrFidelity =>
+      'O resultado alterou demais o produto, então não foi guardado. Tente uma edição menor.';
+
+  @override
+  String get smartErrExport => 'A exportação não gerou nenhum arquivo.';
+
+  @override
+  String smartErrStep(String step) {
+    return 'Uma etapa do processamento falhou: $step';
+  }
 }

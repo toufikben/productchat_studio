@@ -1593,4 +1593,592 @@ class AppLocalizationsKo extends AppLocalizations {
   String presetsCount(int count) {
     return '작업 $count개';
   }
+
+  @override
+  String get brandPrimaryColor => '기본 색상';
+
+  @override
+  String get brandSecondaryColor => '보조 색상';
+
+  @override
+  String get brandSaved => '브랜드를 저장했습니다';
+
+  @override
+  String get brandUpload => '업로드';
+
+  @override
+  String get complianceReviewTitle => '검토 체크리스트';
+
+  @override
+  String get complianceGuidelinesOnly => '안내일 뿐 — 법적 인증이 아닙니다';
+
+  @override
+  String get complianceReviewBeforeUse => '상업적 사용 전에 검토하세요';
+
+  @override
+  String get complianceItemOwnership => '원본 이미지를 소유했거나 편집할 권한이 있는지 확인하세요.';
+
+  @override
+  String get complianceItemEdges => '가장자리, 텍스트, 로고, 생성된 그림자를 확인하세요.';
+
+  @override
+  String get complianceItemLicence => '선택한 모델과 결과물이 사용 목적에 허용되는지 확인하세요.';
+
+  @override
+  String get complianceDisclaimer =>
+      '이 체크리스트는 안내이며 법률 자문이 아닙니다. 권리, 라이선스, 규제 준수를 인증하지 않습니다.';
+
+  @override
+  String get analyticsTitle => '통계';
+
+  @override
+  String get analyticsTotalEvents => '전체 이벤트';
+
+  @override
+  String get analyticsEventTypes => '이벤트 유형';
+
+  @override
+  String get analyticsTopEvents => '상위 이벤트';
+
+  @override
+  String get analyticsEmptyTitle => '아직 이벤트가 없습니다';
+
+  @override
+  String get analyticsEmptySub => '사용 통계가 여기에 표시됩니다';
+
+  @override
+  String get roadmapTitle => '제품 로드맵';
+
+  @override
+  String get roadmapComingSoon => '곧 제공 예정';
+
+  @override
+  String get roadmapComingSoonSub => '다음 릴리스를 위해 준비 중인 기능';
+
+  @override
+  String roadmapPhase(int count) {
+    return '$count단계';
+  }
+
+  @override
+  String get roadmapPlanned => '예정';
+
+  @override
+  String get roadmapVirtualModelsTitle => 'AI 가상 모델';
+
+  @override
+  String get roadmapVirtualModelsBody => '마네킹을 AI로 생성한 사람 모델로 교체합니다';
+
+  @override
+  String get roadmapImageToVideoTitle => '이미지를 동영상으로';
+
+  @override
+  String get roadmapImageToVideoBody => '제품 사진을 짧은 동영상으로 만듭니다';
+
+  @override
+  String get roadmapColorChangeTitle => '제품 색상 변경';
+
+  @override
+  String get roadmapColorChangeBody => '다시 촬영하지 않고 제품 색상을 바꿉니다';
+
+  @override
+  String get roadmapLifestyleTitle => '라이프스타일 장면';
+
+  @override
+  String get roadmapLifestyleBody => '제품을 나무, 대리석 등 위에 배치합니다';
+
+  @override
+  String get roadmapAbTestingTitle => 'A/B 테스트';
+
+  @override
+  String get roadmapAbTestingBody => '두 이미지를 비교해 더 나은 쪽을 고릅니다';
+
+  @override
+  String get roadmapCompetitorTitle => '경쟁사 분석';
+
+  @override
+  String get roadmapCompetitorBody => '내 이미지를 경쟁사와 비교해 보세요';
+
+  @override
+  String get roadmap3dTitle => '3D 제품 시각화';
+
+  @override
+  String get roadmap3dBody => '사진을 3D 모델로 변환합니다';
+
+  @override
+  String get roadmapArTitle => 'AR 미리보기';
+
+  @override
+  String get roadmapArBody => '실제 공간에서 제품을 미리 보세요';
+
+  @override
+  String get roadmapB2bTitle => 'B2B API';
+
+  @override
+  String get roadmapB2bBody => 'Shopify 또는 WooCommerce와 연결합니다';
+
+  @override
+  String get roadmapCloudTitle => '클라우드 동기화';
+
+  @override
+  String get roadmapCloudBody => '여러 기기 간에 동기화합니다';
+
+  @override
+  String get voiceSearchHint => '검색... 예: \"오늘의 배경\"';
+
+  @override
+  String voiceListeningWith(String text) {
+    return '듣는 중: \"$text\"';
+  }
+
+  @override
+  String get voiceNoResults => '결과가 없습니다 — 다른 검색어를 시도하세요';
+
+  @override
+  String get aiDescriptionTitle => 'AI 설명';
+
+  @override
+  String aiDescriptionError(String message) {
+    return '오류: $message';
+  }
+
+  @override
+  String get aiDescTitleLabel => '제목';
+
+  @override
+  String get aiDescBodyLabel => '설명';
+
+  @override
+  String get aiDescTagsLabel => '태그';
+
+  @override
+  String get aiDescSwitchToEnglish => '영어로 전환';
+
+  @override
+  String get aiDescSwitchToArabic => '아랍어로 전환';
+
+  @override
+  String get copied => '복사했습니다';
+
+  @override
+  String get favoritesTitle => '즐겨찾기';
+
+  @override
+  String get favoritesEmptyTitle => '아직 즐겨찾기가 없습니다';
+
+  @override
+  String get favoritesEmptySub => '하트를 눌러 최고의 이미지를 저장하세요';
+
+  @override
+  String get voicePresetsEmptyTitle => '아직 프리셋이 없습니다';
+
+  @override
+  String get voicePresetsEmptySub => '자주 쓰는 음성 명령을 저장하세요';
+
+  @override
+  String get voicePresetsLoadDefaults => '기본값 불러오기';
+
+  @override
+  String get voicePresetNew => '새 음성 프리셋';
+
+  @override
+  String get voicePresetPhrase => '음성 문구';
+
+  @override
+  String get voicePresetPhraseHint => '배경 제거';
+
+  @override
+  String get voicePresetOperation => '작업';
+
+  @override
+  String get voiceFeedbackSub => '음성으로 작업을 확인합니다';
+
+  @override
+  String get voiceAutoSpeak => '결과 자동 읽기';
+
+  @override
+  String get voiceAutoSpeakSub => '결과를 소리 내어 읽습니다';
+
+  @override
+  String get voiceWakeWord => '호출어';
+
+  @override
+  String get voiceWakeWordSub => '곧 제공 예정';
+
+  @override
+  String get voiceSectionFeatures => '기능';
+
+  @override
+  String get voiceSectionLanguage => '언어';
+
+  @override
+  String get voiceSectionSpeech => '음성';
+
+  @override
+  String get voiceSectionTest => '테스트';
+
+  @override
+  String get voiceSectionAvailable => '사용 가능한 음성';
+
+  @override
+  String get voiceTestText => '테스트 텍스트';
+
+  @override
+  String get voiceTestHint => '읽을 내용을 입력하세요';
+
+  @override
+  String get tipsTitle => '팁과 요령';
+
+  @override
+  String get tipsGetStarted => '시작하기';
+
+  @override
+  String get tipsChatTitle => '이미지와 대화하세요';
+
+  @override
+  String get tipsChatBody => '\"배경 제거\" 또는 \"그림자 추가\"를 입력하면 AI가 나머지를 처리합니다.';
+
+  @override
+  String get tipsAnalysisTitle => 'AI가 개선안을 제안하게 하세요';
+
+  @override
+  String get tipsAnalysisBody => '이미지를 업로드하면 최대 5개의 제안과 함께 자동 분석됩니다.';
+
+  @override
+  String get tipsVoiceTitle => '음성 명령을 사용하세요';
+
+  @override
+  String get tipsVoiceBody => '마이크를 누르고 17개 언어로 명령을 말하세요.';
+
+  @override
+  String get tipsBatchTitle => '한 번에 100장의 이미지 처리';
+
+  @override
+  String get tipsBatchBody => '자동 배경 제거로 여러 이미지를 한 번에 처리하세요.';
+
+  @override
+  String get tipsBrandTitle => '브랜드를 저장하세요';
+
+  @override
+  String get tipsBrandBody => '로고, 색상, 글꼴을 모든 내보내기에 적용하세요.';
+
+  @override
+  String get tipsComplianceTitle => '마켓플레이스 규정 준수 확인';
+
+  @override
+  String get tipsComplianceBody => '이미지를 Amazon, Etsy, Shopify 요구사항과 대조하세요.';
+
+  @override
+  String get tipsModelsTitle => 'AI 모델 다운로드';
+
+  @override
+  String get tipsModelsBody => '배경 제거부터 텍스트 인식까지 필요한 팩을 설치하세요.';
+
+  @override
+  String get tipsPrivacyTitle => '사진은 비공개로 유지됩니다';
+
+  @override
+  String get tipsPrivacyBody => '모든 처리는 기기에서 이루어집니다. 아무것도 업로드되지 않습니다.';
+
+  @override
+  String get supportTitle => '지원';
+
+  @override
+  String get supportBeforeTitle => '지원에 문의하기 전에';
+
+  @override
+  String get supportBeforeBody =>
+      '앱 버전, Android 버전, 기기 모델, 실행한 작업, 더 작은 이미지에서도 문제가 재현되는지 기록하세요.';
+
+  @override
+  String get supportPrivacyTitle => '개인정보 안내';
+
+  @override
+  String get supportPrivacyBody =>
+      '개인정보 영향를 검토하기 전에는 지원 요청에 제품 이미지나 구매 토큰을 보내지 마세요.';
+
+  @override
+  String get faqTitle => '자주 묻는 질문';
+
+  @override
+  String get faqWhereTitle => '이미지는 어디에서 처리되나요?';
+
+  @override
+  String get faqWhereBody => '로컬 편집 작업은 기기에서 실행됩니다. 로컬 파이프라인은 이미지를 업로드하지 않습니다.';
+
+  @override
+  String get faqFreeTitle => '무료 요금제에는 무엇이 포함되나요?';
+
+  @override
+  String faqFreeBody(int count) {
+    return '무료에서는 Pro 전용 두 가지를 제외한 모든 도구를 UTC 기준 월 $count장까지 워터마크와 함께 사용할 수 있습니다.';
+  }
+
+  @override
+  String get faqRestoreTitle => '\"구매 복원\"은 무엇을 하나요?';
+
+  @override
+  String get faqRestoreBody =>
+      '복원은 Google Play에 대상 구독 또는 평생 구매 이벤트를 다시 보내도록 요청합니다. 소모성 크레딧은 복원되지 않습니다.';
+
+  @override
+  String get legalTitle => '개인정보 및 약관';
+
+  @override
+  String get legalPrivacyPolicy => '개인정보 처리방침';
+
+  @override
+  String get legalPrivacyBody =>
+      'ProductChat Studio는 로컬 AI 기능을 사용할 때 선택한 제품 이미지를 기기 자체에서 처리합니다. 로컬 편집 파이프라인은 이미지를 업로드하지 않습니다. 모델 다운로드는 설정된 모델 저장소를 사용합니다.';
+
+  @override
+  String legalPublicPolicy(String url) {
+    return '공개 방침: $url';
+  }
+
+  @override
+  String get legalTerms => '이용 약관';
+
+  @override
+  String get legalTermsBody =>
+      '편집하고 내보내는 이미지에 대한 책임은 사용자에게 있습니다. AI 결과는 편집 보조 수단이며 상업적 사용 전에 검토해야 합니다. 구매가 활성화되면 결제 및 스토어 약관이 적용됩니다.';
+
+  @override
+  String get legalRetentionTitle => '데이터 보존';
+
+  @override
+  String get legalRetentionBody =>
+      '선택한 이미지와 로컬 AI 출력은 직접 공유하거나 내보내지 않는 한 기기에 남습니다. 영구 설정과 제한된 로컬 기록은 버전이 지정된 메타데이터와 함께 기기에 저장됩니다. 기록 항목을 삭제하면 파일이 아직 있을 경우 기록된 출력도 삭제됩니다. 기록을 지우면 기록된 출력이 제거됩니다. 운영체제가 캐시 파일을 삭제할 수도 있습니다.';
+
+  @override
+  String get legalOpenPolicy => '공개 개인정보 처리방침 열기';
+
+  @override
+  String get updateTitle => '업데이트 확인';
+
+  @override
+  String get updateChecking => '업데이트 확인 중...';
+
+  @override
+  String get updateAvailable => '업데이트가 있습니다!';
+
+  @override
+  String get updateUpToDate => '최신 상태입니다';
+
+  @override
+  String updateAvailableBody(String latest, String current) {
+    return '버전 $latest을 사용할 수 있습니다. 현재: $current';
+  }
+
+  @override
+  String updateCurrentVersion(String current) {
+    return '현재 버전: $current';
+  }
+
+  @override
+  String get updateNow => '지금 업데이트';
+
+  @override
+  String get updateCheckAgain => '다시 확인';
+
+  @override
+  String get feedbackTitle => '피드백 보내기';
+
+  @override
+  String get feedbackIntro => '여러분의 의견이 개선에 도움이 됩니다';
+
+  @override
+  String get feedbackCategory => '분류';
+
+  @override
+  String get feedbackBug => '버그 신고';
+
+  @override
+  String get feedbackSuggestion => '기능 제안';
+
+  @override
+  String get feedbackUi => 'UI/UX 피드백';
+
+  @override
+  String get feedbackPerformance => '성능 문제';
+
+  @override
+  String get feedbackOther => '기타';
+
+  @override
+  String get feedbackRate => '경험을 평가하세요';
+
+  @override
+  String get feedbackMessage => '메시지';
+
+  @override
+  String get feedbackMessageHint => '의견을 자세히 적어 주세요...';
+
+  @override
+  String get feedbackEmail => '이메일(선택)';
+
+  @override
+  String get feedbackEmailHint => 'you@example.com';
+
+  @override
+  String get feedbackSubmit => '보내기';
+
+  @override
+  String get feedbackEmptyMessage => '의견을 입력해 주세요';
+
+  @override
+  String get feedbackThanks => '의견을 보내 주셔서 감사합니다!';
+
+  @override
+  String get referralTitle => '친구 초대';
+
+  @override
+  String get referralYourCode => '내 개인 코드';
+
+  @override
+  String get referralShare => '공유';
+
+  @override
+  String referralSuccesses(int count) {
+    return '성공한 초대: $count';
+  }
+
+  @override
+  String get referralApply => '적용';
+
+  @override
+  String referralShareMessage(String link) {
+    return 'ProductChat Studio를 사용해 보세요! $link';
+  }
+
+  @override
+  String get marketplaceTitle => '마켓플레이스 연동';
+
+  @override
+  String get marketplaceStoreUrl => '스토어 URL';
+
+  @override
+  String get marketplaceAccessToken => '액세스 토큰';
+
+  @override
+  String get marketplaceConsumerKey => '소비자 키';
+
+  @override
+  String get marketplaceConsumerSecret => '소비자 시크릿';
+
+  @override
+  String get marketplaceConnect => '연결';
+
+  @override
+  String get marketplaceDisconnect => '연결 해제';
+
+  @override
+  String marketplaceConnected(String name) {
+    return '$name 연결됨';
+  }
+
+  @override
+  String referralStatusSuccess(int count) {
+    return '코드가 적용되었습니다. 크레딧 $count개를 추가했습니다.';
+  }
+
+  @override
+  String get referralStatusInvalid => '해당 코드는 유효하지 않습니다.';
+
+  @override
+  String get referralStatusAlreadyUsed => '이미 사용한 코드입니다.';
+
+  @override
+  String get referralStatusOwnCode => '본인의 코드입니다.';
+
+  @override
+  String get referralStatusLimitReached => '추천 한도에 도달했습니다.';
+
+  @override
+  String get marketplaceConnectedState => '연결됨';
+
+  @override
+  String get marketplaceNotConnected => '연결 안 됨';
+
+  @override
+  String get marketplaceNote => '참고';
+
+  @override
+  String get marketplaceNoteBody =>
+      '연결 후에는 편집기에서 바로 이미지를 업로드할 수 있습니다. 모든 자격 증명은 기기에만 로컬로 저장됩니다.';
+
+  @override
+  String get marketplaceSave => '저장';
+
+  @override
+  String get permPhotoTitle => '사진 접근 권한';
+
+  @override
+  String get permPhotoBody =>
+      'ProductChat Studio가 사진에 접근해야 편집할 제품 이미지를 선택할 수 있습니다. 이 권한은 나중에 Android 설정에서 변경할 수 있습니다.';
+
+  @override
+  String get permNotNow => '나중에';
+
+  @override
+  String get permContinue => '계속';
+
+  @override
+  String get permDisabledTitle => '사진 접근 권한이 꺼져 있습니다';
+
+  @override
+  String get permDisabledBody => '제품 이미지를 선택하려면 Android 설정에서 사진 권한을 켜세요.';
+
+  @override
+  String get permOpenSettings => '설정 열기';
+
+  @override
+  String get smartStepRemoveBg => '배경 제거 중';
+
+  @override
+  String get smartStepReplaceBg => '배경 교체 중';
+
+  @override
+  String get smartStepInpaint => '마스크 영역 채우는 중';
+
+  @override
+  String get smartStepRelight => '조명 보정 중';
+
+  @override
+  String get smartStepShadow => '제품 그림자 생성 중';
+
+  @override
+  String get smartStepCrop => '제품 구도 조정 중';
+
+  @override
+  String get smartStepEnhance => '세부 묘사 개선 중';
+
+  @override
+  String get smartStepFidelity => '제품이 그대로인지 확인 중';
+
+  @override
+  String get smartStepCompliance => '마켓플레이스 요구사항 확인 중';
+
+  @override
+  String get smartStepExport => '결과 내보내는 중';
+
+  @override
+  String get smartErrCancelled => '작업이 취소되었습니다.';
+
+  @override
+  String get smartErrNoInput => '이미지를 열 수 없습니다. 다시 선택하세요.';
+
+  @override
+  String get smartErrAnalysis => '이미지를 분석할 수 없습니다.';
+
+  @override
+  String get smartErrFidelity => '결과가 제품을 너무 많이 바꿔 저장하지 않았습니다. 더 작은 편집을 시도하세요.';
+
+  @override
+  String get smartErrExport => '내보내기에서 파일이 생성되지 않았습니다.';
+
+  @override
+  String smartErrStep(String step) {
+    return '처리 단계가 실패했습니다: $step';
+  }
 }

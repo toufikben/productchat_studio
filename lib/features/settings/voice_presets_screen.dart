@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/edit_request.dart';
 import '../../services/voice_presets_service.dart';
 import '../../widgets/app_widgets.dart';
@@ -42,11 +43,12 @@ class VoicePresetsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     final presets = ref.watch(voicePresetsProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Voice Presets'),
+        title: Text(t?.voicePresets ?? 'Voice Presets'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -61,18 +63,18 @@ class VoicePresetsScreen extends ConsumerWidget {
                 children: [
                   AppIcons.circle(Icons.record_voice_over, size: 88),
                   const SizedBox(height: 16),
-                  const Text('No presets yet',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                  Text(t?.voicePresetsEmptyTitle ?? 'No presets yet',
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.w600)),
                   const SizedBox(height: 8),
-                  const Text('Save your common voice commands',
-                      style: TextStyle(color: AppColors.textSecondary)),
+                  Text(t?.voicePresetsEmptySub ?? 'Save your common voice commands',
+                      style: const TextStyle(color: AppColors.textSecondary)),
                   const SizedBox(height: 24),
                   FilledButton.icon(
                     onPressed: () =>
                         ref.read(voicePresetsProvider.notifier).seedDefaults(),
                     icon: const Icon(Icons.download),
-                    label: const Text('Load Defaults'),
+                    label: Text(t?.voicePresetsLoadDefaults ?? 'Load Defaults'),
                   ),
                 ],
               ),
@@ -85,6 +87,8 @@ class VoicePresetsScreen extends ConsumerWidget {
                 child: ListTile(
                   leading: AppIcons.outline(Icons.mic, size: 40),
                   title: Text('"${presets[i].phrase}"'),
+                  // The operation name is a stored enum identifier, not prose:
+                  // it is matched against the preset, so it is shown as stored.
                   subtitle: Text(presets[i].operation),
                   trailing: IconButton(
                     icon: const Icon(Icons.delete_outline,
@@ -100,6 +104,7 @@ class VoicePresetsScreen extends ConsumerWidget {
   }
 
   Future<void> _showAddDialog(BuildContext context, WidgetRef ref) async {
+    final t = AppLocalizations.of(context);
     final phraseCtrl = TextEditingController();
     EditOp selectedOp = EditOp.removeBg;
 
@@ -107,21 +112,22 @@ class VoicePresetsScreen extends ConsumerWidget {
       context: context,
       builder: (c) => StatefulBuilder(
         builder: (c, setState) => AlertDialog(
-          title: const Text('New Voice Preset'),
+          title: Text(t?.voicePresetNew ?? 'New Voice Preset'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: phraseCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Voice phrase',
-                  hintText: 'remove background',
+                decoration: InputDecoration(
+                  labelText: t?.voicePresetPhrase ?? 'Voice phrase',
+                  hintText: t?.voicePresetPhraseHint ?? 'remove background',
                 ),
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<EditOp>(
                 value: selectedOp,
-                decoration: const InputDecoration(labelText: 'Operation'),
+                decoration: InputDecoration(
+                    labelText: t?.voicePresetOperation ?? 'Operation'),
                 items: EditOp.values
                     .map((op) =>
                         DropdownMenuItem(value: op, child: Text(op.name)))
@@ -132,7 +138,8 @@ class VoicePresetsScreen extends ConsumerWidget {
           ),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+                onPressed: () => Navigator.pop(c),
+                child: Text(t?.cancel ?? 'Cancel')),
             FilledButton(
               onPressed: () {
                 if (phraseCtrl.text.isNotEmpty) {
@@ -142,7 +149,7 @@ class VoicePresetsScreen extends ConsumerWidget {
                   Navigator.pop(c);
                 }
               },
-              child: const Text('Save'),
+              child: Text(t?.save ?? 'Save'),
             ),
           ],
         ),

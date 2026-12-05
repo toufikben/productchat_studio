@@ -1627,4 +1627,616 @@ class AppLocalizationsTr extends AppLocalizations {
   String presetsCount(int count) {
     return '$count işlem';
   }
+
+  @override
+  String get brandPrimaryColor => 'Ana Renk';
+
+  @override
+  String get brandSecondaryColor => 'İkincil Renk';
+
+  @override
+  String get brandSaved => 'Marka kaydedildi';
+
+  @override
+  String get brandUpload => 'Yükle';
+
+  @override
+  String get complianceReviewTitle => 'İnceleme Listesi';
+
+  @override
+  String get complianceGuidelinesOnly =>
+      'Yalnızca yönergeler — hukuki sertifika değildir';
+
+  @override
+  String get complianceReviewBeforeUse => 'Ticari kullanımdan önce inceleyin';
+
+  @override
+  String get complianceItemOwnership =>
+      'Kaynak görsele sahip olduğunuzu veya düzenleme hakkınız olduğunu doğrulayın.';
+
+  @override
+  String get complianceItemEdges =>
+      'Kenarları, metni, logoları ve oluşturulan gölgeleri inceleyin.';
+
+  @override
+  String get complianceItemLicence =>
+      'Seçilen modelin ve çıktının kullanımınıza uygun olduğunu doğrulayın.';
+
+  @override
+  String get complianceDisclaimer =>
+      'Bu liste yol göstericidir, hukuki tavsiye değildir. Uygulama hakları, lisansları veya mevzuata uygunluğu belgelemez.';
+
+  @override
+  String get analyticsTitle => 'İstatistikler';
+
+  @override
+  String get analyticsTotalEvents => 'Toplam olay';
+
+  @override
+  String get analyticsEventTypes => 'Olay türleri';
+
+  @override
+  String get analyticsTopEvents => 'En sık olaylar';
+
+  @override
+  String get analyticsEmptyTitle => 'Henüz olay yok';
+
+  @override
+  String get analyticsEmptySub => 'Kullanım istatistikleri burada görünecek';
+
+  @override
+  String get roadmapTitle => 'Ürün Yol Haritası';
+
+  @override
+  String get roadmapComingSoon => 'Yakında';
+
+  @override
+  String get roadmapComingSoonSub =>
+      'Gelecek sürümler için üzerinde çalıştığımız özellikler';
+
+  @override
+  String roadmapPhase(int count) {
+    return 'Aşama $count';
+  }
+
+  @override
+  String get roadmapPlanned => 'Planlandı';
+
+  @override
+  String get roadmapVirtualModelsTitle => 'Yapay Zekâ Sanal Modeller';
+
+  @override
+  String get roadmapVirtualModelsBody =>
+      'Mankenin yerine yapay zekâ ile üretilmiş insan modeli koyun';
+
+  @override
+  String get roadmapImageToVideoTitle => 'Görselden Video';
+
+  @override
+  String get roadmapImageToVideoBody =>
+      'Ürün fotoğrafını kısa videoya dönüştürün';
+
+  @override
+  String get roadmapColorChangeTitle => 'Ürün Rengini Değiştir';
+
+  @override
+  String get roadmapColorChangeBody =>
+      'Yeniden çekim yapmadan ürün renklerini değiştirin';
+
+  @override
+  String get roadmapLifestyleTitle => 'Yaşam Tarzı Sahneleri';
+
+  @override
+  String get roadmapLifestyleBody =>
+      'Ürünü ahşap, mermer ve daha fazlasının üzerine yerleştirin';
+
+  @override
+  String get roadmapAbTestingTitle => 'A/B Testi';
+
+  @override
+  String get roadmapAbTestingBody =>
+      'İki görseli karşılaştırıp daha iyisini bulun';
+
+  @override
+  String get roadmapCompetitorTitle => 'Rakip Analizi';
+
+  @override
+  String get roadmapCompetitorBody =>
+      'Görsellerinizin rakiplerle nasıl kıyaslandığını görün';
+
+  @override
+  String get roadmap3dTitle => '3D Ürün Görselleştirme';
+
+  @override
+  String get roadmap3dBody => 'Bir fotoğrafı 3D modele dönüştürün';
+
+  @override
+  String get roadmapArTitle => 'AR Önizleme';
+
+  @override
+  String get roadmapArBody => 'Ürünü gerçek bir mekânda önizleyin';
+
+  @override
+  String get roadmapB2bTitle => 'B2B API';
+
+  @override
+  String get roadmapB2bBody => 'Shopify veya WooCommerce ile bağlanın';
+
+  @override
+  String get roadmapCloudTitle => 'Bulut Eşitleme';
+
+  @override
+  String get roadmapCloudBody => 'Cihazlarınız arasında eşitleyin';
+
+  @override
+  String get voiceSearchHint => 'Ara... ör. \"bugünün arka planı\"';
+
+  @override
+  String voiceListeningWith(String text) {
+    return 'Dinleniyor: \"$text\"';
+  }
+
+  @override
+  String get voiceNoResults => 'Sonuç yok — başka bir arama deneyin';
+
+  @override
+  String get aiDescriptionTitle => 'Yapay Zekâ Açıklaması';
+
+  @override
+  String aiDescriptionError(String message) {
+    return 'Hata: $message';
+  }
+
+  @override
+  String get aiDescTitleLabel => 'Başlık';
+
+  @override
+  String get aiDescBodyLabel => 'Açıklama';
+
+  @override
+  String get aiDescTagsLabel => 'Etiketler';
+
+  @override
+  String get aiDescSwitchToEnglish => 'İngilizceye geç';
+
+  @override
+  String get aiDescSwitchToArabic => 'Arapçaya geç';
+
+  @override
+  String get copied => 'Kopyalandı';
+
+  @override
+  String get favoritesTitle => 'Favoriler';
+
+  @override
+  String get favoritesEmptyTitle => 'Henüz favori yok';
+
+  @override
+  String get favoritesEmptySub =>
+      'En iyi görsellerinizi kaydetmek için kalbe dokunun';
+
+  @override
+  String get voicePresetsEmptyTitle => 'Henüz ön ayar yok';
+
+  @override
+  String get voicePresetsEmptySub =>
+      'Sık kullandığınız sesli komutları kaydedin';
+
+  @override
+  String get voicePresetsLoadDefaults => 'Varsayılanları Yükle';
+
+  @override
+  String get voicePresetNew => 'Yeni Ses Ön Ayarı';
+
+  @override
+  String get voicePresetPhrase => 'Sesli ifade';
+
+  @override
+  String get voicePresetPhraseHint => 'arka planı kaldır';
+
+  @override
+  String get voicePresetOperation => 'İşlem';
+
+  @override
+  String get voiceFeedbackSub => 'İşlemleri sesle onaylayın';
+
+  @override
+  String get voiceAutoSpeak => 'Sonuçları sesli oku';
+
+  @override
+  String get voiceAutoSpeakSub => 'Sonuçları yüksek sesle oku';
+
+  @override
+  String get voiceWakeWord => 'Uyandırma sözcüğü';
+
+  @override
+  String get voiceWakeWordSub => 'Yakında';
+
+  @override
+  String get voiceSectionFeatures => 'Özellikler';
+
+  @override
+  String get voiceSectionLanguage => 'Dil';
+
+  @override
+  String get voiceSectionSpeech => 'Konuşma';
+
+  @override
+  String get voiceSectionTest => 'Test';
+
+  @override
+  String get voiceSectionAvailable => 'Kullanılabilir Sesler';
+
+  @override
+  String get voiceTestText => 'Test metni';
+
+  @override
+  String get voiceTestHint => 'Okunacak bir şey yazın';
+
+  @override
+  String get tipsTitle => 'İpuçları';
+
+  @override
+  String get tipsGetStarted => 'Başla';
+
+  @override
+  String get tipsChatTitle => 'Görselinizle konuşun';
+
+  @override
+  String get tipsChatBody =>
+      '\"arka planı kaldır\" veya \"gölge ekle\" yazın, gerisini yapay zekâ yapar.';
+
+  @override
+  String get tipsAnalysisTitle => 'Yapay zekâ iyileştirme önersin';
+
+  @override
+  String get tipsAnalysisBody =>
+      'Bir görsel yükleyin; 5 öneriye kadar otomatik analiz edilir.';
+
+  @override
+  String get tipsVoiceTitle => 'Sesli komutları kullanın';
+
+  @override
+  String get tipsVoiceBody =>
+      'Mikrofona dokunun ve komutunuzu 17 dilde söyleyin.';
+
+  @override
+  String get tipsBatchTitle => 'Tek seferde 100 görsel işleyin';
+
+  @override
+  String get tipsBatchBody =>
+      'Otomatik arka plan kaldırma ile çok sayıda görseli tek seferde işleyin.';
+
+  @override
+  String get tipsBrandTitle => 'Markanızı kaydedin';
+
+  @override
+  String get tipsBrandBody =>
+      'Logonuzu, renklerinizi ve yazı tiplerinizi her dışa aktarıma uygulayın.';
+
+  @override
+  String get tipsComplianceTitle => 'Pazar yeri uyumluluğunu denetleyin';
+
+  @override
+  String get tipsComplianceBody =>
+      'Görselinizi Amazon, Etsy ve Shopify gereksinimlerine göre denetleyin.';
+
+  @override
+  String get tipsModelsTitle => 'Yapay zekâ modellerini indirin';
+
+  @override
+  String get tipsModelsBody =>
+      'Arka plan kaldırmadan metin tanımaya kadar ihtiyacınız olan paketleri kurun.';
+
+  @override
+  String get tipsPrivacyTitle => 'Fotoğraflarınız gizli kalır';
+
+  @override
+  String get tipsPrivacyBody =>
+      'Tüm işleme cihazınızda yapılır. Hiçbir şey yüklenmez.';
+
+  @override
+  String get supportTitle => 'Destek';
+
+  @override
+  String get supportBeforeTitle => 'Destekle iletişime geçmeden önce';
+
+  @override
+  String get supportBeforeBody =>
+      'Uygulama sürümünü, Android sürümünü, cihaz modelini, yaptığınız işlemi ve sorunun daha küçük bir görselde sürüp sürmediğini not edin.';
+
+  @override
+  String get supportPrivacyTitle => 'Gizlilik notu';
+
+  @override
+  String get supportPrivacyBody =>
+      'Gizlilik sonuçlarını değerlendirmeden destek talebine ürün görseli veya satın alma jetonu eklemeyin.';
+
+  @override
+  String get faqTitle => 'Sık Sorulan Sorular';
+
+  @override
+  String get faqWhereTitle => 'Görseller nerede işlenir?';
+
+  @override
+  String get faqWhereBody =>
+      'Yerel düzenleme işlemleri cihazda çalışır. Yerel akış görsel yüklemez.';
+
+  @override
+  String get faqFreeTitle => 'Ücretsiz planda neler var?';
+
+  @override
+  String faqFreeBody(int count) {
+    return 'Ücretsiz, iki Pro özel aracı hariç tüm araçları UTC ayında $count görsele kadar filigranla sunar.';
+  }
+
+  @override
+  String get faqRestoreTitle => '\"Satın alımları geri yükle\" ne yapar?';
+
+  @override
+  String get faqRestoreBody =>
+      'Geri yükle, Google Play’den uygun abonelik veya ömür boyu satın alma olaylarını yeniden göndermesini ister. Tüketilebilir krediler geri yüklenmez.';
+
+  @override
+  String get legalTitle => 'Gizlilik ve Koşullar';
+
+  @override
+  String get legalPrivacyPolicy => 'Gizlilik Politikası';
+
+  @override
+  String get legalPrivacyBody =>
+      'ProductChat Studio, yerel yapay zekâ özelliklerini kullandığınızda seçtiğiniz ürün görsellerini cihazın kendisinde işler. Yerel düzenleme akışı görsel yüklemez. Model indirmeleri yapılandırılmış model deposunu kullanır.';
+
+  @override
+  String legalPublicPolicy(String url) {
+    return 'Genel politika: $url';
+  }
+
+  @override
+  String get legalTerms => 'Kullanım Koşulları';
+
+  @override
+  String get legalTermsBody =>
+      'Düzenlediğiniz ve dışa aktardığınız görsellerden siz sorumlusunuz. Yapay zekâ sonuçları düzenleme yardımıdır ve ticari kullanımdan önce incelenmelidir. Satın alımlar etkinleştirildiğinde faturalama ve mağaza koşulları geçerlidir.';
+
+  @override
+  String get legalRetentionTitle => 'Veri saklama';
+
+  @override
+  String get legalRetentionBody =>
+      'Seçilen görseller ve yerel yapay zekâ çıktıları, açıkça paylaşmadığınız veya dışa aktarmadığınız sürece cihazda kalır. Kalıcı ayarlar ve sınırlı yerel Geçmiş, sürümlenmiş üst verilerle cihazda saklanır. Bir Geçmiş öğesini silmek, dosya hâlâ mevcutsa kayıtlı çıktısını da siler; Geçmişi temizlemek kayıtlı çıktıları kaldırır. İşletim sistemi önbellek dosyalarını da silebilir.';
+
+  @override
+  String get legalOpenPolicy => 'Genel gizlilik politikasını aç';
+
+  @override
+  String get updateTitle => 'Güncellemeleri Denetle';
+
+  @override
+  String get updateChecking => 'Güncellemeler denetleniyor...';
+
+  @override
+  String get updateAvailable => 'Güncelleme var!';
+
+  @override
+  String get updateUpToDate => 'Güncelsiniz';
+
+  @override
+  String updateAvailableBody(String latest, String current) {
+    return '$latest sürümü mevcut. Geçerli: $current';
+  }
+
+  @override
+  String updateCurrentVersion(String current) {
+    return 'Geçerli sürüm: $current';
+  }
+
+  @override
+  String get updateNow => 'Şimdi Güncelle';
+
+  @override
+  String get updateCheckAgain => 'Yeniden Denetle';
+
+  @override
+  String get feedbackTitle => 'Geri Bildirim Gönder';
+
+  @override
+  String get feedbackIntro => 'Geri bildiriminiz gelişmemize yardımcı olur';
+
+  @override
+  String get feedbackCategory => 'Kategori';
+
+  @override
+  String get feedbackBug => 'Hata Bildirimi';
+
+  @override
+  String get feedbackSuggestion => 'Özellik Önerisi';
+
+  @override
+  String get feedbackUi => 'Arayüz Geri Bildirimi';
+
+  @override
+  String get feedbackPerformance => 'Performans Sorunu';
+
+  @override
+  String get feedbackOther => 'Diğer';
+
+  @override
+  String get feedbackRate => 'Deneyiminizi puanlayın';
+
+  @override
+  String get feedbackMessage => 'Mesajınız';
+
+  @override
+  String get feedbackMessageHint => 'Geri bildiriminizi ayrıntılı yazın...';
+
+  @override
+  String get feedbackEmail => 'E-posta (isteğe bağlı)';
+
+  @override
+  String get feedbackEmailHint => 'siz@ornek.com';
+
+  @override
+  String get feedbackSubmit => 'Gönder';
+
+  @override
+  String get feedbackEmptyMessage => 'Lütfen geri bildiriminizi yazın';
+
+  @override
+  String get feedbackThanks => 'Geri bildiriminiz için teşekkürler!';
+
+  @override
+  String get referralTitle => 'Arkadaşlarınızı Davet Edin';
+
+  @override
+  String get referralYourCode => 'Kişisel kodunuz';
+
+  @override
+  String get referralShare => 'Paylaş';
+
+  @override
+  String referralSuccesses(int count) {
+    return 'Başarılı davetler: $count';
+  }
+
+  @override
+  String get referralApply => 'Uygula';
+
+  @override
+  String referralShareMessage(String link) {
+    return 'ProductChat Studio’yu deneyin! $link';
+  }
+
+  @override
+  String get marketplaceTitle => 'Pazar Yeri Entegrasyonu';
+
+  @override
+  String get marketplaceStoreUrl => 'Mağaza URL’si';
+
+  @override
+  String get marketplaceAccessToken => 'Erişim Jetonu';
+
+  @override
+  String get marketplaceConsumerKey => 'Tüketici Anahtarı';
+
+  @override
+  String get marketplaceConsumerSecret => 'Tüketici Gizli Anahtarı';
+
+  @override
+  String get marketplaceConnect => 'Bağlan';
+
+  @override
+  String get marketplaceDisconnect => 'Bağlantıyı Kes';
+
+  @override
+  String marketplaceConnected(String name) {
+    return '$name bağlandı';
+  }
+
+  @override
+  String referralStatusSuccess(int count) {
+    return 'Kod uygulandı. $count kredi eklendi.';
+  }
+
+  @override
+  String get referralStatusInvalid => 'Bu kod geçerli değil.';
+
+  @override
+  String get referralStatusAlreadyUsed => 'Bu kodu zaten kullandınız.';
+
+  @override
+  String get referralStatusOwnCode => 'Bu sizin kendi kodunuz.';
+
+  @override
+  String get referralStatusLimitReached => 'Davet sınırına ulaştınız.';
+
+  @override
+  String get marketplaceConnectedState => 'Bağlı';
+
+  @override
+  String get marketplaceNotConnected => 'Bağlı değil';
+
+  @override
+  String get marketplaceNote => 'Not';
+
+  @override
+  String get marketplaceNoteBody =>
+      'Bağlandıktan sonra görselleri doğrudan düzenleyiciden yükleyebilirsiniz. Tüm kimlik bilgileri yalnızca cihazınızda yerel olarak saklanır.';
+
+  @override
+  String get marketplaceSave => 'Kaydet';
+
+  @override
+  String get permPhotoTitle => 'Fotoğraf erişimi';
+
+  @override
+  String get permPhotoBody =>
+      'ProductChat Studio, düzenlemek üzere ürün görseli seçebilmeniz için fotoğraflarınıza erişmesi gerekir. Bu izni daha sonra Android Ayarları’ndan değiştirebilirsiniz.';
+
+  @override
+  String get permNotNow => 'Şimdi değil';
+
+  @override
+  String get permContinue => 'Devam';
+
+  @override
+  String get permDisabledTitle => 'Fotoğraf erişimi kapalı';
+
+  @override
+  String get permDisabledBody =>
+      'Ürün görselleri seçmek için Android Ayarları’nda Fotoğraflar iznini açın.';
+
+  @override
+  String get permOpenSettings => 'Ayarları aç';
+
+  @override
+  String get smartStepRemoveBg => 'Arka plan kaldırılıyor';
+
+  @override
+  String get smartStepReplaceBg => 'Arka plan değiştiriliyor';
+
+  @override
+  String get smartStepInpaint => 'Maskelenen alan dolduruluyor';
+
+  @override
+  String get smartStepRelight => 'Aydınlatma düzeltiliyor';
+
+  @override
+  String get smartStepShadow => 'Ürün gölgesi oluşturuluyor';
+
+  @override
+  String get smartStepCrop => 'Ürün çerçeveleniyor';
+
+  @override
+  String get smartStepEnhance => 'Ayrıntılar iyileştiriliyor';
+
+  @override
+  String get smartStepFidelity => 'Ürünün aynı göründüğü denetleniyor';
+
+  @override
+  String get smartStepCompliance => 'Pazar yeri gereksinimleri denetleniyor';
+
+  @override
+  String get smartStepExport => 'Sonuç dışa aktarılıyor';
+
+  @override
+  String get smartErrCancelled => 'İşlem iptal edildi.';
+
+  @override
+  String get smartErrNoInput => 'Görsel açılamadı. Yeniden seçin.';
+
+  @override
+  String get smartErrAnalysis => 'Görsel analiz edilemedi.';
+
+  @override
+  String get smartErrFidelity =>
+      'Sonuç ürünü fazla değiştirdiği için kaydedilmedi. Daha küçük bir düzenleme deneyin.';
+
+  @override
+  String get smartErrExport => 'Dışa aktarma bir dosya oluşturmadı.';
+
+  @override
+  String smartErrStep(String step) {
+    return 'İşlemin bir adımı başarısız oldu: $step';
+  }
 }

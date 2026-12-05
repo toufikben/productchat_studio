@@ -1624,4 +1624,614 @@ class AppLocalizationsId extends AppLocalizations {
   String presetsCount(int count) {
     return '$count operasi';
   }
+
+  @override
+  String get brandPrimaryColor => 'Warna Utama';
+
+  @override
+  String get brandSecondaryColor => 'Warna Sekunder';
+
+  @override
+  String get brandSaved => 'Merek disimpan';
+
+  @override
+  String get brandUpload => 'Unggah';
+
+  @override
+  String get complianceReviewTitle => 'Daftar Periksa';
+
+  @override
+  String get complianceGuidelinesOnly =>
+      'Hanya panduan — bukan sertifikasi hukum';
+
+  @override
+  String get complianceReviewBeforeUse => 'Tinjau sebelum penggunaan komersial';
+
+  @override
+  String get complianceItemOwnership =>
+      'Pastikan Anda memiliki gambar asli atau berhak menyuntingnya.';
+
+  @override
+  String get complianceItemEdges =>
+      'Periksa tepi, teks, logo, dan bayangan yang dihasilkan.';
+
+  @override
+  String get complianceItemLicence =>
+      'Pastikan model yang dipilih dan hasilnya diizinkan untuk penggunaan Anda.';
+
+  @override
+  String get complianceDisclaimer =>
+      'Daftar ini hanya panduan, bukan nasihat hukum. Aplikasi tidak mensertifikasi hak, lisensi, atau kepatuhan regulasi.';
+
+  @override
+  String get analyticsTitle => 'Statistik';
+
+  @override
+  String get analyticsTotalEvents => 'Total peristiwa';
+
+  @override
+  String get analyticsEventTypes => 'Jenis peristiwa';
+
+  @override
+  String get analyticsTopEvents => 'Peristiwa teratas';
+
+  @override
+  String get analyticsEmptyTitle => 'Belum ada peristiwa';
+
+  @override
+  String get analyticsEmptySub => 'Statistik penggunaan akan muncul di sini';
+
+  @override
+  String get roadmapTitle => 'Peta Jalan Produk';
+
+  @override
+  String get roadmapComingSoon => 'Segera Hadir';
+
+  @override
+  String get roadmapComingSoonSub =>
+      'Fitur yang sedang kami kerjakan untuk rilis mendatang';
+
+  @override
+  String roadmapPhase(int count) {
+    return 'Fase $count';
+  }
+
+  @override
+  String get roadmapPlanned => 'Direncanakan';
+
+  @override
+  String get roadmapVirtualModelsTitle => 'Model Virtual AI';
+
+  @override
+  String get roadmapVirtualModelsBody =>
+      'Ganti manekin dengan model manusia hasil AI';
+
+  @override
+  String get roadmapImageToVideoTitle => 'Gambar ke Video';
+
+  @override
+  String get roadmapImageToVideoBody => 'Ubah foto produk menjadi video pendek';
+
+  @override
+  String get roadmapColorChangeTitle => 'Ubah Warna Produk';
+
+  @override
+  String get roadmapColorChangeBody => 'Ubah warna produk tanpa memotret ulang';
+
+  @override
+  String get roadmapLifestyleTitle => 'Adegan Gaya Hidup';
+
+  @override
+  String get roadmapLifestyleBody =>
+      'Letakkan produk di kayu, marmer, dan lainnya';
+
+  @override
+  String get roadmapAbTestingTitle => 'Pengujian A/B';
+
+  @override
+  String get roadmapAbTestingBody =>
+      'Bandingkan dua gambar untuk memilih yang lebih baik';
+
+  @override
+  String get roadmapCompetitorTitle => 'Analisis Pesaing';
+
+  @override
+  String get roadmapCompetitorBody =>
+      'Lihat bagaimana gambar Anda dibanding pesaing';
+
+  @override
+  String get roadmap3dTitle => 'Visualisasi Produk 3D';
+
+  @override
+  String get roadmap3dBody => 'Ubah foto menjadi model 3D';
+
+  @override
+  String get roadmapArTitle => 'Pratinjau AR';
+
+  @override
+  String get roadmapArBody => 'Pratinjau produk di ruang nyata';
+
+  @override
+  String get roadmapB2bTitle => 'API B2B';
+
+  @override
+  String get roadmapB2bBody => 'Terhubung dengan Shopify atau WooCommerce';
+
+  @override
+  String get roadmapCloudTitle => 'Sinkronisasi Cloud';
+
+  @override
+  String get roadmapCloudBody => 'Sinkronkan antar perangkat Anda';
+
+  @override
+  String get voiceSearchHint => 'Cari... mis. \"latar hari ini\"';
+
+  @override
+  String voiceListeningWith(String text) {
+    return 'Mendengarkan: \"$text\"';
+  }
+
+  @override
+  String get voiceNoResults => 'Tidak ada hasil — coba pencarian lain';
+
+  @override
+  String get aiDescriptionTitle => 'Deskripsi AI';
+
+  @override
+  String aiDescriptionError(String message) {
+    return 'Galat: $message';
+  }
+
+  @override
+  String get aiDescTitleLabel => 'Judul';
+
+  @override
+  String get aiDescBodyLabel => 'Deskripsi';
+
+  @override
+  String get aiDescTagsLabel => 'Tag';
+
+  @override
+  String get aiDescSwitchToEnglish => 'Ganti ke Inggris';
+
+  @override
+  String get aiDescSwitchToArabic => 'Ganti ke Arab';
+
+  @override
+  String get copied => 'Disalin';
+
+  @override
+  String get favoritesTitle => 'Favorit';
+
+  @override
+  String get favoritesEmptyTitle => 'Belum ada favorit';
+
+  @override
+  String get favoritesEmptySub =>
+      'Ketuk ikon hati untuk menyimpan gambar terbaik Anda';
+
+  @override
+  String get voicePresetsEmptyTitle => 'Belum ada preset';
+
+  @override
+  String get voicePresetsEmptySub =>
+      'Simpan perintah suara yang sering Anda pakai';
+
+  @override
+  String get voicePresetsLoadDefaults => 'Muat Bawaan';
+
+  @override
+  String get voicePresetNew => 'Preset Suara Baru';
+
+  @override
+  String get voicePresetPhrase => 'Frasa suara';
+
+  @override
+  String get voicePresetPhraseHint => 'hapus latar';
+
+  @override
+  String get voicePresetOperation => 'Operasi';
+
+  @override
+  String get voiceFeedbackSub => 'Konfirmasi operasi dengan suara';
+
+  @override
+  String get voiceAutoSpeak => 'Bacakan hasil otomatis';
+
+  @override
+  String get voiceAutoSpeakSub => 'Bacakan hasil dengan suara';
+
+  @override
+  String get voiceWakeWord => 'Kata bangun';
+
+  @override
+  String get voiceWakeWordSub => 'Segera hadir';
+
+  @override
+  String get voiceSectionFeatures => 'Fitur';
+
+  @override
+  String get voiceSectionLanguage => 'Bahasa';
+
+  @override
+  String get voiceSectionSpeech => 'Ucapan';
+
+  @override
+  String get voiceSectionTest => 'Uji';
+
+  @override
+  String get voiceSectionAvailable => 'Suara Tersedia';
+
+  @override
+  String get voiceTestText => 'Teks uji';
+
+  @override
+  String get voiceTestHint => 'Ketik sesuatu untuk dibacakan';
+
+  @override
+  String get tipsTitle => 'Tips & Trik';
+
+  @override
+  String get tipsGetStarted => 'Mulai';
+
+  @override
+  String get tipsChatTitle => 'Mengobrol dengan gambar Anda';
+
+  @override
+  String get tipsChatBody =>
+      'Ketik \"hapus latar\" atau \"tambah bayangan\" dan AI mengerjakan sisanya.';
+
+  @override
+  String get tipsAnalysisTitle => 'Biarkan AI menyarankan perbaikan';
+
+  @override
+  String get tipsAnalysisBody =>
+      'Unggah gambar dan gambar dianalisis otomatis dengan hingga 5 saran.';
+
+  @override
+  String get tipsVoiceTitle => 'Gunakan perintah suara';
+
+  @override
+  String get tipsVoiceBody =>
+      'Ketuk mikrofon dan ucapkan perintah dalam 17 bahasa.';
+
+  @override
+  String get tipsBatchTitle => 'Proses 100 gambar sekaligus';
+
+  @override
+  String get tipsBatchBody =>
+      'Proses banyak gambar sekaligus dengan penghapusan latar otomatis.';
+
+  @override
+  String get tipsBrandTitle => 'Simpan merek Anda';
+
+  @override
+  String get tipsBrandBody =>
+      'Terapkan logo, warna, dan font Anda ke setiap ekspor.';
+
+  @override
+  String get tipsComplianceTitle => 'Periksa kepatuhan marketplace';
+
+  @override
+  String get tipsComplianceBody =>
+      'Tinjau gambar Anda terhadap persyaratan Amazon, Etsy, dan Shopify.';
+
+  @override
+  String get tipsModelsTitle => 'Unduh model AI';
+
+  @override
+  String get tipsModelsBody =>
+      'Pasang paket yang Anda butuhkan, dari hapus latar hingga pengenalan teks.';
+
+  @override
+  String get tipsPrivacyTitle => 'Foto Anda tetap privat';
+
+  @override
+  String get tipsPrivacyBody =>
+      'Semua pemrosesan terjadi di perangkat Anda. Tidak ada yang diunggah.';
+
+  @override
+  String get supportTitle => 'Dukungan';
+
+  @override
+  String get supportBeforeTitle => 'Sebelum menghubungi dukungan';
+
+  @override
+  String get supportBeforeBody =>
+      'Catat versi aplikasi, versi Android, model perangkat, operasi yang dijalankan, dan apakah masalah muncul lagi dengan gambar lebih kecil.';
+
+  @override
+  String get supportPrivacyTitle => 'Catatan privasi';
+
+  @override
+  String get supportPrivacyBody =>
+      'Jangan kirim gambar produk atau token pembelian dalam permintaan dukungan sebelum Anda meninjau dampak privasinya.';
+
+  @override
+  String get faqTitle => 'Tanya Jawab';
+
+  @override
+  String get faqWhereTitle => 'Di mana gambar diproses?';
+
+  @override
+  String get faqWhereBody =>
+      'Operasi penyuntingan lokal berjalan di perangkat. Alur lokal tidak mengunggah gambar.';
+
+  @override
+  String get faqFreeTitle => 'Apa saja yang termasuk gratis?';
+
+  @override
+  String faqFreeBody(int count) {
+    return 'Gratis mencakup semua alat kecuali dua khusus Pro, untuk $count gambar per bulan UTC, dengan tanda air.';
+  }
+
+  @override
+  String get faqRestoreTitle => 'Apa fungsi \"Pulihkan pembelian\"?';
+
+  @override
+  String get faqRestoreBody =>
+      'Pulihkan meminta Google Play mengirim ulang peristiwa langganan atau pembelian Seumur Hidup yang memenuhi syarat. Kredit habis pakai tidak dipulihkan.';
+
+  @override
+  String get legalTitle => 'Privasi dan Ketentuan';
+
+  @override
+  String get legalPrivacyPolicy => 'Kebijakan Privasi';
+
+  @override
+  String get legalPrivacyBody =>
+      'ProductChat Studio memproses gambar produk yang Anda pilih di perangkat itu sendiri saat Anda memakai fitur AI lokal. Alur penyuntingan lokal tidak mengunggah gambar. Unduhan model memakai repositori model yang dikonfigurasi.';
+
+  @override
+  String legalPublicPolicy(String url) {
+    return 'Kebijakan publik: $url';
+  }
+
+  @override
+  String get legalTerms => 'Ketentuan Penggunaan';
+
+  @override
+  String get legalTermsBody =>
+      'Anda bertanggung jawab atas gambar yang Anda sunting dan ekspor. Hasil AI adalah bantuan penyuntingan dan harus ditinjau sebelum penggunaan komersial. Ketentuan penagihan dan toko berlaku saat pembelian diaktifkan.';
+
+  @override
+  String get legalRetentionTitle => 'Penyimpanan data';
+
+  @override
+  String get legalRetentionBody =>
+      'Gambar yang dipilih dan hasil AI lokal tetap di perangkat kecuali Anda membagikan atau mengekspornya secara eksplisit. Pengaturan tetap dan Riwayat lokal yang terbatas disimpan di perangkat dengan metadata berversi. Menghapus item Riwayat menghapus hasil yang tercatat jika berkasnya masih ada; menghapus seluruh Riwayat menghapus hasil yang tercatat. Sistem operasi juga dapat menghapus berkas cache.';
+
+  @override
+  String get legalOpenPolicy => 'Buka kebijakan privasi publik';
+
+  @override
+  String get updateTitle => 'Periksa Pembaruan';
+
+  @override
+  String get updateChecking => 'Memeriksa pembaruan...';
+
+  @override
+  String get updateAvailable => 'Pembaruan Tersedia!';
+
+  @override
+  String get updateUpToDate => 'Anda sudah terbaru';
+
+  @override
+  String updateAvailableBody(String latest, String current) {
+    return 'Versi $latest tersedia. Saat ini: $current';
+  }
+
+  @override
+  String updateCurrentVersion(String current) {
+    return 'Versi saat ini: $current';
+  }
+
+  @override
+  String get updateNow => 'Perbarui Sekarang';
+
+  @override
+  String get updateCheckAgain => 'Periksa Lagi';
+
+  @override
+  String get feedbackTitle => 'Kirim Masukan';
+
+  @override
+  String get feedbackIntro => 'Masukan Anda membantu kami berkembang';
+
+  @override
+  String get feedbackCategory => 'Kategori';
+
+  @override
+  String get feedbackBug => 'Laporan Bug';
+
+  @override
+  String get feedbackSuggestion => 'Saran Fitur';
+
+  @override
+  String get feedbackUi => 'Masukan UI/UX';
+
+  @override
+  String get feedbackPerformance => 'Masalah Kinerja';
+
+  @override
+  String get feedbackOther => 'Lainnya';
+
+  @override
+  String get feedbackRate => 'Nilai pengalaman Anda';
+
+  @override
+  String get feedbackMessage => 'Pesan Anda';
+
+  @override
+  String get feedbackMessageHint => 'Jelaskan masukan Anda secara rinci...';
+
+  @override
+  String get feedbackEmail => 'Email (opsional)';
+
+  @override
+  String get feedbackEmailHint => 'anda@contoh.com';
+
+  @override
+  String get feedbackSubmit => 'Kirim';
+
+  @override
+  String get feedbackEmptyMessage => 'Silakan tulis masukan Anda';
+
+  @override
+  String get feedbackThanks => 'Terima kasih atas masukan Anda!';
+
+  @override
+  String get referralTitle => 'Undang Teman';
+
+  @override
+  String get referralYourCode => 'Kode pribadi Anda';
+
+  @override
+  String get referralShare => 'Bagikan';
+
+  @override
+  String referralSuccesses(int count) {
+    return 'Undangan berhasil: $count';
+  }
+
+  @override
+  String get referralApply => 'Terapkan';
+
+  @override
+  String referralShareMessage(String link) {
+    return 'Coba ProductChat Studio! $link';
+  }
+
+  @override
+  String get marketplaceTitle => 'Integrasi Marketplace';
+
+  @override
+  String get marketplaceStoreUrl => 'URL Toko';
+
+  @override
+  String get marketplaceAccessToken => 'Token Akses';
+
+  @override
+  String get marketplaceConsumerKey => 'Kunci Konsumen';
+
+  @override
+  String get marketplaceConsumerSecret => 'Rahasia Konsumen';
+
+  @override
+  String get marketplaceConnect => 'Hubungkan';
+
+  @override
+  String get marketplaceDisconnect => 'Putuskan';
+
+  @override
+  String marketplaceConnected(String name) {
+    return '$name terhubung';
+  }
+
+  @override
+  String referralStatusSuccess(int count) {
+    return 'Kode diterapkan. $count kredit ditambahkan.';
+  }
+
+  @override
+  String get referralStatusInvalid => 'Kode itu tidak valid.';
+
+  @override
+  String get referralStatusAlreadyUsed => 'Anda sudah memakai kode itu.';
+
+  @override
+  String get referralStatusOwnCode => 'Itu kode Anda sendiri.';
+
+  @override
+  String get referralStatusLimitReached => 'Anda telah mencapai batas rujukan.';
+
+  @override
+  String get marketplaceConnectedState => 'Terhubung';
+
+  @override
+  String get marketplaceNotConnected => 'Belum terhubung';
+
+  @override
+  String get marketplaceNote => 'Catatan';
+
+  @override
+  String get marketplaceNoteBody =>
+      'Setelah terhubung, Anda dapat mengunggah gambar langsung dari editor. Semua kredensial hanya disimpan secara lokal di perangkat Anda.';
+
+  @override
+  String get marketplaceSave => 'Simpan';
+
+  @override
+  String get permPhotoTitle => 'Akses foto';
+
+  @override
+  String get permPhotoBody =>
+      'ProductChat Studio memerlukan akses ke foto Anda agar Anda dapat memilih gambar produk untuk disunting. Anda dapat mengubah izin ini nanti di Setelan Android.';
+
+  @override
+  String get permNotNow => 'Nanti saja';
+
+  @override
+  String get permContinue => 'Lanjutkan';
+
+  @override
+  String get permDisabledTitle => 'Akses foto dinonaktifkan';
+
+  @override
+  String get permDisabledBody =>
+      'Aktifkan izin Foto di Setelan Android untuk memilih gambar produk.';
+
+  @override
+  String get permOpenSettings => 'Buka setelan';
+
+  @override
+  String get smartStepRemoveBg => 'Menghapus latar';
+
+  @override
+  String get smartStepReplaceBg => 'Mengganti latar';
+
+  @override
+  String get smartStepInpaint => 'Mengisi area bertopeng';
+
+  @override
+  String get smartStepRelight => 'Memperbaiki pencahayaan';
+
+  @override
+  String get smartStepShadow => 'Membuat bayangan produk';
+
+  @override
+  String get smartStepCrop => 'Membingkai produk';
+
+  @override
+  String get smartStepEnhance => 'Meningkatkan detail';
+
+  @override
+  String get smartStepFidelity => 'Memeriksa produk masih tampak sama';
+
+  @override
+  String get smartStepCompliance => 'Memeriksa persyaratan marketplace';
+
+  @override
+  String get smartStepExport => 'Mengekspor hasil';
+
+  @override
+  String get smartErrCancelled => 'Proses dibatalkan.';
+
+  @override
+  String get smartErrNoInput => 'Gambar tidak dapat dibuka. Pilih lagi.';
+
+  @override
+  String get smartErrAnalysis => 'Gambar tidak dapat dianalisis.';
+
+  @override
+  String get smartErrFidelity =>
+      'Hasil terlalu mengubah produk, jadi tidak disimpan. Coba suntingan lebih kecil.';
+
+  @override
+  String get smartErrExport => 'Ekspor tidak menghasilkan berkas.';
+
+  @override
+  String smartErrStep(String step) {
+    return 'Satu langkah pemrosesan gagal: $step';
+  }
 }

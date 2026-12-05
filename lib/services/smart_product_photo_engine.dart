@@ -149,11 +149,13 @@ class SmartProductPhotoEngine {
 
   Future<SmartPlanResult> plan(String inputPath) async {
     if (inputPath.trim().isEmpty || !await File(inputPath).exists()) {
-      return const SmartPlanResult(error: 'Image file was not found');
+      // Tokens, not sentences: `classifyError` turns these into the user's
+      // language. A sentence written here could only ever be English.
+      return const SmartPlanResult(error: 'SMART_NO_INPUT');
     }
     final analyzed = await _analysis.analyze(inputPath);
     if (!analyzed.ok) {
-      return SmartPlanResult(error: analyzed.error ?? 'Image analysis failed');
+      return SmartPlanResult(error: analyzed.error ?? 'SMART_ANALYSIS_FAILED');
     }
     final image = _toAnalysis(analyzed);
     return SmartPlanResult(
@@ -186,7 +188,7 @@ class SmartProductPhotoEngine {
     final decision = await plan(inputPath);
     if (!decision.ok || decision.analysis == null) {
       return SmartProductPhotoResult(
-          ok: false, error: decision.error ?? 'Image analysis failed');
+          ok: false, error: decision.error ?? 'SMART_ANALYSIS_FAILED');
     }
     final image = decision.analysis!;
     final processingPlan = _plan(image,
@@ -211,7 +213,7 @@ class SmartProductPhotoEngine {
             analysis: image,
             plan: processingPlan,
             completedSteps: completed,
-            error: 'Operation cancelled');
+            error: 'SMART_CANCELLED');
       onStep?.call(name);
       final result = await action();
       if (!result.ok || result.outputPath == null) {
@@ -220,7 +222,7 @@ class SmartProductPhotoEngine {
             analysis: image,
             plan: processingPlan,
             completedSteps: completed,
-            error: result.error ?? '$name failed');
+            error: result.error ?? 'SMART_STEP_FAILED:$name');
       }
       current = result.outputPath!;
       completed.add(name);
@@ -229,7 +231,7 @@ class SmartProductPhotoEngine {
 
     if (processingPlan.removeBackground) {
       final failure = await step(
-          'Removing background', () => _backgroundRemover.removeBg(current));
+          'remove_bg', () => _backgroundRemover.removeBg(current));
       if (failure != null) return failure;
     }
     if (processingPlan.replaceBackground) {
@@ -244,37 +246,37 @@ class SmartProductPhotoEngine {
           analysis: image,
           plan: processingPlan,
           completedSteps: completed,
-          error: replacement.error ?? 'Background replacement failed',
+          error: replacement.error ?? 'SMART_STEP_FAILED:replace_background',
         );
       }
       current = replacement.outputPath!;
-      completed.add('Replacing background');
+      completed.add('replace_background');
     }
     if (processingPlan.inpaint && inpaintMaskPath != null) {
       final failure = await step(
-        'Inpainting masked area',
+        'inpaint',
         () => _inpainting.inpaint(current, inpaintMaskPath),
       );
       if (failure != null) return failure;
     }
     if (processingPlan.relight) {
       final failure =
-          await step('Correcting lighting', () => _lighting.relight(current));
+          await step('relight', () => _lighting.relight(current));
       if (failure != null) return failure;
     }
     if (processingPlan.generateShadow) {
       final failure = await step(
-          'Creating product shadow', () => _lighting.shadow(current));
+          'shadow', () => _lighting.shadow(current));
       if (failure != null) return failure;
     }
     if (processingPlan.crop) {
       final failure =
-          await step('Cropping composition', () => _cropToSquare(current));
+          await step('crop', () => _cropToSquare(current));
       if (failure != null) return failure;
     }
     if (processingPlan.enhance) {
       final failure =
-          await step('Enhancing details', () => _enhancer.enhance(current));
+          await step('enhance', () => _enhancer.enhance(current));
       if (failure != null) return failure;
     }
 
@@ -284,12 +286,12 @@ class SmartProductPhotoEngine {
           analysis: image,
           plan: processingPlan,
           completedSteps: completed,
-          error: 'Operation cancelled');
+          error: 'SMART_CANCELLED');
     }
-    onStep?.call('Checking product fidelity');
+    onStep?.call('fidelity');
     fidelity =
         await _fidelity.check(originalPath: inputPath, editedPath: current);
-    completed.add('Checking product fidelity');
+    completed.add('fidelity');
     if (fidelity.status == FidelityStatus.reject) {
       return SmartProductPhotoResult(
           ok: false,
@@ -297,17 +299,17 @@ class SmartProductPhotoEngine {
           plan: processingPlan,
           fidelity: fidelity,
           completedSteps: completed,
-          error: 'Product fidelity check rejected the result');
+          error: 'SMART_FIDELITY_REJECTED');
     }
     if (processingPlan.complianceCheck) {
-      onStep?.call('Checking export compliance');
+      onStep?.call('compliance');
       compliance = await ComplianceService().check(
         current,
         const PlatformSpec('Catalog', 512, recommendedSize: 2000),
       );
-      completed.add('Checking export compliance');
+      completed.add('compliance');
     }
-    onStep?.call('Exporting result');
+    onStep?.call('export');
     final output =
         await _exporter.export(current, format: exportFormat, size: exportSize);
     if (!await output.exists()) {
@@ -318,9 +320,9 @@ class SmartProductPhotoEngine {
           fidelity: fidelity,
           compliance: compliance,
           completedSteps: completed,
-          error: 'Export did not create a file');
+          error: 'SMART_EXPORT_EMPTY');
     }
-    completed.add('Exporting result');
+    completed.add('export');
     await _history.record(
       path: output.path,
       originalPath: inputPath,
