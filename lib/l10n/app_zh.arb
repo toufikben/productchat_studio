@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "合成到白色背景上",
   "fidelityTitle": "商品检查",
   "fidelityShowDetails": "显示详情",
-  "complianceNeedsWork": "有需要为 {platform} 修正的地方"
+  "complianceNeedsWork": "有需要为 {platform} 修正的地方",
+  "compareTitle": "对比",
+  "filtersTitle": "滤镜",
+  "filtersIntensity": "强度"
 }

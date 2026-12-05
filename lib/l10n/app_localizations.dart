@@ -4445,6 +4445,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some things to fix for {platform}'**
   String complianceNeedsWork(String platform);
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get compareTitle;
+
+  /// No description provided for @filtersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersTitle;
+
+  /// No description provided for @filtersIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensity'**
+  String get filtersIntensity;
 }
 
 class _AppLocalizationsDelegate

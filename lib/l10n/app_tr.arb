@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "Beyaz arka plana düzleştir",
   "fidelityTitle": "Ürün denetimi",
   "fidelityShowDetails": "Ayrıntıları göster",
-  "complianceNeedsWork": "{platform} için düzeltilecekler var"
+  "complianceNeedsWork": "{platform} için düzeltilecekler var",
+  "compareTitle": "Karşılaştır",
+  "filtersTitle": "Filtreler",
+  "filtersIntensity": "Yoğunluk"
 }

@@ -2359,4 +2359,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return 'Есть что исправить для $platform';
   }
+
+  @override
+  String get compareTitle => 'Сравнить';
+
+  @override
+  String get filtersTitle => 'Фильтры';
+
+  @override
+  String get filtersIntensity => 'Интенсивность';
 }

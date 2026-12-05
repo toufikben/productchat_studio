@@ -2355,4 +2355,13 @@ class AppLocalizationsId extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return 'Ada yang perlu diperbaiki untuk $platform';
   }
+
+  @override
+  String get compareTitle => 'Bandingkan';
+
+  @override
+  String get filtersTitle => 'Filter';
+
+  @override
+  String get filtersIntensity => 'Intensitas';
 }

@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "ادمج على خلفية بيضاء",
   "fidelityTitle": "فحص المنتج",
   "fidelityShowDetails": "أظهر التفاصيل",
-  "complianceNeedsWork": "أمور تحتاج إصلاحاً من أجل {platform}"
+  "complianceNeedsWork": "أمور تحتاج إصلاحاً من أجل {platform}",
+  "compareTitle": "مقارنة",
+  "filtersTitle": "الفلاتر",
+  "filtersIntensity": "الشدة"
 }

@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "白背景に合成する",
   "fidelityTitle": "商品チェック",
   "fidelityShowDetails": "詳細を表示",
-  "complianceNeedsWork": "{platform} 向けに修正が必要です"
+  "complianceNeedsWork": "{platform} 向けに修正が必要です",
+  "compareTitle": "比較",
+  "filtersTitle": "フィルター",
+  "filtersIntensity": "強さ"
 }

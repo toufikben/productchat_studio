@@ -2353,4 +2353,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return 'چند مورد برای $platform باید اصلاح شود';
   }
+
+  @override
+  String get compareTitle => 'مقایسه';
+
+  @override
+  String get filtersTitle => 'فیلترها';
+
+  @override
+  String get filtersIntensity => 'شدت';
 }

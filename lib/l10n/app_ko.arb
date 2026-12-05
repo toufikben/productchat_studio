@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "흰색 배경에 합성하세요",
   "fidelityTitle": "제품 확인",
   "fidelityShowDetails": "세부 정보 보기",
-  "complianceNeedsWork": "{platform}에 맞게 수정할 항목이 있습니다"
+  "complianceNeedsWork": "{platform}에 맞게 수정할 항목이 있습니다",
+  "compareTitle": "비교",
+  "filtersTitle": "필터",
+  "filtersIntensity": "강도"
 }

@@ -2299,4 +2299,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return '$platform에 맞게 수정할 항목이 있습니다';
   }
+
+  @override
+  String get compareTitle => '비교';
+
+  @override
+  String get filtersTitle => '필터';
+
+  @override
+  String get filtersIntensity => '강도';
 }

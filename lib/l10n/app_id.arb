@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "Ratakan ke latar putih",
   "fidelityTitle": "Pemeriksaan produk",
   "fidelityShowDetails": "Tampilkan detail",
-  "complianceNeedsWork": "Ada yang perlu diperbaiki untuk {platform}"
+  "complianceNeedsWork": "Ada yang perlu diperbaiki untuk {platform}",
+  "compareTitle": "Bandingkan",
+  "filtersTitle": "Filter",
+  "filtersIntensity": "Intensitas"
 }

@@ -2350,4 +2350,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return '$platform کے لیے کچھ درست کرنا ہے';
   }
+
+  @override
+  String get compareTitle => 'موازنہ';
+
+  @override
+  String get filtersTitle => 'فلٹرز';
+
+  @override
+  String get filtersIntensity => 'شدت';
 }

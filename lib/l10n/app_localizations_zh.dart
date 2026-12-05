@@ -2290,4 +2290,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return '有需要为 $platform 修正的地方';
   }
+
+  @override
+  String get compareTitle => '对比';
+
+  @override
+  String get filtersTitle => '滤镜';
+
+  @override
+  String get filtersIntensity => '强度';
 }

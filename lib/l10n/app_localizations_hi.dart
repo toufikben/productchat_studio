@@ -2351,4 +2351,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return '$platform के लिए कुछ सुधारने योग्य है';
   }
+
+  @override
+  String get compareTitle => 'तुलना करें';
+
+  @override
+  String get filtersTitle => 'फ़िल्टर';
+
+  @override
+  String get filtersIntensity => 'तीव्रता';
 }

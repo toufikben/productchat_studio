@@ -915,5 +915,8 @@
   },
   "@complianceNeedsWork": {
     "placeholders": {"platform":{"type":"String"}}
-  }
+  },
+  "compareTitle": "Compare",
+  "filtersTitle": "Filters",
+  "filtersIntensity": "Intensity"
 }

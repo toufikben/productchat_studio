@@ -2373,4 +2373,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return 'Hay cosas que corregir para $platform';
   }
+
+  @override
+  String get compareTitle => 'Comparar';
+
+  @override
+  String get filtersTitle => 'Filtros';
+
+  @override
+  String get filtersIntensity => 'Intensidad';
 }

@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "Appiattisci su uno sfondo bianco",
   "fidelityTitle": "Controllo del prodotto",
   "fidelityShowDetails": "Mostra dettagli",
-  "complianceNeedsWork": "Qualcosa da correggere per {platform}"
+  "complianceNeedsWork": "Qualcosa da correggere per {platform}",
+  "compareTitle": "Confronta",
+  "filtersTitle": "Filtri",
+  "filtersIntensity": "Intensità"
 }

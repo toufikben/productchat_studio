@@ -2358,4 +2358,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return '$platform için düzeltilecekler var';
   }
+
+  @override
+  String get compareTitle => 'Karşılaştır';
+
+  @override
+  String get filtersTitle => 'Filtreler';
+
+  @override
+  String get filtersIntensity => 'Yoğunluk';
 }

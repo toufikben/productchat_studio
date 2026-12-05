@@ -2297,4 +2297,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String complianceNeedsWork(String platform) {
     return '$platform 向けに修正が必要です';
   }
+
+  @override
+  String get compareTitle => '比較';
+
+  @override
+  String get filtersTitle => 'フィルター';
+
+  @override
+  String get filtersIntensity => '強さ';
 }

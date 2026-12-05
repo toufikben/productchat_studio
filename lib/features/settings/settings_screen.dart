@@ -301,7 +301,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final selected = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('Language'),
+        title: Text(AppLocalizations.of(context).settingsLanguage),
         children: [
           for (final code in const [
             'en',

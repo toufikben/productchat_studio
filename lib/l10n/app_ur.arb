@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "سفید پس منظر پر ہموار کریں",
   "fidelityTitle": "پروڈکٹ کی جانچ",
   "fidelityShowDetails": "تفصیلات دکھائیں",
-  "complianceNeedsWork": "{platform} کے لیے کچھ درست کرنا ہے"
+  "complianceNeedsWork": "{platform} کے لیے کچھ درست کرنا ہے",
+  "compareTitle": "موازنہ",
+  "filtersTitle": "فلٹرز",
+  "filtersIntensity": "شدت"
 }

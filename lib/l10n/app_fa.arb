@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "روی پس‌زمینه سفید تخت کنید",
   "fidelityTitle": "بررسی محصول",
   "fidelityShowDetails": "نمایش جزئیات",
-  "complianceNeedsWork": "چند مورد برای {platform} باید اصلاح شود"
+  "complianceNeedsWork": "چند مورد برای {platform} باید اصلاح شود",
+  "compareTitle": "مقایسه",
+  "filtersTitle": "فیلترها",
+  "filtersIntensity": "شدت"
 }

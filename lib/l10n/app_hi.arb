@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "सफ़ेद बैकग्राउंड पर समतल करें",
   "fidelityTitle": "उत्पाद जाँच",
   "fidelityShowDetails": "विवरण दिखाएँ",
-  "complianceNeedsWork": "{platform} के लिए कुछ सुधारने योग्य है"
+  "complianceNeedsWork": "{platform} के लिए कुछ सुधारने योग्य है",
+  "compareTitle": "तुलना करें",
+  "filtersTitle": "फ़िल्टर",
+  "filtersIntensity": "तीव्रता"
 }

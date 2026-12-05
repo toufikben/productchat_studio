@@ -719,5 +719,8 @@
   "complianceFixFlattenWhite": "Объединить с белым фоном",
   "fidelityTitle": "Проверка товара",
   "fidelityShowDetails": "Показать подробности",
-  "complianceNeedsWork": "Есть что исправить для {platform}"
+  "complianceNeedsWork": "Есть что исправить для {platform}",
+  "compareTitle": "Сравнить",
+  "filtersTitle": "Фильтры",
+  "filtersIntensity": "Интенсивность"
 }
