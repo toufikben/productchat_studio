@@ -504,7 +504,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get complianceCheck => 'जांचें';
 
   @override
-  String get compliancePassed => 'पास';
+  String compliancePassed(String platform) {
+    return '$platform के लिए तैयार';
+  }
 
   @override
   String get complianceIssues => 'समस्याएं मिलीं';
@@ -2230,5 +2232,123 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return 'प्रक्रिया का एक चरण विफल रहा: $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return 'रंग $percent% बदला';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return 'उत्पाद की रूपरेखा $percent% बदली';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return 'उत्पाद का अनुपात $percent% बदला';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return 'किनारों का विवरण $percent% बदला';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'प्रकाश $percent% बदला';
+  }
+
+  @override
+  String get fidelityDecode => 'संपादित छवि पढ़ी नहीं जा सकी।';
+
+  @override
+  String get fidelityFailed => 'उत्पाद जाँच नहीं चल सकी।';
+
+  @override
+  String get fidelityOk => 'उत्पाद अपरिवर्तित दिखता है।';
+
+  @override
+  String get fidelityChangedTitle => 'संपादन ने उत्पाद बदल दिया';
+
+  @override
+  String get complianceIssueDecode => 'छवि पढ़ी नहीं जा सकी।';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return 'वर्तमान $width×$height। कम से कम ${minSize}px आवश्यक।';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return 'अनुशंसित: ${recommended}px।';
+  }
+
+  @override
+  String get complianceIssueNotSquare => 'वर्गाकार (1:1) छवि बेहतर है।';
+
+  @override
+  String get complianceIssueBgNotWhite =>
+      'बैकग्राउंड शुद्ध सफ़ेद (255,255,255) नहीं है।';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return 'उत्पाद $percent% भरता है। Amazon को $required%+ चाहिए।';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'फ़ाइल $mb MB है। $limit MB से कम अनुशंसित है।';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return '$expected अपेक्षित, $got मिला।';
+  }
+
+  @override
+  String get complianceIssueTransparentBg =>
+      'PNG में पारदर्शी क्षेत्र हैं, जो सफ़ेद बैकग्राउंड में मान्य नहीं हैं।';
+
+  @override
+  String complianceFixResize(int size) {
+    return '$size×$size में आकार बदलें';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return '$size×$size तक बड़ा करें';
+  }
+
+  @override
+  String get complianceFixCropSquare => 'वर्ग में क्रॉप करें';
+
+  @override
+  String get complianceFixReplaceBg => 'बैकग्राउंड हटाएँ या बदलें';
+
+  @override
+  String get complianceFixCropCloser =>
+      'करीब से क्रॉप करें या उत्पाद बड़ा करें';
+
+  @override
+  String get complianceFixCompress => 'छवि संपीड़ित करें';
+
+  @override
+  String complianceFixReformat(String format) {
+    return '$format के रूप में निर्यात करें';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => 'सफ़ेद बैकग्राउंड पर समतल करें';
+
+  @override
+  String get fidelityTitle => 'उत्पाद जाँच';
+
+  @override
+  String get fidelityShowDetails => 'विवरण दिखाएँ';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return '$platform के लिए कुछ सुधारने योग्य है';
   }
 }

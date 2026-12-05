@@ -505,7 +505,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get complianceCheck => 'Periksa';
 
   @override
-  String get compliancePassed => 'Lulus';
+  String compliancePassed(String platform) {
+    return 'Siap untuk $platform';
+  }
 
   @override
   String get complianceIssues => 'Masalah ditemukan';
@@ -2233,5 +2235,124 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return 'Satu langkah pemrosesan gagal: $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return 'Warna bergeser $percent%';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return 'Garis luar produk berubah $percent%';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return 'Proporsi produk berubah $percent%';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return 'Detail tepi berubah $percent%';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'Pencahayaan bergeser $percent%';
+  }
+
+  @override
+  String get fidelityDecode => 'Gambar hasil suntingan tidak dapat dibaca.';
+
+  @override
+  String get fidelityFailed => 'Pemeriksaan produk tidak dapat dijalankan.';
+
+  @override
+  String get fidelityOk => 'Produk tampak tidak berubah.';
+
+  @override
+  String get fidelityChangedTitle => 'Suntingan mengubah produk';
+
+  @override
+  String get complianceIssueDecode => 'Gambar tidak dapat dibaca.';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return 'Saat ini $width×$height. Minimal ${minSize}px diperlukan.';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return 'Disarankan: ${recommended}px.';
+  }
+
+  @override
+  String get complianceIssueNotSquare =>
+      'Gambar persegi (1:1) lebih disarankan.';
+
+  @override
+  String get complianceIssueBgNotWhite =>
+      'Latar bukan putih murni (255,255,255).';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return 'Produk mengisi $percent%. Amazon meminta $required%+.';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'Berkas $mb MB. Disarankan di bawah $limit MB.';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return 'Diharapkan $expected, didapat $got.';
+  }
+
+  @override
+  String get complianceIssueTransparentBg =>
+      'PNG memiliki area transparan, yang tidak diperbolehkan latar putih.';
+
+  @override
+  String complianceFixResize(int size) {
+    return 'Ubah ukuran ke $size×$size';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return 'Perbesar ke $size×$size';
+  }
+
+  @override
+  String get complianceFixCropSquare => 'Pangkas menjadi persegi';
+
+  @override
+  String get complianceFixReplaceBg => 'Hapus atau ganti latar';
+
+  @override
+  String get complianceFixCropCloser =>
+      'Pangkas lebih dekat atau perbesar produk';
+
+  @override
+  String get complianceFixCompress => 'Kompres gambar';
+
+  @override
+  String complianceFixReformat(String format) {
+    return 'Ekspor sebagai $format';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => 'Ratakan ke latar putih';
+
+  @override
+  String get fidelityTitle => 'Pemeriksaan produk';
+
+  @override
+  String get fidelityShowDetails => 'Tampilkan detail';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return 'Ada yang perlu diperbaiki untuk $platform';
   }
 }

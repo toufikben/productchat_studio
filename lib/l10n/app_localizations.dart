@@ -1107,8 +1107,8 @@ abstract class AppLocalizations {
   /// No description provided for @compliancePassed.
   ///
   /// In en, this message translates to:
-  /// **'Passed'**
-  String get compliancePassed;
+  /// **'Ready for {platform}'**
+  String compliancePassed(String platform);
 
   /// No description provided for @complianceIssues.
   ///
@@ -4271,6 +4271,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A step in the pipeline failed: {step}'**
   String smartErrStep(String step);
+
+  /// No description provided for @fidelityColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour shifted by {percent}%'**
+  String fidelityColor(int percent);
+
+  /// No description provided for @fidelitySilhouette.
+  ///
+  /// In en, this message translates to:
+  /// **'Product outline changed by {percent}%'**
+  String fidelitySilhouette(int percent);
+
+  /// No description provided for @fidelityAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'Product proportions changed by {percent}%'**
+  String fidelityAspect(int percent);
+
+  /// No description provided for @fidelityEdges.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge detail changed by {percent}%'**
+  String fidelityEdges(int percent);
+
+  /// No description provided for @fidelityLighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Lighting shifted by {percent}%'**
+  String fidelityLighting(int percent);
+
+  /// No description provided for @fidelityDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'The edited image could not be read back.'**
+  String get fidelityDecode;
+
+  /// No description provided for @fidelityFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The product check could not run.'**
+  String get fidelityFailed;
+
+  /// No description provided for @fidelityOk.
+  ///
+  /// In en, this message translates to:
+  /// **'The product looks unchanged.'**
+  String get fidelityOk;
+
+  /// No description provided for @fidelityChangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The edit changed the product'**
+  String get fidelityChangedTitle;
+
+  /// No description provided for @complianceIssueDecode.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be read.'**
+  String get complianceIssueDecode;
+
+  /// No description provided for @complianceIssueDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Current {width}×{height}. At least {minSize}px is required.'**
+  String complianceIssueDimensions(int width, int height, int minSize);
+
+  /// No description provided for @complianceIssueDimensionsSuboptimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended: {recommended}px.'**
+  String complianceIssueDimensionsSuboptimal(int recommended);
+
+  /// No description provided for @complianceIssueNotSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'A square (1:1) image is preferred.'**
+  String get complianceIssueNotSquare;
+
+  /// No description provided for @complianceIssueBgNotWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'The background is not pure white (255,255,255).'**
+  String get complianceIssueBgNotWhite;
+
+  /// No description provided for @complianceIssueLowCoverage.
+  ///
+  /// In en, this message translates to:
+  /// **'The product fills {percent}%. Amazon requires {required}%+.'**
+  String complianceIssueLowCoverage(int percent, int required);
+
+  /// No description provided for @complianceIssueFileSize.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is {mb} MB. Under {limit} MB is recommended.'**
+  String complianceIssueFileSize(String mb, int limit);
+
+  /// No description provided for @complianceIssueFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected {expected}, got {got}.'**
+  String complianceIssueFormat(String expected, String got);
+
+  /// No description provided for @complianceIssueTransparentBg.
+  ///
+  /// In en, this message translates to:
+  /// **'The PNG has transparent areas, which a white background does not allow.'**
+  String get complianceIssueTransparentBg;
+
+  /// No description provided for @complianceFixResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Resize to {size}×{size}'**
+  String complianceFixResize(int size);
+
+  /// No description provided for @complianceFixUpscale.
+  ///
+  /// In en, this message translates to:
+  /// **'Upscale to {size}×{size}'**
+  String complianceFixUpscale(int size);
+
+  /// No description provided for @complianceFixCropSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop to a square'**
+  String get complianceFixCropSquare;
+
+  /// No description provided for @complianceFixReplaceBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or replace the background'**
+  String get complianceFixReplaceBg;
+
+  /// No description provided for @complianceFixCropCloser.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop closer or enlarge the product'**
+  String get complianceFixCropCloser;
+
+  /// No description provided for @complianceFixCompress.
+  ///
+  /// In en, this message translates to:
+  /// **'Compress the image'**
+  String get complianceFixCompress;
+
+  /// No description provided for @complianceFixReformat.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as {format}'**
+  String complianceFixReformat(String format);
+
+  /// No description provided for @complianceFixFlattenWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Flatten onto a white background'**
+  String get complianceFixFlattenWhite;
+
+  /// No description provided for @fidelityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Product check'**
+  String get fidelityTitle;
+
+  /// No description provided for @fidelityShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get fidelityShowDetails;
+
+  /// No description provided for @complianceNeedsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Some things to fix for {platform}'**
+  String complianceNeedsWork(String platform);
 }
 
 class _AppLocalizationsDelegate

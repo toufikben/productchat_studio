@@ -263,8 +263,9 @@ void main() {
           'Essayez une retouche plus légère.',
       'hi': 'परिणाम ने उत्पाद को बहुत बदल दिया, इसलिए सहेजा नहीं गया। छोटा '
           'संपादन आज़माएँ।',
-      'id': 'Hasil terlalu mengubah produk, jadi tidak disimpan. Coba suntingan '
-          'lebih kecil.',
+      'id':
+          'Hasil terlalu mengubah produk, jadi tidak disimpan. Coba suntingan '
+              'lebih kecil.',
       'it': 'Il risultato ha modificato troppo il prodotto, quindi non è stato '
           'salvato. Prova una modifica più lieve.',
       'ja': '結果が商品を変えすぎたため保存しませんでした。より小さな編集を'
@@ -328,8 +329,22 @@ void main() {
   var added = 0;
 
   for (final locale in const [
-    'en', 'ar', 'de', 'es', 'fa', 'fr', 'hi', 'id',
-    'it', 'ja', 'ko', 'pt', 'ru', 'tr', 'ur', 'zh',
+    'en',
+    'ar',
+    'de',
+    'es',
+    'fa',
+    'fr',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'pt',
+    'ru',
+    'tr',
+    'ur',
+    'zh',
   ]) {
     final file = File('lib/l10n/app_$locale.arb');
     if (!file.existsSync()) {

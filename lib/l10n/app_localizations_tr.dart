@@ -504,7 +504,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get complianceCheck => 'Kontrol et';
 
   @override
-  String get compliancePassed => 'Geçti';
+  String compliancePassed(String platform) {
+    return '$platform için hazır';
+  }
 
   @override
   String get complianceIssues => 'Sorunlar bulundu';
@@ -2238,5 +2240,122 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return 'İşlemin bir adımı başarısız oldu: $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return 'Renk %$percent kaydı';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return 'Ürün dış hattı %$percent değişti';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return 'Ürün oranları %$percent değişti';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return 'Kenar ayrıntısı %$percent değişti';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'Aydınlatma %$percent kaydı';
+  }
+
+  @override
+  String get fidelityDecode => 'Düzenlenen görsel okunamadı.';
+
+  @override
+  String get fidelityFailed => 'Ürün denetimi çalıştırılamadı.';
+
+  @override
+  String get fidelityOk => 'Ürün değişmemiş görünüyor.';
+
+  @override
+  String get fidelityChangedTitle => 'Düzenleme ürünü değiştirdi';
+
+  @override
+  String get complianceIssueDecode => 'Görsel okunamadı.';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return 'Geçerli $width×$height. En az ${minSize}px gerekir.';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return 'Önerilen: ${recommended}px.';
+  }
+
+  @override
+  String get complianceIssueNotSquare => 'Kare (1:1) görsel tercih edilir.';
+
+  @override
+  String get complianceIssueBgNotWhite =>
+      'Arka plan saf beyaz (255,255,255) değil.';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return 'Ürün %$percent dolduruyor. Amazon %$required+ ister.';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'Dosya $mb MB. $limit MB altı önerilir.';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return '$expected beklendi, $got alındı.';
+  }
+
+  @override
+  String get complianceIssueTransparentBg =>
+      'PNG’de saydam alanlar var; beyaz arka plan buna izin vermez.';
+
+  @override
+  String complianceFixResize(int size) {
+    return '$size×$size olarak yeniden boyutlandır';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return '$size×$size olarak büyüt';
+  }
+
+  @override
+  String get complianceFixCropSquare => 'Kare olarak kırp';
+
+  @override
+  String get complianceFixReplaceBg => 'Arka planı kaldır veya değiştir';
+
+  @override
+  String get complianceFixCropCloser => 'Daha yakın kırp veya ürünü büyüt';
+
+  @override
+  String get complianceFixCompress => 'Görseli sıkıştır';
+
+  @override
+  String complianceFixReformat(String format) {
+    return '$format olarak dışa aktar';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => 'Beyaz arka plana düzleştir';
+
+  @override
+  String get fidelityTitle => 'Ürün denetimi';
+
+  @override
+  String get fidelityShowDetails => 'Ayrıntıları göster';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return '$platform için düzeltilecekler var';
   }
 }

@@ -502,7 +502,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get complianceCheck => 'チェック';
 
   @override
-  String get compliancePassed => '合格';
+  String compliancePassed(String platform) {
+    return '$platform の準備ができました';
+  }
 
   @override
   String get complianceIssues => '問題が見つかりました';
@@ -2179,5 +2181,120 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return '処理の一部が失敗しました: $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return '色が $percent% 変化しました';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return '商品の輪郭が $percent% 変化しました';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return '商品の比率が $percent% 変化しました';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return '輪郭のディテールが $percent% 変化しました';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'ライティングが $percent% 変化しました';
+  }
+
+  @override
+  String get fidelityDecode => '編集後の画像を読み込めませんでした。';
+
+  @override
+  String get fidelityFailed => '商品チェックを実行できませんでした。';
+
+  @override
+  String get fidelityOk => '商品は変わっていないようです。';
+
+  @override
+  String get fidelityChangedTitle => '編集で商品が変わりました';
+
+  @override
+  String get complianceIssueDecode => '画像を読み込めませんでした。';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return '現在 $width×$height。最低 ${minSize}px 必要です。';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return '推奨: ${recommended}px。';
+  }
+
+  @override
+  String get complianceIssueNotSquare => '正方形（1:1）の画像が推奨されます。';
+
+  @override
+  String get complianceIssueBgNotWhite => '背景が純白（255,255,255）ではありません。';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return '商品が $percent% を占めています。Amazon は $required% 以上を要求します。';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'ファイルは $mb MB です。$limit MB 未満が推奨されます。';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return '$expected が必要ですが $got です。';
+  }
+
+  @override
+  String get complianceIssueTransparentBg => 'PNG に透明部分があります。白背景では許可されません。';
+
+  @override
+  String complianceFixResize(int size) {
+    return '$size×$size にリサイズ';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return '$size×$size に拡大';
+  }
+
+  @override
+  String get complianceFixCropSquare => '正方形に切り抜く';
+
+  @override
+  String get complianceFixReplaceBg => '背景を削除または置き換える';
+
+  @override
+  String get complianceFixCropCloser => 'より近くで切り抜くか商品を大きくする';
+
+  @override
+  String get complianceFixCompress => '画像を圧縮する';
+
+  @override
+  String complianceFixReformat(String format) {
+    return '$format で書き出す';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => '白背景に合成する';
+
+  @override
+  String get fidelityTitle => '商品チェック';
+
+  @override
+  String get fidelityShowDetails => '詳細を表示';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return '$platform 向けに修正が必要です';
   }
 }

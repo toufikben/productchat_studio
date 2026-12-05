@@ -42,6 +42,13 @@ class SmartProcessingPlan {
   final bool inpaint;
   final bool fidelityCheck;
   final bool complianceCheck;
+
+  /// The marketplace whose image rules the compliance step checks against.
+  ///
+  /// Defaults to Amazon: it has the strictest rules of the five, so an image
+  /// that passes there passes elsewhere, and a wrong default should over-ask
+  /// rather than under-check.
+  final PlatformSpec platform;
   final List<String> reasons;
   final List<OperationPlanStep> steps;
 
@@ -55,6 +62,7 @@ class SmartProcessingPlan {
     required this.inpaint,
     required this.fidelityCheck,
     required this.complianceCheck,
+    this.platform = PlatformSpec.amazon,
     required this.reasons,
     this.steps = const [],
   });
@@ -301,7 +309,7 @@ class SmartProductPhotoEngine {
       onStep?.call('compliance');
       compliance = await ComplianceService().check(
         current,
-        const PlatformSpec('Catalog', 512, recommendedSize: 2000),
+        processingPlan.platform,
       );
       completed.add('compliance');
     }
@@ -399,7 +407,8 @@ class SmartProductPhotoEngine {
     if (shadow) reasons.add('Product appears suitable for a contact shadow');
     if (replaceBackground)
       reasons.add('A deterministic local background was explicitly requested');
-    if (inpaint) reasons.add('A real mask was supplied and passed to LaMa');
+    if (inpaint)
+      reasons.add('A real mask was supplied and passed to inpainting');
     if (!remove && !enhance && !relight && !shadow)
       reasons.add('Image is already suitable; expensive stages are skipped');
     return SmartProcessingPlan(

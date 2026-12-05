@@ -507,7 +507,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get complianceCheck => 'Vérifier';
 
   @override
-  String get compliancePassed => 'Réussi';
+  String compliancePassed(String platform) {
+    return 'Prête pour $platform';
+  }
 
   @override
   String get complianceIssues => 'Problèmes détectés';
@@ -2264,5 +2266,125 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return 'Une étape du traitement a échoué : $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return 'Couleur décalée de $percent %';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return 'Contour du produit modifié de $percent %';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return 'Proportions du produit modifiées de $percent %';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return 'Détail des bords modifié de $percent %';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'Éclairage décalé de $percent %';
+  }
+
+  @override
+  String get fidelityDecode => 'L’image modifiée n’a pas pu être relue.';
+
+  @override
+  String get fidelityFailed =>
+      'La vérification du produit n’a pas pu s’exécuter.';
+
+  @override
+  String get fidelityOk => 'Le produit semble inchangé.';
+
+  @override
+  String get fidelityChangedTitle => 'La retouche a modifié le produit';
+
+  @override
+  String get complianceIssueDecode => 'L’image n’a pas pu être lue.';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return 'Actuel $width×$height. Au moins $minSize px requis.';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return 'Recommandé : $recommended px.';
+  }
+
+  @override
+  String get complianceIssueNotSquare =>
+      'Une image carrée (1:1) est préférable.';
+
+  @override
+  String get complianceIssueBgNotWhite =>
+      'Le fond n’est pas blanc pur (255,255,255).';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return 'Le produit occupe $percent %. Amazon exige $required %+.';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'Le fichier fait $mb Mo. Moins de $limit Mo est recommandé.';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return 'Attendu $expected, obtenu $got.';
+  }
+
+  @override
+  String get complianceIssueTransparentBg =>
+      'Le PNG comporte des zones transparentes, ce qu’un fond blanc n’autorise pas.';
+
+  @override
+  String complianceFixResize(int size) {
+    return 'Redimensionner en $size×$size';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return 'Agrandir en $size×$size';
+  }
+
+  @override
+  String get complianceFixCropSquare => 'Recadrer en carré';
+
+  @override
+  String get complianceFixReplaceBg => 'Supprimer ou remplacer le fond';
+
+  @override
+  String get complianceFixCropCloser =>
+      'Recadrer plus près ou agrandir le produit';
+
+  @override
+  String get complianceFixCompress => 'Compresser l’image';
+
+  @override
+  String complianceFixReformat(String format) {
+    return 'Exporter en $format';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => 'Aplatir sur un fond blanc';
+
+  @override
+  String get fidelityTitle => 'Vérification du produit';
+
+  @override
+  String get fidelityShowDetails => 'Afficher les détails';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return 'Quelques points à corriger pour $platform';
   }
 }

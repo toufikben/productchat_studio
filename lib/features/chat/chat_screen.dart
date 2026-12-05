@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/constants.dart';
+import '../../core/theme.dart';
 import '../../core/feature_flags.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/beta_badge.dart';
@@ -13,8 +14,11 @@ import '../../services/error_l10n.dart';
 import '../../models/edit_request.dart';
 import '../../services/operation_gate.dart';
 import '../../services/permission_service.dart';
+import '../../services/compliance_service.dart';
+import '../../services/product_fidelity_service.dart';
 import '../../services/smart_analysis_service.dart';
 import '../../services/smart_product_photo_engine.dart';
+import '../checkup/checkup_l10n.dart';
 import 'suggestion_l10n.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -36,6 +40,17 @@ class _ChatScreenState extends State<ChatScreen> {
   /// error colour: a pipeline working exactly as intended looked like it was
   /// failing the whole time.
   String? _step;
+
+  /// The product-identity check from the last successful run.
+  ///
+  /// The pipeline has always computed this and then dropped it, so the user was
+  /// told nothing about whether the edit preserved the product - the one claim
+  /// that separates a product tool from a filter.
+  FidelityResult? _fidelity;
+
+  /// The marketplace check from the last successful run, and which marketplace.
+  ComplianceResult? _compliance;
+  String? _compliancePlatform;
   bool _busy = false;
   AnalysisResult? _analysisResult;
 
@@ -130,6 +145,9 @@ class _ChatScreenState extends State<ChatScreen> {
       _busy = true;
       _error = null;
       _step = null;
+      _fidelity = null;
+      _compliance = null;
+      _compliancePlatform = null;
     });
     final result = await SmartProductPhotoEngine().run(
       image,
@@ -145,6 +163,9 @@ class _ChatScreenState extends State<ChatScreen> {
         _imagePath = result.outputPath;
         _analysisResult = null;
         _error = null;
+        _fidelity = result.fidelity;
+        _compliance = result.compliance;
+        _compliancePlatform = result.plan?.platform.name;
       } else {
         _error = localisedError(result.error, AppLocalizations.of(context),
             fallback: AppLocalizations.of(context).chatSmartFailed);
@@ -252,6 +273,19 @@ class _ChatScreenState extends State<ChatScreen> {
                       style: TextStyle(
                           color: Theme.of(context).colorScheme.error)),
                 ),
+              if (_fidelity != null && !_busy)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _FidelityCard(result: _fidelity!),
+                ),
+              if (_compliance != null && !_busy)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _ComplianceCard(
+                    result: _compliance!,
+                    platform: _compliancePlatform,
+                  ),
+                ),
               // Progress, not a failure: same slot, different colour, and the
               // step is worded here rather than by the service.
               if (_busy && _step != null && _error == null)
@@ -345,6 +379,207 @@ class _ChatScreenState extends State<ChatScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// What the product-identity check found.
+///
+/// Shown after every successful run because it is the useful claim: a filter
+/// can recolour anything, but "the product is still the product" is what a
+/// seller needs to know before publishing. The details stay collapsed unless
+/// something moved, so a clean result costs one line.
+class _FidelityCard extends StatefulWidget {
+  const _FidelityCard({required this.result});
+
+  final FidelityResult result;
+
+  @override
+  State<_FidelityCard> createState() => _FidelityCardState();
+}
+
+class _FidelityCardState extends State<_FidelityCard> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final r = widget.result;
+    final details = t.fidelityDetails(r);
+    final ok = r.status == FidelityStatus.pass;
+    final color = ok
+        ? AppColors.success
+        : r.status == FidelityStatus.warning
+            ? AppColors.warning
+            : AppColors.danger;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(ok ? Icons.verified_outlined : Icons.report_outlined,
+                  size: 16, color: color),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  t.fidelityHeadline(r),
+                  style: TextStyle(
+                      color: color, fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+              ),
+              if (details.isNotEmpty)
+                Semantics(
+                  button: true,
+                  label: t.fidelityShowDetails,
+                  child: InkWell(
+                    onTap: () => setState(() => _open = !_open),
+                    child: Icon(
+                      _open ? Icons.expand_less : Icons.expand_more,
+                      size: 18,
+                      color: color,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (_open)
+            Padding(
+              padding: const EdgeInsets.only(top: 8, left: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final line in details)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Text(line,
+                          style: TextStyle(
+                              fontSize: 11,
+                              color: Theme.of(context).colorScheme.onSurface)),
+                    ),
+                  if (r.status == FidelityStatus.reject)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(t.smartErrFidelity,
+                          style: TextStyle(
+                              fontSize: 11,
+                              color: Theme.of(context).colorScheme.error)),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What the marketplace check found, named for the marketplace it judged.
+///
+/// The pipeline ran this check and discarded the result, so a seller was never
+/// told that their export would be rejected for size, background or format. A
+/// pass costs one line; each blocking finding names itself and the fix.
+class _ComplianceCard extends StatefulWidget {
+  const _ComplianceCard({required this.result, this.platform});
+
+  final ComplianceResult result;
+  final String? platform;
+
+  @override
+  State<_ComplianceCard> createState() => _ComplianceCardState();
+}
+
+class _ComplianceCardState extends State<_ComplianceCard> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final r = widget.result;
+    final name = widget.platform ?? 'Amazon';
+    final color = r.passed ? AppColors.success : AppColors.warning;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(r.passed ? Icons.storefront_outlined : Icons.store_outlined,
+                  size: 16, color: color),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  r.passed
+                      ? t.compliancePassed(name)
+                      : t.complianceNeedsWork(name),
+                  style: TextStyle(
+                      color: color, fontSize: 12, fontWeight: FontWeight.w600),
+                ),
+              ),
+              if (r.issues.isNotEmpty)
+                Semantics(
+                  button: true,
+                  label: t.fidelityShowDetails,
+                  child: InkWell(
+                    onTap: () => setState(() => _open = !_open),
+                    child: Icon(
+                      _open ? Icons.expand_less : Icons.expand_more,
+                      size: 18,
+                      color: color,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          if (_open)
+            Padding(
+              padding: const EdgeInsets.only(top: 8, left: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final issue in r.issues)
+                    if (t.complianceIssueLabel(issue) case final label?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(label,
+                                style: TextStyle(
+                                    fontSize: 11,
+                                    color: issue.severity == 'error'
+                                        ? Theme.of(context).colorScheme.error
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .onSurface)),
+                            if (t.complianceFixLabel(issue) case final fix?)
+                              Text(fix,
+                                  style: TextStyle(
+                                      fontSize: 11,
+                                      fontStyle: FontStyle.italic,
+                                      color: AppColors.textTertiary)),
+                          ],
+                        ),
+                      ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

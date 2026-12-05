@@ -502,7 +502,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get complianceCheck => '检查';
 
   @override
-  String get compliancePassed => '通过';
+  String compliancePassed(String platform) {
+    return '已符合 $platform 要求';
+  }
 
   @override
   String get complianceIssues => '发现问题';
@@ -2172,5 +2174,120 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return '处理中的某个步骤失败：$step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return '颜色变化了 $percent%';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return '商品轮廓变化了 $percent%';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return '商品比例变化了 $percent%';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return '边缘细节变化了 $percent%';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return '光照变化了 $percent%';
+  }
+
+  @override
+  String get fidelityDecode => '无法读取编辑后的图片。';
+
+  @override
+  String get fidelityFailed => '无法执行商品检查。';
+
+  @override
+  String get fidelityOk => '商品看起来没有改变。';
+
+  @override
+  String get fidelityChangedTitle => '编辑改变了商品';
+
+  @override
+  String get complianceIssueDecode => '无法读取该图片。';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return '当前 $width×$height，至少需要 ${minSize}px。';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return '建议 ${recommended}px。';
+  }
+
+  @override
+  String get complianceIssueNotSquare => '建议使用正方形（1:1）图片。';
+
+  @override
+  String get complianceIssueBgNotWhite => '背景不是纯白色（255,255,255）。';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return '商品占 $percent%。Amazon 要求 $required% 以上。';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return '文件为 $mb MB，建议小于 $limit MB。';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return '需要 $expected，实际为 $got。';
+  }
+
+  @override
+  String get complianceIssueTransparentBg => 'PNG 包含透明区域，白色背景不允许这样。';
+
+  @override
+  String complianceFixResize(int size) {
+    return '调整为 $size×$size';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return '放大到 $size×$size';
+  }
+
+  @override
+  String get complianceFixCropSquare => '裁剪为正方形';
+
+  @override
+  String get complianceFixReplaceBg => '移除或替换背景';
+
+  @override
+  String get complianceFixCropCloser => '裁剪更近或放大商品';
+
+  @override
+  String get complianceFixCompress => '压缩图片';
+
+  @override
+  String complianceFixReformat(String format) {
+    return '导出为 $format';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => '合成到白色背景上';
+
+  @override
+  String get fidelityTitle => '商品检查';
+
+  @override
+  String get fidelityShowDetails => '显示详情';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return '有需要为 $platform 修正的地方';
   }
 }

@@ -176,7 +176,7 @@
   "complianceTitle": "Compliance Check",
   "complianceSelectPlatform": "Select platform",
   "complianceCheck": "Check",
-  "compliancePassed": "Passed",
+  "compliancePassed": "Ready for {platform}",
   "complianceIssues": "Issues found",
 
   "historyTitle": "History",
@@ -841,5 +841,79 @@
   "smartErrStep": "A step in the pipeline failed: {step}",
   "@smartErrStep": {
     "placeholders": {"step":{"type":"String"}}
+  },
+  "fidelityColor": "Colour shifted by {percent}%",
+  "fidelitySilhouette": "Product outline changed by {percent}%",
+  "fidelityAspect": "Product proportions changed by {percent}%",
+  "fidelityEdges": "Edge detail changed by {percent}%",
+  "fidelityLighting": "Lighting shifted by {percent}%",
+  "fidelityDecode": "The edited image could not be read back.",
+  "fidelityFailed": "The product check could not run.",
+  "fidelityOk": "The product looks unchanged.",
+  "fidelityChangedTitle": "The edit changed the product",
+  "complianceIssueDecode": "The image could not be read.",
+  "complianceIssueDimensions": "Current {width}×{height}. At least {minSize}px is required.",
+  "complianceIssueDimensionsSuboptimal": "Recommended: {recommended}px.",
+  "complianceIssueNotSquare": "A square (1:1) image is preferred.",
+  "complianceIssueBgNotWhite": "The background is not pure white (255,255,255).",
+  "complianceIssueLowCoverage": "The product fills {percent}%. Amazon requires {required}%+.",
+  "complianceIssueFileSize": "The file is {mb} MB. Under {limit} MB is recommended.",
+  "complianceIssueFormat": "Expected {expected}, got {got}.",
+  "complianceIssueTransparentBg": "The PNG has transparent areas, which a white background does not allow.",
+  "complianceFixResize": "Resize to {size}×{size}",
+  "complianceFixUpscale": "Upscale to {size}×{size}",
+  "complianceFixCropSquare": "Crop to a square",
+  "complianceFixReplaceBg": "Remove or replace the background",
+  "complianceFixCropCloser": "Crop closer or enlarge the product",
+  "complianceFixCompress": "Compress the image",
+  "complianceFixReformat": "Export as {format}",
+  "complianceFixFlattenWhite": "Flatten onto a white background",
+  "fidelityTitle": "Product check",
+  "fidelityShowDetails": "Show details",
+  "@fidelityColor": {
+    "placeholders": {"percent":{"type":"int"}}
+  },
+  "@fidelitySilhouette": {
+    "placeholders": {"percent":{"type":"int"}}
+  },
+  "@fidelityAspect": {
+    "placeholders": {"percent":{"type":"int"}}
+  },
+  "@fidelityEdges": {
+    "placeholders": {"percent":{"type":"int"}}
+  },
+  "@fidelityLighting": {
+    "placeholders": {"percent":{"type":"int"}}
+  },
+  "@complianceIssueDimensions": {
+    "placeholders": {"width":{"type":"int"},"height":{"type":"int"},"minSize":{"type":"int"}}
+  },
+  "@complianceIssueDimensionsSuboptimal": {
+    "placeholders": {"recommended":{"type":"int"}}
+  },
+  "@complianceIssueLowCoverage": {
+    "placeholders": {"percent":{"type":"int"},"required":{"type":"int"}}
+  },
+  "@complianceIssueFileSize": {
+    "placeholders": {"mb":{"type":"String"},"limit":{"type":"int"}}
+  },
+  "@complianceIssueFormat": {
+    "placeholders": {"expected":{"type":"String"},"got":{"type":"String"}}
+  },
+  "@complianceFixResize": {
+    "placeholders": {"size":{"type":"int"}}
+  },
+  "@complianceFixUpscale": {
+    "placeholders": {"size":{"type":"int"}}
+  },
+  "@complianceFixReformat": {
+    "placeholders": {"format":{"type":"String"}}
+  },
+  "complianceNeedsWork": "Some things to fix for {platform}",
+  "@compliancePassed": {
+    "placeholders": {"platform":{"type":"String"}}
+  },
+  "@complianceNeedsWork": {
+    "placeholders": {"platform":{"type":"String"}}
   }
 }

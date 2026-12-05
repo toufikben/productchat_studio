@@ -504,7 +504,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get complianceCheck => 'Проверить';
 
   @override
-  String get compliancePassed => 'Пройдено';
+  String compliancePassed(String platform) {
+    return 'Готово для $platform';
+  }
 
   @override
   String get complianceIssues => 'Найдены проблемы';
@@ -2239,5 +2241,122 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return 'Один из этапов обработки не удался: $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return 'Цвет изменился на $percent%';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return 'Контур товара изменился на $percent%';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return 'Пропорции товара изменились на $percent%';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return 'Детализация краёв изменилась на $percent%';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'Освещение изменилось на $percent%';
+  }
+
+  @override
+  String get fidelityDecode => 'Не удалось прочитать изменённое изображение.';
+
+  @override
+  String get fidelityFailed => 'Не удалось выполнить проверку товара.';
+
+  @override
+  String get fidelityOk => 'Товар выглядит неизменным.';
+
+  @override
+  String get fidelityChangedTitle => 'Правка изменила товар';
+
+  @override
+  String get complianceIssueDecode => 'Не удалось прочитать изображение.';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return 'Сейчас $width×$height. Требуется не менее ${minSize}px.';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return 'Рекомендуется: ${recommended}px.';
+  }
+
+  @override
+  String get complianceIssueNotSquare =>
+      'Предпочтительно квадратное изображение (1:1).';
+
+  @override
+  String get complianceIssueBgNotWhite => 'Фон не чисто белый (255,255,255).';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return 'Товар занимает $percent%. Amazon требует $required%+.';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'Размер файла $mb МБ. Рекомендуется меньше $limit МБ.';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return 'Ожидался $expected, получен $got.';
+  }
+
+  @override
+  String get complianceIssueTransparentBg =>
+      'В PNG есть прозрачные области — с белым фоном это недопустимо.';
+
+  @override
+  String complianceFixResize(int size) {
+    return 'Изменить размер до $size×$size';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return 'Увеличить до $size×$size';
+  }
+
+  @override
+  String get complianceFixCropSquare => 'Обрезать до квадрата';
+
+  @override
+  String get complianceFixReplaceBg => 'Удалить или заменить фон';
+
+  @override
+  String get complianceFixCropCloser => 'Обрезать ближе или увеличить товар';
+
+  @override
+  String get complianceFixCompress => 'Сжать изображение';
+
+  @override
+  String complianceFixReformat(String format) {
+    return 'Экспортировать в $format';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => 'Объединить с белым фоном';
+
+  @override
+  String get fidelityTitle => 'Проверка товара';
+
+  @override
+  String get fidelityShowDetails => 'Показать подробности';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return 'Есть что исправить для $platform';
   }
 }

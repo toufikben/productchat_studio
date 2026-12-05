@@ -504,7 +504,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get complianceCheck => 'چیک کریں';
 
   @override
-  String get compliancePassed => 'پاس';
+  String compliancePassed(String platform) {
+    return '$platform کے لیے تیار';
+  }
 
   @override
   String get complianceIssues => 'مسائل ملے';
@@ -2230,5 +2232,122 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String smartErrStep(String step) {
     return 'کارروائی کا ایک مرحلہ ناکام ہوا: $step';
+  }
+
+  @override
+  String fidelityColor(int percent) {
+    return 'رنگ $percent% بدل گیا';
+  }
+
+  @override
+  String fidelitySilhouette(int percent) {
+    return 'پروڈکٹ کا خاکہ $percent% بدلا';
+  }
+
+  @override
+  String fidelityAspect(int percent) {
+    return 'پروڈکٹ کے تناسب $percent% بدلے';
+  }
+
+  @override
+  String fidelityEdges(int percent) {
+    return 'کناروں کی تفصیل $percent% بدلی';
+  }
+
+  @override
+  String fidelityLighting(int percent) {
+    return 'روشنی $percent% بدلی';
+  }
+
+  @override
+  String get fidelityDecode => 'ترمیم شدہ تصویر پڑھی نہیں جا سکی۔';
+
+  @override
+  String get fidelityFailed => 'پروڈکٹ کی جانچ نہیں چل سکی۔';
+
+  @override
+  String get fidelityOk => 'پروڈکٹ ویسا ہی لگتا ہے۔';
+
+  @override
+  String get fidelityChangedTitle => 'ترمیم نے پروڈکٹ بدل دیا';
+
+  @override
+  String get complianceIssueDecode => 'تصویر پڑھی نہیں جا سکی۔';
+
+  @override
+  String complianceIssueDimensions(int width, int height, int minSize) {
+    return 'موجودہ $width×$height۔ کم از کم ${minSize}px درکار ہے۔';
+  }
+
+  @override
+  String complianceIssueDimensionsSuboptimal(int recommended) {
+    return 'تجویز کردہ: ${recommended}px۔';
+  }
+
+  @override
+  String get complianceIssueNotSquare => 'مربع (1:1) تصویر بہتر ہے۔';
+
+  @override
+  String get complianceIssueBgNotWhite =>
+      'پس منظر خالص سفید (255,255,255) نہیں ہے۔';
+
+  @override
+  String complianceIssueLowCoverage(int percent, int required) {
+    return 'پروڈکٹ $percent% بھرتی ہے۔ Amazon کو $required%+ درکار ہے۔';
+  }
+
+  @override
+  String complianceIssueFileSize(String mb, int limit) {
+    return 'فائل $mb MB ہے۔ $limit MB سے کم تجویز کردہ ہے۔';
+  }
+
+  @override
+  String complianceIssueFormat(String expected, String got) {
+    return '$expected متوقع، $got ملا۔';
+  }
+
+  @override
+  String get complianceIssueTransparentBg =>
+      'PNG میں شفاف حصے ہیں جو سفید پس منظر میں درست نہیں۔';
+
+  @override
+  String complianceFixResize(int size) {
+    return '$size×$size پر سائز بدلیں';
+  }
+
+  @override
+  String complianceFixUpscale(int size) {
+    return '$size×$size تک بڑا کریں';
+  }
+
+  @override
+  String get complianceFixCropSquare => 'مربع میں کاٹیں';
+
+  @override
+  String get complianceFixReplaceBg => 'پس منظر ہٹائیں یا بدلیں';
+
+  @override
+  String get complianceFixCropCloser => 'قریب سے کاٹیں یا پروڈکٹ بڑا کریں';
+
+  @override
+  String get complianceFixCompress => 'تصویر کو کمپریس کریں';
+
+  @override
+  String complianceFixReformat(String format) {
+    return '$format کے طور پر ایکسپورٹ کریں';
+  }
+
+  @override
+  String get complianceFixFlattenWhite => 'سفید پس منظر پر ہموار کریں';
+
+  @override
+  String get fidelityTitle => 'پروڈکٹ کی جانچ';
+
+  @override
+  String get fidelityShowDetails => 'تفصیلات دکھائیں';
+
+  @override
+  String complianceNeedsWork(String platform) {
+    return '$platform کے لیے کچھ درست کرنا ہے';
   }
 }

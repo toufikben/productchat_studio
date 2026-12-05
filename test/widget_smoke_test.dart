@@ -31,7 +31,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
-    final directory = await Directory.systemTemp.createTemp('productchat-widget-');
+    final directory =
+        await Directory.systemTemp.createTemp('productchat-widget-');
     Hive.init(directory.path);
     await Hive.openBox<dynamic>('settings');
     await Hive.openBox<dynamic>('payments');
@@ -43,7 +44,8 @@ void main() {
     await Hive.close();
   });
 
-  testWidgets('Paywall renders all plan sections without initializing Play Billing',
+  testWidgets(
+      'Paywall renders all plan sections without initializing Play Billing',
       (tester) async {
     final billing = BillingService(storage: StorageService());
 
@@ -65,7 +67,8 @@ void main() {
     billing.dispose();
   });
 
-  testWidgets('Settings renders Free status and navigation actions', (tester) async {
+  testWidgets('Settings renders Free status and navigation actions',
+      (tester) async {
     final billing = BillingService(storage: StorageService());
 
     await tester.pumpWidget(
@@ -83,7 +86,8 @@ void main() {
     billing.dispose();
   });
 
-  testWidgets('Batch screen renders the Pro gate for Free users', (tester) async {
+  testWidgets('Batch screen renders the Pro gate for Free users',
+      (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         child: localizedApp(const BatchScreen()),
@@ -96,15 +100,16 @@ void main() {
   });
 
   testWidgets('History screen renders its empty state', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: HistoryScreen()),
-    );
+    // The screen reads its title from AppLocalizations, so a bare MaterialApp
+    // would throw on the null lookup before the assertion ever ran.
+    await tester.pumpWidget(localizedApp(const HistoryScreen()));
 
     expect(find.text('History'), findsOneWidget);
     expect(find.text('No successful edits yet.'), findsOneWidget);
   });
 
-  testWidgets('Settings restore action reports no entitlement without Play Billing',
+  testWidgets(
+      'Settings restore action reports no entitlement without Play Billing',
       (tester) async {
     final billing = BillingService(storage: StorageService());
     await tester.pumpWidget(
