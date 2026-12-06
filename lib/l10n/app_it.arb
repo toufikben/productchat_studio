@@ -730,5 +730,7 @@
   "homeSectionDetail": "Dettaglio e nitidezza",
   "homeSectionText": "Testo e controlli",
   "actionPortraitCutout": "Ritaglia persona",
-  "actionBeautyLight": "Luce viso"
+  "actionBeautyLight": "Luce viso",
+  "actionTapToSelect": "Tocca per selezionare",
+  "tapToSelectHint": "Tocca l’oggetto da tenere. Viene ritagliato solo ciò che tocchi."
 }

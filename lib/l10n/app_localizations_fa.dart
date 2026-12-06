@@ -2386,4 +2386,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'نور چهره';
+
+  @override
+  String get actionTapToSelect => 'برای انتخاب ضربه بزنید';
+
+  @override
+  String get tapToSelectHint =>
+      'روی شیئی که می‌خواهید نگه دارید ضربه بزنید. فقط همان برش می‌خورد.';
 }

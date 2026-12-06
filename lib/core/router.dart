@@ -12,6 +12,7 @@ import '../features/chat/chat_studio_screen.dart';
 import '../features/chat/chat_history_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/editor/mask_painter_screen.dart';
+import '../features/editor/tap_to_select_screen.dart';
 import '../features/editor/presets_screen.dart';
 import '../features/editor/filters_screen.dart';
 import '../features/editor/compare_screen.dart';
@@ -81,6 +82,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           return path == null
               ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : MaskPainterScreen(imagePath: path);
+        },
+      ),
+      // Tap to select needs the photo before it opens: the gesture it collects
+      // is meaningless without one.
+      GoRoute(
+        path: '/tap-select',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : TapToSelectScreen(imagePath: path);
         },
       ),
       GoRoute(path: '/presets', builder: (_, __) => const PresetsScreen()),

@@ -2323,4 +2323,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get actionBeautyLight => '面部补光';
+
+  @override
+  String get actionTapToSelect => '点按选择';
+
+  @override
+  String get tapToSelectHint => '点按要保留的对象。只有您触碰的部分会被抠出。';
 }

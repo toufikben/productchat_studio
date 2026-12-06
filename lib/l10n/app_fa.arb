@@ -730,5 +730,7 @@
   "homeSectionDetail": "جزئیات و وضوح",
   "homeSectionText": "متن و بررسی‌ها",
   "actionPortraitCutout": "برش شخص",
-  "actionBeautyLight": "نور چهره"
+  "actionBeautyLight": "نور چهره",
+  "actionTapToSelect": "برای انتخاب ضربه بزنید",
+  "tapToSelectHint": "روی شیئی که می‌خواهید نگه دارید ضربه بزنید. فقط همان برش می‌خورد."
 }

@@ -730,5 +730,7 @@
   "homeSectionDetail": "Detail dan ketajaman",
   "homeSectionText": "Teks dan pemeriksaan",
   "actionPortraitCutout": "Potong orang",
-  "actionBeautyLight": "Cahaya wajah"
+  "actionBeautyLight": "Cahaya wajah",
+  "actionTapToSelect": "Ketuk untuk memilih",
+  "tapToSelectHint": "Ketuk objek yang ingin dipertahankan. Hanya yang Anda sentuh yang dipotong."
 }

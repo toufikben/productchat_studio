@@ -24,6 +24,7 @@ enum EditOp {
   faceBrighten,
   portraitCutout,
   beautyLight,
+  tapToSelect,
 }
 
 class EditRequest {

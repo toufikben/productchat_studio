@@ -4511,6 +4511,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Face light'**
   String get actionBeautyLight;
+
+  /// No description provided for @actionTapToSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to select'**
+  String get actionTapToSelect;
+
+  /// No description provided for @tapToSelectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the object you want to keep. Only what you touch is cut out.'**
+  String get tapToSelectHint;
 }
 
 class _AppLocalizationsDelegate

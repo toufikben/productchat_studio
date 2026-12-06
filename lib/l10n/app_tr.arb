@@ -730,5 +730,7 @@
   "homeSectionDetail": "Ayrıntı ve keskinlik",
   "homeSectionText": "Metin ve denetim",
   "actionPortraitCutout": "Kişiyi kes",
-  "actionBeautyLight": "Yüz ışığı"
+  "actionBeautyLight": "Yüz ışığı",
+  "actionTapToSelect": "Seçmek için dokun",
+  "tapToSelectHint": "Korumak istediğiniz nesneye dokunun. Yalnızca dokunduğunuz kısım kesilir."
 }

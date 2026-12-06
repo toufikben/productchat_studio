@@ -730,5 +730,7 @@
   "homeSectionDetail": "Detalle y nitidez",
   "homeSectionText": "Texto y comprobaciones",
   "actionPortraitCutout": "Recortar persona",
-  "actionBeautyLight": "Luz de rostro"
+  "actionBeautyLight": "Luz de rostro",
+  "actionTapToSelect": "Toca para seleccionar",
+  "tapToSelectHint": "Toca el objeto que quieres conservar. Solo se recorta lo que tocas."
 }

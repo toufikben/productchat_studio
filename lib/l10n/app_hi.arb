@@ -730,5 +730,7 @@
   "homeSectionDetail": "विवरण और स्पष्टता",
   "homeSectionText": "पाठ और जाँच",
   "actionPortraitCutout": "व्यक्ति काटें",
-  "actionBeautyLight": "चेहरे की रोशनी"
+  "actionBeautyLight": "चेहरे की रोशनी",
+  "actionTapToSelect": "चुनने के लिए टैप करें",
+  "tapToSelectHint": "जिस वस्तु को रखना है उसे टैप करें। केवल वही काटा जाएगा।"
 }

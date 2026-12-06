@@ -118,6 +118,10 @@ class OperationGate {
         // compositing is arithmetic, not another inference.
         EditOp.portraitCutout => AppConstants.creditsPerShadow,
         EditOp.beautyLight => AppConstants.creditsPerShadow,
+        // Two 768px graph runs - the encoder and the decoder - then a mask
+        // resample. The most expensive single operation here, priced with the
+        // upscalers rather than with the cheap single-pass ones.
+        EditOp.tapToSelect => AppConstants.creditsPerRelight,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

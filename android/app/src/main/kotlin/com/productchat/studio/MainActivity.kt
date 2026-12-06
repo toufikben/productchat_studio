@@ -8,6 +8,7 @@ import io.flutter.plugin.common.MethodChannel
 import com.productchat.studio.native.SeikaChannel
 import com.productchat.studio.native.ModelComparisonChannel
 import com.productchat.studio.native.MODNetChannel
+import com.productchat.studio.native.MagicTouchChannel
 import com.productchat.studio.native.MIGanChannel
 import com.productchat.studio.native.BiRefNetChannel
 import com.productchat.studio.native.LitertChannel
@@ -32,6 +33,9 @@ class MainActivity : FlutterActivity() {
         registerSafely("modnet") { register(flutterEngine, MODNetChannel.CHANNEL, MODNetChannel(this)) }
         // One bridge for every `.tflite` artifact. Registered once here rather
         // than per model, matching the design of the channel itself.
+        registerSafely("magictouch") {
+            register(flutterEngine, MagicTouchChannel.CHANNEL, MagicTouchChannel())
+        }
         registerSafely("litert") { register(flutterEngine, LitertChannel.CHANNEL, LitertChannel()) }
         registerSafely("comparison") { register(flutterEngine, ModelComparisonChannel.CHANNEL, ModelComparisonChannel(this)) }
         // MobileSAM was registered but had zero Dart callers; the point-prompted

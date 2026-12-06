@@ -730,5 +730,7 @@
   "homeSectionDetail": "تفصیل اور نفاست",
   "homeSectionText": "متن اور جانچ",
   "actionPortraitCutout": "شخص کاٹیں",
-  "actionBeautyLight": "چہرے کی روشنی"
+  "actionBeautyLight": "چہرے کی روشنی",
+  "actionTapToSelect": "منتخب کرنے کے لیے تھپتھپائیں",
+  "tapToSelectHint": "جس چیز کو رکھنا ہے اس پر تھپتھپائیں۔ صرف وہی کاٹا جائے گا۔"
 }

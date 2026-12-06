@@ -2419,4 +2419,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Gesichtslicht';
+
+  @override
+  String get actionTapToSelect => 'Antippen zum Auswählen';
+
+  @override
+  String get tapToSelectHint =>
+      'Tippe das Objekt an, das du behalten willst. Nur das Angetippte wird freigestellt.';
 }

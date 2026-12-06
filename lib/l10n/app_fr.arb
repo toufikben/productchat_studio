@@ -730,5 +730,7 @@
   "homeSectionDetail": "Détail et netteté",
   "homeSectionText": "Texte et vérifications",
   "actionPortraitCutout": "Détourer la personne",
-  "actionBeautyLight": "Lumière du visage"
+  "actionBeautyLight": "Lumière du visage",
+  "actionTapToSelect": "Touchez pour sélectionner",
+  "tapToSelectHint": "Touchez l’objet à conserver. Seul ce que vous touchez est détouré."
 }

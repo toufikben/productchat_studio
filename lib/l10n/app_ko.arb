@@ -730,5 +730,7 @@
   "homeSectionDetail": "세부와 선명도",
   "homeSectionText": "텍스트와 점검",
   "actionPortraitCutout": "인물 누끼",
-  "actionBeautyLight": "얼굴 조명"
+  "actionBeautyLight": "얼굴 조명",
+  "actionTapToSelect": "탭하여 선택",
+  "tapToSelectHint": "남기고 싶은 물체를 탭하세요. 탭한 부분만 잘립니다."
 }

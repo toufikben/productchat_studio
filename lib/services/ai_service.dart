@@ -23,6 +23,7 @@ import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
+import 'ai/magic_touch_service.dart';
 import 'ai/portrait_engine.dart';
 import 'ai/quality_engine.dart';
 import 'ai/restoration_service.dart';
@@ -239,6 +240,7 @@ class AiService {
   final FrameEngine _frame = FrameEngine();
   final FaceEngine _face = FaceEngine();
   final PortraitEngine _portrait = PortraitEngine();
+  final MagicTouchService _magicTouch = MagicTouchService();
 
   Future<EditResult> apply(
     String imagePath,
@@ -421,6 +423,24 @@ class AiService {
         return _portrait.beautyLight(
           imagePath,
           maxGain: (params['maxGain'] as num?)?.toDouble() ?? 0.45,
+        );
+
+      // Tap to select. Needs the tap, so unlike every other operation it cannot
+      // run without parameters - a missing point is a programming error, not a
+      // user error, and saying so is better than selecting the centre and
+      // presenting that as the user's choice.
+      case EditOp.tapToSelect:
+        final x = (params['x'] as num?)?.toDouble();
+        final y = (params['y'] as num?)?.toDouble();
+        if (x == null || y == null) {
+          return const EditResult.failure(
+              'TAP_TO_SELECT_NEEDS_POINT: x and y are required');
+        }
+        return _magicTouch.segment(
+          imagePath,
+          x: x,
+          y: y,
+          radius: (params['radius'] as num?)?.toDouble(),
         );
 
       // Fix C1/C2: export كان يقع في default ويُرجع فشلاً صامتاً.

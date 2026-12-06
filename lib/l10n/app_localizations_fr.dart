@@ -2420,4 +2420,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Lumière du visage';
+
+  @override
+  String get actionTapToSelect => 'Touchez pour sélectionner';
+
+  @override
+  String get tapToSelectHint =>
+      'Touchez l’objet à conserver. Seul ce que vous touchez est détouré.';
 }

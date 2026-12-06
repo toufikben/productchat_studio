@@ -228,6 +228,9 @@ class _HomeDashboard extends ConsumerWidget {
                     AppColors.primary, EditOp.searchableExport),
                 _HomeAction(Icons.person_outline, t.actionPortraitCutout,
                     AppColors.primaryGlow, EditOp.portraitCutout),
+                _HomeAction(Icons.touch_app_outlined, t.actionTapToSelect,
+                    AppColors.primary, null,
+                    route: '/tap-select'),
                 _HomeAction(Icons.face_retouching_natural, t.actionBeautyLight,
                     AppColors.warning, EditOp.beautyLight),
                 _HomeAction(Icons.grade_outlined, t.actionQuality,
@@ -380,10 +383,15 @@ class _HomeAction {
   final String label;
   final Color color;
 
-  /// The operation to run, or null when the tile only navigates.
+  /// The operation to run, or null when the tile does not run one directly.
   final EditOp? op;
 
-  const _HomeAction(this.icon, this.label, this.color, this.op);
+  /// A route to push after the photo is picked, for operations that need the
+  /// photo's own pixels before they can start - tap-to-select has to know where
+  /// the user touched, which cannot be collected before the image exists.
+  final String? route;
+
+  const _HomeAction(this.icon, this.label, this.color, this.op, {this.route});
 }
 
 /// A titled group of action tiles.
@@ -442,9 +450,11 @@ class _ActionSection extends ConsumerWidget {
                     icon: a.icon,
                     label: a.label,
                     color: a.color,
-                    onTap: () => a.op == null
-                        ? context.push('/models')
-                        : _run(context, a.op!),
+                    onTap: () => a.route != null
+                        ? _pickThenPush(context, a.route!)
+                        : a.op == null
+                            ? context.push('/models')
+                            : _run(context, a.op!),
                   ),
               ],
             );
@@ -527,4 +537,18 @@ Future<void> _run(
     return;
   }
   navigator.push('/editor', extra: result.outputPath);
+}
+
+/// Picks a photo, then opens [route] on it.
+///
+/// Separate from `_run` because the operation cannot be dispatched from here:
+/// tap-to-select needs a point inside the photo, and that gesture belongs on a
+/// screen that owns the image's coordinates.
+Future<void> _pickThenPush(BuildContext context, String route) async {
+  final picked = await ImagePicker().pickImage(
+    source: ImageSource.gallery,
+    imageQuality: 95,
+  );
+  if (picked == null || !context.mounted) return;
+  context.push(route, extra: picked.path);
 }

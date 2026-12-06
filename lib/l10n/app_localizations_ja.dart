@@ -2330,4 +2330,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get actionBeautyLight => '顔の明かり';
+
+  @override
+  String get actionTapToSelect => 'タップして選択';
+
+  @override
+  String get tapToSelectHint => '残したいものをタップしてください。触れた部分だけが切り抜かれます。';
 }

@@ -2368,4 +2368,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'إضاءة الوجه';
+
+  @override
+  String get actionTapToSelect => 'اختر بالنقر';
+
+  @override
+  String get tapToSelectHint =>
+      'انقر على الشيء الذي تريد الإبقاء عليه. يُقص ما تلمسه فقط.';
 }

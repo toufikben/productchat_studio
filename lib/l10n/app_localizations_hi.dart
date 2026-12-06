@@ -2384,4 +2384,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'चेहरे की रोशनी';
+
+  @override
+  String get actionTapToSelect => 'चुनने के लिए टैप करें';
+
+  @override
+  String get tapToSelectHint =>
+      'जिस वस्तु को रखना है उसे टैप करें। केवल वही काटा जाएगा।';
 }

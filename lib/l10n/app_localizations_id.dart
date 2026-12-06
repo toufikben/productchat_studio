@@ -2388,4 +2388,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Cahaya wajah';
+
+  @override
+  String get actionTapToSelect => 'Ketuk untuk memilih';
+
+  @override
+  String get tapToSelectHint =>
+      'Ketuk objek yang ingin dipertahankan. Hanya yang Anda sentuh yang dipotong.';
 }

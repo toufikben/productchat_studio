@@ -2332,4 +2332,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get actionBeautyLight => '얼굴 조명';
+
+  @override
+  String get actionTapToSelect => '탭하여 선택';
+
+  @override
+  String get tapToSelectHint => '남기고 싶은 물체를 탭하세요. 탭한 부분만 잘립니다.';
 }

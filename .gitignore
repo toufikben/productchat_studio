@@ -97,3 +97,6 @@ commitmsg.txt
 # file limit, so committing one makes every later push fail.
 /apk/
 *.apk
+
+# Scratch commit message file
+commitmsg.txt

@@ -2383,4 +2383,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'چہرے کی روشنی';
+
+  @override
+  String get actionTapToSelect => 'منتخب کرنے کے لیے تھپتھپائیں';
+
+  @override
+  String get tapToSelectHint =>
+      'جس چیز کو رکھنا ہے اس پر تھپتھپائیں۔ صرف وہی کاٹا جائے گا۔';
 }

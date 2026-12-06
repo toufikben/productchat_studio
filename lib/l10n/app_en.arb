@@ -926,5 +926,7 @@
   "homeSectionDetail": "Detail and sharpness",
   "homeSectionText": "Text and checks",
   "actionPortraitCutout": "Person cut-out",
-  "actionBeautyLight": "Face light"
+  "actionBeautyLight": "Face light",
+  "actionTapToSelect": "Tap to select",
+  "tapToSelectHint": "Tap the object you want to keep. Only what you touch is cut out."
 }

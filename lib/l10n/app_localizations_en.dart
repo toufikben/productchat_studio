@@ -2390,4 +2390,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Face light';
+
+  @override
+  String get actionTapToSelect => 'Tap to select';
+
+  @override
+  String get tapToSelectHint =>
+      'Tap the object you want to keep. Only what you touch is cut out.';
 }

@@ -730,5 +730,7 @@
   "homeSectionDetail": "Детали и резкость",
   "homeSectionText": "Текст и проверки",
   "actionPortraitCutout": "Вырезать человека",
-  "actionBeautyLight": "Свет лица"
+  "actionBeautyLight": "Свет лица",
+  "actionTapToSelect": "Нажмите, чтобы выбрать",
+  "tapToSelectHint": "Нажмите на объект, который нужно оставить. Вырезается только он."
 }

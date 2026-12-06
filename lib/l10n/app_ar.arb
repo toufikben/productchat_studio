@@ -730,5 +730,7 @@
   "homeSectionDetail": "التفاصيل والحدّة",
   "homeSectionText": "النصوص والفحوص",
   "actionPortraitCutout": "قص الشخص",
-  "actionBeautyLight": "إضاءة الوجه"
+  "actionBeautyLight": "إضاءة الوجه",
+  "actionTapToSelect": "اختر بالنقر",
+  "tapToSelectHint": "انقر على الشيء الذي تريد الإبقاء عليه. يُقص ما تلمسه فقط."
 }

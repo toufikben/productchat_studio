@@ -730,5 +730,7 @@
   "homeSectionDetail": "Details und Schärfe",
   "homeSectionText": "Text und Prüfungen",
   "actionPortraitCutout": "Person freistellen",
-  "actionBeautyLight": "Gesichtslicht"
+  "actionBeautyLight": "Gesichtslicht",
+  "actionTapToSelect": "Antippen zum Auswählen",
+  "tapToSelectHint": "Tippe das Objekt an, das du behalten willst. Nur das Angetippte wird freigestellt."
 }

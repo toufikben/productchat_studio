@@ -2391,4 +2391,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Yüz ışığı';
+
+  @override
+  String get actionTapToSelect => 'Seçmek için dokun';
+
+  @override
+  String get tapToSelectHint =>
+      'Korumak istediğiniz nesneye dokunun. Yalnızca dokunduğunuz kısım kesilir.';
 }

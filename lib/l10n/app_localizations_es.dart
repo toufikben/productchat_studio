@@ -2406,4 +2406,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Luz de rostro';
+
+  @override
+  String get actionTapToSelect => 'Toca para seleccionar';
+
+  @override
+  String get tapToSelectHint =>
+      'Toca el objeto que quieres conservar. Solo se recorta lo que tocas.';
 }

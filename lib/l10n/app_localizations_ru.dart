@@ -2392,4 +2392,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get actionBeautyLight => 'Свет лица';
+
+  @override
+  String get actionTapToSelect => 'Нажмите, чтобы выбрать';
+
+  @override
+  String get tapToSelectHint =>
+      'Нажмите на объект, который нужно оставить. Вырезается только он.';
 }

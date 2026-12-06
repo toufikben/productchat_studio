@@ -730,5 +730,7 @@
   "homeSectionDetail": "ディテールとシャープさ",
   "homeSectionText": "テキストと検査",
   "actionPortraitCutout": "人物を切り抜く",
-  "actionBeautyLight": "顔の明かり"
+  "actionBeautyLight": "顔の明かり",
+  "actionTapToSelect": "タップして選択",
+  "tapToSelectHint": "残したいものをタップしてください。触れた部分だけが切り抜かれます。"
 }
