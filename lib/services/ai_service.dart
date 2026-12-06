@@ -24,6 +24,7 @@ import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
 import 'ai/magic_touch_service.dart';
+import 'ai/modnet_service.dart';
 import 'ai/portrait_engine.dart';
 import 'ai/quality_engine.dart';
 import 'ai/restoration_service.dart';
@@ -229,6 +230,7 @@ class AiService {
   final LightingEngine _lighting = LightingEngine();
   final MIGanService _migan = MIGanService();
   final BiRefNetService _birefnet = BiRefNetService();
+  final ModNetService _modnet = ModNetService();
   final WhiteBalanceEngine _whiteBalance = WhiteBalanceEngine();
   final ExportService _export = ExportService();
   final DepthEngine _depth = DepthEngine();
@@ -265,11 +267,22 @@ class AiService {
         // and Ultra (3) had no reference anywhere, so every quality level was
         // billed as `fast` (1). Price now tracks the work actually performed.
         final String quality = removeBgQuality.toLowerCase();
-        final EditResult result;
+        EditResult result;
         final int cost;
         switch (quality) {
           case 'fast':
-            result = await _border.removeBg(imagePath);
+            // MODNet, not the PatchMatch border heuristic. PatchMatch samples
+            // the frame's edges and floods inwards: it is right for a product
+            // on a plain seamless background and wrong the moment the shot has
+            // any texture behind the product, and it has no model to fall back
+            // on. MODNet is 25.9MB, already in this pack, and was downloaded by
+            // every user without a single caller - the artifact was paid for
+            // and the heuristic answered. Falls back to the heuristic only when
+            // MODNet is absent, so a partial pack still cuts out something.
+            result = await _modnet.removeBg(imagePath);
+            if (!result.ok) {
+              result = await _border.removeBg(imagePath);
+            }
             cost = AppConstants.creditsPerBackgroundFast;
           case 'balanced':
             result = await _birefnet.removeBg(imagePath);

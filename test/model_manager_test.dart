@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:productchat_studio/models/edit_request.dart';
 import 'package:productchat_studio/services/model_manager.dart';
 
 /// A throwaway spec. The real catalogue lives in [ModelManager]; these tests
@@ -102,7 +103,24 @@ void main() {
     });
 
     test('a cut-out feature resolves to at least one artifact', () {
-      expect(ModelSpec.forFeature('removeBgPrecise'), isNotEmpty);
+      expect(ModelSpec.forFeature('removeBg'), isNotEmpty);
+    });
+
+    test('every advertised feature id is a real operation', () {
+      // `featureIds` is not decoration: it is what `forFeature` turns into a
+      // download prompt, so a name that no operation answers sends the user to
+      // fetch an artifact for a feature they cannot run. This catalogue had
+      // eleven such names - `studioShadow`, `removeBgPrecise`, `harmonize`,
+      // `ghostMannequin`, `extendCanvas` and six more - each of which resolved
+      // to a 25-114MB download behind an op that did not exist or was spelled
+      // differently in the enum. Comparing against the enum is the only check
+      // that cannot drift.
+      final ops = EditOp.values.map((o) => o.name).toSet();
+      for (final feature in ModelSpec.allFeatureIds) {
+        expect(ops, contains(feature),
+            reason: 'featureIds advertises "$feature" but no EditOp has that '
+                'name, so nothing can run it');
+      }
     });
 
     test('an unknown feature resolves to nothing, not to everything', () {

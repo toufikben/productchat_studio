@@ -110,10 +110,9 @@ class ModelSpec {
     runtime: ModelRuntime.onnx,
     pack: ModelPack.cutAndClean,
     featureIds: [
-      'removeBgPrecise',
-      'studioShadow',
-      'studioRelight',
-      'harmonize',
+      'removeBg',
+      'shadow',
+      'relight',
       'portraitBlur',
     ],
     minRamMb: 4096,
@@ -130,12 +129,7 @@ class ModelSpec {
     sizeBytes: 29546882,
     runtime: ModelRuntime.onnx,
     pack: ModelPack.cutAndClean,
-    featureIds: [
-      'removeObject',
-      'removeText',
-      'ghostMannequin',
-      'extendCanvas',
-    ],
+    featureIds: ['inpaint', 'removeText'],
     corePack: true,
   );
 
@@ -150,7 +144,7 @@ class ModelSpec {
     sizeBytes: 25888640,
     runtime: ModelRuntime.onnx,
     pack: ModelPack.cutAndClean,
-    featureIds: ['removeBgFast', 'removeBgPreview'],
+    featureIds: ['removeBg'],
     corePack: true,
   );
 
@@ -173,7 +167,7 @@ class ModelSpec {
     sizeBytes: 30525312,
     runtime: ModelRuntime.litertTask,
     pack: ModelPack.cutAndClean,
-    featureIds: ['tapToSelect', 'removeBgFast'],
+    featureIds: ['tapToSelect', 'removeBg'],
     corePack: true,
   );
 
@@ -191,7 +185,7 @@ class ModelSpec {
     sizeBytes: 6532768,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.cutAndClean,
-    featureIds: ['autoFrame', 'tapToSelect'],
+    featureIds: ['autoFrame'],
   );
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -217,7 +211,7 @@ class ModelSpec {
     sizeBytes: 27733680,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.lightAndDepth,
-    featureIds: ['portraitBlur', 'studioShadow', 'studioRelight', 'autoFrame'],
+    featureIds: ['portraitBlur', 'shadow', 'relight', 'autoFrame'],
     corePack: true,
   );
 
@@ -251,7 +245,7 @@ class ModelSpec {
     sizeBytes: 93820,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.lightAndDepth,
-    featureIds: ['lowLight', 'autoEnhance'],
+    featureIds: ['lowLight'],
   );
 
   /// Face detection. The anchor for every portrait feature: which face to
@@ -309,7 +303,7 @@ class ModelSpec {
     sizeBytes: 6448632,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.lightAndDepth,
-    featureIds: ['autoFrame', 'autoEnhance'],
+    featureIds: ['qualityCheck'],
   );
 
   static const nimaTechnical = ModelSpec(
@@ -321,7 +315,7 @@ class ModelSpec {
     sizeBytes: 6449632,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.lightAndDepth,
-    featureIds: ['autoEnhance', 'qualityCheck'],
+    featureIds: ['qualityCheck'],
   );
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -344,7 +338,7 @@ class ModelSpec {
     sizeBytes: 38314240,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.detail,
-    featureIds: ['deblur', 'denoise'],
+    featureIds: ['deblur'],
   );
 
   /// Faithful 4x upscale. Adds pixels without inventing detail, which is what
@@ -378,7 +372,7 @@ class ModelSpec {
     sizeBytes: 3549456,
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.detail,
-    featureIds: ['upscaleCrisp', 'autoEnhance'],
+    featureIds: ['upscaleCrisp'],
   );
 
   // ─────────────────────────────────────────────────────────────────────────
