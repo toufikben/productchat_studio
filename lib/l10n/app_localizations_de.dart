@@ -2451,4 +2451,40 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get backdropContactShadowHint =>
       'Lässt das Produkt auf einer Fläche stehen';
+
+  @override
+  String get actionPublish => 'Zum Verkauf vorbereiten';
+
+  @override
+  String get publishChoosePlatform => 'Bei welchem Marktplatz stellst du ein?';
+
+  @override
+  String get publishPrepare => 'Bild vorbereiten';
+
+  @override
+  String get publishWorking => 'Wird vorbereitet…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'Mindestens ${size}px an der langen Kante';
+  }
+
+  @override
+  String get publishRuleSquare => 'Quadrat (1:1) bevorzugt';
+
+  @override
+  String get publishRuleAnyShape => 'Jede Form erlaubt';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'Hintergrund $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return 'Unter $limit MB';
+  }
+
+  @override
+  String get publishOpenInEditor => 'Im Editor öffnen';
 }

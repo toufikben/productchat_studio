@@ -740,5 +740,18 @@
   "backdropCream": "क्रीम",
   "backdropCharcoal": "कोयला",
   "backdropContactShadow": "संपर्क छाया",
-  "backdropContactShadowHint": "उत्पाद को सतह पर खड़ा दिखाता है"
+  "backdropContactShadowHint": "उत्पाद को सतह पर खड़ा दिखाता है",
+  "actionPublish": "बिक्री के लिए तैयार करें",
+  "publishChoosePlatform": "आप किस मार्केटप्लेस पर लिस्ट कर रहे हैं?",
+  "publishPrepare": "छवि तैयार करें",
+  "publishWorking": "तैयार हो रहा है…",
+  "publishRuleSize": "लंबी भुजा पर कम से कम {size}px",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "वर्ग (1:1) पसंदीदा",
+  "publishRuleAnyShape": "कोई भी आकार स्वीकार्य",
+  "publishRuleBackground": "पृष्ठभूमि {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "{limit} MB से कम",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "एडिटर में खोलें"
 }

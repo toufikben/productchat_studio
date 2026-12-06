@@ -128,6 +128,12 @@ class OperationGate {
         // the common case: the whole job.
         EditOp.replaceBg =>
           AppConstants.creditsPerBackgroundPro + AppConstants.creditsPerShadow,
+        // Preparing a listing runs no model: it composites, pads, resamples and
+        // re-encodes. That is a full-image pass per pixel, the same work
+        // `qualityCheck` does, so it is priced with shadow - not at zero, which
+        // the gate reserves for export alone, the one operation that merely
+        // moves bytes.
+        EditOp.publish => AppConstants.creditsPerShadow,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

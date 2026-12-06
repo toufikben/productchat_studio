@@ -2424,4 +2424,40 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get backdropContactShadowHint =>
       'Создаёт впечатление, что товар стоит на поверхности';
+
+  @override
+  String get actionPublish => 'Подготовить к продаже';
+
+  @override
+  String get publishChoosePlatform => 'На какой площадке вы публикуете?';
+
+  @override
+  String get publishPrepare => 'Подготовить изображение';
+
+  @override
+  String get publishWorking => 'Подготовка…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'Не менее ${size}px по длинной стороне';
+  }
+
+  @override
+  String get publishRuleSquare => 'Предпочтительно квадрат (1:1)';
+
+  @override
+  String get publishRuleAnyShape => 'Любая форма подходит';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'Фон $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return 'Менее $limit МБ';
+  }
+
+  @override
+  String get publishOpenInEditor => 'Открыть в редакторе';
 }

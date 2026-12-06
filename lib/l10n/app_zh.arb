@@ -740,5 +740,18 @@
   "backdropCream": "米色",
   "backdropCharcoal": "炭灰色",
   "backdropContactShadow": "接触阴影",
-  "backdropContactShadowHint": "让商品看起来立在平面上"
+  "backdropContactShadowHint": "让商品看起来立在平面上",
+  "actionPublish": "准备发布",
+  "publishChoosePlatform": "你要发布到哪个平台？",
+  "publishPrepare": "处理图片",
+  "publishWorking": "正在处理…",
+  "publishRuleSize": "长边至少 {size}px",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "建议正方形（1:1）",
+  "publishRuleAnyShape": "不限形状",
+  "publishRuleBackground": "背景 {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "小于 {limit} MB",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "在编辑器中打开"
 }

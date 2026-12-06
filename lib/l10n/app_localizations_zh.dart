@@ -2353,4 +2353,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get backdropContactShadowHint => '让商品看起来立在平面上';
+
+  @override
+  String get actionPublish => '准备发布';
+
+  @override
+  String get publishChoosePlatform => '你要发布到哪个平台？';
+
+  @override
+  String get publishPrepare => '处理图片';
+
+  @override
+  String get publishWorking => '正在处理…';
+
+  @override
+  String publishRuleSize(int size) {
+    return '长边至少 ${size}px';
+  }
+
+  @override
+  String get publishRuleSquare => '建议正方形（1:1）';
+
+  @override
+  String get publishRuleAnyShape => '不限形状';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return '背景 $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return '小于 $limit MB';
+  }
+
+  @override
+  String get publishOpenInEditor => '在编辑器中打开';
 }

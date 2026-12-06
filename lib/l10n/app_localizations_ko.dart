@@ -2362,4 +2362,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get backdropContactShadowHint => '제품이 바닥에 놓인 것처럼 보이게 합니다';
+
+  @override
+  String get actionPublish => '판매용으로 준비';
+
+  @override
+  String get publishChoosePlatform => '어느 마켓에 올리시나요?';
+
+  @override
+  String get publishPrepare => '이미지 준비';
+
+  @override
+  String get publishWorking => '준비 중…';
+
+  @override
+  String publishRuleSize(int size) {
+    return '긴 변 ${size}px 이상';
+  }
+
+  @override
+  String get publishRuleSquare => '정사각형(1:1) 권장';
+
+  @override
+  String get publishRuleAnyShape => '어떤 비율도 허용';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return '배경 $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return '${limit}MB 이하';
+  }
+
+  @override
+  String get publishOpenInEditor => '편집기에서 열기';
 }

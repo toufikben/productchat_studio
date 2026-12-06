@@ -2360,4 +2360,40 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get backdropContactShadowHint => '商品が面の上に置かれているように見せます';
+
+  @override
+  String get actionPublish => '出品用に整える';
+
+  @override
+  String get publishChoosePlatform => 'どのマーケットプレイスに出品しますか？';
+
+  @override
+  String get publishPrepare => '画像を整える';
+
+  @override
+  String get publishWorking => '整えています…';
+
+  @override
+  String publishRuleSize(int size) {
+    return '長辺 ${size}px 以上';
+  }
+
+  @override
+  String get publishRuleSquare => '正方形（1:1）推奨';
+
+  @override
+  String get publishRuleAnyShape => 'どの形でも可';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return '背景 $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return '$limit MB 未満';
+  }
+
+  @override
+  String get publishOpenInEditor => 'エディタで開く';
 }

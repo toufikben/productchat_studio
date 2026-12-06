@@ -24,6 +24,7 @@ import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
 import 'ai/backdrop_service.dart';
+import 'ai/publication_service.dart';
 import 'ai/magic_touch_service.dart';
 import 'ai/modnet_service.dart';
 import 'ai/portrait_engine.dart';
@@ -233,6 +234,7 @@ class AiService {
   final BiRefNetService _birefnet = BiRefNetService();
   final ModNetService _modnet = ModNetService();
   final BackdropService _backdrop = BackdropService();
+  final PublicationService _publication = PublicationService();
   final WhiteBalanceEngine _whiteBalance = WhiteBalanceEngine();
   final ExportService _export = ExportService();
   final DepthEngine _depth = DepthEngine();
@@ -440,10 +442,6 @@ class AiService {
           maxGain: (params['maxGain'] as num?)?.toDouble() ?? 0.45,
         );
 
-      // Tap to select. Needs the tap, so unlike every other operation it cannot
-      // run without parameters - a missing point is a programming error, not a
-      // user error, and saying so is better than selecting the centre and
-      // presenting that as the user's choice.
       // Replace background. Takes a cut-out, not the original: the alpha is the
       // input, and handing this a flattened photo would composite an opaque
       // rectangle. When only a photo is given, the cut-out runs first so the
@@ -464,6 +462,16 @@ class AiService {
               (params['shadowStrength'] as num?)?.toDouble() ?? 0.35,
         );
 
+      case EditOp.publish:
+        return _publication.prepare(
+          imagePath,
+          platform: (params['platform'] as String?) ?? 'Amazon',
+        );
+
+      // Tap to select. Needs the tap, so unlike every other operation it cannot
+      // run without parameters - a missing point is a programming error, not a
+      // user error, and saying so is better than selecting the centre and
+      // presenting that as the user's choice.
       case EditOp.tapToSelect:
         final x = (params['x'] as num?)?.toDouble();
         final y = (params['y'] as num?)?.toDouble();

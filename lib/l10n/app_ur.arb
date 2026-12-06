@@ -740,5 +740,18 @@
   "backdropCream": "کریمی",
   "backdropCharcoal": "کوئلہ",
   "backdropContactShadow": "رابطہ سایہ",
-  "backdropContactShadowHint": "پروڈکٹ کو سطح پر کھڑا دکھاتا ہے"
+  "backdropContactShadowHint": "پروڈکٹ کو سطح پر کھڑا دکھاتا ہے",
+  "actionPublish": "فروخت کے لیے تیار کریں",
+  "publishChoosePlatform": "آپ کس مارکیٹ پلیس پر لسٹ کر رہے ہیں؟",
+  "publishPrepare": "تصویر تیار کریں",
+  "publishWorking": "تیار ہو رہا ہے…",
+  "publishRuleSize": "لمبی سمت میں کم از کم {size}px",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "مربع (1:1) بہتر ہے",
+  "publishRuleAnyShape": "کوئی بھی شکل قابل قبول",
+  "publishRuleBackground": "پس منظر {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "{limit} MB سے کم",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "ایڈیٹر میں کھولیں"
 }

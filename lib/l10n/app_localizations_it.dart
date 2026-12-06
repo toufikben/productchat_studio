@@ -2435,4 +2435,40 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get backdropContactShadowHint =>
       'Fa sembrare che il prodotto sia appoggiato su una superficie';
+
+  @override
+  String get actionPublish => 'Prepara per la vendita';
+
+  @override
+  String get publishChoosePlatform => 'Su quale marketplace pubblichi?';
+
+  @override
+  String get publishPrepare => 'Prepara l’immagine';
+
+  @override
+  String get publishWorking => 'Preparazione…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'Almeno ${size}px sul lato lungo';
+  }
+
+  @override
+  String get publishRuleSquare => 'Preferibile quadrato (1:1)';
+
+  @override
+  String get publishRuleAnyShape => 'Qualsiasi forma è accettata';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'Sfondo $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return 'Sotto $limit MB';
+  }
+
+  @override
+  String get publishOpenInEditor => 'Apri nell’editor';
 }

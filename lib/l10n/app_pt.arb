@@ -740,5 +740,18 @@
   "backdropCream": "Creme",
   "backdropCharcoal": "Carvão",
   "backdropContactShadow": "Sombra de contato",
-  "backdropContactShadowHint": "Faz o produto parecer apoiado numa superfície"
+  "backdropContactShadowHint": "Faz o produto parecer apoiado numa superfície",
+  "actionPublish": "Preparar para venda",
+  "publishChoosePlatform": "Em qual marketplace você vai publicar?",
+  "publishPrepare": "Preparar a imagem",
+  "publishWorking": "Preparando…",
+  "publishRuleSize": "Pelo menos {size}px no lado maior",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "Quadrado (1:1) preferido",
+  "publishRuleAnyShape": "Qualquer formato é aceito",
+  "publishRuleBackground": "Fundo {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "Menos de {limit} MB",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "Abrir no editor"
 }

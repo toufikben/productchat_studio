@@ -740,5 +740,18 @@
   "backdropCream": "크림",
   "backdropCharcoal": "차콜",
   "backdropContactShadow": "접지 그림자",
-  "backdropContactShadowHint": "제품이 바닥에 놓인 것처럼 보이게 합니다"
+  "backdropContactShadowHint": "제품이 바닥에 놓인 것처럼 보이게 합니다",
+  "actionPublish": "판매용으로 준비",
+  "publishChoosePlatform": "어느 마켓에 올리시나요?",
+  "publishPrepare": "이미지 준비",
+  "publishWorking": "준비 중…",
+  "publishRuleSize": "긴 변 {size}px 이상",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "정사각형(1:1) 권장",
+  "publishRuleAnyShape": "어떤 비율도 허용",
+  "publishRuleBackground": "배경 {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "{limit}MB 이하",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "편집기에서 열기"
 }

@@ -740,5 +740,18 @@
   "backdropCream": "Кремовый",
   "backdropCharcoal": "Угольный",
   "backdropContactShadow": "Контактная тень",
-  "backdropContactShadowHint": "Создаёт впечатление, что товар стоит на поверхности"
+  "backdropContactShadowHint": "Создаёт впечатление, что товар стоит на поверхности",
+  "actionPublish": "Подготовить к продаже",
+  "publishChoosePlatform": "На какой площадке вы публикуете?",
+  "publishPrepare": "Подготовить изображение",
+  "publishWorking": "Подготовка…",
+  "publishRuleSize": "Не менее {size}px по длинной стороне",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "Предпочтительно квадрат (1:1)",
+  "publishRuleAnyShape": "Любая форма подходит",
+  "publishRuleBackground": "Фон {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "Менее {limit} МБ",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "Открыть в редакторе"
 }

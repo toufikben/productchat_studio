@@ -740,5 +740,18 @@
   "backdropCream": "Krem",
   "backdropCharcoal": "Antrasit",
   "backdropContactShadow": "Temas gölgesi",
-  "backdropContactShadowHint": "Ürünü bir yüzeyin üzerinde duruyormuş gibi gösterir"
+  "backdropContactShadowHint": "Ürünü bir yüzeyin üzerinde duruyormuş gibi gösterir",
+  "actionPublish": "Satışa hazırla",
+  "publishChoosePlatform": "Hangi pazaryerinde listeliyorsunuz?",
+  "publishPrepare": "Görseli hazırla",
+  "publishWorking": "Hazırlanıyor…",
+  "publishRuleSize": "Uzun kenarda en az {size}px",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "Kare (1:1) tercih edilir",
+  "publishRuleAnyShape": "Her şekil kabul edilir",
+  "publishRuleBackground": "Arka plan {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "{limit} MB altında",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "Düzenleyicide aç"
 }

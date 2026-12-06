@@ -740,5 +740,18 @@
   "backdropCream": "Krem",
   "backdropCharcoal": "Arang",
   "backdropContactShadow": "Bayangan kontak",
-  "backdropContactShadowHint": "Membuat produk tampak berdiri di atas permukaan"
+  "backdropContactShadowHint": "Membuat produk tampak berdiri di atas permukaan",
+  "actionPublish": "Siapkan untuk dijual",
+  "publishChoosePlatform": "Di marketplace mana kamu akan menjual?",
+  "publishPrepare": "Siapkan gambar",
+  "publishWorking": "Menyiapkan…",
+  "publishRuleSize": "Minimal {size}px di sisi terpanjang",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "Lebih baik persegi (1:1)",
+  "publishRuleAnyShape": "Bentuk apa pun diterima",
+  "publishRuleBackground": "Latar {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "Di bawah {limit} MB",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "Buka di editor"
 }

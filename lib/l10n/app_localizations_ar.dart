@@ -2399,4 +2399,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backdropContactShadowHint => 'يجعل المنتج يبدو واقفاً على سطح';
+
+  @override
+  String get actionPublish => 'تجهيز للبيع';
+
+  @override
+  String get publishChoosePlatform => 'على أي متجر ستعرض المنتج؟';
+
+  @override
+  String get publishPrepare => 'تجهيز الصورة';
+
+  @override
+  String get publishWorking => 'جارٍ التجهيز…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'الحد الأدنى $size بكسل على الضلع الأطول';
+  }
+
+  @override
+  String get publishRuleSquare => 'يفضّل مربّع (1:1)';
+
+  @override
+  String get publishRuleAnyShape => 'أي شكل مقبول';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'الخلفية $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return 'أقل من $limit ميجابايت';
+  }
+
+  @override
+  String get publishOpenInEditor => 'فتح في المحرر';
 }

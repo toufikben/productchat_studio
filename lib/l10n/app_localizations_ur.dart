@@ -2414,4 +2414,40 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get backdropContactShadowHint => 'پروڈکٹ کو سطح پر کھڑا دکھاتا ہے';
+
+  @override
+  String get actionPublish => 'فروخت کے لیے تیار کریں';
+
+  @override
+  String get publishChoosePlatform => 'آپ کس مارکیٹ پلیس پر لسٹ کر رہے ہیں؟';
+
+  @override
+  String get publishPrepare => 'تصویر تیار کریں';
+
+  @override
+  String get publishWorking => 'تیار ہو رہا ہے…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'لمبی سمت میں کم از کم ${size}px';
+  }
+
+  @override
+  String get publishRuleSquare => 'مربع (1:1) بہتر ہے';
+
+  @override
+  String get publishRuleAnyShape => 'کوئی بھی شکل قابل قبول';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'پس منظر $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return '$limit MB سے کم';
+  }
+
+  @override
+  String get publishOpenInEditor => 'ایڈیٹر میں کھولیں';
 }

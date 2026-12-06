@@ -2418,4 +2418,40 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get backdropContactShadowHint =>
       'محصول را طوری نشان می‌دهد که روی سطح ایستاده است';
+
+  @override
+  String get actionPublish => 'آماده‌سازی برای فروش';
+
+  @override
+  String get publishChoosePlatform => 'در کدام بازارچه عرضه می‌کنید؟';
+
+  @override
+  String get publishPrepare => 'آماده‌سازی تصویر';
+
+  @override
+  String get publishWorking => 'در حال آماده‌سازی…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'حداقل $size پیکسل در ضلع بلندتر';
+  }
+
+  @override
+  String get publishRuleSquare => 'مربع (۱:۱) ترجیح داده می‌شود';
+
+  @override
+  String get publishRuleAnyShape => 'هر شکلی پذیرفته می‌شود';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'پس‌زمینه $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return 'کمتر از $limit مگابایت';
+  }
+
+  @override
+  String get publishOpenInEditor => 'باز کردن در ویرایشگر';
 }

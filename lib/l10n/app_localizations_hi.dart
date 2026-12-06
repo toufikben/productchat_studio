@@ -2415,4 +2415,41 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get backdropContactShadowHint => 'उत्पाद को सतह पर खड़ा दिखाता है';
+
+  @override
+  String get actionPublish => 'बिक्री के लिए तैयार करें';
+
+  @override
+  String get publishChoosePlatform =>
+      'आप किस मार्केटप्लेस पर लिस्ट कर रहे हैं?';
+
+  @override
+  String get publishPrepare => 'छवि तैयार करें';
+
+  @override
+  String get publishWorking => 'तैयार हो रहा है…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'लंबी भुजा पर कम से कम ${size}px';
+  }
+
+  @override
+  String get publishRuleSquare => 'वर्ग (1:1) पसंदीदा';
+
+  @override
+  String get publishRuleAnyShape => 'कोई भी आकार स्वीकार्य';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'पृष्ठभूमि $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return '$limit MB से कम';
+  }
+
+  @override
+  String get publishOpenInEditor => 'एडिटर में खोलें';
 }

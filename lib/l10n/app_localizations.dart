@@ -4571,6 +4571,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Makes the product look like it stands on a surface'**
   String get backdropContactShadowHint;
+
+  /// No description provided for @actionPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare for sale'**
+  String get actionPublish;
+
+  /// No description provided for @publishChoosePlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Which marketplace are you listing on?'**
+  String get publishChoosePlatform;
+
+  /// No description provided for @publishPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the image'**
+  String get publishPrepare;
+
+  /// No description provided for @publishWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing…'**
+  String get publishWorking;
+
+  /// No description provided for @publishRuleSize.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {size}px on the long edge'**
+  String publishRuleSize(int size);
+
+  /// No description provided for @publishRuleSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square (1:1) preferred'**
+  String get publishRuleSquare;
+
+  /// No description provided for @publishRuleAnyShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Any shape accepted'**
+  String get publishRuleAnyShape;
+
+  /// No description provided for @publishRuleBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background {hex}'**
+  String publishRuleBackground(String hex);
+
+  /// No description provided for @publishRuleFileSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Under {limit} MB'**
+  String publishRuleFileSize(int limit);
+
+  /// No description provided for @publishOpenInEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in editor'**
+  String get publishOpenInEditor;
 }
 
 class _AppLocalizationsDelegate

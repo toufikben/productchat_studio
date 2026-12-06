@@ -740,5 +740,18 @@
   "backdropCream": "クリーム",
   "backdropCharcoal": "チャコール",
   "backdropContactShadow": "接地影",
-  "backdropContactShadowHint": "商品が面の上に置かれているように見せます"
+  "backdropContactShadowHint": "商品が面の上に置かれているように見せます",
+  "actionPublish": "出品用に整える",
+  "publishChoosePlatform": "どのマーケットプレイスに出品しますか？",
+  "publishPrepare": "画像を整える",
+  "publishWorking": "整えています…",
+  "publishRuleSize": "長辺 {size}px 以上",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "正方形（1:1）推奨",
+  "publishRuleAnyShape": "どの形でも可",
+  "publishRuleBackground": "背景 {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "{limit} MB 未満",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "エディタで開く"
 }

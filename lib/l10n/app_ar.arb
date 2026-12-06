@@ -740,5 +740,18 @@
   "backdropCream": "كريمي",
   "backdropCharcoal": "فحمي",
   "backdropContactShadow": "ظل التلامس",
-  "backdropContactShadowHint": "يجعل المنتج يبدو واقفاً على سطح"
+  "backdropContactShadowHint": "يجعل المنتج يبدو واقفاً على سطح",
+  "actionPublish": "تجهيز للبيع",
+  "publishChoosePlatform": "على أي متجر ستعرض المنتج؟",
+  "publishPrepare": "تجهيز الصورة",
+  "publishWorking": "جارٍ التجهيز…",
+  "publishRuleSize": "الحد الأدنى {size} بكسل على الضلع الأطول",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "يفضّل مربّع (1:1)",
+  "publishRuleAnyShape": "أي شكل مقبول",
+  "publishRuleBackground": "الخلفية {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "أقل من {limit} ميجابايت",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "فتح في المحرر"
 }

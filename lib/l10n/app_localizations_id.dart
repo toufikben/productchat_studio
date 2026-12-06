@@ -2420,4 +2420,40 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get backdropContactShadowHint =>
       'Membuat produk tampak berdiri di atas permukaan';
+
+  @override
+  String get actionPublish => 'Siapkan untuk dijual';
+
+  @override
+  String get publishChoosePlatform => 'Di marketplace mana kamu akan menjual?';
+
+  @override
+  String get publishPrepare => 'Siapkan gambar';
+
+  @override
+  String get publishWorking => 'Menyiapkan…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'Minimal ${size}px di sisi terpanjang';
+  }
+
+  @override
+  String get publishRuleSquare => 'Lebih baik persegi (1:1)';
+
+  @override
+  String get publishRuleAnyShape => 'Bentuk apa pun diterima';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'Latar $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return 'Di bawah $limit MB';
+  }
+
+  @override
+  String get publishOpenInEditor => 'Buka di editor';
 }

@@ -936,5 +936,18 @@
   "backdropCream": "Cream",
   "backdropCharcoal": "Charcoal",
   "backdropContactShadow": "Contact shadow",
-  "backdropContactShadowHint": "Makes the product look like it stands on a surface"
+  "backdropContactShadowHint": "Makes the product look like it stands on a surface",
+  "actionPublish": "Prepare for sale",
+  "publishChoosePlatform": "Which marketplace are you listing on?",
+  "publishPrepare": "Prepare the image",
+  "publishWorking": "Preparing…",
+  "publishRuleSize": "At least {size}px on the long edge",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "Square (1:1) preferred",
+  "publishRuleAnyShape": "Any shape accepted",
+  "publishRuleBackground": "Background {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "Under {limit} MB",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "Open in editor"
 }

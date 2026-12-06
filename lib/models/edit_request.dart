@@ -26,6 +26,7 @@ enum EditOp {
   beautyLight,
   tapToSelect,
   replaceBg,
+  publish,
 }
 
 class EditRequest {

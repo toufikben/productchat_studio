@@ -740,5 +740,18 @@
   "backdropCream": "کرم",
   "backdropCharcoal": "زغالی",
   "backdropContactShadow": "سایه تماس",
-  "backdropContactShadowHint": "محصول را طوری نشان می‌دهد که روی سطح ایستاده است"
+  "backdropContactShadowHint": "محصول را طوری نشان می‌دهد که روی سطح ایستاده است",
+  "actionPublish": "آماده‌سازی برای فروش",
+  "publishChoosePlatform": "در کدام بازارچه عرضه می‌کنید؟",
+  "publishPrepare": "آماده‌سازی تصویر",
+  "publishWorking": "در حال آماده‌سازی…",
+  "publishRuleSize": "حداقل {size} پیکسل در ضلع بلندتر",
+  "@publishRuleSize": {"placeholders":{"size":{"type":"int"}}},
+  "publishRuleSquare": "مربع (۱:۱) ترجیح داده می‌شود",
+  "publishRuleAnyShape": "هر شکلی پذیرفته می‌شود",
+  "publishRuleBackground": "پس‌زمینه {hex}",
+  "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
+  "publishRuleFileSize": "کمتر از {limit} مگابایت",
+  "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
+  "publishOpenInEditor": "باز کردن در ویرایشگر"
 }

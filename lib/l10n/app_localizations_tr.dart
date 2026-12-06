@@ -2423,4 +2423,40 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get backdropContactShadowHint =>
       'Ürünü bir yüzeyin üzerinde duruyormuş gibi gösterir';
+
+  @override
+  String get actionPublish => 'Satışa hazırla';
+
+  @override
+  String get publishChoosePlatform => 'Hangi pazaryerinde listeliyorsunuz?';
+
+  @override
+  String get publishPrepare => 'Görseli hazırla';
+
+  @override
+  String get publishWorking => 'Hazırlanıyor…';
+
+  @override
+  String publishRuleSize(int size) {
+    return 'Uzun kenarda en az ${size}px';
+  }
+
+  @override
+  String get publishRuleSquare => 'Kare (1:1) tercih edilir';
+
+  @override
+  String get publishRuleAnyShape => 'Her şekil kabul edilir';
+
+  @override
+  String publishRuleBackground(String hex) {
+    return 'Arka plan $hex';
+  }
+
+  @override
+  String publishRuleFileSize(int limit) {
+    return '$limit MB altında';
+  }
+
+  @override
+  String get publishOpenInEditor => 'Düzenleyicide aç';
 }
