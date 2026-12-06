@@ -27,6 +27,10 @@ contract taken from graph metadata — not a quality claim.
 | `nima_technical_fp16.tflite` | 6,449,632 / same | `[1,224,224,3]` NHWC, `−1..1` | `[1,10]` | genuine probability distribution: all ≥ 0, sum **1.0000** |
 | `realesr_general_x4v3.tflite` | 3,549,456 / same | `[1,128,128,3]` **NHWC**, 0..1 | `[1,3,512,512]` **NCHW** | asymmetric layout correct: R tracks x, G tracks y, no channel swap |
 | `edsr.tflite` | 7,714,836 / same | `[1,3,128,128]` NCHW, 0..1 | `[1,3,512,512]` NCHW | R ramp 0.198→0.796 across x, G 0.199→0.796 down y |
+| `unisal_fp16.tflite` | 6,532,768 / same | `[1,3,256,256]` NCHW, ImageNet | `[1,1,256,256]` | **logits**: centre +1.699, corner −5.747, so a 0..1 clamp gives a two-tone mask |
+| `mlsd_fp16.tflite` | 1,389,952 / same | `[1,4,512,512]` NCHW, RGB + ones | `[1,9,256,256]` | **logits**, range −912..+900; a drawn line raises the centre-row map above the background |
+| `yunet_fp16.tflite` | 256,228 / same | `[1,3,640,640]` **NCHW** | 12 buffers | layout confirmed by the interpreter rejecting NHWC (`expected 3 for dimension 1`); flat grey ⇒ no faces |
+| `selfie_multiclass` routes face/hair without a second model | — | — | — | see the hair segmenter note below |
 
 ## Notes that matter for the code
 
@@ -60,10 +64,39 @@ Raising it, or feeding an already-small noisy image straight through, would
 bring the defect back. Any future change to `maxLongEdge` must be re-measured
 against a noisy input, not a synthetic gradient.
 
+### Single-channel maps must not be composited onto the photo
+
+`LitertChannel` wrote a one-channel result with the value in RGB and alpha at
+255, then routed it through `applyMatteToSource` whenever `restoreSize` was set
+and the size differed. `DST_IN` with an opaque matte keeps every pixel, so the
+caller received **the original photo** as a valid PNG. Depth and saliency both
+read the photo's red channel as if it were model output - portrait blur ranked
+blur by brightness, and auto-frame cropped to the centre every time.
+
+Two things were wrong and both are now pinned by
+`test/single_channel_map_output_test.dart`:
+
+- the resize branch scales the map instead of compositing it;
+- the mode is `auto` (min-max into RGB) for both graphs, because their outputs
+  are outside 0..1 - depth is 1.808..4.903 and saliency is logits - and `gray`
+  clamps, which collapses either map to a single value.
+
+### The hair segmenter was a download with no caller
+
+`hair_segmenter.tflite` (780KB) was catalogued for `portraitCutout` and
+`portraitBlur`, which `PortraitEngine` serves from `selfie_multiclass`. Removed.
+
+Measured before removing, in case it is wanted later: `[1,512,512,4]` float32 →
+`[1,512,512,2]` **logits** (−5.66..+6.26, softmax mandatory), and the fourth
+channel does affect the output (max diff 10.29) rather than being ignored.
+
 ### Depth output is not 0..1
 
-Raw range is roughly 1.8–4.9. `DepthEngine.normalisedDepth` min-max normalises
-per frame, which is correct, and `keepAt` consumes the normalised value.
+Raw range is roughly 1.808..4.903. The graph therefore declares
+`LitertOutput.auto`, which min-max scales the single channel into RGB before it
+becomes a PNG; `gray` clamps and would turn the whole map into 255.
+`DepthEngine._depthRange` then removes the byte quantisation and `keepAt`
+consumes the 0..1 value.
 
 ### NIMA emits a real distribution, so do not softmax it
 
