@@ -22,6 +22,7 @@ contract taken from graph metadata — not a quality claim.
 | `ppocrv5_dict.txt` | 74,012 / same | — | 18,383 lines, no CR | `1 + 18383 + 1 == 18385` = graph class count |
 | `depth_anything_v2_small_wi8_afp32.tflite` | 27,733,680 / same | `[1,3,518,686]` NCHW, ImageNet | `[1,518,686]` float32 | near 3.261 > far 3.069, variance 0.46, range 1.808–4.903 (normalised in-app) |
 | `nafnet_fp16.tflite` | 38,314,240 / same | `[1,3,256,256]` NCHW, `/255` | `[1,3,256,256]` float32 | clean product photo: pass-through, error **0.4/255** |
+| `cpga_fp16.tflite` | 93,820 / same | `[1,3,256,256]` NCHW, `/255` | `[1,3,256,256]` float32 | dark scene 0.115 → **0.584**, structure kept (std 0.046→0.112), no clipping |
 
 ## Notes that matter for the code
 
