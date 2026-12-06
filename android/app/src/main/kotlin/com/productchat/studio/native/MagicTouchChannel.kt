@@ -41,16 +41,26 @@ import java.util.zip.ZipFile
  *
  * ## How the tap is delivered
  *
- * The MediaPipe reference clips the image to 0..1 and places the click inside a
- * separate point tensor. This export has no such tensor: the click travels in
- * the **red channel** of the image itself, and the image is otherwise untouched
- * in green and blue. That was established by experiment rather than read from a
- * card - a gaussian blob written into R selects the blob, the same blob in B
- * (where the blue values are high) selects almost the whole frame, and zeroing
- * the channel selects by brightness. So R is where the click goes.
+ * The decoder's first input is **not the image**. It is a prompt canvas: a
+ * black 768x768 RGB image where the channels encode the strokes, and the
+ * encoder's five feature maps carry the picture. Feeding the photo into that
+ * slot - the obvious reading of a `[1,768,768,3]` tensor sitting next to five
+ * feature maps - produces a mask that covers most of the frame no matter where
+ * the user tapped, because the model is being asked to segment an image it
+ * never saw.
  *
- * The click is feathered rather than a single pixel: a hard point is outside the
- * model's training distribution and produces a ragged mask edge.
+ * The channel roles were measured, not assumed:
+ *
+ *   R = positive stroke   a disc here selects the object under it
+ *   G = negative stroke   a disc here removes that region from the selection
+ *   B = lasso             not used by this app
+ *
+ * With an all-black canvas the mask comes back all zero, which is the control
+ * that proves the canvas is the prompt and not the picture: a photo would never
+ * yield an empty mask.
+ *
+ * The image itself goes to the encoder only, normalised to -1..1 as the model
+ * card specifies.
  */
 class MagicTouchChannel : MethodChannel.MethodCallHandler {
 
@@ -200,12 +210,19 @@ class MagicTouchChannel : MethodChannel.MethodCallHandler {
                 // put the tap in the wrong place vertically.
                 val sx = (px / decoded.width) * EDGE
                 val sy = (py / decoded.height) * EDGE
-                val sr = (radius / decoded.width) * EDGE
+                // The canvas is square while the photo need not be, so there is
+                // no single radius that is correct on both axes. The mean keeps
+                // the stroke round in canvas space and close enough to round in
+                // the photo's - a stroke sized off one axis alone comes out
+                // visibly oval on the other.
+                val sr = (radius * (EDGE / decoded.width + EDGE / decoded.height) / 2.0)
 
-                val imageFloats = clipWithClick(resized, sx, sy, sr)
+                val imageFloats = normaliseImage(resized)
+                val promptFloats = strokeCanvas(sx, sy, sr)
 
-                // Stage one. Input and output buffers are created positionally:
-                // LiteRT exposes no tensor names here.
+                // Stage one - the image, and only the image. Input and output
+                // buffers are created positionally: LiteRT exposes no tensor
+                // names here.
                 val featureParts = FloatArray(FEATURE_FLOATS.sum())
                 current.encoder.createInputBuffers().let { inputs ->
                     val outputs = current.encoder.createOutputBuffers()
@@ -226,7 +243,8 @@ class MagicTouchChannel : MethodChannel.MethodCallHandler {
                     }
                 }
 
-                // Stage two: image first, then the five feature maps in order.
+                // Stage two: the prompt canvas first, then the five feature
+                // maps in order.
                 var coverage = 0.0
                 val mask = FloatArray(EDGE * EDGE)
                 current.decoder.createInputBuffers().let { inputs ->
@@ -237,7 +255,7 @@ class MagicTouchChannel : MethodChannel.MethodCallHandler {
                                 "decoder has ${inputs.size} inputs, expected 6",
                             )
                         }
-                        inputs[0].writeFloat(imageFloats)
+                        inputs[0].writeFloat(promptFloats)
                         var at = 0
                         for (i in 1..5) {
                             val n = FEATURE_FLOATS[i - 1]
@@ -294,41 +312,54 @@ class MagicTouchChannel : MethodChannel.MethodCallHandler {
     }
 
     /**
-     * Input tensor with the click added to the red channel.
+     * The encoder's input: the photo, normalised to -1..1, NHWC.
      *
-     * MediaPipe's preprocessing here is a plain clip to 0..1 - no mean, no std -
-     * so the array is built in NHWC order with the blob added to R only.
+     * No mean or std beyond that - the model card gives `[-1, 768, 768, 3]` and
+     * nothing else, and adding ImageNet normalisation on top shifts every
+     * channel and degrades the mask.
      */
-    private fun clipWithClick(
-        bmp: Bitmap,
-        cx: Double,
-        cy: Double,
-        sigma: Double,
-    ): FloatArray {
+    private fun normaliseImage(bmp: Bitmap): FloatArray {
         val pixels = IntArray(EDGE * EDGE)
         bmp.getPixels(pixels, 0, EDGE, 0, 0, EDGE, EDGE)
 
-        val s2 = 2.0 * sigma * sigma
         val out = FloatArray(EDGE * EDGE * 3)
         for (i in pixels.indices) {
             val p = pixels[i]
-            val y = i / EDGE
-            val x = i % EDGE
+            out[i * 3] = (((p shr 16) and 0xFF) / 127.5 - 1.0).toFloat()
+            out[i * 3 + 1] = (((p shr 8) and 0xFF) / 127.5 - 1.0).toFloat()
+            out[i * 3 + 2] = ((p and 0xFF) / 127.5 - 1.0).toFloat()
+        }
+        return out
+    }
 
-            val g = ((p shr 8) and 0xFF) / 255.0
-            val b = (p and 0xFF) / 255.0
+    /**
+     * The decoder's prompt: a black canvas with the tap drawn into red.
+     *
+     * An empty canvas is a legitimate prompt - it returns an empty mask, which
+     * is the right answer to "nothing was selected" and the reason the coverage
+     * check downstream is meaningful.
+     */
+    private fun strokeCanvas(cx: Double, cy: Double, r: Double): FloatArray {
+        val out = FloatArray(EDGE * EDGE * 3)
+        val radius = r.coerceAtLeast(1.0)
+        val r2 = radius * radius
 
-            val dx = x - cx
-            val dy = y - cy
-            val click = if (s2 <= 0.0) 0.0 else Math.exp(-(dx * dx + dy * dy) / s2)
-            // Saturating add rather than assignment: the tap should attract the
-            // mask more strongly than the surrounding colour, but replacing R
-            // outright would also erase the red content the encoder sees.
-            val r = (((p shr 16) and 0xFF) / 255.0 + click).coerceAtMost(1.0)
+        val x0 = (cx - radius).toInt().coerceAtLeast(0)
+        val x1 = (cx + radius).toInt().coerceAtMost(EDGE - 1)
+        val y0 = (cy - radius).toInt().coerceAtLeast(0)
+        val y1 = (cy + radius).toInt().coerceAtMost(EDGE - 1)
 
-            out[i * 3] = r.toFloat()
-            out[i * 3 + 1] = g.toFloat()
-            out[i * 3 + 2] = b.toFloat()
+        for (y in y0..y1) {
+            for (x in x0..x1) {
+                val dx = x - cx
+                val dy = y - cy
+                // A disc, not a gaussian. The reference draws a filled circle
+                // for a tap and a line for a drag; a soft falloff is the shape
+                // the model was not trained on, and it under-selects.
+                if (dx * dx + dy * dy <= r2) {
+                    out[(y * EDGE + x) * 3] = 1f
+                }
+            }
         }
         return out
     }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:productchat_studio/models/edit_request.dart';
@@ -115,6 +117,60 @@ void main() {
           ModelSpec.all.where((m) => m.runtime == ModelRuntime.litertTask);
       expect(taskBundles.length, 1,
           reason: 'a second .task bundle would need its own channel');
+    });
+
+    test(
+        'the bridge feeds the image to the encoder and a canvas to the decoder',
+        () {
+      // This is the defect the first version of the bridge shipped with. Both
+      // graphs take a `[1,768,768,3]` tensor, so it is natural to hand the photo
+      // to both - but the decoder's first input is a *prompt canvas*, a black
+      // image with the tap drawn into red, and the picture reaches it only
+      // through the encoder's five feature maps.
+      //
+      // Feeding the photo into the prompt slot produces a mask over most of the
+      // frame no matter where the user tapped, and nothing throws: the output is
+      // a plausible-looking matte of the wrong thing. Reading the source is the
+      // only check that catches it without a device.
+      final source = File(
+        'android/app/src/main/kotlin/com/productchat/studio/native/'
+        'MagicTouchChannel.kt',
+      ).readAsStringSync();
+
+      // The encoder stage must write the normalised image, not the canvas.
+      final encoderWrite =
+          source.indexOf('current.encoder.createInputBuffers()');
+      expect(encoderWrite, greaterThan(0));
+      final afterEncoder = source.substring(encoderWrite);
+      final firstEncoderWrite =
+          afterEncoder.indexOf('writeFloat(') + 'writeFloat('.length;
+      expect(
+        afterEncoder.substring(firstEncoderWrite, firstEncoderWrite + 20),
+        contains('imageFloats'),
+        reason: 'the encoder must see the photo',
+      );
+
+      // The decoder stage must write the canvas first, then the five maps.
+      final decoderWrite =
+          source.indexOf('current.decoder.createInputBuffers()');
+      final afterDecoder = source.substring(decoderWrite);
+      final firstDecoderWrite =
+          afterDecoder.indexOf('writeFloat(') + 'writeFloat('.length;
+      expect(
+        afterDecoder.substring(firstDecoderWrite, firstDecoderWrite + 20),
+        contains('promptFloats'),
+        reason: 'the decoder takes the stroke canvas, not the photo',
+      );
+
+      // And the canvas must draw into red - that is the positive-stroke channel.
+      expect(source, contains('strokeCanvas'));
+      final canvas =
+          source.substring(source.indexOf('private fun strokeCanvas'));
+      expect(
+        canvas.substring(0, canvas.indexOf('return out')),
+        contains('out[(y * EDGE + x) * 3] = 1f'),
+        reason: 'red is the positive-stroke channel',
+      );
     });
 
     test('the feature it advertises is the feature it serves', () {

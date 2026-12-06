@@ -30,6 +30,12 @@ import '../output_paths.dart';
 /// graphs that run in sequence. `LitertChannel` compiles one file and runs it;
 /// it cannot unzip and cannot carry five feature maps between two compilations.
 /// `MagicTouchChannel` does, and returns a finished mask.
+///
+/// The two stages take different things: the encoder takes the photo, and the
+/// decoder takes a prompt canvas - a black image with the tap drawn into red -
+/// alongside the encoder's feature maps. Passing the photo to both produces a
+/// mask over most of the frame regardless of the tap, which is why the bridge
+/// keeps them apart rather than reusing one array.
 class MagicTouchService {
   static const MethodChannel _channel =
       MethodChannel('com.productchat/magictouch');
@@ -130,12 +136,20 @@ class MagicTouchService {
         );
       }
 
-      // A selection that covers nearly the whole frame means the tap missed and
-      // the model took everything. Reporting that is far better than returning a
-      // cut-out that looks identical to the input - the user would think the
-      // feature silently failed.
+      // Two ways a tap fails, and both must be reported rather than returned.
+      //
+      // Nearly-empty: the tap landed on background the model considers
+      // unselectable, so the cut-out would be a fully transparent PNG.
+      //
+      // Nearly-full: the model took the whole frame, which happens when the
+      // subject fills the picture or the stroke is too large. A cut-out that
+      // looks identical to the input reads as "the feature did nothing".
+      //
+      // The first case is the common one and was previously unreachable: an
+      // empty prompt canvas returns an empty mask, so the old check for
+      // coverage > 0.97 could never fire on a missed tap.
       final coverage = (raw['coverage'] as num?)?.toDouble() ?? 1.0;
-      if (coverage > 0.97) {
+      if (coverage > 0.97 || coverage < 0.005) {
         return EditResult(
           ok: false,
           error: 'MAGIC_TOUCH_NOTHING_SELECTED',
