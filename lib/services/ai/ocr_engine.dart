@@ -596,10 +596,15 @@ class OcrEngine {
   /// The recogniser's alphabet, loaded once per process.
   ///
   /// Layout, from the model card: index 0 is CTC blank, then the dictionary's
-  /// 18383 lines in order, then a space. The dictionary's first line is already a
-  /// space, so the trailing one is the file's own convention rather than a
-  /// duplicate — removing it would shift every index after it by one and turn
-  /// every character into its neighbour.
+  /// 18383 lines in order, then a space.
+  ///
+  /// Measured against the shipped `ppocrv5_dict.txt` (74,012 bytes): it holds
+  /// exactly 18,383 lines with no CR, so `1 + 18383 + 1 == 18385` matches the
+  /// graph's class count and nothing is shifted. The dictionary's first line is
+  /// U+3000 IDEOGRAPHIC SPACE rather than an ASCII space, and the trailing entry
+  /// here is an ASCII space - that is the model's own convention (`use_space_char`
+  /// appends one), not a duplicate. Removing it would shift every index after it
+  /// by one and turn every character into its neighbour.
   Future<List<String>?> _alphabet() async {
     if (_alphabetCache != null) return _alphabetCache;
 
