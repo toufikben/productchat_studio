@@ -2460,4 +2460,35 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'Открыть в редакторе';
+
+  @override
+  String get actionExtend => 'Расширить холст';
+
+  @override
+  String get extendSquare => 'Квадрат';
+
+  @override
+  String get extendPortrait45 => 'Портрет 4:5';
+
+  @override
+  String get extendStory => 'История 9:16';
+
+  @override
+  String get extendWide => 'Широкий 16:9';
+
+  @override
+  String get extendChooseShape => 'Выберите нужную форму';
+
+  @override
+  String extendGenerated(int percent) {
+    return '$percent% результата сгенерировано';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'У этого фото уже такая форма';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'Результат: $width × $height';
+  }
 }

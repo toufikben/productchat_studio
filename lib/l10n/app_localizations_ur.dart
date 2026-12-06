@@ -2450,4 +2450,35 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'ایڈیٹر میں کھولیں';
+
+  @override
+  String get actionExtend => 'کینوس بڑھائیں';
+
+  @override
+  String get extendSquare => 'مربع';
+
+  @override
+  String get extendPortrait45 => 'عمودی 4:5';
+
+  @override
+  String get extendStory => 'اسٹوری 9:16';
+
+  @override
+  String get extendWide => 'چوڑا 16:9';
+
+  @override
+  String get extendChooseShape => 'اپنی مطلوبہ شکل منتخب کریں';
+
+  @override
+  String extendGenerated(int percent) {
+    return 'نتیجے کا $percent% تخلیق شدہ ہے';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'یہ تصویر پہلے ہی اس شکل میں ہے';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'نتیجہ: $width × $height';
+  }
 }

@@ -15,6 +15,7 @@ import '../features/editor/backdrop_screen.dart';
 import '../features/editor/mask_painter_screen.dart';
 import '../features/editor/tap_to_select_screen.dart';
 import '../features/editor/publish_screen.dart';
+import '../features/editor/extend_screen.dart';
 import '../features/editor/presets_screen.dart';
 import '../features/editor/filters_screen.dart';
 import '../features/editor/compare_screen.dart';
@@ -117,6 +118,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           return path == null
               ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : PublishScreen(imagePath: path);
+        },
+      ),
+      // Extending the canvas needs the photo twice over: its size determines
+      // every plan the screen offers.
+      GoRoute(
+        path: '/extend',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : ExtendScreen(imagePath: path);
         },
       ),
       GoRoute(path: '/presets', builder: (_, __) => const PresetsScreen()),

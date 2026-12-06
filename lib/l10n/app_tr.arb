@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "{limit} MB altında",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "Düzenleyicide aç"
+  "publishOpenInEditor": "Düzenleyicide aç",
+  "actionExtend": "Tuvali genişlet",
+  "extendSquare": "Kare",
+  "extendPortrait45": "Dikey 4:5",
+  "extendStory": "Hikâye 9:16",
+  "extendWide": "Geniş 16:9",
+  "extendChooseShape": "İhtiyacın olan şekli seç",
+  "extendGenerated": "Sonucun %{percent} kadarı üretildi",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "Bu fotoğraf zaten bu şekilde",
+  "extendSize": "Sonuç: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

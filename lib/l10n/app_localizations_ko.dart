@@ -2398,4 +2398,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => '편집기에서 열기';
+
+  @override
+  String get actionExtend => '캔버스 확장';
+
+  @override
+  String get extendSquare => '정사각형';
+
+  @override
+  String get extendPortrait45 => '세로 4:5';
+
+  @override
+  String get extendStory => '스토리 9:16';
+
+  @override
+  String get extendWide => '가로 16:9';
+
+  @override
+  String get extendChooseShape => '필요한 비율을 선택하세요';
+
+  @override
+  String extendGenerated(int percent) {
+    return '결과의 $percent%가 생성된 부분입니다';
+  }
+
+  @override
+  String get extendAlreadyThisShape => '이 사진은 이미 이 비율입니다';
+
+  @override
+  String extendSize(int width, int height) {
+    return '결과: $width × $height';
+  }
 }

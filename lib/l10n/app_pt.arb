@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "Menos de {limit} MB",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "Abrir no editor"
+  "publishOpenInEditor": "Abrir no editor",
+  "actionExtend": "Expandir tela",
+  "extendSquare": "Quadrado",
+  "extendPortrait45": "Retrato 4:5",
+  "extendStory": "Story 9:16",
+  "extendWide": "Largo 16:9",
+  "extendChooseShape": "Escolha o formato que precisa",
+  "extendGenerated": "{percent}% do resultado é gerado",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "Esta foto já tem este formato",
+  "extendSize": "Resultado: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

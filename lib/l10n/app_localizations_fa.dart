@@ -2454,4 +2454,35 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'باز کردن در ویرایشگر';
+
+  @override
+  String get actionExtend => 'گسترش بوم';
+
+  @override
+  String get extendSquare => 'مربع';
+
+  @override
+  String get extendPortrait45 => 'عمودی ۴:۵';
+
+  @override
+  String get extendStory => 'استوری ۹:۱۶';
+
+  @override
+  String get extendWide => 'عریض ۱۶:۹';
+
+  @override
+  String get extendChooseShape => 'شکل مورد نیاز را انتخاب کنید';
+
+  @override
+  String extendGenerated(int percent) {
+    return '$percent% از نتیجه تولیدشده است';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'این تصویر از قبل همین شکل را دارد';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'نتیجه: $width × $height';
+  }
 }

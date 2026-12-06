@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "{limit} MB 未満",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "エディタで開く"
+  "publishOpenInEditor": "エディタで開く",
+  "actionExtend": "キャンバスを拡張",
+  "extendSquare": "正方形",
+  "extendPortrait45": "縦長 4:5",
+  "extendStory": "ストーリー 9:16",
+  "extendWide": "横長 16:9",
+  "extendChooseShape": "必要な形を選んでください",
+  "extendGenerated": "結果の {percent}% は生成された部分です",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "この写真はすでにこの形です",
+  "extendSize": "結果: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

@@ -2452,4 +2452,35 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'एडिटर में खोलें';
+
+  @override
+  String get actionExtend => 'कैनवास बढ़ाएँ';
+
+  @override
+  String get extendSquare => 'वर्ग';
+
+  @override
+  String get extendPortrait45 => 'पोर्ट्रेट 4:5';
+
+  @override
+  String get extendStory => 'स्टोरी 9:16';
+
+  @override
+  String get extendWide => 'चौड़ा 16:9';
+
+  @override
+  String get extendChooseShape => 'आपको जो आकार चाहिए उसे चुनें';
+
+  @override
+  String extendGenerated(int percent) {
+    return 'परिणाम का $percent% जनरेट किया गया है';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'इस छवि का आकार पहले से यही है';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'परिणाम: $width × $height';
+  }
 }

@@ -2396,4 +2396,35 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'エディタで開く';
+
+  @override
+  String get actionExtend => 'キャンバスを拡張';
+
+  @override
+  String get extendSquare => '正方形';
+
+  @override
+  String get extendPortrait45 => '縦長 4:5';
+
+  @override
+  String get extendStory => 'ストーリー 9:16';
+
+  @override
+  String get extendWide => '横長 16:9';
+
+  @override
+  String get extendChooseShape => '必要な形を選んでください';
+
+  @override
+  String extendGenerated(int percent) {
+    return '結果の $percent% は生成された部分です';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'この写真はすでにこの形です';
+
+  @override
+  String extendSize(int width, int height) {
+    return '結果: $width × $height';
+  }
 }

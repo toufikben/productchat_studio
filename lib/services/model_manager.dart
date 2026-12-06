@@ -130,7 +130,7 @@ class ModelSpec {
     sizeBytes: 29546882,
     runtime: ModelRuntime.onnx,
     pack: ModelPack.cutAndClean,
-    featureIds: ['inpaint', 'removeText'],
+    featureIds: ['inpaint', 'removeText', 'extendCanvas'],
     corePack: true,
   );
 

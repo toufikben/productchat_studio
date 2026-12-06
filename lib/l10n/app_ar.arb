@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "أقل من {limit} ميجابايت",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "فتح في المحرر"
+  "publishOpenInEditor": "فتح في المحرر",
+  "actionExtend": "توسيع الإطار",
+  "extendSquare": "مربّع",
+  "extendPortrait45": "طولي ٤:٥",
+  "extendStory": "ستوري ٩:١٦",
+  "extendWide": "عريض ١٦:٩",
+  "extendChooseShape": "اختر الشكل الذي تحتاجه",
+  "extendGenerated": "{percent}% من النتيجة مُولّد بالذكاء الاصطناعي",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "هذه الصورة بهذا الشكل بالفعل",
+  "extendSize": "النتيجة: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

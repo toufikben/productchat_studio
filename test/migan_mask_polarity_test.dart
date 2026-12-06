@@ -21,7 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// inversion cannot be lost, doubled, or moved.
 void main() {
   final channel = File(
-    'android/app/src/main/kotlin/com/productchat/studio/native/MiganChannel.kt',
+    'android/app/src/main/kotlin/com/productchat/studio/native/MIGanChannel.kt',
   );
 
   String read() {
@@ -36,8 +36,12 @@ void main() {
 
     // The inversion is a polarity swap at the binary threshold: a bright pixel
     // in the app's mask (the hole) must arrive as 0, and everything else as 255.
+    //
+    // Matched with `\s*` throughout rather than by exact layout: a Kotlin
+    // formatter is free to put the brace on the next line, and a test that
+    // breaks on whitespace would fail for the one reason that means nothing.
     final inverted = RegExp(
-            r'gray\s*>=\s*128\s*\)\s*\{\s*0\.toByte\(\)\s*\}\s*else\s*\{\s*255\.toByte\(\)')
+            r'gray\s*>=\s*128\s*\)\s*\{\s*0\s*\.\s*toByte\(\)\s*\}\s*else\s*\{\s*255\s*\.\s*toByte\(\)')
         .hasMatch(src);
 
     expect(inverted, isTrue,
@@ -53,7 +57,7 @@ void main() {
     // original bug is back, regardless of whether an inverted branch also
     // exists somewhere.
     final broken = RegExp(
-            r'gray\s*>=\s*128\s*\)\s*\{\s*255\.toByte\(\)\s*\}\s*else\s*\{\s*0\.toByte\(\)')
+            r'gray\s*>=\s*128\s*\)\s*\{\s*255\s*\.\s*toByte\(\)\s*\}\s*else\s*\{\s*0\s*\.\s*toByte\(\)')
         .hasMatch(src);
 
     expect(broken, isFalse,
@@ -78,7 +82,8 @@ void main() {
     expect(ocr.contains('setPixelRgb(x, y, 255, 255, 255)'), isTrue,
         reason: 'the OCR eraser no longer fills its boxes white, so it and the '
             'bridge no longer agree on which pixels are the hole');
-    expect(ocr.contains('img.fill(mask, color: img.ColorRgb8(0, 0, 0))'), isTrue,
+    expect(
+        ocr.contains('img.fill(mask, color: img.ColorRgb8(0, 0, 0))'), isTrue,
         reason: 'the OCR mask is no longer zero-filled, so white boxes are no '
             'longer the only marked region');
   });

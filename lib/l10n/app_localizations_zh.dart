@@ -2389,4 +2389,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => '在编辑器中打开';
+
+  @override
+  String get actionExtend => '扩展画布';
+
+  @override
+  String get extendSquare => '正方形';
+
+  @override
+  String get extendPortrait45 => '竖版 4:5';
+
+  @override
+  String get extendStory => '故事 9:16';
+
+  @override
+  String get extendWide => '宽版 16:9';
+
+  @override
+  String get extendChooseShape => '选择你需要的比例';
+
+  @override
+  String extendGenerated(int percent) {
+    return '结果中 $percent% 为生成内容';
+  }
+
+  @override
+  String get extendAlreadyThisShape => '这张照片已经是这个比例';
+
+  @override
+  String extendSize(int width, int height) {
+    return '结果：$width × $height';
+  }
 }

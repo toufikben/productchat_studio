@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "Unter {limit} MB",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "Im Editor öffnen"
+  "publishOpenInEditor": "Im Editor öffnen",
+  "actionExtend": "Leinwand erweitern",
+  "extendSquare": "Quadrat",
+  "extendPortrait45": "Hochformat 4:5",
+  "extendStory": "Story 9:16",
+  "extendWide": "Breit 16:9",
+  "extendChooseShape": "Wähle das benötigte Format",
+  "extendGenerated": "{percent}% des Ergebnisses ist generiert",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "Dieses Foto hat dieses Format bereits",
+  "extendSize": "Ergebnis: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

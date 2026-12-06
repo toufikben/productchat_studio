@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "Di bawah {limit} MB",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "Buka di editor"
+  "publishOpenInEditor": "Buka di editor",
+  "actionExtend": "Perluas kanvas",
+  "extendSquare": "Persegi",
+  "extendPortrait45": "Potret 4:5",
+  "extendStory": "Story 9:16",
+  "extendWide": "Lebar 16:9",
+  "extendChooseShape": "Pilih bentuk yang kamu butuhkan",
+  "extendGenerated": "{percent}% hasil dibuat oleh AI",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "Foto ini sudah berbentuk seperti ini",
+  "extendSize": "Hasil: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

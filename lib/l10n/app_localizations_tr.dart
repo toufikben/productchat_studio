@@ -2459,4 +2459,35 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'Düzenleyicide aç';
+
+  @override
+  String get actionExtend => 'Tuvali genişlet';
+
+  @override
+  String get extendSquare => 'Kare';
+
+  @override
+  String get extendPortrait45 => 'Dikey 4:5';
+
+  @override
+  String get extendStory => 'Hikâye 9:16';
+
+  @override
+  String get extendWide => 'Geniş 16:9';
+
+  @override
+  String get extendChooseShape => 'İhtiyacın olan şekli seç';
+
+  @override
+  String extendGenerated(int percent) {
+    return 'Sonucun %$percent kadarı üretildi';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'Bu fotoğraf zaten bu şekilde';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'Sonuç: $width × $height';
+  }
 }

@@ -2435,4 +2435,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'فتح في المحرر';
+
+  @override
+  String get actionExtend => 'توسيع الإطار';
+
+  @override
+  String get extendSquare => 'مربّع';
+
+  @override
+  String get extendPortrait45 => 'طولي ٤:٥';
+
+  @override
+  String get extendStory => 'ستوري ٩:١٦';
+
+  @override
+  String get extendWide => 'عريض ١٦:٩';
+
+  @override
+  String get extendChooseShape => 'اختر الشكل الذي تحتاجه';
+
+  @override
+  String extendGenerated(int percent) {
+    return '$percent% من النتيجة مُولّد بالذكاء الاصطناعي';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'هذه الصورة بهذا الشكل بالفعل';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'النتيجة: $width × $height';
+  }
 }

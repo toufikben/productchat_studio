@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "{limit} MB से कम",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "एडिटर में खोलें"
+  "publishOpenInEditor": "एडिटर में खोलें",
+  "actionExtend": "कैनवास बढ़ाएँ",
+  "extendSquare": "वर्ग",
+  "extendPortrait45": "पोर्ट्रेट 4:5",
+  "extendStory": "स्टोरी 9:16",
+  "extendWide": "चौड़ा 16:9",
+  "extendChooseShape": "आपको जो आकार चाहिए उसे चुनें",
+  "extendGenerated": "परिणाम का {percent}% जनरेट किया गया है",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "इस छवि का आकार पहले से यही है",
+  "extendSize": "परिणाम: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

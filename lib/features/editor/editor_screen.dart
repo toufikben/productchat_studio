@@ -200,6 +200,7 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           _tool(t.actionTapToSelect, () => _pushOnImage('/tap-select')),
           _tool(t.actionReplaceBg, () => _pushOnImage('/backdrop')),
           _tool(t.actionPublish, () => _pushOnImage('/publish')),
+          _tool(t.actionExtend, () => _pushOnImage('/extend')),
         ]));
   }
 

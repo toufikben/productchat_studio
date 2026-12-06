@@ -64,6 +64,7 @@ void main() {
     'actionTapToSelect',
     'actionReplaceBg',
     'actionPublish',
+    'actionExtend',
     'editorTitle',
     'editorReset',
     'editorDone',

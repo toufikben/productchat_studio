@@ -26,6 +26,7 @@ void main() {
     'lib/features/editor/backdrop_screen.dart',
     'lib/features/editor/tap_to_select_screen.dart',
     'lib/features/editor/publish_screen.dart',
+    'lib/features/editor/extend_screen.dart',
     'lib/features/chat/chat_controller.dart',
     'lib/features/batch/batch_screen.dart',
     'lib/features/recipes/recipes_screen.dart',
@@ -53,9 +54,8 @@ void main() {
   });
 
   test('every operation is named in a screen a user can reach', () {
-    final combined = uiSources
-        .map((p) => File(p).readAsStringSync())
-        .join('\n');
+    final combined =
+        uiSources.map((p) => File(p).readAsStringSync()).join('\n');
 
     final unreachable = <String>[
       for (final op in EditOp.values)
@@ -76,12 +76,14 @@ void main() {
     // The reverse drift: a screen calls `EditOp.something` that was renamed.
     // The compiler catches that, but this pins the three newest so a rename is
     // deliberate rather than incidental.
-    expect(EditOp.values, containsAll([
-      EditOp.replaceBg,
-      EditOp.tapToSelect,
-      EditOp.publish,
-      EditOp.beautyLight,
-      EditOp.portraitCutout,
-    ]));
+    expect(
+        EditOp.values,
+        containsAll([
+          EditOp.replaceBg,
+          EditOp.tapToSelect,
+          EditOp.publish,
+          EditOp.beautyLight,
+          EditOp.portraitCutout,
+        ]));
   });
 }

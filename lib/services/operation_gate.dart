@@ -134,6 +134,10 @@ class OperationGate {
         // the gate reserves for export alone, the one operation that merely
         // moves bytes.
         EditOp.publish => AppConstants.creditsPerShadow,
+        // One 1024px inpainting pass over a padded canvas, then a resample. The
+        // graph run is the cost, and it is the same graph object removal uses,
+        // so it is priced the same.
+        EditOp.extendCanvas => AppConstants.creditsPerInpaint,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

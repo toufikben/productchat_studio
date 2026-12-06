@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "Менее {limit} МБ",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "Открыть в редакторе"
+  "publishOpenInEditor": "Открыть в редакторе",
+  "actionExtend": "Расширить холст",
+  "extendSquare": "Квадрат",
+  "extendPortrait45": "Портрет 4:5",
+  "extendStory": "История 9:16",
+  "extendWide": "Широкий 16:9",
+  "extendChooseShape": "Выберите нужную форму",
+  "extendGenerated": "{percent}% результата сгенерировано",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "У этого фото уже такая форма",
+  "extendSize": "Результат: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

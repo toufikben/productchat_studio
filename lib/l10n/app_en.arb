@@ -949,5 +949,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "Under {limit} MB",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "Open in editor"
+  "publishOpenInEditor": "Open in editor",
+  "actionExtend": "Extend canvas",
+  "extendSquare": "Square",
+  "extendPortrait45": "Portrait 4:5",
+  "extendStory": "Story 9:16",
+  "extendWide": "Wide 16:9",
+  "extendChooseShape": "Choose the shape you need",
+  "extendGenerated": "{percent}% of the result is generated",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "This photo already has this shape",
+  "extendSize": "Result: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

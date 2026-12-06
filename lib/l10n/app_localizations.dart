@@ -4631,6 +4631,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open in editor'**
   String get publishOpenInEditor;
+
+  /// No description provided for @actionExtend.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend canvas'**
+  String get actionExtend;
+
+  /// No description provided for @extendSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Square'**
+  String get extendSquare;
+
+  /// No description provided for @extendPortrait45.
+  ///
+  /// In en, this message translates to:
+  /// **'Portrait 4:5'**
+  String get extendPortrait45;
+
+  /// No description provided for @extendStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story 9:16'**
+  String get extendStory;
+
+  /// No description provided for @extendWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide 16:9'**
+  String get extendWide;
+
+  /// No description provided for @extendChooseShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the shape you need'**
+  String get extendChooseShape;
+
+  /// No description provided for @extendGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the result is generated'**
+  String extendGenerated(int percent);
+
+  /// No description provided for @extendAlreadyThisShape.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo already has this shape'**
+  String get extendAlreadyThisShape;
+
+  /// No description provided for @extendSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Result: {width} × {height}'**
+  String extendSize(int width, int height);
 }
 
 class _AppLocalizationsDelegate

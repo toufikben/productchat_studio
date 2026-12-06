@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "کمتر از {limit} مگابایت",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "باز کردن در ویرایشگر"
+  "publishOpenInEditor": "باز کردن در ویرایشگر",
+  "actionExtend": "گسترش بوم",
+  "extendSquare": "مربع",
+  "extendPortrait45": "عمودی ۴:۵",
+  "extendStory": "استوری ۹:۱۶",
+  "extendWide": "عریض ۱۶:۹",
+  "extendChooseShape": "شکل مورد نیاز را انتخاب کنید",
+  "extendGenerated": "{percent}% از نتیجه تولیدشده است",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "این تصویر از قبل همین شکل را دارد",
+  "extendSize": "نتیجه: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }

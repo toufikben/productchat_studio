@@ -27,6 +27,7 @@ enum EditOp {
   tapToSelect,
   replaceBg,
   publish,
+  extendCanvas,
 }
 
 class EditRequest {

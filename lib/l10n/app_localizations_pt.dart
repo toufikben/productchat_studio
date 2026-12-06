@@ -2468,4 +2468,35 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'Abrir no editor';
+
+  @override
+  String get actionExtend => 'Expandir tela';
+
+  @override
+  String get extendSquare => 'Quadrado';
+
+  @override
+  String get extendPortrait45 => 'Retrato 4:5';
+
+  @override
+  String get extendStory => 'Story 9:16';
+
+  @override
+  String get extendWide => 'Largo 16:9';
+
+  @override
+  String get extendChooseShape => 'Escolha o formato que precisa';
+
+  @override
+  String extendGenerated(int percent) {
+    return '$percent% do resultado é gerado';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'Esta foto já tem este formato';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'Resultado: $width × $height';
+  }
 }

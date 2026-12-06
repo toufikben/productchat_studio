@@ -2456,4 +2456,35 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get publishOpenInEditor => 'Buka di editor';
+
+  @override
+  String get actionExtend => 'Perluas kanvas';
+
+  @override
+  String get extendSquare => 'Persegi';
+
+  @override
+  String get extendPortrait45 => 'Potret 4:5';
+
+  @override
+  String get extendStory => 'Story 9:16';
+
+  @override
+  String get extendWide => 'Lebar 16:9';
+
+  @override
+  String get extendChooseShape => 'Pilih bentuk yang kamu butuhkan';
+
+  @override
+  String extendGenerated(int percent) {
+    return '$percent% hasil dibuat oleh AI';
+  }
+
+  @override
+  String get extendAlreadyThisShape => 'Foto ini sudah berbentuk seperti ini';
+
+  @override
+  String extendSize(int width, int height) {
+    return 'Hasil: $width × $height';
+  }
 }

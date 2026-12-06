@@ -753,5 +753,16 @@
   "@publishRuleBackground": {"placeholders":{"hex":{"type":"String"}}},
   "publishRuleFileSize": "{limit} MB سے کم",
   "@publishRuleFileSize": {"placeholders":{"limit":{"type":"int"}}},
-  "publishOpenInEditor": "ایڈیٹر میں کھولیں"
+  "publishOpenInEditor": "ایڈیٹر میں کھولیں",
+  "actionExtend": "کینوس بڑھائیں",
+  "extendSquare": "مربع",
+  "extendPortrait45": "عمودی 4:5",
+  "extendStory": "اسٹوری 9:16",
+  "extendWide": "چوڑا 16:9",
+  "extendChooseShape": "اپنی مطلوبہ شکل منتخب کریں",
+  "extendGenerated": "نتیجے کا {percent}% تخلیق شدہ ہے",
+  "@extendGenerated": {"placeholders":{"percent":{"type":"int"}}},
+  "extendAlreadyThisShape": "یہ تصویر پہلے ہی اس شکل میں ہے",
+  "extendSize": "نتیجہ: {width} × {height}",
+  "@extendSize": {"placeholders":{"width":{"type":"int"},"height":{"type":"int"}}}
 }
