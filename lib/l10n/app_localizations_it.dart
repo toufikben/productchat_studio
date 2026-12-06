@@ -2410,4 +2410,29 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Tocca l’oggetto da tenere. Viene ritagliato solo ciò che tocchi.';
+
+  @override
+  String get actionReplaceBg => 'Sostituisci sfondo';
+
+  @override
+  String get backdropWhite => 'Bianco';
+
+  @override
+  String get backdropLightGrey => 'Grigio chiaro';
+
+  @override
+  String get backdropWarmGrey => 'Grigio caldo';
+
+  @override
+  String get backdropCream => 'Crema';
+
+  @override
+  String get backdropCharcoal => 'Antracite';
+
+  @override
+  String get backdropContactShadow => 'Ombra di contatto';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Fa sembrare che il prodotto sia appoggiato su una superficie';
 }

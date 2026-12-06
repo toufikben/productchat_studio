@@ -122,6 +122,12 @@ class OperationGate {
         // resample. The most expensive single operation here, priced with the
         // upscalers rather than with the cheap single-pass ones.
         EditOp.tapToSelect => AppConstants.creditsPerRelight,
+        // A cut-out plus per-pixel compositing. When the caller already
+        // holds a cut-out it is cheaper, but the price cannot depend on
+        // that without the gate inspecting params, so it is priced for
+        // the common case: the whole job.
+        EditOp.replaceBg =>
+          AppConstants.creditsPerBackgroundPro + AppConstants.creditsPerShadow,
       };
 
   /// The reason [op] is unavailable right now, or null when it is allowed.

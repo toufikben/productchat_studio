@@ -2407,4 +2407,29 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Toque no objeto que deseja manter. Só o que você toca é recortado.';
+
+  @override
+  String get actionReplaceBg => 'Substituir fundo';
+
+  @override
+  String get backdropWhite => 'Branco';
+
+  @override
+  String get backdropLightGrey => 'Cinza claro';
+
+  @override
+  String get backdropWarmGrey => 'Cinza quente';
+
+  @override
+  String get backdropCream => 'Creme';
+
+  @override
+  String get backdropCharcoal => 'Carvão';
+
+  @override
+  String get backdropContactShadow => 'Sombra de contato';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Faz o produto parecer apoiado numa superfície';
 }

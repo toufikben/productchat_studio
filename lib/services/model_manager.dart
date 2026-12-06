@@ -114,6 +114,7 @@ class ModelSpec {
       'shadow',
       'relight',
       'portraitBlur',
+      'replaceBg',
     ],
     minRamMb: 4096,
     corePack: true,

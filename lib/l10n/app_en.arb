@@ -928,5 +928,13 @@
   "actionPortraitCutout": "Person cut-out",
   "actionBeautyLight": "Face light",
   "actionTapToSelect": "Tap to select",
-  "tapToSelectHint": "Tap the object you want to keep. Only what you touch is cut out."
+  "tapToSelectHint": "Tap the object you want to keep. Only what you touch is cut out.",
+  "actionReplaceBg": "Replace background",
+  "backdropWhite": "White",
+  "backdropLightGrey": "Light grey",
+  "backdropWarmGrey": "Warm grey",
+  "backdropCream": "Cream",
+  "backdropCharcoal": "Charcoal",
+  "backdropContactShadow": "Contact shadow",
+  "backdropContactShadowHint": "Makes the product look like it stands on a surface"
 }

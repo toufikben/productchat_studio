@@ -2375,4 +2375,28 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'انقر على الشيء الذي تريد الإبقاء عليه. يُقص ما تلمسه فقط.';
+
+  @override
+  String get actionReplaceBg => 'تغيير الخلفية';
+
+  @override
+  String get backdropWhite => 'أبيض';
+
+  @override
+  String get backdropLightGrey => 'رمادي فاتح';
+
+  @override
+  String get backdropWarmGrey => 'رمادي دافئ';
+
+  @override
+  String get backdropCream => 'كريمي';
+
+  @override
+  String get backdropCharcoal => 'فحمي';
+
+  @override
+  String get backdropContactShadow => 'ظل التلامس';
+
+  @override
+  String get backdropContactShadowHint => 'يجعل المنتج يبدو واقفاً على سطح';
 }

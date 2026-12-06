@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Potong orang",
   "actionBeautyLight": "Cahaya wajah",
   "actionTapToSelect": "Ketuk untuk memilih",
-  "tapToSelectHint": "Ketuk objek yang ingin dipertahankan. Hanya yang Anda sentuh yang dipotong."
+  "tapToSelectHint": "Ketuk objek yang ingin dipertahankan. Hanya yang Anda sentuh yang dipotong.",
+  "actionReplaceBg": "Ganti latar",
+  "backdropWhite": "Putih",
+  "backdropLightGrey": "Abu muda",
+  "backdropWarmGrey": "Abu hangat",
+  "backdropCream": "Krem",
+  "backdropCharcoal": "Arang",
+  "backdropContactShadow": "Bayangan kontak",
+  "backdropContactShadowHint": "Membuat produk tampak berdiri di atas permukaan"
 }

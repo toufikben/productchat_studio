@@ -2390,4 +2390,28 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'جس چیز کو رکھنا ہے اس پر تھپتھپائیں۔ صرف وہی کاٹا جائے گا۔';
+
+  @override
+  String get actionReplaceBg => 'پس منظر تبدیل کریں';
+
+  @override
+  String get backdropWhite => 'سفید';
+
+  @override
+  String get backdropLightGrey => 'ہلکا سرمئی';
+
+  @override
+  String get backdropWarmGrey => 'گرم سرمئی';
+
+  @override
+  String get backdropCream => 'کریمی';
+
+  @override
+  String get backdropCharcoal => 'کوئلہ';
+
+  @override
+  String get backdropContactShadow => 'رابطہ سایہ';
+
+  @override
+  String get backdropContactShadowHint => 'پروڈکٹ کو سطح پر کھڑا دکھاتا ہے';
 }

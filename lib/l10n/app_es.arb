@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Recortar persona",
   "actionBeautyLight": "Luz de rostro",
   "actionTapToSelect": "Toca para seleccionar",
-  "tapToSelectHint": "Toca el objeto que quieres conservar. Solo se recorta lo que tocas."
+  "tapToSelectHint": "Toca el objeto que quieres conservar. Solo se recorta lo que tocas.",
+  "actionReplaceBg": "Reemplazar fondo",
+  "backdropWhite": "Blanco",
+  "backdropLightGrey": "Gris claro",
+  "backdropWarmGrey": "Gris cálido",
+  "backdropCream": "Crema",
+  "backdropCharcoal": "Carbón",
+  "backdropContactShadow": "Sombra de contacto",
+  "backdropContactShadowHint": "Hace que el producto parezca apoyado en una superficie"
 }

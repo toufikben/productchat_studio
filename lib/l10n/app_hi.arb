@@ -732,5 +732,13 @@
   "actionPortraitCutout": "व्यक्ति काटें",
   "actionBeautyLight": "चेहरे की रोशनी",
   "actionTapToSelect": "चुनने के लिए टैप करें",
-  "tapToSelectHint": "जिस वस्तु को रखना है उसे टैप करें। केवल वही काटा जाएगा।"
+  "tapToSelectHint": "जिस वस्तु को रखना है उसे टैप करें। केवल वही काटा जाएगा।",
+  "actionReplaceBg": "पृष्ठभूमि बदलें",
+  "backdropWhite": "सफ़ेद",
+  "backdropLightGrey": "हल्का स्लेटी",
+  "backdropWarmGrey": "गर्म स्लेटी",
+  "backdropCream": "क्रीम",
+  "backdropCharcoal": "कोयला",
+  "backdropContactShadow": "संपर्क छाया",
+  "backdropContactShadowHint": "उत्पाद को सतह पर खड़ा दिखाता है"
 }

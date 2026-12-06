@@ -2336,4 +2336,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tapToSelectHint => '残したいものをタップしてください。触れた部分だけが切り抜かれます。';
+
+  @override
+  String get actionReplaceBg => '背景を変更';
+
+  @override
+  String get backdropWhite => '白';
+
+  @override
+  String get backdropLightGrey => 'ライトグレー';
+
+  @override
+  String get backdropWarmGrey => 'ウォームグレー';
+
+  @override
+  String get backdropCream => 'クリーム';
+
+  @override
+  String get backdropCharcoal => 'チャコール';
+
+  @override
+  String get backdropContactShadow => '接地影';
+
+  @override
+  String get backdropContactShadowHint => '商品が面の上に置かれているように見せます';
 }

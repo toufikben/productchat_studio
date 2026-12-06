@@ -25,6 +25,7 @@ enum EditOp {
   portraitCutout,
   beautyLight,
   tapToSelect,
+  replaceBg,
 }
 
 class EditRequest {

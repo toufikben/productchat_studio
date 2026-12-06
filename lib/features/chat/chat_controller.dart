@@ -394,6 +394,7 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.portraitCutout:
       case EditOp.beautyLight:
       case EditOp.tapToSelect:
+      case EditOp.replaceBg:
         return _ai.apply(path, req.op, params: req.params);
     }
   }

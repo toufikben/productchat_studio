@@ -2427,4 +2427,29 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Touchez l’objet à conserver. Seul ce que vous touchez est détouré.';
+
+  @override
+  String get actionReplaceBg => 'Remplacer l’arrière-plan';
+
+  @override
+  String get backdropWhite => 'Blanc';
+
+  @override
+  String get backdropLightGrey => 'Gris clair';
+
+  @override
+  String get backdropWarmGrey => 'Gris chaud';
+
+  @override
+  String get backdropCream => 'Crème';
+
+  @override
+  String get backdropCharcoal => 'Anthracite';
+
+  @override
+  String get backdropContactShadow => 'Ombre de contact';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Donne l’impression que le produit repose sur une surface';
 }

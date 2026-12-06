@@ -732,5 +732,13 @@
   "actionPortraitCutout": "抠出人物",
   "actionBeautyLight": "面部补光",
   "actionTapToSelect": "点按选择",
-  "tapToSelectHint": "点按要保留的对象。只有您触碰的部分会被抠出。"
+  "tapToSelectHint": "点按要保留的对象。只有您触碰的部分会被抠出。",
+  "actionReplaceBg": "更换背景",
+  "backdropWhite": "白色",
+  "backdropLightGrey": "浅灰色",
+  "backdropWarmGrey": "暖灰色",
+  "backdropCream": "米色",
+  "backdropCharcoal": "炭灰色",
+  "backdropContactShadow": "接触阴影",
+  "backdropContactShadowHint": "让商品看起来立在平面上"
 }

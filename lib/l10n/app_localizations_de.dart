@@ -2426,4 +2426,29 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Tippe das Objekt an, das du behalten willst. Nur das Angetippte wird freigestellt.';
+
+  @override
+  String get actionReplaceBg => 'Hintergrund ersetzen';
+
+  @override
+  String get backdropWhite => 'Weiß';
+
+  @override
+  String get backdropLightGrey => 'Hellgrau';
+
+  @override
+  String get backdropWarmGrey => 'Warngrau';
+
+  @override
+  String get backdropCream => 'Creme';
+
+  @override
+  String get backdropCharcoal => 'Anthrazit';
+
+  @override
+  String get backdropContactShadow => 'Kontaktschatten';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Lässt das Produkt auf einer Fläche stehen';
 }

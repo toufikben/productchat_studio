@@ -11,6 +11,7 @@ import '../features/chat/chat_screen.dart';
 import '../features/chat/chat_studio_screen.dart';
 import '../features/chat/chat_history_screen.dart';
 import '../features/editor/editor_screen.dart';
+import '../features/editor/backdrop_screen.dart';
 import '../features/editor/mask_painter_screen.dart';
 import '../features/editor/tap_to_select_screen.dart';
 import '../features/editor/presets_screen.dart';
@@ -82,6 +83,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           return path == null
               ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : MaskPainterScreen(imagePath: path);
+        },
+      ),
+      // Replace background collects a colour choice, so it opens on the photo
+      // rather than running from a tile.
+      GoRoute(
+        path: '/backdrop',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : BackdropScreen(imagePath: path);
         },
       ),
       // Tap to select needs the photo before it opens: the gesture it collects

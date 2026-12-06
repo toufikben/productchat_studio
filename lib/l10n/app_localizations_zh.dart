@@ -2329,4 +2329,28 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tapToSelectHint => '点按要保留的对象。只有您触碰的部分会被抠出。';
+
+  @override
+  String get actionReplaceBg => '更换背景';
+
+  @override
+  String get backdropWhite => '白色';
+
+  @override
+  String get backdropLightGrey => '浅灰色';
+
+  @override
+  String get backdropWarmGrey => '暖灰色';
+
+  @override
+  String get backdropCream => '米色';
+
+  @override
+  String get backdropCharcoal => '炭灰色';
+
+  @override
+  String get backdropContactShadow => '接触阴影';
+
+  @override
+  String get backdropContactShadowHint => '让商品看起来立在平面上';
 }

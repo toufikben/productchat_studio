@@ -4523,6 +4523,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap the object you want to keep. Only what you touch is cut out.'**
   String get tapToSelectHint;
+
+  /// No description provided for @actionReplaceBg.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace background'**
+  String get actionReplaceBg;
+
+  /// No description provided for @backdropWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get backdropWhite;
+
+  /// No description provided for @backdropLightGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Light grey'**
+  String get backdropLightGrey;
+
+  /// No description provided for @backdropWarmGrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm grey'**
+  String get backdropWarmGrey;
+
+  /// No description provided for @backdropCream.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream'**
+  String get backdropCream;
+
+  /// No description provided for @backdropCharcoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Charcoal'**
+  String get backdropCharcoal;
+
+  /// No description provided for @backdropContactShadow.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact shadow'**
+  String get backdropContactShadow;
+
+  /// No description provided for @backdropContactShadowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes the product look like it stands on a surface'**
+  String get backdropContactShadowHint;
 }
 
 class _AppLocalizationsDelegate

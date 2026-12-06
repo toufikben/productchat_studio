@@ -2391,4 +2391,28 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'जिस वस्तु को रखना है उसे टैप करें। केवल वही काटा जाएगा।';
+
+  @override
+  String get actionReplaceBg => 'पृष्ठभूमि बदलें';
+
+  @override
+  String get backdropWhite => 'सफ़ेद';
+
+  @override
+  String get backdropLightGrey => 'हल्का स्लेटी';
+
+  @override
+  String get backdropWarmGrey => 'गर्म स्लेटी';
+
+  @override
+  String get backdropCream => 'क्रीम';
+
+  @override
+  String get backdropCharcoal => 'कोयला';
+
+  @override
+  String get backdropContactShadow => 'संपर्क छाया';
+
+  @override
+  String get backdropContactShadowHint => 'उत्पाद को सतह पर खड़ा दिखाता है';
 }

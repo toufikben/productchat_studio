@@ -732,5 +732,13 @@
   "actionPortraitCutout": "برش شخص",
   "actionBeautyLight": "نور چهره",
   "actionTapToSelect": "برای انتخاب ضربه بزنید",
-  "tapToSelectHint": "روی شیئی که می‌خواهید نگه دارید ضربه بزنید. فقط همان برش می‌خورد."
+  "tapToSelectHint": "روی شیئی که می‌خواهید نگه دارید ضربه بزنید. فقط همان برش می‌خورد.",
+  "actionReplaceBg": "تغییر پس‌زمینه",
+  "backdropWhite": "سفید",
+  "backdropLightGrey": "خاکستری روشن",
+  "backdropWarmGrey": "خاکستری گرم",
+  "backdropCream": "کرم",
+  "backdropCharcoal": "زغالی",
+  "backdropContactShadow": "سایه تماس",
+  "backdropContactShadowHint": "محصول را طوری نشان می‌دهد که روی سطح ایستاده است"
 }

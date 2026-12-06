@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Вырезать человека",
   "actionBeautyLight": "Свет лица",
   "actionTapToSelect": "Нажмите, чтобы выбрать",
-  "tapToSelectHint": "Нажмите на объект, который нужно оставить. Вырезается только он."
+  "tapToSelectHint": "Нажмите на объект, который нужно оставить. Вырезается только он.",
+  "actionReplaceBg": "Заменить фон",
+  "backdropWhite": "Белый",
+  "backdropLightGrey": "Светло-серый",
+  "backdropWarmGrey": "Тёплый серый",
+  "backdropCream": "Кремовый",
+  "backdropCharcoal": "Угольный",
+  "backdropContactShadow": "Контактная тень",
+  "backdropContactShadowHint": "Создаёт впечатление, что товар стоит на поверхности"
 }

@@ -2399,4 +2399,29 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Нажмите на объект, который нужно оставить. Вырезается только он.';
+
+  @override
+  String get actionReplaceBg => 'Заменить фон';
+
+  @override
+  String get backdropWhite => 'Белый';
+
+  @override
+  String get backdropLightGrey => 'Светло-серый';
+
+  @override
+  String get backdropWarmGrey => 'Тёплый серый';
+
+  @override
+  String get backdropCream => 'Кремовый';
+
+  @override
+  String get backdropCharcoal => 'Угольный';
+
+  @override
+  String get backdropContactShadow => 'Контактная тень';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Создаёт впечатление, что товар стоит на поверхности';
 }

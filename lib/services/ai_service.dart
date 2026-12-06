@@ -23,6 +23,7 @@ import 'ai/geometry_engine.dart';
 import 'ai/lighting_engine.dart';
 import 'ai/migan_service.dart';
 import 'ai/ocr_engine.dart';
+import 'ai/backdrop_service.dart';
 import 'ai/magic_touch_service.dart';
 import 'ai/modnet_service.dart';
 import 'ai/portrait_engine.dart';
@@ -231,6 +232,7 @@ class AiService {
   final MIGanService _migan = MIGanService();
   final BiRefNetService _birefnet = BiRefNetService();
   final ModNetService _modnet = ModNetService();
+  final BackdropService _backdrop = BackdropService();
   final WhiteBalanceEngine _whiteBalance = WhiteBalanceEngine();
   final ExportService _export = ExportService();
   final DepthEngine _depth = DepthEngine();
@@ -442,6 +444,26 @@ class AiService {
       // run without parameters - a missing point is a programming error, not a
       // user error, and saying so is better than selecting the centre and
       // presenting that as the user's choice.
+      // Replace background. Takes a cut-out, not the original: the alpha is the
+      // input, and handing this a flattened photo would composite an opaque
+      // rectangle. When only a photo is given, the cut-out runs first so the
+      // operation is usable in one tap from the dashboard.
+      case EditOp.replaceBg:
+        var cutout = imagePath;
+        if (!((params['cutout'] as bool?) ?? false)) {
+          final cut = await _birefnet.removeBg(imagePath);
+          if (!cut.ok || cut.outputPath == null) return cut;
+          cutout = cut.outputPath!;
+        }
+        return _backdrop.replace(
+          cutout,
+          preset: (params['preset'] as String?) ?? 'white',
+          color: (params['color'] as num?)?.toInt(),
+          contactShadow: (params['contactShadow'] as bool?) ?? true,
+          shadowStrength:
+              (params['shadowStrength'] as num?)?.toDouble() ?? 0.35,
+        );
+
       case EditOp.tapToSelect:
         final x = (params['x'] as num?)?.toDouble();
         final y = (params['y'] as num?)?.toDouble();

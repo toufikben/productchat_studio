@@ -2397,4 +2397,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Tap the object you want to keep. Only what you touch is cut out.';
+
+  @override
+  String get actionReplaceBg => 'Replace background';
+
+  @override
+  String get backdropWhite => 'White';
+
+  @override
+  String get backdropLightGrey => 'Light grey';
+
+  @override
+  String get backdropWarmGrey => 'Warm grey';
+
+  @override
+  String get backdropCream => 'Cream';
+
+  @override
+  String get backdropCharcoal => 'Charcoal';
+
+  @override
+  String get backdropContactShadow => 'Contact shadow';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Makes the product look like it stands on a surface';
 }

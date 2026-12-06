@@ -732,5 +732,13 @@
   "actionPortraitCutout": "人物を切り抜く",
   "actionBeautyLight": "顔の明かり",
   "actionTapToSelect": "タップして選択",
-  "tapToSelectHint": "残したいものをタップしてください。触れた部分だけが切り抜かれます。"
+  "tapToSelectHint": "残したいものをタップしてください。触れた部分だけが切り抜かれます。",
+  "actionReplaceBg": "背景を変更",
+  "backdropWhite": "白",
+  "backdropLightGrey": "ライトグレー",
+  "backdropWarmGrey": "ウォームグレー",
+  "backdropCream": "クリーム",
+  "backdropCharcoal": "チャコール",
+  "backdropContactShadow": "接地影",
+  "backdropContactShadowHint": "商品が面の上に置かれているように見せます"
 }

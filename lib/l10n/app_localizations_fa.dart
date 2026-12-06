@@ -2393,4 +2393,29 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'روی شیئی که می‌خواهید نگه دارید ضربه بزنید. فقط همان برش می‌خورد.';
+
+  @override
+  String get actionReplaceBg => 'تغییر پس‌زمینه';
+
+  @override
+  String get backdropWhite => 'سفید';
+
+  @override
+  String get backdropLightGrey => 'خاکستری روشن';
+
+  @override
+  String get backdropWarmGrey => 'خاکستری گرم';
+
+  @override
+  String get backdropCream => 'کرم';
+
+  @override
+  String get backdropCharcoal => 'زغالی';
+
+  @override
+  String get backdropContactShadow => 'سایه تماس';
+
+  @override
+  String get backdropContactShadowHint =>
+      'محصول را طوری نشان می‌دهد که روی سطح ایستاده است';
 }

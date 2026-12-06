@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Person freistellen",
   "actionBeautyLight": "Gesichtslicht",
   "actionTapToSelect": "Antippen zum Auswählen",
-  "tapToSelectHint": "Tippe das Objekt an, das du behalten willst. Nur das Angetippte wird freigestellt."
+  "tapToSelectHint": "Tippe das Objekt an, das du behalten willst. Nur das Angetippte wird freigestellt.",
+  "actionReplaceBg": "Hintergrund ersetzen",
+  "backdropWhite": "Weiß",
+  "backdropLightGrey": "Hellgrau",
+  "backdropWarmGrey": "Warngrau",
+  "backdropCream": "Creme",
+  "backdropCharcoal": "Anthrazit",
+  "backdropContactShadow": "Kontaktschatten",
+  "backdropContactShadowHint": "Lässt das Produkt auf einer Fläche stehen"
 }

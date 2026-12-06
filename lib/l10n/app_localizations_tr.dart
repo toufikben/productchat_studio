@@ -2398,4 +2398,29 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Korumak istediğiniz nesneye dokunun. Yalnızca dokunduğunuz kısım kesilir.';
+
+  @override
+  String get actionReplaceBg => 'Arka planı değiştir';
+
+  @override
+  String get backdropWhite => 'Beyaz';
+
+  @override
+  String get backdropLightGrey => 'Açık gri';
+
+  @override
+  String get backdropWarmGrey => 'Sıcak gri';
+
+  @override
+  String get backdropCream => 'Krem';
+
+  @override
+  String get backdropCharcoal => 'Antrasit';
+
+  @override
+  String get backdropContactShadow => 'Temas gölgesi';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Ürünü bir yüzeyin üzerinde duruyormuş gibi gösterir';
 }

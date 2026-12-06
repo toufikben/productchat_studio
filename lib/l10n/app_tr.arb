@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Kişiyi kes",
   "actionBeautyLight": "Yüz ışığı",
   "actionTapToSelect": "Seçmek için dokun",
-  "tapToSelectHint": "Korumak istediğiniz nesneye dokunun. Yalnızca dokunduğunuz kısım kesilir."
+  "tapToSelectHint": "Korumak istediğiniz nesneye dokunun. Yalnızca dokunduğunuz kısım kesilir.",
+  "actionReplaceBg": "Arka planı değiştir",
+  "backdropWhite": "Beyaz",
+  "backdropLightGrey": "Açık gri",
+  "backdropWarmGrey": "Sıcak gri",
+  "backdropCream": "Krem",
+  "backdropCharcoal": "Antrasit",
+  "backdropContactShadow": "Temas gölgesi",
+  "backdropContactShadowHint": "Ürünü bir yüzeyin üzerinde duruyormuş gibi gösterir"
 }

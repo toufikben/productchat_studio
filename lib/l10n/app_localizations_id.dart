@@ -2395,4 +2395,29 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get tapToSelectHint =>
       'Ketuk objek yang ingin dipertahankan. Hanya yang Anda sentuh yang dipotong.';
+
+  @override
+  String get actionReplaceBg => 'Ganti latar';
+
+  @override
+  String get backdropWhite => 'Putih';
+
+  @override
+  String get backdropLightGrey => 'Abu muda';
+
+  @override
+  String get backdropWarmGrey => 'Abu hangat';
+
+  @override
+  String get backdropCream => 'Krem';
+
+  @override
+  String get backdropCharcoal => 'Arang';
+
+  @override
+  String get backdropContactShadow => 'Bayangan kontak';
+
+  @override
+  String get backdropContactShadowHint =>
+      'Membuat produk tampak berdiri di atas permukaan';
 }

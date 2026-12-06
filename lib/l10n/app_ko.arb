@@ -732,5 +732,13 @@
   "actionPortraitCutout": "인물 누끼",
   "actionBeautyLight": "얼굴 조명",
   "actionTapToSelect": "탭하여 선택",
-  "tapToSelectHint": "남기고 싶은 물체를 탭하세요. 탭한 부분만 잘립니다."
+  "tapToSelectHint": "남기고 싶은 물체를 탭하세요. 탭한 부분만 잘립니다.",
+  "actionReplaceBg": "배경 바꾸기",
+  "backdropWhite": "흰색",
+  "backdropLightGrey": "연회색",
+  "backdropWarmGrey": "따뜻한 회색",
+  "backdropCream": "크림",
+  "backdropCharcoal": "차콜",
+  "backdropContactShadow": "접지 그림자",
+  "backdropContactShadowHint": "제품이 바닥에 놓인 것처럼 보이게 합니다"
 }

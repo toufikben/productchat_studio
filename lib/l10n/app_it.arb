@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Ritaglia persona",
   "actionBeautyLight": "Luce viso",
   "actionTapToSelect": "Tocca per selezionare",
-  "tapToSelectHint": "Tocca l’oggetto da tenere. Viene ritagliato solo ciò che tocchi."
+  "tapToSelectHint": "Tocca l’oggetto da tenere. Viene ritagliato solo ciò che tocchi.",
+  "actionReplaceBg": "Sostituisci sfondo",
+  "backdropWhite": "Bianco",
+  "backdropLightGrey": "Grigio chiaro",
+  "backdropWarmGrey": "Grigio caldo",
+  "backdropCream": "Crema",
+  "backdropCharcoal": "Antracite",
+  "backdropContactShadow": "Ombra di contatto",
+  "backdropContactShadowHint": "Fa sembrare che il prodotto sia appoggiato su una superficie"
 }

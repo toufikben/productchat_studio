@@ -2338,4 +2338,28 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tapToSelectHint => '남기고 싶은 물체를 탭하세요. 탭한 부분만 잘립니다.';
+
+  @override
+  String get actionReplaceBg => '배경 바꾸기';
+
+  @override
+  String get backdropWhite => '흰색';
+
+  @override
+  String get backdropLightGrey => '연회색';
+
+  @override
+  String get backdropWarmGrey => '따뜻한 회색';
+
+  @override
+  String get backdropCream => '크림';
+
+  @override
+  String get backdropCharcoal => '차콜';
+
+  @override
+  String get backdropContactShadow => '접지 그림자';
+
+  @override
+  String get backdropContactShadowHint => '제품이 바닥에 놓인 것처럼 보이게 합니다';
 }

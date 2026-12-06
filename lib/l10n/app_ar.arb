@@ -732,5 +732,13 @@
   "actionPortraitCutout": "قص الشخص",
   "actionBeautyLight": "إضاءة الوجه",
   "actionTapToSelect": "اختر بالنقر",
-  "tapToSelectHint": "انقر على الشيء الذي تريد الإبقاء عليه. يُقص ما تلمسه فقط."
+  "tapToSelectHint": "انقر على الشيء الذي تريد الإبقاء عليه. يُقص ما تلمسه فقط.",
+  "actionReplaceBg": "تغيير الخلفية",
+  "backdropWhite": "أبيض",
+  "backdropLightGrey": "رمادي فاتح",
+  "backdropWarmGrey": "رمادي دافئ",
+  "backdropCream": "كريمي",
+  "backdropCharcoal": "فحمي",
+  "backdropContactShadow": "ظل التلامس",
+  "backdropContactShadowHint": "يجعل المنتج يبدو واقفاً على سطح"
 }

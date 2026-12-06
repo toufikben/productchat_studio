@@ -732,5 +732,13 @@
   "actionPortraitCutout": "شخص کاٹیں",
   "actionBeautyLight": "چہرے کی روشنی",
   "actionTapToSelect": "منتخب کرنے کے لیے تھپتھپائیں",
-  "tapToSelectHint": "جس چیز کو رکھنا ہے اس پر تھپتھپائیں۔ صرف وہی کاٹا جائے گا۔"
+  "tapToSelectHint": "جس چیز کو رکھنا ہے اس پر تھپتھپائیں۔ صرف وہی کاٹا جائے گا۔",
+  "actionReplaceBg": "پس منظر تبدیل کریں",
+  "backdropWhite": "سفید",
+  "backdropLightGrey": "ہلکا سرمئی",
+  "backdropWarmGrey": "گرم سرمئی",
+  "backdropCream": "کریمی",
+  "backdropCharcoal": "کوئلہ",
+  "backdropContactShadow": "رابطہ سایہ",
+  "backdropContactShadowHint": "پروڈکٹ کو سطح پر کھڑا دکھاتا ہے"
 }

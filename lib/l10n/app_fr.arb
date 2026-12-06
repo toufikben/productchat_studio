@@ -732,5 +732,13 @@
   "actionPortraitCutout": "Détourer la personne",
   "actionBeautyLight": "Lumière du visage",
   "actionTapToSelect": "Touchez pour sélectionner",
-  "tapToSelectHint": "Touchez l’objet à conserver. Seul ce que vous touchez est détouré."
+  "tapToSelectHint": "Touchez l’objet à conserver. Seul ce que vous touchez est détouré.",
+  "actionReplaceBg": "Remplacer l’arrière-plan",
+  "backdropWhite": "Blanc",
+  "backdropLightGrey": "Gris clair",
+  "backdropWarmGrey": "Gris chaud",
+  "backdropCream": "Crème",
+  "backdropCharcoal": "Anthracite",
+  "backdropContactShadow": "Ombre de contact",
+  "backdropContactShadowHint": "Donne l’impression que le produit repose sur une surface"
 }
