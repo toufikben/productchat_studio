@@ -64,6 +64,26 @@ void main() {
       d[9] = 0.5;
       expect(QualityEngine.scoreOf(d), closeTo(5.5, 1e-9));
     });
+
+    test('the real graphs emit probabilities, so scoreOf must not softmax', () {
+      // This looks like a missing activation and is not one. Measured on both
+      // shipped artifacts: every one of the ten bins is >= 0 and they sum to
+      // exactly 1.0000. Applying softmax again would flatten the distribution
+      // and move a real score from 3.64 to 5.31 - a correction that reads as a
+      // fix and biases every score upward.
+      //
+      // A genuinely peaked distribution at bin 1 (score 1.0) is the sharpest
+      // witness: softmax would pull it toward the middle and away from 1.0.
+      final peakedAtOne = Float32List(10)..[0] = 1.0;
+      expect(QualityEngine.scoreOf(peakedAtOne), closeTo(1.0, 1e-9),
+          reason:
+              'a one-hot distribution must score exactly its bin; a softmax '
+              'would pull it toward 5.5');
+
+      final peakedAtTen = Float32List(10)..[9] = 1.0;
+      expect(QualityEngine.scoreOf(peakedAtTen), closeTo(10.0, 1e-9),
+          reason: 'the top bin must be reachable, or the scale is compressed');
+    });
   });
 
   group('graph contract', () {
