@@ -134,6 +134,11 @@ class OcrEngine {
     output: LitertOutput.gray,
     inputMean: _imagenetMean,
     inputStd: _imagenetStd,
+    // Never used: [_detect] reads the raw tensor through `runTensor`, because
+    // the probability map is thresholded rather than rendered. Declared so the
+    // graph descriptor is complete, and `gray` is the honest reading for a
+    // 0..1 single-channel map - unlike depth and saliency, this one really does
+    // emit 0..1.
   );
 
   /// The recogniser's graph descriptor.
