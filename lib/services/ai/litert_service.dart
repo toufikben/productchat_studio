@@ -55,7 +55,17 @@ enum LitertOutput {
   alpha,
 
   /// Single channel kept in RGB as a readable greyscale map (depth, heat).
+  ///
+  /// Range-clamped, so only correct for a graph that already emits 0..1 (a
+  /// probability map). For an unbounded map - depth in metres, saliency logits -
+  /// use [auto] instead, or every pixel collapses to the same byte.
   gray,
+
+  /// Single channel min-max scaled into RGB.
+  ///
+  /// The right reading for a map whose range is unknown: depth and saliency.
+  /// Relative ordering is preserved, which is all a depth-ranked blur or a
+  /// saliency-weighted crop needs, and no value is lost to a clamp.
 }
 
 /// One `.tflite` artifact's calling convention.

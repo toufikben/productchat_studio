@@ -63,7 +63,7 @@ class DepthEngine {
     inputShape: [1, 3, _inputHeight, _inputWidth],
     outputShape: [1, _inputHeight, _inputWidth],
     inputLayout: 'nchw',
-    output: LitertOutput.gray,
+    output: LitertOutput.auto,
     restoreSize: true,
     requireFp32: true,
     inputMean: _mean,
@@ -297,6 +297,12 @@ class DepthEngine {
   ///
   /// The whole frame is considered because a depth map has no invalid pixels:
   /// unlike a matte there is no background class, only a distance.
+  ///
+  /// A second min-max pass on top of the one the bridge already did looks
+  /// redundant and is not: the bridge scales to bytes, so this only removes the
+  /// 0..255 quantisation and leaves the shape untouched. It stays because the
+  /// rest of the engine works in 0..1 and normalising at the boundary is
+  /// cheaper than remembering which unit a given map is in.
   static (double, double) _depthRange(img.Image map) {
     var lo = 255.0;
     var hi = 0.0;

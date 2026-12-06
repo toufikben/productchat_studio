@@ -394,20 +394,25 @@ class LitertChannel : MethodChannel.MethodCallHandler {
                     return@Thread
                 }
 
-                // A single-channel output is a matte. When the caller wants colour
-                // it is applied to the *source* resolution so the cut-out keeps its
-                // pixel count. A 1-channel output combined with restoreSize=false
-                // is returned as a greyscale mask for the caller to interpret.
+                // Single-channel output is either a matte to composite or a map
+                // to hand back as data, and only `alphaSuffix` distinguishes
+                // them. `outC == 1` alone is not enough: depth, saliency and the
+                // OCR detector are all single-channel and all are data.
                 written = when {
                     outC == 1 && alphaSuffix -> applyMatteToSource(bmp, produced)
+                    // A single-channel map is data, not a matte. Compositing it
+                    // back onto the source destroys it: the map carries its
+                    // value in RGB (greyscale modes) with alpha at 255, so
+                    // DST_IN keeps every pixel and the caller gets the
+                    // *original photo* instead of the map. That failure is
+                    // silent - the file is a valid image and the size is
+                    // right - and it made depth and saliency read the photo's
+                    // red channel as if it were model output. Scale the
+                    // geometry and leave the values alone.
                     restoreSize && (produced.width != bmp.width || produced.height != bmp.height) ->
-                        if (outC == 1) {
-                            applyMatteToSource(bmp, produced)
-                        } else {
-                            Bitmap.createScaledBitmap(
-                                produced, bmp.width, bmp.height, true,
-                            )
-                        }
+                        Bitmap.createScaledBitmap(
+                            produced, bmp.width, bmp.height, true,
+                        )
                     else -> produced
                 }
 
@@ -728,7 +733,12 @@ class LitertChannel : MethodChannel.MethodCallHandler {
             val useRange = mode == "auto" && span > 1e-6f
             // "gray" keeps the value in RGB so the PNG is a readable depth map
             // and any consumer can sample it as a normal greyscale image.
-            val asGray = mode == "gray"
+            //
+            // "auto" is grey too, but min-max scaled. A single-channel map
+            // whose range is unknown must not be range-clamped: depth runs
+            // 1.8..4.9 and saliency is unbounded logits, so clamping collapses
+            // the whole map to one value and the caller reads a blank frame.
+            val asGray = mode == "gray" || mode == "auto"
             for (i in 0 until plane) {
                 val raw = floats[i]
                 val n = when {

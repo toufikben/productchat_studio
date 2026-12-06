@@ -68,10 +68,11 @@ class FrameEngine {
     inputShape: [1, 3, _inputSize, _inputSize],
     outputShape: [1, 1, _inputSize, _inputSize],
     inputLayout: 'nchw',
-    // The output is a map, not a picture: `alpha` keeps it single-channel and
-    // `restoreSize` resamples it onto the photo's own geometry, which is what
-    // makes the crop coordinates meaningful.
-    output: LitertOutput.alpha,
+    // The output is a map, not a picture. `auto` min-max scales it into a
+    // greyscale PNG: UniSal emits unbounded logits (measured centre +1.70,
+    // corner −5.75), so `gray`/`unit` would clamp them to a hard two-tone mask
+    // and throw away the weighting a share-based crop depends on.
+    output: LitertOutput.auto,
     restoreSize: true,
     inputMean: _mean,
     inputStd: _std,
@@ -166,7 +167,11 @@ class FrameEngine {
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         final p = map.getPixel(x, y);
-        // The map is written as greyscale, so any channel carries the value.
+        // `LitertOutput.auto` min-max scales the single channel into RGB, so
+        // every channel carries the value and alpha is opaque. Reading `.r`
+        // is correct *because* of that mode; under `alpha` the value lives in
+        // alpha and RGB is pure white, which is how this silently read a
+        // constant 255 and always cropped to the centre.
         final v = p.r / 255.0;
         grid[y * w + x] = v;
         if (v > max) max = v;
