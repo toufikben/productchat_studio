@@ -23,6 +23,8 @@ contract taken from graph metadata — not a quality claim.
 | `depth_anything_v2_small_wi8_afp32.tflite` | 27,733,680 / same | `[1,3,518,686]` NCHW, ImageNet | `[1,518,686]` float32 | near 3.261 > far 3.069, variance 0.46, range 1.808–4.903 (normalised in-app) |
 | `nafnet_fp16.tflite` | 38,314,240 / same | `[1,3,256,256]` NCHW, `/255` | `[1,3,256,256]` float32 | clean product photo: pass-through, error **0.4/255** |
 | `cpga_fp16.tflite` | 93,820 / same | `[1,3,256,256]` NCHW, `/255` | `[1,3,256,256]` float32 | dark scene 0.115 → **0.584**, structure kept (std 0.046→0.112), no clipping |
+| `nima_aesthetic_fp16.tflite` | 6,448,632 / same | `[1,224,224,3]` NHWC, `−1..1` | `[1,10]` | genuine probability distribution: all ≥ 0, sum **1.0000** |
+| `nima_technical_fp16.tflite` | 6,449,632 / same | `[1,224,224,3]` NHWC, `−1..1` | `[1,10]` | genuine probability distribution: all ≥ 0, sum **1.0000** |
 
 ## Notes that matter for the code
 
@@ -60,6 +62,14 @@ against a noisy input, not a synthetic gradient.
 
 Raw range is roughly 1.8–4.9. `DepthEngine.normalisedDepth` min-max normalises
 per frame, which is correct, and `keepAt` consumes the normalised value.
+
+### NIMA emits a real distribution, so do not softmax it
+
+`QualityEngine.scoreOf` takes the expectation over the 10 bins directly. That
+looks like a missing softmax and is not: measured, both graphs emit values that
+are all ≥ 0 and sum to exactly 1.0000, so they are already probabilities.
+Applying softmax again would produce a flatter distribution and a wrong score —
+5.31 instead of 3.64 on the same input.
 
 ### `requireFp32` on NAFNet is not optional
 
