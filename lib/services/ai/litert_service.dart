@@ -482,17 +482,6 @@ class LitertService {
     }
   }
 
-  /// Runs a graph whose output is a mask, returning the matte path.
-  ///
-  /// Identical to [run] with `output: alpha`; named separately because a matte
-  /// is not a finished picture and callers should be able to tell them apart.
-  Future<EditResult> runMask(
-    LitertGraph graph,
-    String inputPath, {
-    String suffix = '_mask',
-  }) =>
-      run(graph, inputPath, suffix: suffix);
-
   /// Releases every loaded graph. Call when the editor closes: a 38MB graph
   /// pinned in a background isolate is memory the next photo does not get.
   ///
