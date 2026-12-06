@@ -25,6 +25,8 @@ contract taken from graph metadata — not a quality claim.
 | `cpga_fp16.tflite` | 93,820 / same | `[1,3,256,256]` NCHW, `/255` | `[1,3,256,256]` float32 | dark scene 0.115 → **0.584**, structure kept (std 0.046→0.112), no clipping |
 | `nima_aesthetic_fp16.tflite` | 6,448,632 / same | `[1,224,224,3]` NHWC, `−1..1` | `[1,10]` | genuine probability distribution: all ≥ 0, sum **1.0000** |
 | `nima_technical_fp16.tflite` | 6,449,632 / same | `[1,224,224,3]` NHWC, `−1..1` | `[1,10]` | genuine probability distribution: all ≥ 0, sum **1.0000** |
+| `realesr_general_x4v3.tflite` | 3,549,456 / same | `[1,128,128,3]` **NHWC**, 0..1 | `[1,3,512,512]` **NCHW** | asymmetric layout correct: R tracks x, G tracks y, no channel swap |
+| `edsr.tflite` | 7,714,836 / same | `[1,3,128,128]` NCHW, 0..1 | `[1,3,512,512]` NCHW | R ramp 0.198→0.796 across x, G 0.199→0.796 down y |
 
 ## Notes that matter for the code
 
