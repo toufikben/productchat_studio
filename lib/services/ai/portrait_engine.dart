@@ -55,8 +55,12 @@ class PortraitEngine {
 
   /// Hair and the two skin classes. Used by [beautyLight] to find the face and
   /// the hair without a second model: the multiclass output already separates
-  /// them, which is why this is 16MB well spent rather than overlapping with
-  /// the 781KB hair segmenter.
+  /// them, which is why this is 16MB well spent.
+  ///
+  /// A dedicated 781KB hair segmenter was catalogued alongside this for exactly
+  /// this job and was never wired to anything - the download bought the user
+  /// nothing. Two class channels out of a graph already loaded do the same
+  /// work, so the extra artifact is gone rather than left as "potential".
   static const _skinClasses = <int>[1, 3];
 
   final LitertService _litert;

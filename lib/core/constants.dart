@@ -138,11 +138,6 @@ class AppConstants {
   static const modelYuNetSha256 =
       'ced5f52bef6e76ad4a66d1055b2b404336ceafbae8eeac8fed6aa9c7b2e4d776';
 
-  static const modelHairSegmenterUrl =
-      'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Hair/resolve/main/hair_segmenter.tflite';
-  static const modelHairSegmenterSha256 =
-      '2628cf3ce5f695f604cbea2841e00befcaa3624bf80caf3664bef2656d59bf84';
-
   static const modelNimaAestheticUrl =
       'https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_aesthetic_fp16.tflite';
   static const modelNimaAestheticSha256 =

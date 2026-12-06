@@ -127,6 +127,78 @@ void main() {
       expect(ModelSpec.forFeature('noSuchFeature'), isEmpty);
     });
 
+    test('every artifact is loaded by some engine, not merely catalogued', () {
+      // The catalogue promises the download does something. `featureIds` is
+      // checked against the EditOp enum above, which proves the operation
+      // exists - but not that any code ever loads *this* artifact to serve it.
+      //
+      // `hair_segmenter.tflite` sat in exactly that hole: 780KB, advertised as
+      // serving portraitCutout and portraitBlur, while PortraitEngine served
+      // both from selfie_multiclass and nothing referenced the file outside the
+      // catalogue itself. The user paid the download for a model never run.
+      //
+      // Loading happens in two places: a Dart `LitertGraph` that names the spec,
+      // and a native bridge that opens the file by name. Either counts. The
+      // catalogue and constants are excluded so a spec cannot vouch for itself.
+      final sources = Directory('lib')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart'))
+          .where((f) => !f.path.endsWith('model_manager.dart'))
+          .where((f) => !f.path.endsWith('constants.dart'))
+          .map((f) => f.readAsStringSync())
+          .toList();
+
+      // Native bridges live outside lib/, and two graphs load by file name.
+      final kotlin = Directory('android/app/src/main/kotlin')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.kt'))
+          .map((f) => f.readAsStringSync())
+          .toList();
+
+      final haystack = [...sources, ...kotlin].join('\n');
+
+      // The getter name is not derivable from the id (`selfieMulticlass` vs
+      // `'selfie_multiclass'`, `esrganX4v3` vs `'realesr_general_x4v3'`), so the
+      // catalogue itself supplies it: every `static const x = ModelSpec(...)`
+      // declares `id:` on the next few lines.
+      final getters = <String, String>{};
+      final declared = RegExp(
+        r"static const (\w+)\s*=\s*ModelSpec\(\s*\n\s*id:\s*'([^']+)'",
+      );
+      for (final m in declared.allMatches(
+        File('lib/services/model_manager.dart').readAsStringSync(),
+      )) {
+        getters[m.group(2)!] = m.group(1)!;
+      }
+
+      for (final spec in ModelSpec.all) {
+        // Three loading routes, all of them real:
+        //   * `spec.fileName`  - LiteRT fetches it from the cache by name;
+        //   * `ModelManager.x` - the ONNX bridges take a resolved path;
+        //   * `ModelSpec.x`    - a `LitertGraph` names its spec.
+        // `model_manager.dart` and `constants.dart` are excluded above, so any
+        // match is a consumer rather than the catalogue vouching for itself.
+        final getter = getters[spec.id];
+        final byFile = haystack.contains(spec.fileName);
+        final byManager = getter != null &&
+            RegExp('ModelManager\\.${RegExp.escape(getter)}\\b')
+                .hasMatch(haystack);
+        final bySpec = getter != null &&
+            RegExp('ModelSpec\\.${RegExp.escape(getter)}\\b')
+                .hasMatch(haystack);
+
+        expect(
+          byFile || byManager || bySpec,
+          isTrue,
+          reason: '${spec.fileName} (${spec.sizeBytes} bytes) is in the '
+              'catalogue but no engine opens it, so downloading it changes '
+              'nothing the user can see',
+        );
+      }
+    });
+
     test('every pack that has artifacts totals a plausible size', () {
       // Packs are declared ahead of the artifacts that fill them, so an empty
       // pack is legitimate during the migration. What must never happen is a
@@ -223,7 +295,6 @@ void main() {
         ModelSpec.mlsd,
         ModelSpec.cpgaLowLight,
         ModelSpec.yuNet,
-        ModelSpec.hairSegmenter,
         ModelSpec.nimaAesthetic,
         ModelSpec.nimaTechnical,
         ModelSpec.nafNet,

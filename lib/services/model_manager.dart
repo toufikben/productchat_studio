@@ -84,7 +84,6 @@ class ModelSpec {
     'mlsd_fp16.tflite': ModelSpec.mlsd,
     'cpga_fp16.tflite': ModelSpec.cpgaLowLight,
     'yunet_fp16.tflite': ModelSpec.yuNet,
-    'hair_segmenter.tflite': ModelSpec.hairSegmenter,
     'nima_aesthetic_fp16.tflite': ModelSpec.nimaAesthetic,
     'nima_technical_fp16.tflite': ModelSpec.nimaTechnical,
     // Pack C
@@ -271,23 +270,6 @@ class ModelSpec {
     runtime: ModelRuntime.litertTflite,
     pack: ModelPack.lightAndDepth,
     featureIds: ['faceBrighten'],
-  );
-
-  /// Hair segmentation. Separate from the product cut-out because hair is
-  /// where a generic matte fails worst, and a portrait cut-out that keeps the
-  /// hair edge is the single most visible quality difference.
-  ///
-  /// 780KB.
-  static const hairSegmenter = ModelSpec(
-    id: 'hair_segmenter',
-    displayName: 'Hair detail',
-    url: AppConstants.modelHairSegmenterUrl,
-    fileName: 'hair_segmenter.tflite',
-    sha256: AppConstants.modelHairSegmenterSha256,
-    sizeBytes: 781618,
-    runtime: ModelRuntime.litertTflite,
-    pack: ModelPack.lightAndDepth,
-    featureIds: ['portraitCutout', 'portraitBlur'],
   );
 
   /// Aesthetic score. Ranks the candidate framings the app can produce, so
@@ -550,7 +532,6 @@ class ModelManager {
   static const mlsd = ModelSpec.mlsd;
   static const cpgaLowLight = ModelSpec.cpgaLowLight;
   static const yuNet = ModelSpec.yuNet;
-  static const hairSegmenter = ModelSpec.hairSegmenter;
   static const nimaAesthetic = ModelSpec.nimaAesthetic;
   static const nimaTechnical = ModelSpec.nimaTechnical;
   static const nafNet = ModelSpec.nafNet;
