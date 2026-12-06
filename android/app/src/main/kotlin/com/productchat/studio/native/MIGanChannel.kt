@@ -941,12 +941,29 @@ class MIGanChannel(
                         0.114 * b
                     ).toInt()
 
-            // Binary mask.
+            // Binary mask, INVERTED.
+            //
+            // The graph's convention is measured, not assumed: a fully white
+            // mask returns the input unchanged (all-white changed 0.0 of 255 on
+            // a textured test image) and a fully black one rewrites everything
+            // (changed 74.6). So MI-GAN reads white as KEEP and black as
+            // PAINT - the opposite of the "white is the hole" convention every
+            // other tool in this app uses, where the mask painter brushes white
+            // strokes and the OCR pass fills text boxes white.
+            //
+            // Without this inversion the whole app worked backwards. "Remove
+            // this" repainted everything except the thing pointed at, and the
+            // user's subject came back intact while the rest of the photo was
+            // replaced with generated content.
+            //
+            // The inversion lives here, at the single point where the app's
+            // masks become the model's tensor, so the three mask producers can
+            // all keep the natural white-is-the-hole reading.
             buffer.put(
                 if (gray >= 128) {
-                    255.toByte()
-                } else {
                     0.toByte()
+                } else {
+                    255.toByte()
                 }
             )
         }
