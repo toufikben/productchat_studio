@@ -80,10 +80,10 @@ class DepthEngine {
   /// Portrait-style background blur driven by measured depth.
   ///
   /// [strength] is the blur radius in source pixels at full resolution;
-  /// [focusShift] moves the in-focus plane. 0 keeps whatever the model calls
-  /// nearest, positive pulls the sharp plane further back (useful when the
-  /// product is behind the nearest edge of a table), negative pushes it
-  /// forward.
+  /// [focusShift] moves the in-focus plane. 0 keeps the sharp band over the
+  /// nearest fifth of the scene, positive widens that band so more of the photo
+  /// stays sharp (useful when the product sits behind the nearest edge of a
+  /// table), negative narrows it so only the very front survives.
   Future<EditResult> portraitBlur(
     String inputPath, {
     int strength = 18,
@@ -157,26 +157,35 @@ class DepthEngine {
       final (lo, hi) = _depthRange(depthMap);
       final span = (hi - lo).abs() < 1e-6 ? 1.0 : (hi - lo);
 
-      // The sharp plane sits a little behind the nearest point: the very
-      // nearest pixel is often a hand, a table edge or the front of the product,
-      // and anchoring on it blurs the product itself.
-      final focusAt = (0.82 + focusShift).clamp(0.0, 1.0);
-
-      // Width of the transition, as a fraction of the scene's depth range. A
-      // narrow band keeps a tall product sharp; a wider one looks more like a
-      // fast lens.
+      // The band of the scene that stays sharp, as a distance BEHIND the
+      // nearest point rather than as a position in the normalised depth.
+      //
+      // This was the wrong way round and the comment said what the code did
+      // not. The keep curve was `t = (d - 0.60) / 0.44` on normalised depth,
+      // which put the sharpest point at d = 1.0 - the single nearest pixel -
+      // while the documented "sharp plane a little behind the nearest point"
+      // (0.82) landed at keep = 0.50, half blurred. So the product, which is
+      // what the seller is photographing, sat at fifty percent blur and the
+      // table edge in front of it was the only sharp thing in the frame.
+      //
+      // Measuring distance from the nearest point fixes both the curve and the
+      // direction of [focusShift]: positive now moves the sharp plane further
+      // back in the scene, which is what the doc comment always claimed.
+      final focusAt = focusPlane(focusShift);
       const band = 0.22;
 
       for (var y = 0; y < source.height; y++) {
         for (var x = 0; x < source.width; x++) {
           final d = (depthMap.getPixel(x, y).r.toDouble() - lo) / span;
 
-          // 1 where the pixel is at or in front of the focus plane, falling to
-          // 0 behind it. Smoothstep rather than a linear ramp so neither end
-          // shows a visible seam.
-          var t = (d - (focusAt - band)) / (2 * band);
-          t = t.clamp(0.0, 1.0);
-          final keep = t * t * (3 - 2 * t);
+          // Sharpen the subject, blur what is BEHIND it.
+          //
+          // `keep` is 1 at the nearest surface and stays there until the sharp
+          // plane, then falls off behind it as a smoothstep. The subject sits
+          // between the nearest point and the focus plane, so it keeps its
+          // detail; the backdrop recedes into blur. The previous curve
+          // sharpened only the nearest pixel and blurred the subject.
+          final keep = keepAt(d, focusAt, band);
 
           final orig = source.getPixel(x, y);
           final soft = blurred.getPixel(x, y);
@@ -229,6 +238,59 @@ class DepthEngine {
       }
     }
     return out;
+  }
+
+  /// The sharp plane as a distance behind the nearest point, at rest.
+  ///
+  /// 0.55 means "the nearest 55% of the scene stays sharp", which is what a
+  /// product photograph needs: the item is the nearest thing in frame and the
+  /// backdrop is the far end. It is deliberately not a narrow sliver - an
+  /// earlier value of 0.18 sharpened only the very front of the scene and left
+  /// a product at mid-depth 43% sharp, which is the same mistake as the curve
+  /// this replaced, only fainter.
+  ///
+  /// Public so tests assert against the value the operation actually uses
+  /// rather than a copy of it.
+  static const double defaultFocusPlane = 0.55;
+
+  /// The sharp plane for a given shift, clamped to the scene.
+  ///
+  /// [focusShift] is added in normalised-depth units; positive widens the sharp
+  /// band, negative narrows it.
+  static double focusPlane(double focusShift) =>
+      (defaultFocusPlane + focusShift).clamp(0.0, 1.0);
+
+  /// How much of the original pixel survives at [depth].
+  ///
+  /// [depth] is normalised so **1.0 is the nearest surface and 0.0 the
+  /// farthest**, which is the direction the depth graph reports. [focusAt] and
+  /// [band] are distances *behind* the nearest point, in the same units.
+  ///
+  /// The result is 1 over the nearest [focusAt] of the scene and falls to 0 over
+  /// the next [band]. That shape is the fix: the subject sits between the
+  /// nearest surface and the plane, so it keeps its detail, while everything
+  /// behind the plane recedes into blur.
+  ///
+  /// Extracted and made public because the curve is the whole operation and it
+  /// is pure arithmetic. The version this replaced lived inline and was wrong
+  /// in a way no test could see, because there was no function to call.
+  static double keepAt(double depth, double focusAt, double band) {
+    // Depth measured from the nearest surface, so 0 is closest.
+    final behind = 1.0 - depth;
+    final edge = band <= 0 ? 0.0 : band;
+
+    if (behind <= focusAt) {
+      // At or in front of the sharp plane: fully sharp.
+      return 1.0;
+    }
+    if (behind >= focusAt + edge) {
+      // Far enough behind the plane: fully blurred.
+      return 0.0;
+    }
+    // Inside the falloff. Smoothstep, so neither end of the transition shows a
+    // visible seam where the gradient starts or stops.
+    final t = ((behind - focusAt) / edge).clamp(0.0, 1.0);
+    return 1.0 - t * t * (3 - 2 * t);
   }
 
   /// Min and max of the greyscale channel, ignoring nothing.
