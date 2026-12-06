@@ -55,6 +55,15 @@ void main() {
     'actionWhiteBalance',
     'actionFaceBrighten',
     'actionReadLabel',
+    // The five that were implemented but absent from the toolbar: the editor
+    // offered twenty-four tools and silently lacked the newest five.
+    'actionPortraitCutout',
+    'actionBeautyLight',
+    'actionRemoveText',
+    'actionSearchableExport',
+    'actionTapToSelect',
+    'actionReplaceBg',
+    'actionPublish',
     'editorTitle',
     'editorReset',
     'editorDone',

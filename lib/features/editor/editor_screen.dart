@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'editor_controller.dart';
 import 'layer_panel.dart';
 import 'text_panel.dart';
@@ -183,8 +184,34 @@ class _EditorScreenState extends ConsumerState<EditorScreen> {
           // what a photo of a model needs and a photo of a product does not.
           _tool(t.actionPortraitCutout, c.portraitCutout),
           _tool(t.actionBeautyLight, c.beautyLight),
+          // Text. Reading is what a seller needs before writing a description,
+          // and erasing is what the read often reveals is necessary - a label
+          // with a competitor's phone number on it. Both were reachable from the
+          // dashboard only, which meant the screen a seller works in could not
+          // do the two things they most often came to do.
           _tool(t.actionReadLabel, c.readLabel),
+          _tool(t.actionRemoveText, c.erasePhotoText),
+          _tool(t.actionSearchableExport, c.exportSearchable),
+          // The three tools that need the photo's pixels before they can open,
+          // so they push a screen rather than running from here: tap-to-select
+          // needs a point inside the image, a backdrop needs a colour choice,
+          // and publishing needs a marketplace choice. Without these the editor
+          // offered twenty-four tools and silently lacked the newest five.
+          _tool(t.actionTapToSelect, () => _pushOnImage('/tap-select')),
+          _tool(t.actionReplaceBg, () => _pushOnImage('/backdrop')),
+          _tool(t.actionPublish, () => _pushOnImage('/publish')),
         ]));
+  }
+
+  /// Opens [route] on the image the editor is currently showing.
+  ///
+  /// The *current* image, not the original: a seller who has already fixed the
+  /// white balance should prepare that version for the marketplace, and sending
+  /// the untouched original would silently undo everything they just did.
+  void _pushOnImage(String route) {
+    final path = ref.read(editorProvider).imagePath;
+    if (path == null) return;
+    context.push(route, extra: path);
   }
 
   Widget _tool(String label, VoidCallback onTap) => Padding(

@@ -249,6 +249,17 @@ class EditorController extends StateNotifier<EditorState> {
 
   Future<void> upscaleFaithful() => _apply(EditOp.upscaleFaithful);
   Future<void> upscaleCrisp() => _apply(EditOp.upscaleCrisp);
+
+  /// Erases the text the OCR pass finds, inpainting behind it.
+  ///
+  /// Split from [removeText], which deletes a text *layer* the seller added.
+  /// Two unrelated operations sharing a name is how a toolbar button ends up
+  /// calling the wrong one - which is exactly why this is named for what it
+  /// removes rather than for the method it forwards to.
+  Future<void> erasePhotoText() => _apply(EditOp.removeText);
+
+  /// Writes the photo's text into the PNG so it is searchable.
+  Future<void> exportSearchable() => _apply(EditOp.searchableExport);
   void undo() {
     if (state.canUndo) {
       state = state.copyWith(
