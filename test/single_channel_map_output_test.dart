@@ -97,17 +97,25 @@ void main() {
       );
     });
 
-    test('depth and saliency both ask for the min-max map', () {
-      // These two are the graphs whose outputs are outside 0..1. Measured:
-      // depth 1.808..4.903, UniSal logits -5.747..+1.699. Under a clamp both
-      // become a constant, and portrait blur has nothing to rank while
-      // auto-frame has nothing to weight.
+    test('the two unbounded maps ask for different readings', () {
+      // Both are outside 0..1, but only one of them has a meaningful zero.
+      //
+      // Measured: depth runs 1.808..4.903 - it is a regression output with no
+      // decision boundary, so a 0..1 clamp blanks it and min-max is right.
+      // UniSal emits logits -16.6..+2.8 from a binary cross-entropy loss, so its
+      // zero *is* the 0.5 boundary: min-max puts the background at 0.59 and the
+      // map reads as uniform, while sigmoid keeps it at 0.
+      //
+      // Getting this backwards is silent. `auto` on UniSal produced a 900x1200
+      // -> 900x900 centre crop with the subject untouched; `logit` produced a
+      // box on the subject. The graphs are pinned individually for that reason.
       expect(DepthEngine.graph.output, LitertOutput.auto,
           reason:
               'depth raw range is 1.8..4.9, so a 0..1 clamp blanks the map');
-      expect(FrameEngine.graph.output, LitertOutput.auto,
-          reason: 'saliency is unbounded logits, so a 0..1 clamp turns it into '
-              'a two-tone mask and the attention weighting is lost');
+      expect(FrameEngine.graph.output, LitertOutput.logit,
+          reason:
+              'saliency is BCE logits: min-max leaves the background in the '
+              'middle of the range and the crop never moves');
     });
 
     test('a map is never declared as a matte', () {

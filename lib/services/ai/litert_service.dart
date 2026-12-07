@@ -63,9 +63,30 @@ enum LitertOutput {
 
   /// Single channel min-max scaled into RGB.
   ///
-  /// The right reading for a map whose range is unknown: depth and saliency.
-  /// Relative ordering is preserved, which is all a depth-ranked blur or a
-  /// saliency-weighted crop needs, and no value is lost to a clamp.
+  /// The right reading for a map whose range is unknown and *unbounded on both
+  /// sides*: depth regression output, which has no meaningful zero. Relative
+  /// ordering is preserved, which is all a depth-ranked blur needs, and no value
+  /// is lost to a clamp.
+  ///
+  /// Do not use this for a graph trained with a binary cross-entropy loss
+  /// (saliency, segmentation). Its logits are unbounded but its zero *is*
+  /// meaningful — it is the 0.5 decision boundary — and min-max scaling destroys
+  /// that: a map running -16.6..+2.8 rescales to 0..1 and the empty background,
+  /// whose logits sit near -16, lands at 0.0..0.9 instead of near zero. The
+  /// distribution then looks nearly uniform and every consumer reads a flat map.
+  /// Use [logit] there.
+  logit,
+
+  /// Single channel logits pushed through a sigmoid into RGB.
+  ///
+  /// The correct reading of a BCE-trained map. `sigmoid` has a fixed, meaningful
+  /// zero and saturates far from it, so background that the graph scored at
+  /// -16 comes back as 0 rather than as an arbitrary mid-grey, while the subject
+  /// keeps its graded weights around 0.5..1.0. No observed range is needed, so
+  /// nothing depends on the particular photo in front of the model.
+  ///
+  /// Measured on UniSal: min-max gave a crop of the whole frame; sigmoid gave a
+  /// box on the subject. The difference is this enum case.
 }
 
 /// One `.tflite` artifact's calling convention.
@@ -516,6 +537,7 @@ class LitertService {
         LitertOutput.unit => 'unit',
         LitertOutput.signed => 'signed',
         LitertOutput.auto => 'auto',
+        LitertOutput.logit => 'logit',
         LitertOutput.alpha => 'alpha',
         LitertOutput.gray => 'gray',
       };

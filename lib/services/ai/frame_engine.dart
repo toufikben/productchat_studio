@@ -68,11 +68,18 @@ class FrameEngine {
     inputShape: [1, 3, _inputSize, _inputSize],
     outputShape: [1, 1, _inputSize, _inputSize],
     inputLayout: 'nchw',
-    // The output is a map, not a picture. `auto` min-max scales it into a
-    // greyscale PNG: UniSal emits unbounded logits (measured centre +1.70,
-    // corner −5.75), so `gray`/`unit` would clamp them to a hard two-tone mask
-    // and throw away the weighting a share-based crop depends on.
-    output: LitertOutput.auto,
+    // The output is a map, not a picture. UniSal emits unbounded logits
+    // (measured -16.6..+2.8 on a corner-subject fixture) and was trained with a
+    // binary cross-entropy loss, so its zero is the 0.5 decision boundary and
+    // carries meaning. `logit` sigmoids it: the background the model scored at
+    // -16 becomes 0, the subject keeps its graded weight near 1.
+    //
+    // This used to be `auto` (min-max), which is the right reading for depth but
+    // wrong here: rescaling -16.6..+2.8 into 0..1 left the empty table at 0.59,
+    // so the map looked nearly uniform, `_spanFor` widened to the whole frame and
+    // the crop never moved. Measured as a 900x1200 -> 900x900 centre crop with
+    // the subject untouched.
+    output: LitertOutput.logit,
     restoreSize: true,
     inputMean: _mean,
     inputStd: _std,
@@ -167,11 +174,11 @@ class FrameEngine {
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         final p = map.getPixel(x, y);
-        // `LitertOutput.auto` min-max scales the single channel into RGB, so
-        // every channel carries the value and alpha is opaque. Reading `.r`
-        // is correct *because* of that mode; under `alpha` the value lives in
-        // alpha and RGB is pure white, which is how this silently read a
-        // constant 255 and always cropped to the centre.
+        // `LitertOutput.logit` sigmoids the single channel into RGB, so every
+        // channel carries the value and alpha is opaque. Reading `.r` is correct
+        // *because* of that mode; under `alpha` the value lives in alpha and RGB
+        // is pure white, which is how this silently read a constant 255 and
+        // always cropped to the centre.
         final v = p.r / 255.0;
         grid[y * w + x] = v;
         if (v > max) max = v;

@@ -15,6 +15,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
+import kotlin.math.exp
 import kotlin.math.roundToInt
 
 /**
@@ -704,6 +705,21 @@ class LitertChannel : MethodChannel.MethodCallHandler {
     }
 
     /**
+     * Logistic squash of a raw logit into 0..1.
+     *
+     * Written with an explicit branch rather than `exp()` alone because the
+     * graphs here emit values as low as -900 (MLSD) and `exp(900)` overflows a
+     * Float to infinity: `1/(1+inf)` is the right answer (0) but `exp()` raising
+     * a floating-point exception on the way is not worth relying on. Both tails
+     * saturate, which is exactly what a sigmoid is for.
+     */
+    private fun sigmoid(x: Float): Float = when {
+        x >= 20f -> 1f
+        x <= -20f -> 0f
+        else -> 1f / (1f + exp(-x))
+    }
+
+    /**
      * Turns raw graph output into a bitmap.
      *
      * A 1-channel output becomes a white image carrying the value in its alpha
@@ -736,13 +752,20 @@ class LitertChannel : MethodChannel.MethodCallHandler {
             //
             // "auto" is grey too, but min-max scaled. A single-channel map
             // whose range is unknown must not be range-clamped: depth runs
-            // 1.8..4.9 and saliency is unbounded logits, so clamping collapses
-            // the whole map to one value and the caller reads a blank frame.
-            val asGray = mode == "gray" || mode == "auto"
+            // 1.8..4.9 and clamping would collapse the whole map to one value.
+            //
+            // "logit" is grey as well, but sigmoided. A BCE-trained map
+            // (saliency) is unbounded in both directions yet has a real zero at
+            // the decision boundary, so min-max scaling is wrong for it: the
+            // background logits near -16 rescale into the middle of the range
+            // and the map reads as uniform. Measured on UniSal: min-max cropped
+            // the whole frame, sigmoid put the box on the subject.
+            val asGray = mode == "gray" || mode == "auto" || mode == "logit"
             for (i in 0 until plane) {
                 val raw = floats[i]
                 val n = when {
                     useRange -> (raw - lo) / span
+                    mode == "logit" -> sigmoid(raw)
                     mode == "signed" -> (raw + 1f) / 2f
                     else -> raw
                 }
