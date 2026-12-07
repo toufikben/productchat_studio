@@ -79,6 +79,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           accent: AppColors.primary,
           title: t.obP1Title,
           body: t.obP1Body,
+          // The tool names come from the same localisation keys the dashboard
+          // tiles use, so the first page shows what the app actually does
+          // instead of describing it. If a tool is ever renamed on the home
+          // screen, this strip changes with it.
+          tools: [
+            t.actionRemoveBg,
+            t.actionEnhance,
+            t.actionPortraitBlur,
+            t.actionAutoFrame,
+            t.actionRelight,
+            t.actionUpscaleFaithful,
+            t.actionReadLabel,
+            t.actionRemoveText,
+          ],
         ),
         _Page(
           icon: Icons.touch_app_outlined,
@@ -220,12 +234,17 @@ class _Page {
   /// to the full policy.
   final bool privacy;
 
+  /// Real tool names, shown as chips under the copy on the first page. Empty
+  /// everywhere else.
+  final List<String> tools;
+
   const _Page({
     required this.icon,
     required this.accent,
     required this.title,
     required this.body,
     this.privacy = false,
+    this.tools = const [],
   });
 }
 
@@ -283,6 +302,10 @@ class _PageView extends StatelessWidget {
               height: 1.55,
             ),
           ).animate(key: ValueKey('b${page.title}')).fadeIn(delay: 160.ms),
+          if (page.tools.isNotEmpty) ...[
+            const SizedBox(height: 26),
+            _ToolStrip(tools: page.tools, accent: page.accent),
+          ],
           if (page.privacy) ...[
             const SizedBox(height: 24),
             _PrivacyGuarantees(t: t),
@@ -290,6 +313,45 @@ class _PageView extends StatelessWidget {
           const SizedBox(height: 24),
         ],
       ),
+    );
+  }
+}
+
+/// The tool names the app actually ships, as chips.
+///
+/// Page one says "twenty tools"; this shows them. A user scanning the intro
+/// wants to see "Remove BG, Enhance, Portrait blur, Upscale" rather than trust
+/// a number, and a wrap that flows to as many lines as it needs keeps the strip
+/// correct in every language instead of assuming eight chips fit one row.
+class _ToolStrip extends StatelessWidget {
+  final List<String> tools;
+  final Color accent;
+  const _ToolStrip({required this.tools, required this.accent});
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final tool in tools)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: BoxDecoration(
+              color: accent.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: accent.withValues(alpha: 0.28)),
+            ),
+            child: Text(
+              tool,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
+          ),
+      ],
     );
   }
 }
