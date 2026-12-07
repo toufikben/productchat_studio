@@ -55,7 +55,11 @@ jobs:
       - name: Test
         run: flutter test
       - name: Build debug APK
-        run: flutter build apk --debug
+        # DEV_UNLIMITED disables the billing/quota gate in this artifact only.
+        # It is a dart-define, so it is compiled out of every release build;
+        # without it a verification pass burns the three monthly free images in
+        # three taps and everything after that is a paywall instead of a test.
+        run: flutter build apk --debug --dart-define=DEV_UNLIMITED=true
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

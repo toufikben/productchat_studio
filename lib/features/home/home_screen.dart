@@ -477,6 +477,14 @@ class _ActionSection extends ConsumerWidget {
 
 /// Picks a photo, runs [op] on it, and opens the editor on the result.
 ///
+/// `imageQuality` is deliberately **not** passed. Supplying it forces
+/// image_picker onto the legacy `ACTION_GET_CONTENT` path, which opens a
+/// *multi-select* picker whose "Done" returned null on the test device - so
+/// every Quick Action silently did nothing. Without it, Android 13+ uses the
+/// system photo picker in single-select mode: one tap returns the photo and the
+/// operation runs. The extra re-encode `imageQuality` buys is not worth a
+/// picker that never delivers a file.
+///
 /// The failure path matters as much as the success path: every native AI
 /// service returns an `EditResult` with `ok == false` rather than throwing,
 /// so a caller that only checks for an exception reports success on a
@@ -487,7 +495,6 @@ Future<void> _run(
 ) async {
   final picked = await ImagePicker().pickImage(
     source: ImageSource.gallery,
-    imageQuality: 95,
   );
   if (picked == null) return;
   if (!context.mounted) return;
@@ -556,7 +563,6 @@ Future<void> _run(
 Future<void> _pickThenPush(BuildContext context, String route) async {
   final picked = await ImagePicker().pickImage(
     source: ImageSource.gallery,
-    imageQuality: 95,
   );
   if (picked == null || !context.mounted) return;
   context.push(route, extra: picked.path);

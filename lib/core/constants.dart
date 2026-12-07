@@ -3,6 +3,18 @@ class AppConstants {
   static const appVersion = '1.0.2';
   static const buildNumber = 3;
 
+  /// Development bypass for billing and the monthly quota.
+  ///
+  /// Off unless the build is given `--dart-define=DEV_UNLIMITED=true`, so a
+  /// release artifact is unaffected even though this constant lives in shared
+  /// code. It exists because testing every operation on a device otherwise
+  /// costs one of three monthly images per tap, which makes a verification pass
+  /// impossible and hides real failures behind a paywall.
+  static const devUnlimited = bool.fromEnvironment(
+    'DEV_UNLIMITED',
+    defaultValue: false,
+  );
+
   // ─── Quotas & Credits ───
   static const freeMonthlyQuota = 3;
   static const creditsPerBackgroundFast = 1;

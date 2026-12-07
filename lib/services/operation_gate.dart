@@ -147,6 +147,11 @@ class OperationGate {
   /// in the whole app - every gated tap produced one - in English. The tokens
   /// are resolved by `error_l10n.dart`, which lives in the UI layer.
   String? blockReason(EditOp op) {
+    // Development bypass: see [AppConstants.devUnlimited]. Checked here rather
+    // than in the billing services so a single flag disables every gate -
+    // pro-only, quota and credits - without touching production behaviour.
+    if (AppConstants.devUnlimited) return null;
+
     final isPro = _billing.proService.isPro;
 
     if (!isPro && proOnlyOps.contains(op)) {
@@ -177,6 +182,13 @@ class OperationGate {
   }) async {
     final block = blockReason(op);
     if (block != null) return EditResult.failure(block);
+
+    // Development bypass: run the operation with no charge and no watermark, so
+    // a verification pass can repeat an operation as often as it needs to. The
+    // real path below is untouched for every build without the flag.
+    if (AppConstants.devUnlimited) {
+      return _ai.apply(imagePath, op, params: params);
+    }
 
     final isPro = _billing.proService.isPro;
 
