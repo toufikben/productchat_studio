@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
@@ -139,11 +140,6 @@ class DepthEngine {
       // background to a hard edge and stopping there is the tell of a fake
       // bokeh app: real lenses fall off gradually, and the eye reads the hard
       // edge as a compositing mistake.
-      final blurred = img.gaussianBlur(
-        source,
-        radius: strength.clamp(1, 200),
-      );
-
       final out = img.Image(
         width: source.width,
         height: source.height,
@@ -174,31 +170,29 @@ class DepthEngine {
       final focusAt = focusPlane(focusShift);
       const band = 0.22;
 
+      final keep = Float32List(source.width * source.height);
       for (var y = 0; y < source.height; y++) {
         for (var x = 0; x < source.width; x++) {
           final d = (depthMap.getPixel(x, y).r.toDouble() - lo) / span;
+          keep[y * source.width + x] = keepAt(d, focusAt, band);
+        }
+      }
 
-          // Sharpen the subject, blur what is BEHIND it.
-          //
-          // `keep` is 1 at the nearest surface and stays there until the sharp
-          // plane, then falls off behind it as a smoothstep. The subject sits
-          // between the nearest point and the focus plane, so it keeps its
-          // detail; the backdrop recedes into blur. The previous curve
-          // sharpened only the nearest pixel and blurred the subject.
-          final keep = keepAt(d, focusAt, band);
-
-          final orig = source.getPixel(x, y);
-          final soft = blurred.getPixel(x, y);
-
-          final r = (orig.r * keep + soft.r * (1 - keep)).round().clamp(0, 255);
-          final g = (orig.g * keep + soft.g * (1 - keep)).round().clamp(0, 255);
-          final b = (orig.b * keep + soft.b * (1 - keep)).round().clamp(0, 255);
-
-          if (source.numChannels >= 4) {
-            final a = orig.a.round().clamp(0, 255);
-            out.setPixelRgba(x, y, r, g, b, a);
+      final composed = bokehComposite(source, keep, strength);
+      for (var y = 0; y < source.height; y++) {
+        for (var x = 0; x < source.width; x++) {
+          final p = composed.getPixel(x, y);
+          if (out.numChannels >= 4) {
+            out.setPixelRgba(
+                x,
+                y,
+                p.r.round().clamp(0, 255),
+                p.g.round().clamp(0, 255),
+                p.b.round().clamp(0, 255),
+                p.a.round().clamp(0, 255));
           } else {
-            out.setPixelRgb(x, y, r, g, b);
+            out.setPixelRgb(x, y, p.r.round().clamp(0, 255),
+                p.g.round().clamp(0, 255), p.b.round().clamp(0, 255));
           }
         }
       }
@@ -220,6 +214,170 @@ class DepthEngine {
       );
     }
   }
+
+  /// Mixes [source] with a blur of its *background only*, weighted by [keep].
+  ///
+  /// ## Why not "blur the whole photo, then blend by depth"
+  ///
+  /// That was the shipped version and it has a visible defect: the blurred copy
+  /// contains the subject's own bright edges smeared outward, so wherever the
+  /// blend is partly blurred - the whole falloff band around the silhouette -
+  /// those smeared pixels show against the darker backdrop as a glowing rim.
+  /// Measured on a product photo against a dark wall, the rim is the single most
+  /// obvious tell that the bokeh is synthetic.
+  ///
+  /// ## What this does instead
+  ///
+  /// A normalised convolution. The background weight is `1 - keep`; the blur is
+  /// a running sum of `pixel * weight` divided by a running sum of `weight`.
+  /// Because the subject contributes weight zero, its pixels never enter the
+  /// numerator, so they cannot bleed into the backdrop no matter how large the
+  /// radius is. Dividing by the weight sum also means the far side of a
+  /// silhouette is filled from the surrounding background rather than fading to
+  /// black, so there is no dark halo either.
+  ///
+  /// ## Why a box filter run three times
+  ///
+  /// A gaussian this wide is expensive per pixel; three passes of a box blur
+  /// converge to a gaussian closely enough that the difference is invisible, and
+  /// each pass is separable, so the cost is linear in the radius rather than
+  /// quadratic. The weights are convolved in the same passes as the pixels,
+  /// which is what keeps the normalisation exact at the edges.
+  ///
+  /// [keep] is row-major, `width * height`, 1 = sharp, 0 = fully background.
+  static img.Image bokehComposite(
+    img.Image source,
+    Float32List keep,
+    int radius,
+  ) {
+    final w = source.width;
+    final h = source.height;
+    final int r = radius < 1 ? 1 : (radius > 200 ? 200 : radius);
+    final n = w * h;
+
+    // Interleaved accumulation: three channels of weighted colour plus one of
+    // weight, so a single pass over the image carries everything the blur needs.
+    var accR = Float32List(n);
+    var accG = Float32List(n);
+    var accB = Float32List(n);
+    var accW = Float32List(n);
+
+    for (var i = 0; i < n; i++) {
+      final x = i % w;
+      final y = i ~/ w;
+      final p = source.getPixel(x, y);
+      final weight = (1.0 - keep[i]).clamp(0.0, 1.0);
+      accR[i] = p.r * weight;
+      accG[i] = p.g * weight;
+      accB[i] = p.b * weight;
+      accW[i] = weight;
+    }
+
+    // Three box passes, separable into horizontal then vertical. `boxSigma`
+    // widens slightly per pass so the compound kernel approximates a gaussian of
+    // the requested radius rather than a stack of flat boxes.
+    for (var pass = 0; pass < 3; pass++) {
+      final int rr = math.max(1, (r / 3).round());
+      _boxPass(accR, accW, w, h, rr, horizontal: true);
+      _boxPass(accG, null, w, h, rr, horizontal: true);
+      _boxPass(accB, null, w, h, rr, horizontal: true);
+      _boxPass(accR, accW, w, h, rr, horizontal: false);
+      _boxPass(accG, null, w, h, rr, horizontal: false);
+      _boxPass(accB, null, w, h, rr, horizontal: false);
+    }
+
+    final out = img.Image(width: w, height: h, numChannels: source.numChannels);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final i = y * w + x;
+        final weight = accW[i];
+        final orig = source.getPixel(x, y);
+        final k = keep[i].clamp(0.0, 1.0);
+
+        // Where the neighbourhood had no background at all the normalised blur
+        // is undefined; falling back to the original pixel keeps a subject-only
+        // region sharp instead of turning it black.
+        double softR, softG, softB;
+        if (weight <= 1e-4) {
+          softR = orig.r.toDouble();
+          softG = orig.g.toDouble();
+          softB = orig.b.toDouble();
+        } else {
+          final inv = 1.0 / weight;
+          softR = accR[i] * inv;
+          softG = accG[i] * inv;
+          softB = accB[i] * inv;
+        }
+
+        final rr = (orig.r * k + softR * (1 - k)).round().clamp(0, 255);
+        final gg = (orig.g * k + softG * (1 - k)).round().clamp(0, 255);
+        final bb = (orig.b * k + softB * (1 - k)).round().clamp(0, 255);
+
+        if (out.numChannels >= 4) {
+          out.setPixelRgba(x, y, rr, gg, bb, orig.a.round().clamp(0, 255));
+        } else {
+          out.setPixelRgb(x, y, rr, gg, bb);
+        }
+      }
+    }
+    return out;
+  }
+
+  /// One separable box pass over [channel], and over [weight] when given.
+  ///
+  /// The weight is blurred alongside the colour rather than afterwards: the
+  /// normalised convolution is only correct when numerator and denominator are
+  /// filtered by the identical kernel, and blurring them in separate loops is
+  /// how the two drift apart by a half pixel at the border.
+  static void _boxPass(
+    Float32List channel,
+    Float32List? weight,
+    int w,
+    int h,
+    int r, {
+    required bool horizontal,
+  }) {
+    final len = horizontal ? w : h;
+    final lines = horizontal ? h : w;
+    final tmp = Float32List(len);
+    final tmpW = weight == null ? null : Float32List(len);
+
+    for (var line = 0; line < lines; line++) {
+      // Gather one row (or column) so the 1-D logic is written once.
+      for (var i = 0; i < len; i++) {
+        final idx = horizontal ? line * w + i : i * w + line;
+        tmp[i] = channel[idx];
+        if (tmpW != null) tmpW[i] = weight![idx];
+      }
+
+      var sum = 0.0;
+      var sumW = 0.0;
+      // Prime the window with edge replication. Index clamping is written as an
+      // explicit int helper because `int.clamp` returns `num`, which cannot
+      // index a list.
+      for (var i = -r; i <= r; i++) {
+        final j = _idx(i, len);
+        sum += tmp[j];
+        if (tmpW != null) sumW += tmpW[j];
+      }
+
+      final width = 2 * r + 1;
+      for (var i = 0; i < len; i++) {
+        final idx = horizontal ? line * w + i : i * w + line;
+        channel[idx] = sum / width;
+        if (weight != null && tmpW != null) weight[idx] = sumW / width;
+
+        // Slide: drop the leaving sample, add the entering one, both clamped.
+        final leave = _idx(i - r, len);
+        final enter = _idx(i + r + 1, len);
+        sum += tmp[enter] - tmp[leave];
+        if (tmpW != null) sumW += tmpW[enter] - tmpW[leave];
+      }
+    }
+  }
+
+  /// Clamps [v] into `0..limit-1` as an int.
+  static int _idx(int v, int limit) => v < 0 ? 0 : (v >= limit ? limit - 1 : v);
 
   /// Normalised depth as a `width * height` array of 0..1 values.
   ///

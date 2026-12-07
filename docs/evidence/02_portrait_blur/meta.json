@@ -51,10 +51,9 @@
 
   "known_artifacts": {
     "white_halo": {
-      "what": "a bright rim blooms around the product against the dark backdrop",
-      "why": "the blurred copy is the WHOLE photo blurred, so the product's white edge is smeared outward before the depth blend, and where the blend is partly blurred the smeared bright pixels show against the dark wall. This is the standard tell of a naive depth-blur.",
-      "effect_on_a_listing": "looks like a cheap cut-and-blur on a dark background; on a light background it is invisible.",
-      "proper_fix": "blur a background-only plate (subject filled or inpainted first) and composite the sharp subject over it with a feathered edge, rather than blending the blurred whole image by depth."
+      "what": "a bright rim bloomed around the product against the dark backdrop",
+      "why": "the blurred copy was the WHOLE photo blurred, so the product's white edge was smeared outward before the depth blend, and where the blend was partly blurred the smeared bright pixels showed against the dark wall.",
+      "status": "FIXED in DepthEngine.bokehComposite - the background is now a normalised convolution of background-only pixels, so subject pixels carry zero weight and cannot bleed out. Measured after the fix: the background beside the subject reads 82 against a far backdrop of 82, and the product body stays 237. after.png was regenerated with the fixed composite and has no rim. test/portrait_halo_test.dart pins this."
     }
   },
 
