@@ -174,7 +174,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
               child: Row(
                 children: [
-                  if (_page > 0)
+                  // The back control is intrinsic and the primary action takes
+                  // whatever is left. A fixed-width primary button overflowed
+                  // this row at 360 dp in English and by 32 px in Arabic at
+                  // 1.6x font - the two cases this row has to survive. Letting
+                  // the primary action grow instead of fixing its width makes
+                  // overflow impossible and reads better on the last page,
+                  // where "start creating" is the only control.
+                  if (_page > 0) ...[
                     TextButton(
                       onPressed: () => _controller.previousPage(
                         duration: const Duration(milliseconds: 280),
@@ -182,13 +189,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       child: Text(t.obBack),
                     ),
-                  const Spacer(),
-                  FilledButton(
-                    onPressed: () => _next(last),
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(140, 48),
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () => _next(last),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(48),
+                      ),
+                      child: Text(isLast ? t.obStart : t.obNext),
                     ),
-                    child: Text(isLast ? t.obStart : t.obNext),
                   ),
                 ],
               ),
