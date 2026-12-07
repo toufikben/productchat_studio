@@ -1,0 +1,35 @@
+{
+  "order": 3,
+  "folder": "03_auto_frame",
+  "tool": "Auto frame",
+  "tool_arabic": "الإطار التلقائي",
+  "screen": "Home > Quick Actions > Auto frame",
+  "model": "UniSal",
+  "artifact": "unisal_fp16.tflite",
+  "artifact_bytes": 6532768,
+  "sha256": "60121fd9701d474e130f7ac6c2a45bdf48390c6157f640ff5ac01f22f7a0fe65",
+  "runtime": "LiteRT CompiledModel, GPU",
+  "graph": "input [1,3,256,256] NCHW ImageNet -> output [1,1,256,256] logits -16.599..+2.789",
+  "input": "before.png 900x1200, subject in the TOP-LEFT corner (60,70..300,330), the rest empty",
+  "output_buggy": "after_BUGGY_auto_mode.png 900x900, centre crop, subject untouched",
+  "measured_buggy": {
+    "reading": "LitertOutput.auto (min-max)",
+    "saliency_peak_fraction": [0.211, 0.180],
+    "subject_fraction": [0.200, 0.167],
+    "col_span": [0.000, 1.000],
+    "row_span": [0.000, 0.914],
+    "crop": "x=0 y=0 900x1097 -> clamped to a 900x900 centre crop",
+    "centroid_shift": [0.000, 0.056],
+    "distance_from_centre_after": 0.409
+  },
+  "measured_fixed": {
+    "reading": "LitertOutput.logit (sigmoid)",
+    "col_span": [0.043, 0.422],
+    "row_span": [0.039, 0.344],
+    "crop_in_900x1200": "x=39 y=47 342x366",
+    "subject_box_in_source": "60,70..300,330"
+  },
+  "verdict": "REGRESSION FOUND AND FIXED - the crop now goes to the subject instead of the centre",
+  "why_it_matters": "the graph had already localised the subject correctly (peak 0.211,0.180 vs subject 0.200,0.167); the app was throwing that away. min-max scaling turned the background, scored at -16, into 0.0..0.9 instead of ~0, so the attention distribution looked flat and the narrowest-window search widened to the whole frame. A sigmoid keeps the background at 0 and the peak at 1.",
+  "promo_note": "after_BUGGY_auto_mode.png is kept deliberately. It is the 'before' of the fix and the honest proof that the feature was not merely unverified but broken."
+}

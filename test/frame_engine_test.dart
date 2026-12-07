@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:productchat_studio/services/ai/frame_engine.dart';
 
@@ -206,6 +208,135 @@ void main() {
             targetAspect: 0),
         isNull,
       );
+    });
+  });
+
+  group('the reading decides the crop (measured regression)', () {
+    // The graph localises the subject perfectly and the geometry is sound; the
+    // only thing that can be wrong is how the raw floats become a grid. On the
+    // device it *was* wrong: UniSal's logits were min-max stretched, the empty
+    // background came back mid-range instead of ~0, and the crop stayed in the
+    // centre while the subject sat untouched in the corner.
+    //
+    // The fixture is deliberately *not* a hand-drawn box. A binary box does not
+    // reproduce the failure - min-max scaling of a two-valued map still leaves a
+    // sharp peak and the box comes out correct - which is exactly why this bug
+    // survived the existing tests. UniSal emits a smooth field whose background
+    // is already positive: measured median -5.17 with 91% of pixels below the
+    // 0.5 decision boundary. It is that broad positive background that min-max
+    // promotes into competing mass.
+    //
+    // So the fixture is a gaussian subject on a low-frequency background, tuned
+    // to the measured extrema. Measured on it: min-max leaves the background at
+    // 0.17..0.21 of the peak, sigmoid at 0.007.
+
+    const size = 256;
+    const subjectX = 70.0;
+    const subjectY = 52.0;
+    const subjectSigmaX = 30.0;
+    const subjectSigmaY = 26.0;
+    const subjectAmp = 18.0;
+
+    /// The raw logits, shaped like the measured UniSal output.
+    final logits = List<double>.generate(size * size, (i) {
+      final x = (i % size).toDouble();
+      final y = (i ~/ size).toDouble();
+      final subject = subjectAmp *
+          math.exp(-(math.pow((x - subjectX) / subjectSigmaX, 2) +
+                  math.pow((y - subjectY) / subjectSigmaY, 2)) /
+              2);
+      final background =
+          -5.56 - 3.0 * (0.6 * math.cos(y / 70.0) + 0.4 * math.cos(x / 95.0));
+      return background + subject;
+    });
+
+    /// Exactly what `_attentionGrid` does once a value has been rendered to 0..1:
+    /// normalise by the max, square, renormalise. Kept in the test so the
+    /// assertion is about the *rendered* values rather than a helper's internals.
+    Attn attentionFrom(List<double> rendered) {
+      final g = List<double>.filled(size * size, 0);
+      var max = 0.0;
+      for (var i = 0; i < rendered.length; i++) {
+        if (rendered[i] > max) max = rendered[i];
+      }
+      if (max <= 0) return (grid: g, width: size, height: size);
+      var total = 0.0;
+      for (var i = 0; i < rendered.length; i++) {
+        final v = rendered[i] / max;
+        g[i] = v * v;
+        total += g[i];
+      }
+      for (var i = 0; i < g.length; i++) {
+        g[i] /= total;
+      }
+      return (grid: g, width: size, height: size);
+    }
+
+    /// min-max, i.e. `LitertOutput.auto` - the wrong reading for a BCE map.
+    final minMax = () {
+      final lo = logits.reduce((a, b) => a < b ? a : b);
+      final hi = logits.reduce((a, b) => a > b ? a : b);
+      return attentionFrom([for (final v in logits) (v - lo) / (hi - lo)]);
+    }();
+
+    /// sigmoid, i.e. `LitertOutput.logit` - the correct reading.
+    final sigmoid = attentionFrom([
+      for (final v in logits)
+        1.0 / (1.0 + math.exp(-(v < -20 ? -20.0 : (v > 20 ? 20.0 : v)))),
+    ]);
+
+    test('min-max promotes the background and the crop swallows the frame', () {
+      final r = FrameEngine.computeFrame(
+        attention: minMax,
+        imageWidth: 900,
+        imageHeight: 1200,
+        attentionShare: 0.80,
+      );
+      expect(r, isNotNull);
+      // Measured on this field: 899x900 of a 900x1200 photo - the whole frame,
+      // give or take the aspect clamp. On the device the same failure surfaced
+      // as a 900x900 centre crop for the same reason.
+      expect(r!.width, greaterThan(800),
+          reason:
+              'min-max stretched a positive background into competing mass');
+      expect(r.height, greaterThan(800),
+          reason: 'the box covers the photo, so the subject is not framed');
+    });
+
+    test('the sigmoid reads the background as background and crops tight', () {
+      final r = FrameEngine.computeFrame(
+        attention: sigmoid,
+        imageWidth: 900,
+        imageHeight: 1200,
+        attentionShare: 0.80,
+      );
+      expect(r, isNotNull);
+      // Measured: x=120 y=98 264x309, around a subject centred at (246, 244).
+      expect(r!.width, lessThan(500), reason: 'the box must be on the subject');
+      expect(r.height, lessThan(500));
+      final cx = r.x + r.width / 2;
+      final cy = r.y + r.height / 2;
+      expect(cx, closeTo(246, 90), reason: 'subject centre x');
+      expect(cy, closeTo(244, 90), reason: 'subject centre y');
+    });
+
+    test('the two readings disagree, which is the whole point', () {
+      final a = FrameEngine.computeFrame(
+          attention: minMax,
+          imageWidth: 900,
+          imageHeight: 1200,
+          attentionShare: 0.80);
+      final b = FrameEngine.computeFrame(
+          attention: sigmoid,
+          imageWidth: 900,
+          imageHeight: 1200,
+          attentionShare: 0.80);
+      expect(a, isNotNull);
+      expect(b, isNotNull);
+      expect(b!.width * 1.5, lessThan(a!.width),
+          reason: 'if these agreed the test would prove nothing about the '
+              'reading, because a flat map and a peaked one would be '
+              'indistinguishable');
     });
   });
 
