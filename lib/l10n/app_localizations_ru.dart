@@ -2491,4 +2491,66 @@ class AppLocalizationsRu extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Результат: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Пропустить';
+
+  @override
+  String get obNext => 'Далее';
+
+  @override
+  String get obBack => 'Назад';
+
+  @override
+  String get obStart => 'Начать';
+
+  @override
+  String get obP1Title => 'Фотографии товара — как надо';
+
+  @override
+  String get obP1Body =>
+      'Двадцать инструментов в одном приложении: вырезать товар, очистить фон, исправить свет, прочитать этикетку или подогнать размер под маркетплейс — без навыков дизайна.';
+
+  @override
+  String get obP2Title => 'Выберите фото и нажмите инструмент';
+
+  @override
+  String get obP2Body =>
+      'Начните с главного экрана. Каждая кнопка делает одно дело, показывает результат и сохраняет оригинал — можно сравнить и отменить.';
+
+  @override
+  String get obP3Title => 'Работает без интернета';
+
+  @override
+  String get obP3Body =>
+      'Модели ИИ работают на этом телефоне. После однократной загрузки редактирование работает в самолёте, в подвале магазина, где угодно — потеря сигнала не остановит работу.';
+
+  @override
+  String get obP4Title => 'Настоящий результат, а не фильтры';
+
+  @override
+  String get obP4Body =>
+      'Вырезание делает модель сегментации, размытие следует реальной глубине, а фото увеличиваются с восстановлением деталей. Ничего из этого не цветная плёнка.';
+
+  @override
+  String get obP5Title => 'Ваши фото не покидают телефон';
+
+  @override
+  String get obP5Body =>
+      'Без аккаунта, без загрузки, без сервера. Мы не собираем, не храним и не продаём ваши изображения и данные. Всё остаётся на этом устройстве и удаляется очисткой данных приложения.';
+
+  @override
+  String get obPrivB1 => 'Ни одно изображение не покидает это устройство';
+
+  @override
+  String get obPrivB2 => 'Без аккаунта и без входа';
+
+  @override
+  String get obPrivB3 => 'Мы не продаём и не передаём ваши данные';
+
+  @override
+  String get obPrivB4 => 'Вы можете удалить всё в любой момент';
+
+  @override
+  String get obPrivReadFull => 'Читать полную политику конфиденциальности';
 }

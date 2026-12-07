@@ -188,6 +188,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: () => context.push('/terms'),
             ),
             ListTile(
+              leading: const Icon(Icons.lock_outline),
+              title: Text(t.settingsPrivacy),
+              subtitle: Text(t.modelsPrivacy),
+              onTap: () => context.push('/privacy'),
+            ),
+            ListTile(
               leading: const Icon(Icons.menu_book_outlined),
               title: Text(t.actionRecipes),
               onTap: () => context.push('/recipes'),

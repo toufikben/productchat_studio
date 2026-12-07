@@ -2487,4 +2487,66 @@ class AppLocalizationsId extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Hasil: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Lewati';
+
+  @override
+  String get obNext => 'Lanjut';
+
+  @override
+  String get obBack => 'Kembali';
+
+  @override
+  String get obStart => 'Mulai';
+
+  @override
+  String get obP1Title => 'Foto produk Anda, dibuat rapi';
+
+  @override
+  String get obP1Body =>
+      'Dua puluh alat dalam satu aplikasi: potong produk, bersihkan latar, perbaiki cahaya, baca label, atau sesuaikan ukuran untuk marketplace — tanpa perlu keahlian desain.';
+
+  @override
+  String get obP2Title => 'Pilih foto, lalu ketuk alat';
+
+  @override
+  String get obP2Body =>
+      'Mulai dari layar utama. Setiap tombol mengerjakan satu tugas, menampilkan hasil, dan menjaga aslinya, jadi Anda bisa membandingkan dan membatalkan.';
+
+  @override
+  String get obP3Title => 'Bekerja tanpa internet';
+
+  @override
+  String get obP3Body =>
+      'Model AI berjalan di ponsel ini. Setelah unduhan sekali, pengeditan bekerja di pesawat, di basement toko, di mana saja — tanpa terhenti karena sinyal hilang.';
+
+  @override
+  String get obP4Title => 'Hasil nyata, bukan filter';
+
+  @override
+  String get obP4Body =>
+      'Potongan dipisahkan model segmentasi, buram latar mengikuti kedalaman nyata, dan foto bisa diperbesar dengan detail kembali. Tidak ada yang hanya lapisan warna.';
+
+  @override
+  String get obP5Title => 'Foto Anda tidak pernah keluar dari ponsel';
+
+  @override
+  String get obP5Body =>
+      'Tanpa akun, tanpa unggah, tanpa server. Kami tidak mengumpulkan, menyimpan, atau menjual gambar atau data Anda. Semua tetap di perangkat ini dan bisa dihapus dengan menghapus data aplikasi.';
+
+  @override
+  String get obPrivB1 => 'Tidak ada gambar yang keluar dari perangkat ini';
+
+  @override
+  String get obPrivB2 => 'Tanpa akun dan tanpa masuk';
+
+  @override
+  String get obPrivB3 => 'Kami tidak menjual atau membagikan data Anda';
+
+  @override
+  String get obPrivB4 => 'Anda bisa menghapus semuanya kapan saja';
+
+  @override
+  String get obPrivReadFull => 'Baca kebijakan privasi lengkap';
 }

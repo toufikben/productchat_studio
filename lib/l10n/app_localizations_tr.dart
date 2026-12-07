@@ -2490,4 +2490,66 @@ class AppLocalizationsTr extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Sonuç: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Atla';
+
+  @override
+  String get obNext => 'İleri';
+
+  @override
+  String get obBack => 'Geri';
+
+  @override
+  String get obStart => 'Başla';
+
+  @override
+  String get obP1Title => 'Ürün fotoğrafların, hakkıyla';
+
+  @override
+  String get obP1Body =>
+      'Tek uygulamada yirmi araç: ürünü kes, arka planı temizle, ışığı düzelt, etiketi oku veya pazaryeri için boyutlandır — tasarım bilgisi olmadan.';
+
+  @override
+  String get obP2Title => 'Fotoğraf seç, sonra bir araca dokun';
+
+  @override
+  String get obP2Body =>
+      'Ana ekrandan başla. Her düğme tek bir iş yapar, sonucu gösterir ve orijinali korur; böylece karşılaştırıp geri alabilirsin.';
+
+  @override
+  String get obP3Title => 'İnternet olmadan çalışır';
+
+  @override
+  String get obP3Body =>
+      'Yapay zekâ modelleri bu telefonda çalışır. Tek seferlik indirmeden sonra uçakta, dükkânın bodrumunda, her yerde düzenleme yapılır; sinyal gidince iş durmaz.';
+
+  @override
+  String get obP4Title => 'Filtre değil, gerçek sonuç';
+
+  @override
+  String get obP4Body =>
+      'Kesme işini segmentasyon modeli yapar, arka plan bulanıklığı gerçek derinliği izler ve fotoğraflar detay geri kazanılarak büyütülür. Burada hiçbir şey renk katmanı değil.';
+
+  @override
+  String get obP5Title => 'Fotoğrafların telefondan asla çıkmaz';
+
+  @override
+  String get obP5Body =>
+      'Hesap yok, yükleme yok, sunucu yok. Görsellerini veya verilerini toplamıyor, saklamıyor, satmıyoruz. Her şey bu cihazda kalır ve uygulama verisini temizleyince silinir.';
+
+  @override
+  String get obPrivB1 => 'Hiçbir görsel bu cihazdan çıkmaz';
+
+  @override
+  String get obPrivB2 => 'Hesap ve giriş gerekmez';
+
+  @override
+  String get obPrivB3 => 'Verilerini satmıyor veya paylaşmıyoruz';
+
+  @override
+  String get obPrivB4 => 'Her şeyi istediğin zaman silebilirsin';
+
+  @override
+  String get obPrivReadFull => 'Gizlilik politikasının tamamını oku';
 }

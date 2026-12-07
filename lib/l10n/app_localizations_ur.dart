@@ -2481,4 +2481,66 @@ class AppLocalizationsUr extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'نتیجہ: $width × $height';
   }
+
+  @override
+  String get obSkip => 'چھوڑیں';
+
+  @override
+  String get obNext => 'آگے';
+
+  @override
+  String get obBack => 'واپس';
+
+  @override
+  String get obStart => 'شروع کریں';
+
+  @override
+  String get obP1Title => 'آپ کی پروڈکٹ تصاویر، بہترین انداز میں';
+
+  @override
+  String get obP1Body =>
+      'ایک ہی ایپ میں بیس ٹولز: پروڈکٹ کاٹیں، پس منظر صاف کریں، روشنی درست کریں، لیبل پڑھیں یا مارکیٹ پلیس کے لیے سائز بنائیں — ڈیزائن کے بغیر۔';
+
+  @override
+  String get obP2Title => 'تصویر منتخب کریں، پھر کوئی ٹول دبائیں';
+
+  @override
+  String get obP2Body =>
+      'ہوم اسکرین سے شروع کریں۔ ہر بٹن ایک کام کرتا ہے، نتیجہ دکھاتا ہے اور اصل محفوظ رکھتا ہے، تاکہ آپ موازنہ کریں اور واپس لے سکیں۔';
+
+  @override
+  String get obP3Title => 'یہ انٹرنیٹ کے بغیر چلتا ہے';
+
+  @override
+  String get obP3Body =>
+      'AI ماڈلز اسی فون پر چلتے ہیں۔ ایک بار ڈاؤن لوڈ کے بعد، تدوین ہوائی جہاز میں، دکان کے تہہ خانے میں، ہر جگہ کام کرتی ہے۔ سگنل جانے سے کام نہیں رکتا۔';
+
+  @override
+  String get obP4Title => 'اصلی نتائج، فلٹرز نہیں';
+
+  @override
+  String get obP4Body =>
+      'کٹ آؤٹ کو اصلی سیگمنٹیشن ماڈل پس منظر سے الگ کرتا ہے، پس منظر کا دھندلاہٹ اصل گہرائی کی پیروی کرتا ہے، اور تصاویر تفصیل بحال کر کے بڑی کی جا سکتی ہیں۔';
+
+  @override
+  String get obP5Title => 'آپ کی تصاویر کبھی فون سے باہر نہیں جاتیں';
+
+  @override
+  String get obP5Body =>
+      'نہ اکاؤنٹ، نہ اپ لوڈ، نہ سرور۔ ہم آپ کی تصاویر یا ڈیٹا جمع، محفوظ یا فروخت نہیں کرتے۔ سب کچھ اسی ڈیوائس پر رہتا ہے اور ایپ کا ڈیٹا مٹا کر حذف ہو جاتا ہے۔';
+
+  @override
+  String get obPrivB1 => 'کوئی تصویر اس ڈیوائس سے باہر نہیں جاتی';
+
+  @override
+  String get obPrivB2 => 'نہ اکاؤنٹ اور نہ سائن اِن ضروری';
+
+  @override
+  String get obPrivB3 => 'ہم آپ کا ڈیٹا نہ بیچتے ہیں نہ شیئر کرتے ہیں';
+
+  @override
+  String get obPrivB4 => 'آپ کسی بھی وقت سب کچھ حذف کر سکتے ہیں';
+
+  @override
+  String get obPrivReadFull => 'مکمل پرائیویسی پالیسی پڑھیں';
 }

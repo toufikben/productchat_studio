@@ -2489,4 +2489,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Result: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Skip';
+
+  @override
+  String get obNext => 'Next';
+
+  @override
+  String get obBack => 'Back';
+
+  @override
+  String get obStart => 'Start creating';
+
+  @override
+  String get obP1Title => 'Your product photos, done properly';
+
+  @override
+  String get obP1Body =>
+      'Twenty tools in one app: cut out a subject, clean up the background, fix the light, read a label, or resize for a marketplace — all without editing skills.';
+
+  @override
+  String get obP2Title => 'Pick a photo, then tap a tool';
+
+  @override
+  String get obP2Body =>
+      'Start from the home screen. Each tile runs one job, shows the result, and keeps the original safe, so you can compare before and after and undo anything you dislike.';
+
+  @override
+  String get obP3Title => 'It works without internet';
+
+  @override
+  String get obP3Body =>
+      'The AI models run on this phone. After the one-time download, editing works on a plane, in a shop basement, anywhere. Your batch of photos will not stall because the signal dropped.';
+
+  @override
+  String get obP4Title => 'Real results, not filters';
+
+  @override
+  String get obP4Body =>
+      'Cut-outs are separated from the background by a segmentation model, the background blur follows real depth, and photos can be upscaled with detail restored. Nothing here is a colour overlay.';
+
+  @override
+  String get obP5Title => 'Your photos never leave your phone';
+
+  @override
+  String get obP5Body =>
+      'No account, no upload, no server. We do not collect, store or sell your images or your data. Everything stays on this device, and you can delete it all by clearing the app.';
+
+  @override
+  String get obPrivB1 => 'No image ever leaves this device';
+
+  @override
+  String get obPrivB2 => 'No account and no sign-in required';
+
+  @override
+  String get obPrivB3 => 'We do not sell or share your data';
+
+  @override
+  String get obPrivB4 => 'You can delete everything at any time';
+
+  @override
+  String get obPrivReadFull => 'Read the full privacy policy';
 }

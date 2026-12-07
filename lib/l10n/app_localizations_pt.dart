@@ -2499,4 +2499,66 @@ class AppLocalizationsPt extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Resultado: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Pular';
+
+  @override
+  String get obNext => 'Próximo';
+
+  @override
+  String get obBack => 'Voltar';
+
+  @override
+  String get obStart => 'Começar';
+
+  @override
+  String get obP1Title => 'Suas fotos de produto, bem feitas';
+
+  @override
+  String get obP1Body =>
+      'Vinte ferramentas num só app: recorte o produto, limpe o fundo, corrija a luz, leia um rótulo ou ajuste o tamanho para um marketplace — sem saber design.';
+
+  @override
+  String get obP2Title => 'Escolha uma foto e toque numa ferramenta';
+
+  @override
+  String get obP2Body =>
+      'Comece na tela inicial. Cada botão faz uma tarefa, mostra o resultado e mantém o original intacto, para comparar e desfazer.';
+
+  @override
+  String get obP3Title => 'Funciona sem internet';
+
+  @override
+  String get obP3Body =>
+      'Os modelos de IA rodam neste telefone. Depois do download único, você edita no avião, num subsolo, em qualquer lugar — sem que a falta de sinal pare o trabalho.';
+
+  @override
+  String get obP4Title => 'Resultados reais, não filtros';
+
+  @override
+  String get obP4Body =>
+      'O recorte é separado por um modelo de segmentação, o desfoque segue a profundidade real e as fotos são ampliadas com detalhe restaurado. Nada aqui é uma camada de cor.';
+
+  @override
+  String get obP5Title => 'Suas fotos nunca saem do telefone';
+
+  @override
+  String get obP5Body =>
+      'Sem conta, sem envio, sem servidor. Não recolhemos, guardamos nem vendemos suas imagens ou seus dados. Tudo fica neste dispositivo e pode ser apagado limpando os dados do app.';
+
+  @override
+  String get obPrivB1 => 'Nenhuma imagem sai deste dispositivo';
+
+  @override
+  String get obPrivB2 => 'Sem conta e sem início de sessão';
+
+  @override
+  String get obPrivB3 => 'Não vendemos nem partilhamos os seus dados';
+
+  @override
+  String get obPrivB4 => 'Pode apagar tudo a qualquer momento';
+
+  @override
+  String get obPrivReadFull => 'Ler a política de privacidade completa';
 }

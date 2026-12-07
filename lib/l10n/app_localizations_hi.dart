@@ -2483,4 +2483,66 @@ class AppLocalizationsHi extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'परिणाम: $width × $height';
   }
+
+  @override
+  String get obSkip => 'छोड़ें';
+
+  @override
+  String get obNext => 'आगे';
+
+  @override
+  String get obBack => 'पीछे';
+
+  @override
+  String get obStart => 'शुरू करें';
+
+  @override
+  String get obP1Title => 'आपकी प्रोडक्ट फ़ोटो, बेहतर तरीके से';
+
+  @override
+  String get obP1Body =>
+      'एक ऐप में बीस टूल: प्रोडक्ट काटें, बैकग्राउंड साफ़ करें, रोशनी ठीक करें, लेबल पढ़ें या मार्केटप्लेस के लिए आकार बदलें — बिना डिज़ाइन जाने।';
+
+  @override
+  String get obP2Title => 'फ़ोटो चुनें, फिर कोई टूल दबाएँ';
+
+  @override
+  String get obP2Body =>
+      'होम स्क्रीन से शुरू करें। हर बटन एक काम करता है, नतीजा दिखाता है और मूल सुरक्षित रखता है, ताकि आप तुलना कर सकें और बदलाव हटा सकें।';
+
+  @override
+  String get obP3Title => 'यह इंटरनेट के बिना चलता है';
+
+  @override
+  String get obP3Body =>
+      'AI मॉडल इसी फ़ोन पर चलते हैं। एक बार डाउनलोड के बाद, संपादन हवाई जहाज़ में, दुकान के तहखाने में, कहीं भी काम करता है। सिग्नल जाने से काम नहीं रुकेगा।';
+
+  @override
+  String get obP4Title => 'असली नतीजे, फ़िल्टर नहीं';
+
+  @override
+  String get obP4Body =>
+      'कट-आउट को असली सेगमेंटेशन मॉडल अलग करता है, बैकग्राउंड ब्लर असली गहराई का पालन करता है, और फ़ोटो को ब्यौरे के साथ बड़ा किया जा सकता है। यहाँ कोई रंग परत नहीं है।';
+
+  @override
+  String get obP5Title => 'आपकी फ़ोटो फ़ोन से कभी नहीं जातीं';
+
+  @override
+  String get obP5Body =>
+      'न खाता, न अपलोड, न सर्वर। हम आपकी तस्वीरें या डेटा न इकट्ठा करते हैं, न संग्रहीत करते हैं, न बेचते हैं। सब कुछ इसी डिवाइस पर रहता है और ऐप का डेटा मिटाकर हटाया जा सकता है।';
+
+  @override
+  String get obPrivB1 => 'कोई तस्वीर इस डिवाइस से बाहर नहीं जाती';
+
+  @override
+  String get obPrivB2 => 'कोई खाता और कोई साइन-इन ज़रूरी नहीं';
+
+  @override
+  String get obPrivB3 => 'हम आपका डेटा न बेचते हैं न साझा करते हैं';
+
+  @override
+  String get obPrivB4 => 'आप कभी भी सब कुछ हटा सकते हैं';
+
+  @override
+  String get obPrivReadFull => 'पूरी गोपनीयता नीति पढ़ें';
 }

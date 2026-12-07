@@ -2420,4 +2420,62 @@ class AppLocalizationsZh extends AppLocalizations {
   String extendSize(int width, int height) {
     return '结果：$width × $height';
   }
+
+  @override
+  String get obSkip => '跳过';
+
+  @override
+  String get obNext => '下一步';
+
+  @override
+  String get obBack => '返回';
+
+  @override
+  String get obStart => '开始';
+
+  @override
+  String get obP1Title => '把你的商品照片做到位';
+
+  @override
+  String get obP1Body => '一个应用里二十种工具：抠出商品、清理背景、修正光线、读取标签，或按平台尺寸调整——无需设计基础。';
+
+  @override
+  String get obP2Title => '选择照片，然后点一个工具';
+
+  @override
+  String get obP2Body => '从主屏幕开始。每个按钮只做一件事，展示结果并保留原图，方便你对比和撤销。';
+
+  @override
+  String get obP3Title => '没有网络也能用';
+
+  @override
+  String get obP3Body => 'AI 模型就在这台手机上运行。一次下载之后，飞机上、店里地下室、任何地方都能修图，信号断了也不会中断。';
+
+  @override
+  String get obP4Title => '真正处理，不是滤镜';
+
+  @override
+  String get obP4Body => '抠图由分割模型完成，背景虚化跟随真实景深，照片可以放大并恢复细节。这里没有一个是叠颜色。';
+
+  @override
+  String get obP5Title => '你的照片永远不离开手机';
+
+  @override
+  String get obP5Body =>
+      '不需要账号，不上传，没有服务器。我们不收集、不存储、不售卖你的图片或数据。一切都在本机，清除应用数据即可全部删除。';
+
+  @override
+  String get obPrivB1 => '任何图片都不会离开这台设备';
+
+  @override
+  String get obPrivB2 => '无需账号，无需登录';
+
+  @override
+  String get obPrivB3 => '我们不出售、不共享你的数据';
+
+  @override
+  String get obPrivB4 => '你可以随时删除所有内容';
+
+  @override
+  String get obPrivReadFull => '阅读完整隐私政策';
 }

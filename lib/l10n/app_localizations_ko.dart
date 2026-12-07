@@ -2429,4 +2429,66 @@ class AppLocalizationsKo extends AppLocalizations {
   String extendSize(int width, int height) {
     return '결과: $width × $height';
   }
+
+  @override
+  String get obSkip => '건너뛰기';
+
+  @override
+  String get obNext => '다음';
+
+  @override
+  String get obBack => '뒤로';
+
+  @override
+  String get obStart => '시작하기';
+
+  @override
+  String get obP1Title => '제품 사진을 제대로';
+
+  @override
+  String get obP1Body =>
+      '한 앱에 스무 가지 도구. 제품 오리기, 배경 정리, 조명 보정, 라벨 읽기, 마켓플레이스용 크기 조정까지 디자인 지식 없이.';
+
+  @override
+  String get obP2Title => '사진을 고르고 도구를 누르세요';
+
+  @override
+  String get obP2Body =>
+      '홈 화면에서 시작하세요. 각 버튼은 한 가지 작업을 하고 결과를 보여 주며 원본은 그대로 두어 비교하고 되돌릴 수 있습니다.';
+
+  @override
+  String get obP3Title => '인터넷 없이 작동합니다';
+
+  @override
+  String get obP3Body =>
+      'AI 모델이 이 휴대폰에서 실행됩니다. 한 번만 내려받으면 비행기 안에서도, 가게 지하에서도 어디서든 편집됩니다. 신호가 끊겨도 작업이 멈추지 않습니다.';
+
+  @override
+  String get obP4Title => '필터가 아닌 실제 결과';
+
+  @override
+  String get obP4Body =>
+      '오리기는 세그멘테이션 모델이 배경에서 분리하고, 배경 흐림은 실제 깊이를 따르며, 사진은 세부를 되살려 확대됩니다. 색을 덮는 처리만 하는 것이 아닙니다.';
+
+  @override
+  String get obP5Title => '사진은 휴대폰을 떠나지 않습니다';
+
+  @override
+  String get obP5Body =>
+      '계정도, 업로드도, 서버도 없습니다. 이미지와 데이터를 수집·저장·판매하지 않습니다. 모든 것은 이 기기에 남으며 앱 데이터를 지우면 삭제됩니다.';
+
+  @override
+  String get obPrivB1 => '어떤 이미지도 이 기기를 떠나지 않습니다';
+
+  @override
+  String get obPrivB2 => '계정도 로그인도 필요 없습니다';
+
+  @override
+  String get obPrivB3 => '데이터를 판매하거나 공유하지 않습니다';
+
+  @override
+  String get obPrivB4 => '언제든 모두 삭제할 수 있습니다';
+
+  @override
+  String get obPrivReadFull => '개인정보 처리방침 전문 보기';
 }

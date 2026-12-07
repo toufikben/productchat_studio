@@ -4685,6 +4685,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Result: {width} × {height}'**
   String extendSize(int width, int height);
+
+  /// No description provided for @obSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get obSkip;
+
+  /// No description provided for @obNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get obNext;
+
+  /// No description provided for @obBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get obBack;
+
+  /// No description provided for @obStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start creating'**
+  String get obStart;
+
+  /// No description provided for @obP1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your product photos, done properly'**
+  String get obP1Title;
+
+  /// No description provided for @obP1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Twenty tools in one app: cut out a subject, clean up the background, fix the light, read a label, or resize for a marketplace — all without editing skills.'**
+  String get obP1Body;
+
+  /// No description provided for @obP2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a photo, then tap a tool'**
+  String get obP2Title;
+
+  /// No description provided for @obP2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from the home screen. Each tile runs one job, shows the result, and keeps the original safe, so you can compare before and after and undo anything you dislike.'**
+  String get obP2Body;
+
+  /// No description provided for @obP3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'It works without internet'**
+  String get obP3Title;
+
+  /// No description provided for @obP3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI models run on this phone. After the one-time download, editing works on a plane, in a shop basement, anywhere. Your batch of photos will not stall because the signal dropped.'**
+  String get obP3Body;
+
+  /// No description provided for @obP4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Real results, not filters'**
+  String get obP4Title;
+
+  /// No description provided for @obP4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut-outs are separated from the background by a segmentation model, the background blur follows real depth, and photos can be upscaled with detail restored. Nothing here is a colour overlay.'**
+  String get obP4Body;
+
+  /// No description provided for @obP5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photos never leave your phone'**
+  String get obP5Title;
+
+  /// No description provided for @obP5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, no upload, no server. We do not collect, store or sell your images or your data. Everything stays on this device, and you can delete it all by clearing the app.'**
+  String get obP5Body;
+
+  /// No description provided for @obPrivB1.
+  ///
+  /// In en, this message translates to:
+  /// **'No image ever leaves this device'**
+  String get obPrivB1;
+
+  /// No description provided for @obPrivB2.
+  ///
+  /// In en, this message translates to:
+  /// **'No account and no sign-in required'**
+  String get obPrivB2;
+
+  /// No description provided for @obPrivB3.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell or share your data'**
+  String get obPrivB3;
+
+  /// No description provided for @obPrivB4.
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete everything at any time'**
+  String get obPrivB4;
+
+  /// No description provided for @obPrivReadFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full privacy policy'**
+  String get obPrivReadFull;
 }
 
 class _AppLocalizationsDelegate

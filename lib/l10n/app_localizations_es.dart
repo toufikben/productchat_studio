@@ -2505,4 +2505,66 @@ class AppLocalizationsEs extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Resultado: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Omitir';
+
+  @override
+  String get obNext => 'Siguiente';
+
+  @override
+  String get obBack => 'Atrás';
+
+  @override
+  String get obStart => 'Empezar';
+
+  @override
+  String get obP1Title => 'Tus fotos de producto, bien hechas';
+
+  @override
+  String get obP1Body =>
+      'Veinte herramientas en una app: recorta el producto, limpia el fondo, corrige la luz, lee una etiqueta o ajusta el tamaño para una tienda, sin saber de diseño.';
+
+  @override
+  String get obP2Title => 'Elige una foto y toca una herramienta';
+
+  @override
+  String get obP2Body =>
+      'Empieza en la pantalla de inicio. Cada botón hace una tarea, muestra el resultado y mantiene el original intacto, para comparar y deshacer.';
+
+  @override
+  String get obP3Title => 'Funciona sin internet';
+
+  @override
+  String get obP3Body =>
+      'Los modelos de IA funcionan en este teléfono. Tras la descarga única, puedes editar en un avión, en un sótano o donde sea, sin que un corte de señal detenga el trabajo.';
+
+  @override
+  String get obP4Title => 'Resultados reales, no filtros';
+
+  @override
+  String get obP4Body =>
+      'El recorte lo separa un modelo de segmentación, el desenfoque sigue la profundidad real y las fotos se amplían recuperando detalle. Nada de esto es una capa de color.';
+
+  @override
+  String get obP5Title => 'Tus fotos nunca salen del teléfono';
+
+  @override
+  String get obP5Body =>
+      'Sin cuenta, sin subida, sin servidor. No recopilamos, guardamos ni vendemos tus imágenes ni tus datos. Todo se queda en este dispositivo y puedes borrarlo limpiando la app.';
+
+  @override
+  String get obPrivB1 => 'Ninguna imagen sale de este dispositivo';
+
+  @override
+  String get obPrivB2 => 'Sin cuenta y sin inicio de sesión';
+
+  @override
+  String get obPrivB3 => 'No vendemos ni compartimos tus datos';
+
+  @override
+  String get obPrivB4 => 'Puedes borrarlo todo cuando quieras';
+
+  @override
+  String get obPrivReadFull => 'Leer la política de privacidad completa';
 }

@@ -2485,4 +2485,66 @@ class AppLocalizationsFa extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'نتیجه: $width × $height';
   }
+
+  @override
+  String get obSkip => 'رد کردن';
+
+  @override
+  String get obNext => 'بعدی';
+
+  @override
+  String get obBack => 'بازگشت';
+
+  @override
+  String get obStart => 'شروع';
+
+  @override
+  String get obP1Title => 'عکس محصولات شما، درست و حرفه‌ای';
+
+  @override
+  String get obP1Body =>
+      'بیست ابزار در یک برنامه: جدا کردن محصول، پاک‌سازی پس‌زمینه، اصلاح نور، خواندن برچسب یا تغییر اندازه برای فروشگاه — بدون دانش طراحی.';
+
+  @override
+  String get obP2Title => 'یک عکس انتخاب کنید، سپس یک ابزار را بزنید';
+
+  @override
+  String get obP2Body =>
+      'از صفحه اصلی شروع کنید. هر دکمه یک کار انجام می‌دهد، نتیجه را نشان می‌دهد و اصل را دست‌نخورده نگه می‌دارد تا مقایسه و بازگردانی ممکن باشد.';
+
+  @override
+  String get obP3Title => 'بدون اینترنت کار می‌کند';
+
+  @override
+  String get obP3Body =>
+      'مدل‌های هوش مصنوعی روی همین گوشی اجرا می‌شوند. پس از یک بار دانلود، ویرایش در هواپیما، زیرزمین مغازه یا هر جا کار می‌کند و قطع شبکه کار را متوقف نمی‌کند.';
+
+  @override
+  String get obP4Title => 'نتیجه واقعی، نه فیلتر';
+
+  @override
+  String get obP4Body =>
+      'جدا کردن محصول با مدل سگمنتیشن انجام می‌شود، محو پس‌زمینه از عمق واقعی پیروی می‌کند و عکس‌ها با بازیابی جزئیات بزرگ می‌شوند. هیچ‌کدام لایه رنگ نیست.';
+
+  @override
+  String get obP5Title => 'عکس‌های شما هرگز از گوشی خارج نمی‌شوند';
+
+  @override
+  String get obP5Body =>
+      'بدون حساب، بدون آپلود، بدون سرور. تصاویر یا داده‌های شما را جمع، نگه‌داری یا فروش نمی‌کنیم. همه‌چیز روی همین دستگاه می‌ماند و با پاک کردن داده‌های برنامه حذف می‌شود.';
+
+  @override
+  String get obPrivB1 => 'هیچ تصویری از این دستگاه خارج نمی‌شود';
+
+  @override
+  String get obPrivB2 => 'بدون حساب و بدون ورود';
+
+  @override
+  String get obPrivB3 => 'داده‌های شما را نمی‌فروشیم و به اشتراک نمی‌گذاریم';
+
+  @override
+  String get obPrivB4 => 'هر زمان می‌توانید همه چیز را حذف کنید';
+
+  @override
+  String get obPrivReadFull => 'سیاست حریم خصوصی کامل را بخوانید';
 }

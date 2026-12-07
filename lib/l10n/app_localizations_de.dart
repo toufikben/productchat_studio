@@ -2518,4 +2518,66 @@ class AppLocalizationsDe extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'Ergebnis: $width × $height';
   }
+
+  @override
+  String get obSkip => 'Überspringen';
+
+  @override
+  String get obNext => 'Weiter';
+
+  @override
+  String get obBack => 'Zurück';
+
+  @override
+  String get obStart => 'Loslegen';
+
+  @override
+  String get obP1Title => 'Deine Produktfotos, richtig gemacht';
+
+  @override
+  String get obP1Body =>
+      'Zwanzig Werkzeuge in einer App: freistellen, Hintergrund aufräumen, Licht korrigieren, Etikett lesen oder für einen Marktplatz zuschneiden — ganz ohne Designkenntnisse.';
+
+  @override
+  String get obP2Title => 'Foto wählen, dann Werkzeug antippen';
+
+  @override
+  String get obP2Body =>
+      'Starte auf dem Startbildschirm. Jede Kachel erledigt eine Aufgabe, zeigt das Ergebnis und lässt das Original unangetastet — so kannst du vergleichen und rückgängig machen.';
+
+  @override
+  String get obP3Title => 'Es funktioniert ohne Internet';
+
+  @override
+  String get obP3Body =>
+      'Die KI-Modelle laufen auf diesem Telefon. Nach dem einmaligen Download funktioniert das Bearbeiten im Flugzeug, im Ladenkeller, überall — ohne dass ein Verbindungsabbruch die Arbeit stoppt.';
+
+  @override
+  String get obP4Title => 'Echte Ergebnisse, keine Filter';
+
+  @override
+  String get obP4Body =>
+      'Freisteller trennt ein Segmentierungsmodell vom Hintergrund, die Hintergrundunschärfe folgt echter Tiefe, und Fotos lassen sich mit zurückgeholten Details vergrößern. Nichts davon ist ein Farbfilter.';
+
+  @override
+  String get obP5Title => 'Deine Fotos verlassen das Telefon nie';
+
+  @override
+  String get obP5Body =>
+      'Kein Konto, kein Upload, kein Server. Wir sammeln, speichern oder verkaufen weder deine Bilder noch deine Daten. Alles bleibt auf diesem Gerät und lässt sich mit dem Löschen der App entfernen.';
+
+  @override
+  String get obPrivB1 => 'Kein Bild verlässt dieses Gerät';
+
+  @override
+  String get obPrivB2 => 'Kein Konto und keine Anmeldung nötig';
+
+  @override
+  String get obPrivB3 => 'Wir verkaufen oder teilen deine Daten nicht';
+
+  @override
+  String get obPrivB4 => 'Du kannst alles jederzeit löschen';
+
+  @override
+  String get obPrivReadFull => 'Vollständige Datenschutzerklärung lesen';
 }

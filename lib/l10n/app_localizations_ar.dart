@@ -2466,4 +2466,66 @@ class AppLocalizationsAr extends AppLocalizations {
   String extendSize(int width, int height) {
     return 'النتيجة: $width × $height';
   }
+
+  @override
+  String get obSkip => 'تخطّي';
+
+  @override
+  String get obNext => 'التالي';
+
+  @override
+  String get obBack => 'رجوع';
+
+  @override
+  String get obStart => 'ابدأ الآن';
+
+  @override
+  String get obP1Title => 'صور منتجاتك، باحتراف';
+
+  @override
+  String get obP1Body =>
+      'عشرون أداة في تطبيق واحد: اقصص المنتج، نظّف الخلفية، صحّح الإضاءة، اقرأ الملصق، أو جهّز الصورة لمتجر — كل هذا دون خبرة في التصميم.';
+
+  @override
+  String get obP2Title => 'اختر صورة، ثم اضغط أداة';
+
+  @override
+  String get obP2Body =>
+      'ابدأ من الشاشة الرئيسية. كل زر يقوم بمهمة واحدة، يعرض النتيجة، ويحتفظ بالأصل كما هو، لتقارن قبل وبعد وترجع عن أي تعديل لا يعجبك.';
+
+  @override
+  String get obP3Title => 'يعمل بدون إنترنت';
+
+  @override
+  String get obP3Body =>
+      'نماذج الذكاء الاصطناعي تعمل داخل الهاتف. بعد تنزيلها مرة واحدة، يعمل التعديل في الطائرة، أو في قبو متجر، أو في أي مكان. لن تتوقف دفعة الصور لأن الشبكة انقطعت.';
+
+  @override
+  String get obP4Title => 'نتائج حقيقية، ليست فلاتر';
+
+  @override
+  String get obP4Body =>
+      'يُفصل المنتج عن الخلفية بنموذج تقطيع حقيقي، وتمويه الخلفية يتبع العمق الفِعلي، ويمكن تكبير الصورة مع استعادة التفاصيل. لا شيء هنا مجرد طبقة لون.';
+
+  @override
+  String get obP5Title => 'صورك لا تخرج من هاتفك أبداً';
+
+  @override
+  String get obP5Body =>
+      'لا حساب، لا رفع، لا سيرفر. نحن لا نجمع صورك ولا بياناتك ولا نخزّنها ولا نبيعها. كل شيء يبقى على هذا الجهاز، ويمكنك حذفه كله بمحو بيانات التطبيق.';
+
+  @override
+  String get obPrivB1 => 'لا صورة تخرج من هذا الجهاز';
+
+  @override
+  String get obPrivB2 => 'لا حساب ولا تسجيل دخول مطلوب';
+
+  @override
+  String get obPrivB3 => 'لا نبيع بياناتك ولا نشاركها';
+
+  @override
+  String get obPrivB4 => 'يمكنك حذف كل شيء في أي وقت';
+
+  @override
+  String get obPrivReadFull => 'اقرأ سياسة الخصوصية كاملة';
 }

@@ -2427,4 +2427,66 @@ class AppLocalizationsJa extends AppLocalizations {
   String extendSize(int width, int height) {
     return '結果: $width × $height';
   }
+
+  @override
+  String get obSkip => 'スキップ';
+
+  @override
+  String get obNext => '次へ';
+
+  @override
+  String get obBack => '戻る';
+
+  @override
+  String get obStart => 'はじめる';
+
+  @override
+  String get obP1Title => '商品写真を、きちんと';
+
+  @override
+  String get obP1Body =>
+      '20のツールを1つのアプリに。切り抜き、背景の整理、明るさ補正、ラベルの読み取り、マーケットプレイス向けのサイズ調整まで、デザインの知識なしで。';
+
+  @override
+  String get obP2Title => '写真を選び、ツールをタップ';
+
+  @override
+  String get obP2Body =>
+      'ホーム画面から始めます。各ボタンは1つの作業を行い、結果を見せ、元の写真はそのまま残すので、見比べて取り消せます。';
+
+  @override
+  String get obP3Title => 'インターネットなしで動きます';
+
+  @override
+  String get obP3Body =>
+      'AIモデルはこの端末で動きます。一度ダウンロードすれば、飛行機の中でも、店の地下でも、どこでも編集できます。電波が切れても作業は止まりません。';
+
+  @override
+  String get obP4Title => 'フィルターではなく、本物の仕上がり';
+
+  @override
+  String get obP4Body =>
+      '切り抜きはセグメンテーションモデルが背景から分離し、背景ぼかしは実際の奥行きに従い、写真は細部を取り戻して拡大できます。色をかぶせるだけの処理はしていません。';
+
+  @override
+  String get obP5Title => '写真が端末の外に出ることはありません';
+
+  @override
+  String get obP5Body =>
+      'アカウントなし、アップロードなし、サーバーなし。画像やデータを集めたり、保存したり、売ったりしません。すべてこの端末の中に残り、アプリのデータを消せば削除できます。';
+
+  @override
+  String get obPrivB1 => '画像がこの端末の外に出ることはありません';
+
+  @override
+  String get obPrivB2 => 'アカウントもログインも不要';
+
+  @override
+  String get obPrivB3 => 'データを販売・共有しません';
+
+  @override
+  String get obPrivB4 => 'いつでもすべて削除できます';
+
+  @override
+  String get obPrivReadFull => 'プライバシーポリシー全文を読む';
 }
