@@ -84,18 +84,28 @@ def probe_size(path: Path) -> tuple[int, int]:
     return int(w), int(h)
 
 
+#: Filename fragments that mark a capture as a recorded failure or a superseded
+#: result. A promo reel must never show one, so they lose to anything else.
+REJECT_MARKERS = ("BUGGY", "STALE")
+
+
 def find_after(folder: Path) -> Path | None:
     """The result image, preferring a fixed one over a recorded failure.
 
-    `03_auto_frame` keeps `after_BUGGY_auto_mode.png` on purpose, because that is
-    the evidence for the bug. A promo reel must not use it, so a plain `after.png`
-    always wins and a buggy one is only used when it is the only thing present.
+    `03_auto_frame` keeps `after_BUGGY_auto_mode.png` and `02_portrait_blur`
+    keeps `after_STALE_pre_fix_curve.png` on purpose, because both are the
+    evidence for a defect. A promo reel must not use either, so a plain
+    `after.png` always wins and a marked one is only used when it is the only
+    thing present.
     """
     plain = folder / "after.png"
     if plain.exists():
         return plain
     candidates = sorted(folder.glob("after*.png"))
-    good = [p for p in candidates if "BUGGY" not in p.name.upper()]
+    good = [
+        p for p in candidates
+        if not any(m in p.name.upper() for m in REJECT_MARKERS)
+    ]
     if good:
         return good[0]
     return candidates[0] if candidates else None

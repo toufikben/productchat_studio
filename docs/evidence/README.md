@@ -37,12 +37,22 @@ that ignored saliency would be equally obvious.
 threshold would have kept the corners; this found the subject. The RGB differs
 from the input by 73.4 on average, so it is not a passthrough either.
 
-**`02_portrait_blur`** — the intermediate depth map is the important artifact,
-not the blurred image. It is grey (R=G=B), has 256 distinct levels, a standard
-deviation of 67, and correlates with the photo's luminance at only 0.50. That
-last number is what separates "a depth map" from "the input echoed back". The far
-wall reads 33 and the near table 189, so the ordering is by distance and not by
-brightness. The product keeps 98.9% of its detail while the near table loses 21%.
+**`02_portrait_blur`** — the depth map is the important artifact, not the blurred
+image. It orders the scene by distance, not brightness: the far wall sits at
+depth 0.106, the product at 0.451, the near table at 0.714. With the shipped
+`keepAt` curve the product keeps 97.8% of its body detail and only its
+silhouette softens, while the far wall is fully blurred.
+
+**Warning on this pair's `after.png`.** The first on-device capture predates the
+focus-curve fix (`45cc136`) and shows the *old, inverted* behaviour: the product
+itself is blurred. That historical capture is kept as
+`after_STALE_pre_fix_curve.png` because it is the evidence of the defect. The
+`after.png` in this folder is an **offline reproduction** of the shipped
+`DepthEngine` math with the real depth model, not a device screenshot; `meta.json`
+records this under `provenance`. A device re-capture is required before this pair
+goes into a promo. `meta.json` also records a real fragility: the measured product
+sits only 0.001 inside the sharp boundary, so a slightly different GPU depth map
+could blur it - which is exactly what the stale capture shows.
 
 **`03_auto_frame`** — this one is kept as a *failure*, because it is the clearest
 evidence the checks are real. The graph had localised the subject correctly all

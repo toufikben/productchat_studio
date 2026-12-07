@@ -87,24 +87,32 @@ void main() {
   group('the shipped curve matches what the operation promises', () {
     test('with the default plane, the product is sharp and the backdrop is not',
         () {
-      // The product is the nearest thing in frame, so it sits well above the
-      // default plane (0.55) and must keep every bit of its detail.
-      const plane = DepthEngine.defaultFocusPlane;
+      // These depths are measured, not assumed. On a real product-on-a-table
+      // photo the near table edge is the NEAREST thing (0.714), the product sits
+      // at mid-depth (0.451), and the far wall is at 0.106. The earlier version
+      // of this test claimed "the product is the nearest thing in frame", which
+      // is false for exactly this shot - and the stale capture in
+      // `docs/evidence/02_portrait_blur` is what that false premise produced.
+      const plane = DepthEngine.defaultFocusPlane; // 0.55
       const band = 0.22;
 
-      // Nearest surface and a product at 70% of the way to the camera.
+      // Nearest surface: always sharp. The product at its measured depth sits
+      // just inside the sharp side (behind = 0.549 <= 0.55) and must survive.
       expect(DepthEngine.keepAt(1.0, plane, band), 1.0);
-      expect(DepthEngine.keepAt(0.70, plane, band), 1.0,
-          reason:
-              'a product in the near half of the scene must not be blurred');
+      expect(DepthEngine.keepAt(0.451, plane, band), 1.0,
+          reason: 'the measured product depth of 0.451 must stay sharp');
 
-      // Halfway back is in the falloff, not on one side of a threshold.
-      final mid = DepthEngine.keepAt(0.40, plane, band);
-      expect(mid, greaterThan(0.0));
-      expect(mid, lessThan(1.0));
+      // The far wall is gone.
+      expect(DepthEngine.keepAt(0.106, plane, band), 0.0);
 
-      // The backdrop is gone.
-      expect(DepthEngine.keepAt(0.10, plane, band), 0.0);
+      // KNOWN FRAGILITY, pinned so it is visible rather than discovered on a
+      // device: a product that sits lower than 0.35 falls into the falloff and
+      // comes out partly blurred. If this ever needs fixing, anchor the focus
+      // plane to the subject's own depth instead of to "nearest 55% of scene".
+      final midProduct = DepthEngine.keepAt(0.30, plane, band);
+      expect(midProduct, lessThan(1.0),
+          reason: 'documents that mid-depth products are at the boundary');
+      expect(midProduct, greaterThanOrEqualTo(0.0));
     });
 
     test('positive focus shift keeps more of the photo sharp', () {
