@@ -54,13 +54,20 @@ goes into a promo. `meta.json` also records a real fragility: the measured produ
 sits only 0.001 inside the sharp boundary, so a slightly different GPU depth map
 could blur it - which is exactly what the stale capture shows.
 
-**`03_auto_frame`** — this one is kept as a *failure*, because it is the clearest
-evidence the checks are real. The graph had localised the subject correctly all
-along (peak at fraction 0.211,0.180 against a subject at 0.200,0.167) and the app
-was throwing that away: `after_BUGGY_auto_mode.png` is a 900x900 centre crop of a
-900x1200 photo with the subject untouched in the corner. The fix is one enum
-case; the measured difference is in `meta.json`, and
+**`03_auto_frame`** — this one keeps the *failure* too, because it is the
+clearest evidence the checks are real. The graph had localised the subject
+correctly all along (peak at fraction 0.211,0.180 against a subject at
+0.200,0.167) and the app was throwing that away: `after_BUGGY_auto_mode.png` is a
+900x900 centre crop of a 900x1200 photo with the subject untouched in the corner.
+The fix is one enum case; the measured difference is in `meta.json`, and
 `test/frame_engine_test.dart` now pins both readings so it cannot regress.
+
+The fixed `after.png` here is also an **offline reproduction** of the shipped
+`FrameEngine` crop against the real UniSal model, not a device capture: the crop
+moves from a 900x900 centre crop to a 364x364 box at (27,47) that contains the
+subject. Its pre-aspect box (x=39 y=47 340x364) matches the 342x366 recorded
+earlier to within 2px, which is what makes the reproduction trustworthy. A device
+re-capture is still required for the final reel.
 
 ## Pending pairs
 
