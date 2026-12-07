@@ -35,10 +35,32 @@ void main() {
   group('ARB parity', () {
     test('every locale has the onboarding and about keys', () {
       const keys = [
+        // The old single-page keys are kept in the ARB files, but the screen
+        // reads the five-page set below; both are pinned so a locale cannot
+        // ship with a page falling back to English.
         'onboardTitle',
         'onboardHeading',
         'onboardBody',
         'onboardStart',
+        'obSkip',
+        'obNext',
+        'obBack',
+        'obStart',
+        'obP1Title',
+        'obP1Body',
+        'obP2Title',
+        'obP2Body',
+        'obP3Title',
+        'obP3Body',
+        'obP4Title',
+        'obP4Body',
+        'obP5Title',
+        'obP5Body',
+        'obPrivB1',
+        'obPrivB2',
+        'obPrivB3',
+        'obPrivB4',
+        'obPrivReadFull',
         'aboutVersion',
         'aboutWebsite',
         'aboutContact',
@@ -74,6 +96,25 @@ void main() {
         'onboardHeading',
         'onboardBody',
         'onboardStart',
+        'obSkip',
+        'obNext',
+        'obBack',
+        'obStart',
+        'obP1Title',
+        'obP1Body',
+        'obP2Title',
+        'obP2Body',
+        'obP3Title',
+        'obP3Body',
+        'obP4Title',
+        'obP4Body',
+        'obP5Title',
+        'obP5Body',
+        'obPrivB1',
+        'obPrivB2',
+        'obPrivB3',
+        'obPrivB4',
+        'obPrivReadFull',
         'aboutPrivacy',
         'aboutTerms',
         'aboutModelLicenses',
@@ -136,10 +177,16 @@ void main() {
       await tester.pumpAndSettle();
 
       final t = AppLocalizationsAr();
-      expect(find.text(t.onboardTitle), findsOneWidget);
-      expect(find.text(t.onboardHeading), findsOneWidget);
-      expect(find.text(t.onboardBody), findsOneWidget);
-      expect(find.text(t.onboardStart), findsOneWidget);
+      // The walkthrough is five pages now, so page one is what is on screen at
+      // launch. It must render its own Arabic heading and body, with a skip and
+      // a next button - the controls a user needs before reading anything else.
+      expect(find.text(t.obP1Title), findsOneWidget);
+      expect(find.text(t.obP1Body), findsOneWidget);
+      expect(find.text(t.obSkip), findsOneWidget);
+      expect(find.text(t.obNext), findsOneWidget);
+      // The old single-page copy is gone, and so is the English literal that
+      // leaked through when the screen bypassed AppLocalizations.
+      expect(find.text(t.onboardHeading), findsNothing);
       expect(find.text('Getting started'), findsNothing);
     });
 
