@@ -27,9 +27,15 @@ that ignored saliency would be equally obvious.
 
 | # | folder | tool | model | verdict |
 |---|--------|------|-------|---------|
+| 0 | `00_onboarding` | first-run walkthrough | none | **five pages + privacy page, device-verified** |
 | 1 | `01_remove_bg` | Remove BG | MODNet | **real cut-out** |
 | 2 | `02_portrait_blur` | Portrait blur | Depth-Anything-V2 small | **depth-aware** |
 | 3 | `03_auto_frame` | Auto frame | UniSal | **regression found and fixed** |
+
+`00_onboarding` is the exception to the before/after rule: it is a UI flow, not
+an image operation, so it has screenshots of each page (English and Arabic)
+rather than a pair. It is here because the reel opens with the intro, and the
+privacy page is the product's whole differentiator from a cloud editor.
 
 ## What each pair proves
 
@@ -68,6 +74,16 @@ moves from a 900x900 centre crop to a 364x364 box at (27,47) that contains the
 subject. Its pre-aspect box (x=39 y=47 340x364) matches the 342x366 recorded
 earlier to within 2px, which is what makes the reproduction trustworthy. A device
 re-capture is still required for the final reel.
+
+**`00_onboarding`** — five pages, each answering one question a new user asks,
+with page five as the dedicated privacy argument: four claims specific enough to
+check (no image leaves the device, no account, no selling data, delete anything)
+and a link to the full policy. Verified on the `fe97e7c` build: the walkthrough
+runs once, "start creating" lands on the home screen, and it does not reappear
+after a relaunch. Arabic is right-to-left and mirrors the dot indicator. Three
+defects were found and fixed while capturing it, all recorded in `meta.json`: the
+action row overflowed at 360dp, the settings free-tier sentence stayed English
+under Arabic, and the pages were top-pinned leaving a dead third of the screen.
 
 ## Pending pairs
 
