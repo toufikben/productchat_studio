@@ -96,9 +96,9 @@ for tag in re.findall(r'<node[^>]*>', s):
         continue
     x1, y1, x2, y2 = (int(v) for v in b.groups())
     w, h = x2 - x1, y2 - y1
-    if y1 < 200 or not (40 <= w <= 340) or not (40 <= h <= 340):
+    if y1 < 700 or not (150 <= w <= 340) or not (150 <= h <= 340):
         continue
-    if max(w, h) > 1.8 * min(w, h):
+    if max(w, h) > 1.2 * min(w, h):
         continue
     if best is None or (y1, x1) < (best[1], best[0]):
         best = ((x1 + x2) // 2, (y1 + y2) // 2)
@@ -146,9 +146,34 @@ dismiss_dialogs() {
   done
 }
 
+# True while some other top-level window (photo picker, overflow popup, ANR
+# dialog) is in front of the app. Taps land on it, not on the app, so it must
+# be dismissed before the app can be driven.
+picker_open() {
+  dump "_overlay"
+  grep -q 'providers.media.module' "$OUT/_overlay.xml" 2>/dev/null && return 0
+  grep -q "isn't responding" "$OUT/_overlay.xml" 2>/dev/null && return 0
+  return 1
+}
+
+# Send BACK until no overlay is left, capped so we never loop forever.
+dismiss_overlays() {
+  local i
+  for i in 1 2 3 4; do
+    dismiss_dialogs
+    picker_open || return 0
+    say "  dismissing a picker/popup overlay"
+    adb shell input keyevent 4 < /dev/null || true
+    sleep 2
+  done
+}
+
 # Restart to a known state: onboarding is already seen, so this lands on home.
 go_home() {
+  dismiss_overlays
+  adb shell input keyevent 4 < /dev/null || true
   adb shell am force-stop "$PKG" >/dev/null 2>&1 < /dev/null || true
+  adb shell input keyevent 4 < /dev/null || true
   adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1 < /dev/null || true
   sleep 10
 }
@@ -181,6 +206,11 @@ ensure_home() {
       walk_onboarding
       continue
     fi
+    if grep -q 'providers.media.module' "$OUT/_state.xml" 2>/dev/null; then
+      adb shell input keyevent 4 < /dev/null || true
+      sleep 2
+      continue
+    fi
     sleep 5
   done
   say "  home never appeared"
@@ -203,16 +233,22 @@ open_tile() {
   return 1
 }
 
-# Make $1 the newest MediaStore image so it is the first grid cell in the picker.
+# Put ONLY $1 on the device, so whatever the picker shows is the fixture.
+# (The "Recent" grid orders by the MediaStore's own date_added, which a
+# re-push does not refresh, so "make it newest" does not reliably put it first.)
 stage_fixture() {
-  local name="$1"
-  adb shell rm -f "$PIC/$name" >/dev/null 2>&1 < /dev/null || true
-  adb push "$FIXTURES_DIR/$name" "$PIC/$name" </dev/null >/dev/null 2>&1 || true
+  local keep="$1" f
+  for f in product.png corner.png text_label.png; do
+    adb shell rm -f "$PIC/$f" >/dev/null 2>&1 < /dev/null || true
+  done
+  adb shell content delete --uri content://media/external/images/media \
+    --where "relative_path like 'Pictures/pcm%'" >/dev/null 2>&1 < /dev/null || true
+  adb push "$FIXTURES_DIR/$keep" "$PIC/$keep" >/dev/null 2>&1 || true
   # API 34 still honours the scan intent from the shell uid, and the volume scan
   # is the belt to that brace: the picker reads MediaStore, and MediaProvider
   # indexes on its own schedule.
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
-    -d "file://$PIC/$name" >/dev/null 2>&1 < /dev/null || true
+    -d "file://$PIC/$keep" >/dev/null 2>&1 < /dev/null || true
   adb shell content call --uri content://media/ --method scan_volume \
     --arg external_primary >/dev/null 2>&1 < /dev/null || true
   sleep 3
