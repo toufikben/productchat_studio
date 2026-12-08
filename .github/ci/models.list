@@ -1,0 +1,27 @@
+# Models the emulator run pushes into the app before driving it.
+#
+# The app downloads these itself from Settings -> Model packs, but a fresh
+# emulator has none, and driving a download UI is slower and flakier than
+# `adb push`. Same URLs and filenames as lib/core/constants.dart; the app
+# re-checks each SHA on load, so a wrong file fails closed rather than
+# producing a bad result.
+#
+# The full set the check pass touches: birefnet for the studio cuts, magic_touch
+# for tap-to-select, real-esrgan for the crisp upscale.
+url<TAB>filename
+https://huggingface.co/litert-community/PP-OCRv5-LiteRT/resolve/main/ppocr_det_fp16.tflite	ppocr_det_fp16.tflite
+https://huggingface.co/litert-community/PP-OCRv5-LiteRT/resolve/main/ppocr_rec_fp16.tflite	ppocr_rec_fp16.tflite
+https://huggingface.co/litert-community/PP-OCRv5-LiteRT/resolve/main/ppocrv5_dict.txt	ppocrv5_dict.txt
+https://huggingface.co/litert-community/M-LSD-tiny-LiteRT/resolve/main/mlsd_fp16.tflite	mlsd_fp16.tflite
+https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_aesthetic_fp16.tflite	nima_aesthetic_fp16.tflite
+https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_technical_fp16.tflite	nima_technical_fp16.tflite
+https://huggingface.co/litert-community/EDSR-x4-LiteRT/resolve/main/edsr.tflite	edsr.tflite
+https://huggingface.co/litert-community/NAFNet-GoPro-width32-LiteRT/resolve/main/nafnet_fp16.tflite	nafnet_fp16.tflite
+https://huggingface.co/litert-community/YuNet-Face-LiteRT/resolve/main/yunet_fp16.tflite	yunet_fp16.tflite
+https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT/resolve/main/cpga_fp16.tflite	cpga_fp16.tflite
+https://huggingface.co/Toufikben/productchat-models/resolve/main/migan.onnx	migan.onnx
+https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx	modnet.onnx
+https://huggingface.co/litert-community/depth-anything-v2-small/resolve/main/tflite/depth_anything_v2_small_wi8_afp32.tflite	depth_anything_v2_small_wi8_afp32.tflite
+https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model_fp16.onnx	birefnet_lite_fp16.onnx
+https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task	interactive_segmentation.task
+https://huggingface.co/litert-community/real-esrgan-x4v3-litert/resolve/main/realesr_general_x4v3.tflite	realesr_general_x4v3.tflite
