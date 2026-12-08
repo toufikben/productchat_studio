@@ -2545,4 +2545,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'पूरी गोपनीयता नीति पढ़ें';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'कोई भी टूल, हर महीने $count तस्वीरों के साथ।';
+  }
 }

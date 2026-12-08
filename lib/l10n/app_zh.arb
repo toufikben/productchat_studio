@@ -783,5 +783,6 @@
   "obPrivB2": "无需账号，无需登录",
   "obPrivB3": "我们不出售、不共享你的数据",
   "obPrivB4": "你可以随时删除所有内容",
-  "obPrivReadFull": "阅读完整隐私政策"
+  "obPrivReadFull": "阅读完整隐私政策",
+  "settingsFreeTierSub": "全部工具，每月 {count} 张。"
 }

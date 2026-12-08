@@ -979,5 +979,7 @@
   "obPrivB2": "No account and no sign-in required",
   "obPrivB3": "We do not sell or share your data",
   "obPrivB4": "You can delete everything at any time",
-  "obPrivReadFull": "Read the full privacy policy"
+  "obPrivReadFull": "Read the full privacy policy",
+  "settingsFreeTierSub": "Any tool, with {count} monthly images.",
+  "@settingsFreeTierSub": {"description": "Settings subtitle under the Free tier title: any tool, limited to N images per month.", "placeholders": {"count": {"type": "int"}}}
 }

@@ -783,5 +783,6 @@
   "obPrivB2": "Sin cuenta y sin inicio de sesión",
   "obPrivB3": "No vendemos ni compartimos tus datos",
   "obPrivB4": "Puedes borrarlo todo cuando quieras",
-  "obPrivReadFull": "Leer la política de privacidad completa"
+  "obPrivReadFull": "Leer la política de privacidad completa",
+  "settingsFreeTierSub": "Cualquier herramienta, con {count} imágenes al mes."
 }

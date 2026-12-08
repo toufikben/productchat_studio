@@ -783,5 +783,6 @@
   "obPrivB2": "Tanpa akun dan tanpa masuk",
   "obPrivB3": "Kami tidak menjual atau membagikan data Anda",
   "obPrivB4": "Anda bisa menghapus semuanya kapan saja",
-  "obPrivReadFull": "Baca kebijakan privasi lengkap"
+  "obPrivReadFull": "Baca kebijakan privasi lengkap",
+  "settingsFreeTierSub": "Semua alat, dengan {count} gambar per bulan."
 }

@@ -257,61 +257,74 @@ class _PageView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const SizedBox(height: 16),
-          Container(
-            width: 132,
-            height: 132,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(
-                colors: [
-                  page.accent.withValues(alpha: 0.32),
-                  page.accent.withValues(alpha: 0.04),
-                ],
-              ),
-              border: Border.all(
-                color: page.accent.withValues(alpha: 0.45),
-                width: 1.5,
-              ),
-            ),
-            child: Icon(page.icon, size: 62, color: page.accent),
-          )
-              .animate(key: ValueKey(page.title))
-              .scale(duration: 420.ms, curve: Curves.easeOutBack)
-              .fadeIn(duration: 260.ms),
-          const SizedBox(height: 32),
-          Text(
-            page.title,
-            textAlign: TextAlign.center,
-            style: text.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              height: 1.25,
-            ),
-          ).animate(key: ValueKey('t${page.title}')).fadeIn(delay: 80.ms),
-          const SizedBox(height: 16),
-          Text(
-            page.body,
-            textAlign: TextAlign.center,
-            style: text.bodyLarge?.copyWith(
-              color: AppColors.textSecondary,
-              height: 1.55,
-            ),
-          ).animate(key: ValueKey('b${page.title}')).fadeIn(delay: 160.ms),
-          if (page.tools.isNotEmpty) ...[
-            const SizedBox(height: 26),
-            _ToolStrip(tools: page.tools, accent: page.accent),
-          ],
-          if (page.privacy) ...[
-            const SizedBox(height: 24),
-            _PrivacyGuarantees(t: t),
-          ],
-          const SizedBox(height: 24),
-        ],
+    // Centre the content in the available height instead of pinning it to the
+    // top. Before this, pages one to four left a third of the screen empty
+    // below the body and the dots sat stranded at the bottom. The
+    // ConstrainedBox keeps a minimum height equal to the viewport so the
+    // centring applies, while the scroll view still takes over when a long
+    // translation or an enlarged system font makes the content taller than the
+    // screen - centring must never clip.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 16),
+              Container(
+                width: 132,
+                height: 132,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      page.accent.withValues(alpha: 0.32),
+                      page.accent.withValues(alpha: 0.04),
+                    ],
+                  ),
+                  border: Border.all(
+                    color: page.accent.withValues(alpha: 0.45),
+                    width: 1.5,
+                  ),
+                ),
+                child: Icon(page.icon, size: 62, color: page.accent),
+              )
+                  .animate(key: ValueKey(page.title))
+                  .scale(duration: 420.ms, curve: Curves.easeOutBack)
+                  .fadeIn(duration: 260.ms),
+              const SizedBox(height: 32),
+              Text(
+                page.title,
+                textAlign: TextAlign.center,
+                style: text.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  height: 1.25,
+                ),
+              ).animate(key: ValueKey('t${page.title}')).fadeIn(delay: 80.ms),
+              const SizedBox(height: 16),
+              Text(
+                page.body,
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(
+                  color: AppColors.textSecondary,
+                  height: 1.55,
+                ),
+              ).animate(key: ValueKey('b${page.title}')).fadeIn(delay: 160.ms),
+              if (page.tools.isNotEmpty) ...[
+                const SizedBox(height: 26),
+                _ToolStrip(tools: page.tools, accent: page.accent),
+              ],
+              if (page.privacy) ...[
+                const SizedBox(height: 24),
+                _PrivacyGuarantees(t: t),
+              ],
+              const SizedBox(height: 24),
+            ],
+          ),
+        ),
       ),
     );
   }

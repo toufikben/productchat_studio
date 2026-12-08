@@ -2549,4 +2549,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'Baca kebijakan privasi lengkap';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'Semua alat, dengan $count gambar per bulan.';
+  }
 }

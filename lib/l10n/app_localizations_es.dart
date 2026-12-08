@@ -2567,4 +2567,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'Leer la política de privacidad completa';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'Cualquier herramienta, con $count imágenes al mes.';
+  }
 }

@@ -2564,4 +2564,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'Leggi l\'informativa completa';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'Tutti gli strumenti, con $count immagini al mese.';
+  }
 }

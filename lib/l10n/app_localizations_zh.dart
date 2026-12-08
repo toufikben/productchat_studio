@@ -2478,4 +2478,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get obPrivReadFull => '阅读完整隐私政策';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return '全部工具，每月 $count 张。';
+  }
 }

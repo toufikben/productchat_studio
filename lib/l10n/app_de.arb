@@ -783,5 +783,6 @@
   "obPrivB2": "Kein Konto und keine Anmeldung nötig",
   "obPrivB3": "Wir verkaufen oder teilen deine Daten nicht",
   "obPrivB4": "Du kannst alles jederzeit löschen",
-  "obPrivReadFull": "Vollständige Datenschutzerklärung lesen"
+  "obPrivReadFull": "Vollständige Datenschutzerklärung lesen",
+  "settingsFreeTierSub": "Jedes Werkzeug, mit {count} Bildern pro Monat."
 }

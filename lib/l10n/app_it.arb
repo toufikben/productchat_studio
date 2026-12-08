@@ -783,5 +783,6 @@
   "obPrivB2": "Nessun account e nessun accesso richiesto",
   "obPrivB3": "Non vendiamo né condividiamo i tuoi dati",
   "obPrivB4": "Puoi cancellare tutto in qualsiasi momento",
-  "obPrivReadFull": "Leggi l'informativa completa"
+  "obPrivReadFull": "Leggi l'informativa completa",
+  "settingsFreeTierSub": "Tutti gli strumenti, con {count} immagini al mese."
 }

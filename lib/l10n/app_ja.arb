@@ -783,5 +783,6 @@
   "obPrivB2": "アカウントもログインも不要",
   "obPrivB3": "データを販売・共有しません",
   "obPrivB4": "いつでもすべて削除できます",
-  "obPrivReadFull": "プライバシーポリシー全文を読む"
+  "obPrivReadFull": "プライバシーポリシー全文を読む",
+  "settingsFreeTierSub": "すべてのツールが使え、月{count}枚まで。"
 }

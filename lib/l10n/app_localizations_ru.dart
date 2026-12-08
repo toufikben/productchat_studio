@@ -2553,4 +2553,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'Читать полную политику конфиденциальности';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'Все инструменты, $count изображений в месяц.';
+  }
 }

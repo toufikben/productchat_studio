@@ -2580,4 +2580,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'Vollständige Datenschutzerklärung lesen';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'Jedes Werkzeug, mit $count Bildern pro Monat.';
+  }
 }

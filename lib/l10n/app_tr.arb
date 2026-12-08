@@ -783,5 +783,6 @@
   "obPrivB2": "Hesap ve giriş gerekmez",
   "obPrivB3": "Verilerini satmıyor veya paylaşmıyoruz",
   "obPrivB4": "Her şeyi istediğin zaman silebilirsin",
-  "obPrivReadFull": "Gizlilik politikasının tamamını oku"
+  "obPrivReadFull": "Gizlilik politikasının tamamını oku",
+  "settingsFreeTierSub": "Tüm araçlar, ayda {count} görsel."
 }

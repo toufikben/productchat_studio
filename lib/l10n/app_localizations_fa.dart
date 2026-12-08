@@ -2547,4 +2547,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'سیاست حریم خصوصی کامل را بخوانید';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'همه ابزارها، با $count تصویر در ماه.';
+  }
 }

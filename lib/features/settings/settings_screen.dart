@@ -71,9 +71,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               '${expiry?.toLocal() ?? t.settingsManagedByPlay}'
                           // The allowance comes from the constant, not from a
                           // number typed here: this string said "3" and would
-                          // have kept saying 3 after the quota changed.
-                          : 'Any tool, with '
-                              '${AppConstants.freeMonthlyQuota} monthly images.',
+                          // have kept saying 3 after the quota changed. It is
+                          // also a real translation now - the sentence used to
+                          // be an English literal, so Arabic and every other
+                          // locale showed English under "Free tier".
+                          : t.settingsFreeTierSub(
+                              AppConstants.freeMonthlyQuota),
                 ),
               ),
             ),

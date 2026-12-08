@@ -152,6 +152,23 @@ void main() {
       }
     });
 
+    test('the free-tier quota sentence is translated and keeps its count', () {
+      // The settings row used to be an English literal, so the Arabic UI showed
+      // "Any tool, with 3 monthly images." under "Free tier". Every locale must
+      // now carry a real translation, and none may drop the {count} the screen
+      // fills from AppConstants.freeMonthlyQuota.
+      final en = arb('en');
+      for (final locale in locales) {
+        final value = arb(locale)['settingsFreeTierSub'].toString();
+        expect(value.contains('{count}'), isTrue,
+            reason: 'app_$locale.arb settingsFreeTierSub dropped {count}');
+        if (locale != 'en') {
+          expect(value, isNot(equals(en['settingsFreeTierSub'])),
+              reason: 'app_$locale.arb copied the English free-tier sentence');
+        }
+      }
+    });
+
     test('the privacy claim survives translation', () {
       // The body promises that local operations do not upload images. A
       // translation that loses that clause would make the app's main selling

@@ -4799,6 +4799,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Read the full privacy policy'**
   String get obPrivReadFull;
+
+  /// Settings subtitle under the Free tier title: any tool, limited to N images per month.
+  ///
+  /// In en, this message translates to:
+  /// **'Any tool, with {count} monthly images.'**
+  String settingsFreeTierSub(int count);
 }
 
 class _AppLocalizationsDelegate

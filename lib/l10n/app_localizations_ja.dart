@@ -2489,4 +2489,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'プライバシーポリシー全文を読む';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'すべてのツールが使え、月$count枚まで。';
+  }
 }

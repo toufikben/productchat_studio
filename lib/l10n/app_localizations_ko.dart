@@ -2491,4 +2491,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get obPrivReadFull => '개인정보 처리방침 전문 보기';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return '모든 도구 사용, 월 $count장.';
+  }
 }

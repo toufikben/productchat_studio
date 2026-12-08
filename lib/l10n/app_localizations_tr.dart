@@ -2552,4 +2552,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get obPrivReadFull => 'Gizlilik politikasının tamamını oku';
+
+  @override
+  String settingsFreeTierSub(int count) {
+    return 'Tüm araçlar, ayda $count görsel.';
+  }
 }
