@@ -45,6 +45,15 @@ android {
         // reachable user: a 32-bit device cannot allocate the session anyway.
         ndk {
             abiFilters += listOf("arm64-v8a")
+
+            // The verification emulator in CI is x86_64, and an arm64-only APK
+            // cannot install there. This is opt-in through an env var rather
+            // than a permanent filter so a shipped artifact is still arm64
+            // only: only `emulator-verify.yml` sets it, and only on the debug
+            // build that never leaves CI.
+            if (System.getenv("WITH_X86_64") == "true") {
+                abiFilters += "x86_64"
+            }
         }
     }
 
