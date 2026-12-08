@@ -31,6 +31,7 @@ that ignored saliency would be equally obvious.
 | 1 | `01_remove_bg` | Remove BG | MODNet | **real cut-out** |
 | 2 | `02_portrait_blur` | Portrait blur | Depth-Anything-V2 small | **depth-aware** |
 | 3 | `03_auto_frame` | Auto frame | UniSal | **regression found and fixed** |
+| 4 | `04_remove_text` | Erase text | PP-OCRv5 det+rec → MI-GAN | **pass, polarity proven** |
 
 `00_onboarding` is the exception to the before/after rule: it is a UI flow, not
 an image operation, so it has screenshots of each page (English and Arabic)
