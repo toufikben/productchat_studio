@@ -5,9 +5,9 @@ name: Emulator Verify
 # the physical device is busy or absent; see .github/ci/emulator_check.sh for
 # what it does and why the emulator is resized to the phone's geometry.
 #
-# Manual only. It is not a gate: it is a capture tool, it needs an x86_64 APK
-# that the shipping build never produces, and there is no reason to spend
-# emulator minutes on every push.
+# Manual only, plus a self-test on its own files. It is not a gate: it is a
+# capture tool, it needs an x86_64 APK that the shipping build never produces,
+# and there is no reason to spend emulator minutes on an unrelated push.
 on:
   workflow_dispatch:
     inputs:
@@ -15,6 +15,14 @@ on:
         description: Why this run exists (goes in the run name notes only)
         required: false
         default: manual
+  # Self-test: run only when the harness itself changes. `workflow_dispatch`
+  # alone would be enough, but it needs this file on the default branch, and
+  # this workflow is only meaningful alongside the branch that builds it.
+  push:
+    branches: [feat/model-packs-phase0]
+    paths:
+      - .github/workflows/emulator-verify.yml
+      - .github/ci/**
 
 permissions:
   contents: read
