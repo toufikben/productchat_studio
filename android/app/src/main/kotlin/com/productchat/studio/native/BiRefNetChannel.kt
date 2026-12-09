@@ -72,16 +72,24 @@ class BiRefNetChannel(
             val options = OrtSession.SessionOptions().apply {
                 setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceAtMost(4))
                 setInterOpNumThreads(1)
-                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                // BASIC_OPT, not ALL_OPT: this is the largest graph in the app
+                // (114MB fp16) and full optimisation materialises it several
+                // times over at load. On the 4GB CI emulator the process died
+                // outright during the backdrop cut-out (launcher on screen, no
+                // error surface) - consistent with the optimiser arena being
+                // killed, not with an inference exception, which this code
+                // catches and reports. MODNet (25MB) keeps ALL_OPT; it is
+                // proven on both device classes.
+                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
                 try {
                     addConfigEntry("session.intra_op.allow_spinning", "0")
                 } catch (_: Throwable) {
                 }
-                try {
-                    addNnapi()
-                } catch (t: Throwable) {
-                    Log.w(TAG, "NNAPI unavailable; using CPU", t)
-                }
+                // No NNAPI EP here. The graph is fp16, which NNAPI does not
+                // execute, so the EP only adds a second compile attempt and a
+                // partitioning fallback; on the emulator its reference driver
+                // is a CPU with extra steps. MODNet keeps NNAPI (fp32 graph,
+                // proven working).
             }
 
             synchronized(lock) {

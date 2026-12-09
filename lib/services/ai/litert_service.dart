@@ -439,6 +439,19 @@ class LitertService {
       return (ok: false, error: loadError, tensor: null);
     }
 
+    // Default geometry must respect the layout: an NHWC shape is
+    // [1, H, W, C], so W is index 2 and index 3 is the channel count. Reading
+    // [2]/[3] as H/W unconditionally fed the NIMA graphs (NHWC 224x224x3) a
+    // 224x3 bitmap - "Input has 2016 floats, graph expects 150528" in the
+    // native log, and a silent MODEL_NOT_READY in the UI. The callers that
+    // worked either pass explicit sizes or declare NCHW shapes, which is why
+    // only the quality check failed.
+    final isNhwc = graph.inputLayout == 'nhwc';
+    final effHeight =
+        height ?? (isNhwc ? graph.inputShape[1] : graph.inputShape[2]);
+    final effWidth =
+        width ?? (isNhwc ? graph.inputShape[2] : graph.inputShape[3]);
+
     try {
       final result = await _channel.invokeMapMethod<String, dynamic>(
         'runTensor',
@@ -450,8 +463,8 @@ class LitertService {
           'inputStd': std ?? graph.inputStd,
           'inputColor': graph.inputColor,
           'inputScale': graph.inputScale,
-          'height': height ?? graph.inputShape[2],
-          'width': width ?? graph.inputShape[3],
+          'height': effHeight,
+          'width': effWidth,
         },
       );
 

@@ -146,7 +146,11 @@ pull_new() {
 # LiteRT/ONNX bridges and Flutter's error reporting do - when an operation
 # fails without writing an output this is the only evidence of why.
 grab_log() {
-  adb shell "logcat -d --pid=\$(pidof $PKG) -t 600" < /dev/null > "$OUT/$1.logcat.txt" 2>/dev/null || true
+  # No pid filter: a native crash or LMK kill logs under the dying pid, which
+  # pidof can no longer name by the time this runs. The exit-info dump states
+  # the death reason (signal vs low-memory) directly.
+  adb shell logcat -d -t 2000 < /dev/null > "$OUT/$1.logcat.txt" 2>/dev/null || true
+  adb shell dumpsys activity exit-info "$PKG" < /dev/null > "$OUT/$1.exitinfo.txt" 2>/dev/null || true
 }
 
 # The launcher ANR dialog is not the app, and reads as a dead screen otherwise.
