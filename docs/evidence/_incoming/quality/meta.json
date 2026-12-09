@@ -4,12 +4,23 @@
   "model": "NIMA aesthetic + technical",
   "what_a_correct_pair_shows": "two scores, not one",
   "source": "emulator (x86_64), app built by emulator-verify.yml",
-  "output_suffix": null,
+  "output_suffix": "_quality",
   "artifacts": {
-    "before": "1000000024.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": null
+    "before": "1000000026.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000026_quality_1796833941450236.png (12104 B, sha256 ff5afe000b23cbb4)"
   },
-  "verdict": "no output file written",
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      900,
+      1200
+    ],
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
   "screenshots": {
     "picker": "quality-picker.png",
     "result": "quality-result.png"

@@ -11,36 +11,81 @@
   "runtime": "LiteRT CompiledModel, GPU",
   "graph": "input [1,3,256,256] NCHW ImageNet -> output [1,1,256,256] logits -16.601..+2.787",
   "input": "before.png 900x1200, a red subject in the TOP-LEFT corner (60,70..300,330), the rest empty",
-  "output": "after.png 364x364 - OFFLINE REPRODUCTION of the shipped FrameEngine crop, not a device capture; see provenance",
+  "output": "after.png 364x364 - EMULATOR CAPTURE of the shipped app (x86_64 emulator, run 48343559075, commit d662683); see provenance",
   "output_buggy": "after_BUGGY_auto_mode.png 900x900, centre crop, subject untouched",
-
   "provenance": {
     "why_after_is_not_device_bytes": "The auto-frame fix (sigmoid reading, commit 12469a8) was proven with unit tests and an offline run but the device re-test never completed, so no on-device '_framed' output was captured. after.png reproduces the shipped FrameEngine.computeFrame geometry against the real UniSal model so the pair has a correct 'after' now.",
     "how_after_was_produced": "the real UniSal model (ai-edge-litert, CPU) runs on before.png with the exact FrameEngine.graph preprocessing (256x256 NCHW ImageNet, sigmoid on the logits), the map is stretched back to 900x1200, _attentionGrid squares and normalises it, and computeFrame resolves the square crop. The source is then cropped with PIL.",
     "agreement_with_record": "the offline pre-aspect box is x=39 y=47 340x364 against the 342x366 recorded from the earlier run - a 2px difference from resize interpolation, which confirms the port is faithful.",
     "status": "a device re-capture is still required for a final promo frame; until then after.png is the intended current behaviour and after_BUGGY_auto_mode.png is the recorded failure.",
     "verified_offline": true,
-    "verified_on_device_current_code": false
+    "verified_on_device_current_code": false,
+    "emulator_recapture": {
+      "run": 48343559075,
+      "commit": "d662683",
+      "source": "emulator (x86_64), app built by emulator-verify.yml; exact bytes pulled from the app cache",
+      "after_sha256": "24a8391a590d5131977574f959399aee0146465c9ff93aa68bf7eeb2e027a1f7",
+      "measured": {
+        "after_size": [
+          364,
+          364
+        ],
+        "note": "same 364x364 square the offline reproduction computed - the shipped app on a device-class runtime lands on the same box"
+      },
+      "status": "supersedes the offline reproduction as the current-behaviour pair; a physical-device re-capture remains preferred for a final promo"
+    }
   },
-
   "measured_buggy": {
     "reading": "LitertOutput.auto (min-max)",
-    "saliency_peak_fraction": [0.211, 0.180],
-    "subject_fraction": [0.200, 0.167],
-    "col_span": [0.000, 1.000],
-    "row_span": [0.000, 0.914],
+    "saliency_peak_fraction": [
+      0.211,
+      0.18
+    ],
+    "subject_fraction": [
+      0.2,
+      0.167
+    ],
+    "col_span": [
+      0.0,
+      1.0
+    ],
+    "row_span": [
+      0.0,
+      0.914
+    ],
     "crop": "x=0 y=0 900x1097 -> clamped to a 900x900 centre crop",
-    "centroid_shift": [0.000, 0.056],
+    "centroid_shift": [
+      0.0,
+      0.056
+    ],
     "distance_from_centre_after": 0.409
   },
   "measured_fixed": {
     "reading": "LitertOutput.logit (sigmoid)",
-    "logits_min_max": [-16.601, 2.787],
-    "sigmoid_min_max": [0.0000, 0.9420],
-    "attention_span_bins_col": [86, 311],
-    "attention_span_bins_row": [101, 343],
-    "grown_box_fraction_col": [0.043, 0.421],
-    "grown_box_fraction_row": [0.039, 0.343],
+    "logits_min_max": [
+      -16.601,
+      2.787
+    ],
+    "sigmoid_min_max": [
+      0.0,
+      0.942
+    ],
+    "attention_span_bins_col": [
+      86,
+      311
+    ],
+    "attention_span_bins_row": [
+      101,
+      343
+    ],
+    "grown_box_fraction_col": [
+      0.043,
+      0.421
+    ],
+    "grown_box_fraction_row": [
+      0.039,
+      0.343
+    ],
     "pre_aspect_rect_in_900x1200": "x=39 y=47 340x364",
     "final_square_crop_in_900x1200": "x=27 y=47 364x364",
     "subject_box_in_source": "60,70..300,330"

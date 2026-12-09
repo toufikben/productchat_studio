@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_text",
   "artifacts": {
-    "before": "1000000026.png (24657 B, sha256 3b45fae43e215142)",
-    "after": "1000000026.png (24657 B, sha256 3b45fae43e215142)"
+    "before": "1000000028.png (24657 B, sha256 3b45fae43e215142)",
+    "after": "1000000028.png (24657 B, sha256 3b45fae43e215142)"
   },
   "recognised_text": "﻿AROMA\nCOFFEE 250g\nBEST BEFORE 12/2027\nLOT 4471-B",
   "measured": {

@@ -50,14 +50,15 @@ depth 0.106, the product at 0.451, the near table at 0.714. With the shipped
 `keepAt` curve the product keeps 97.8% of its body detail and only its
 silhouette softens, while the far wall is fully blurred.
 
-**Warning on this pair's `after.png`.** The first on-device capture predates the
+**Warning on this pair's history.** The first on-device capture predates the
 focus-curve fix (`45cc136`) and shows the *old, inverted* behaviour: the product
 itself is blurred. That historical capture is kept as
 `after_STALE_pre_fix_curve.png` because it is the evidence of the defect. The
-`after.png` in this folder is an **offline reproduction** of the shipped
-`DepthEngine` math with the real depth model, not a device screenshot; `meta.json`
-records this under `provenance`. A device re-capture is required before this pair
-goes into a promo. `meta.json` also records a real fragility: the measured product
+`after.png` in this folder was an **offline reproduction** of the shipped
+`DepthEngine` math; it has since been superseded by an **emulator capture** of
+the shipped app (x86_64 emulator, run 48343559075) — exact output bytes pulled
+from the app's cache. A physical-device re-capture remains preferred before this
+pair goes into a promo. `meta.json` records a real fragility: the measured product
 sits only 0.001 inside the sharp boundary, so a slightly different GPU depth map
 could blur it - which is exactly what the stale capture shows.
 
@@ -69,12 +70,11 @@ correctly all along (peak at fraction 0.211,0.180 against a subject at
 The fix is one enum case; the measured difference is in `meta.json`, and
 `test/frame_engine_test.dart` now pins both readings so it cannot regress.
 
-The fixed `after.png` here is also an **offline reproduction** of the shipped
-`FrameEngine` crop against the real UniSal model, not a device capture: the crop
-moves from a 900x900 centre crop to a 364x364 box at (27,47) that contains the
-subject. Its pre-aspect box (x=39 y=47 340x364) matches the 342x366 recorded
-earlier to within 2px, which is what makes the reproduction trustworthy. A device
-re-capture is still required for the final reel.
+The fixed `after.png` here began as an **offline reproduction** of the shipped
+`FrameEngine` crop against the real UniSal model (364x364 at (27,47)); it has
+since been superseded by an **emulator capture** of the shipped app (run
+48343559075) landing on the same 364x364 box. A physical-device re-capture is
+still preferred for the final reel.
 
 **`00_onboarding`** — five pages, each answering one question a new user asks,
 with page five as the dedicated privacy argument: four claims specific enough to

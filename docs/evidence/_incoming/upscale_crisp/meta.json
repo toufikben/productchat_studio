@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_x4_crisp",
   "artifacts": {
-    "before": "1000000025.png (6063 B, sha256 ab12e8da273e50eb)",
-    "after": "1000000025_x4_crisp_1796810872882392.png (561169 B, sha256 ace0860a6de854bc)"
+    "before": "1000000027.png (6063 B, sha256 ab12e8da273e50eb)",
+    "after": "1000000027_x4_crisp_1796833629221748.png (561169 B, sha256 ace0860a6de854bc)"
   },
   "measured": {
     "before_size": [
