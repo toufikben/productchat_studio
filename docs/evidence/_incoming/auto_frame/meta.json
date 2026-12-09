@@ -4,12 +4,24 @@
   "model": "UniSal",
   "what_a_correct_pair_shows": "the crop lands on the subject",
   "source": "emulator (x86_64), app built by emulator-verify.yml",
-  "output_suffix": null,
+  "output_suffix": "_framed",
   "artifacts": {
-    "before": "1000000020.png (6075 B, sha256 ff06a756211b1138)",
-    "after": null
+    "before": "1000000018.png (6075 B, sha256 ff06a756211b1138)",
+    "after": "1000000018_framed_1796805880551570.png (1509 B, sha256 24a8391a590d5131)"
   },
-  "verdict": "no output file written",
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      364,
+      364
+    ],
+    "scale": 0.404,
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
   "screenshots": {
     "picker": "auto_frame-picker.png",
     "result": "auto_frame-result.png"

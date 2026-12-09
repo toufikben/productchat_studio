@@ -4,12 +4,24 @@
   "model": "PP-OCRv5 det + rec",
   "what_a_correct_pair_shows": "the recognised text matches the print",
   "source": "emulator (x86_64), app built by emulator-verify.yml",
-  "output_suffix": null,
+  "output_suffix": "_text",
   "artifacts": {
-    "before": "1000000022.png (24657 B, sha256 3b45fae43e215142)",
-    "after": null
+    "before": "1000000025.png (24657 B, sha256 3b45fae43e215142)",
+    "after": "1000000025.png (24657 B, sha256 3b45fae43e215142)"
   },
-  "verdict": "no output file written",
+  "recognised_text": "﻿AROMA\nCOFFEE 250g\nBEST BEFORE 12/2027\nLOT 4471-B",
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      900,
+      1200
+    ],
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
   "screenshots": {
     "picker": "read_label-picker.png",
     "result": "read_label-result.png"

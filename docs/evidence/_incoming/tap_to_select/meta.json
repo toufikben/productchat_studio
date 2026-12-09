@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_tapcut",
   "artifacts": {
-    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000021_tapcut_1796781834967016.png (42355 B, sha256 d384e10829440764)"
+    "before": "1000000023.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000023_tapcut_1796807216187662.png (33803 B, sha256 61a49926f84c685d)"
   },
   "measured": {
     "before_size": [
@@ -21,8 +21,8 @@
     "alpha": {
       "min": 0,
       "max": 255,
-      "transparent_share": 0.8974,
-      "opaque_share": 0.0663
+      "transparent_share": 0.8956,
+      "opaque_share": 0.0847
     },
     "mean_abs_diff": 0.0,
     "changed_share": 0.0

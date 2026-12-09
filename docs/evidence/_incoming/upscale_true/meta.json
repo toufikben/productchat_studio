@@ -1,0 +1,35 @@
+{
+  "feature": "Upscale true",
+  "tool": "Upscale true",
+  "model": "EDSR x4",
+  "what_a_correct_pair_shows": "4x with real detail",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_x4_faithful",
+  "artifacts": {
+    "before": "1000000024.png (6063 B, sha256 ab12e8da273e50eb)",
+    "after": "1000000024_x4_faithful_1796806554346685.png (90489 B, sha256 3e5a431399e1646f)"
+  },
+  "measured": {
+    "before_size": [
+      300,
+      400
+    ],
+    "after_size": [
+      1200,
+      1600
+    ],
+    "scale": 4.0,
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
+  "screenshots": {
+    "picker": "upscale_true-picker.png",
+    "result": "upscale_true-result.png"
+  }
+}

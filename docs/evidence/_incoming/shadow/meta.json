@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_shadow",
   "artifacts": {
-    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000021_shadow_1796779732015869.png (13479 B, sha256 981e7c925850c6dc)"
+    "before": "1000000019.png (29737 B, sha256 3cf6be6d227215b6)",
+    "after": "1000000019_shadow_1796805937577979.png (36479 B, sha256 d83d77686f9221d7)"
   },
   "measured": {
     "before_size": [
@@ -19,13 +19,13 @@
       1200
     ],
     "alpha": {
-      "min": 255,
+      "min": 0,
       "max": 255,
-      "transparent_share": 0.0,
-      "opaque_share": 1.0
+      "transparent_share": 0.8772,
+      "opaque_share": 0.0331
     },
-    "mean_abs_diff": 0.0,
-    "changed_share": 0.0
+    "mean_abs_diff": 0.15,
+    "changed_share": 0.0033
   },
   "screenshots": {
     "picker": "shadow-picker.png",

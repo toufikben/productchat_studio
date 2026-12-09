@@ -1,0 +1,34 @@
+{
+  "feature": "Deblur",
+  "tool": "Deblur",
+  "model": "NAFNet",
+  "what_a_correct_pair_shows": "shake removed, detail kept",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_sharp",
+  "artifacts": {
+    "before": "1000000017.png (35140 B, sha256 58308e19c6c7fffa)",
+    "after": "1000000017_sharp_1796806278481522.png (486310 B, sha256 49df821bede81736)"
+  },
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      900,
+      1200
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": 25.23,
+    "changed_share": 0.2637
+  },
+  "screenshots": {
+    "picker": "deblur-picker.png",
+    "result": "deblur-result.png"
+  }
+}

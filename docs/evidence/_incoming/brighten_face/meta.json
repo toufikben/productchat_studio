@@ -6,20 +6,20 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_faces",
   "artifacts": {
-    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000021_faces_1796779876623381.png (139705 B, sha256 95fa74c51a6bcd0d)"
+    "before": "1000000021.png (292528 B, sha256 9bb6c90cd91366ff)",
+    "after": "1000000021_faces_1796806078463147.png (359766 B, sha256 02935dc4c49b2df5)"
   },
   "measured": {
     "before_size": [
-      900,
-      1200
+      768,
+      768
     ],
     "after_size": [
-      900,
-      1200
+      768,
+      768
     ],
-    "mean_abs_diff": 2.0,
-    "changed_share": 0.0661
+    "mean_abs_diff": 2.02,
+    "changed_share": 0.0273
   },
   "screenshots": {
     "picker": "brighten_face-picker.png",

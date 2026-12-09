@@ -4,12 +4,29 @@
   "model": "MediaPipe Selfie Multiclass 256",
   "what_a_correct_pair_shows": "a clean person matte",
   "source": "emulator (x86_64), app built by emulator-verify.yml",
-  "output_suffix": null,
+  "output_suffix": "_cutout",
   "artifacts": {
-    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": null
+    "before": "1000000021.png (292528 B, sha256 9bb6c90cd91366ff)",
+    "after": "1000000021_cutout_1796806894163194.png (335200 B, sha256 8b5820859cf740a3)"
   },
-  "verdict": "no output file written",
+  "measured": {
+    "before_size": [
+      768,
+      768
+    ],
+    "after_size": [
+      768,
+      768
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
   "screenshots": {
     "picker": "person_cutout-picker.png",
     "result": "person_cutout-result.png"
