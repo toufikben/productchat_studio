@@ -458,6 +458,16 @@ fi
 snap 00-home
 dump 00-home
 
+# Continuous filtered native log. A per-feature `logcat -d` at the end of a
+# 300s wait only sees the last seconds of a very noisy ring buffer - the
+# BiRefNet failure line aged out twice this way. Capturing the channels'
+# own tags from here to the end of the sweep keeps every failure line.
+adb logcat -c < /dev/null >/dev/null 2>&1 || true
+adb logcat -s BiRefNetChannel:V LitertChannel:V MODNetChannel:V MIGanChannel:V MagicTouchChannel:V SeikaChannel:V AndroidRuntime:E flutter:V \
+  < /dev/null > "$OUT/native.logcat.txt" 2>/dev/null &
+LOGCAT_PID=$!
+say "native log capture started (host pid $LOGCAT_PID)"
+
 # --- feature sweep ------------------------------------------------------
 # tag|tile label|fixture|maximum seconds to wait for the editor
 # (these are ceilings, not sleeps: wait_result polls and returns as soon as the
@@ -581,5 +591,8 @@ route_step tap_to_select "Tap to select" product.png tapselect 180
 route_step backdrop "Replace background" product.png backdrop 300
 route_step publish "Prepare for sale" product.png publish 150
 route_step extend "Extend canvas" product.png extend 150
+
+kill "$LOGCAT_PID" 2>/dev/null || true
+wait "$LOGCAT_PID" 2>/dev/null || true
 
 say "sweep complete"
