@@ -95,7 +95,7 @@ for tag in re.findall(r'<node[^>]*>', s):
         continue
     x1, y1, x2, y2 = (int(v) for v in b.groups())
     w, h = x2 - x1, y2 - y1
-    if y1 < 700 or not (150 <= w <= 340) or not (150 <= h <= 340):
+    if y1 < 400 or not (150 <= w <= 340) or not (150 <= h <= 340):
         continue
     if max(w, h) > 1.2 * min(w, h):
         continue
@@ -124,13 +124,20 @@ pull_new() {
     [ -n "$f" ] || continue
     case "$f" in
       ./files/models/*|./files/.ci_mark) continue ;;
-      *.png|*.jpg|*.jpeg|*.webp) ;;
+      *.png|*.jpg|*.jpeg|*.webp|*.txt) ;;
       *) continue ;;
     esac
     adb exec-out run-as "$PKG" cat "$f" < /dev/null > "$OUT/$tag/$(basename "$f")" 2>/dev/null || true
     n=$((n + 1))
   done < <(adb shell "run-as $PKG sh -c 'find . -type f -newer files/.ci_mark'" 2>/dev/null | tr -d '\r' | sort)
   say "  $tag: $n image file(s) written"
+}
+
+# Recent logcat for this feature. The Dart side logs nothing, but the native
+# LiteRT/ONNX bridges and Flutter's error reporting do - when an operation
+# fails without writing an output this is the only evidence of why.
+grab_log() {
+  adb shell logcat -d -t 300 < /dev/null > "$OUT/$1.logcat.txt" 2>/dev/null || true
 }
 
 # The launcher ANR dialog is not the app, and reads as a dead screen otherwise.
@@ -221,13 +228,27 @@ ensure_home() {
 }
 
 # Scroll the home list looking for a tile label, tapping it once found.
+# A tile found with its centre below y=1330 sits under the floating bottom
+# nav pill (top edge ~1414 on the 1604px screen): tapping there hits the pill
+# or a nav icon instead of the tile - this is what sent "Upscale true" to the
+# Batch tab and "Upscale crisp" to Settings. Nudge the list up and look again.
 open_tile() {
-  local tag="$1" label="$2" i
-  for i in 0 1 2 3 4; do
+  local tag="$1" label="$2" i xy
+  for i in 0 1 2 3 4 5 6 7; do
     dump "$tag-home-$i"
-    if tap_desc "$OUT/$tag-home-$i.xml" "$label"; then
-      say "  tapped '$label' (scroll $i)"
-      return 0
+    if xy=$(where_desc "$OUT/$tag-home-$i.xml" "$label" 2>/dev/null) && [ -n "$xy" ]; then
+      local ty
+      ty=$(echo "$xy" | awk '{print $2}')
+      if [ "$ty" -lt 1330 ]; then
+        say "  tapped '$label' (scroll $i, y=$ty)"
+        # shellcheck disable=SC2086
+        adb shell input tap $xy
+        return 0
+      fi
+      say "  '$label' at y=$ty is under the nav pill; nudging up"
+      adb shell input swipe 360 1100 360 780 300 < /dev/null
+      sleep 2
+      continue
     fi
     adb shell input swipe 360 1200 360 600 300 < /dev/null
     sleep 2
@@ -240,10 +261,8 @@ open_tile() {
 # (The "Recent" grid orders by the MediaStore's own date_added, which a
 # re-push does not refresh, so "make it newest" does not reliably put it first.)
 stage_fixture() {
-  local keep="$1" f
-  for f in product.png corner.png text_label.png; do
-    adb shell rm -f "$PIC/$f" >/dev/null 2>&1 < /dev/null || true
-  done
+  local keep="$1"
+  adb shell "rm -f $PIC/*.png $PIC/*.jpg $PIC/*.jpeg" >/dev/null 2>&1 < /dev/null || true
   adb shell content delete --uri content://media/external/images/media \
     --where "relative_path like 'Pictures/pcm%'" >/dev/null 2>&1 < /dev/null || true
   adb push "$FIXTURES_DIR/$keep" "$PIC/$keep" >/dev/null 2>&1 || true
@@ -258,15 +277,16 @@ stage_fixture() {
 }
 
 pick() {
-  local tag="$1" fixture="$2" xy
+  local tag="$1" fixture="$2" xy i
+  # Wait for the picker window itself. A fixed sleep after the tile tap races
+  # the picker opening; a dump taken too early shows the home screen, and the
+  # old name match then tapped "ProductChat Studio" (needle "product").
+  for i in 1 2 3 4 5 6 7 8; do
+    dump "$tag-picker"
+    grep -q 'providers.media.module' "$OUT/$tag-picker.xml" 2>/dev/null && break
+    sleep 2
+  done
   snap "$tag-picker"
-  dump "$tag-picker"
-  if xy=$(where_desc "$OUT/$tag-picker.xml" "${fixture%.png}"); then
-    say "  picker: name match"
-    # shellcheck disable=SC2086
-    adb shell input tap $xy
-    return 0
-  fi
   if xy=$(where_first_tile "$OUT/$tag-picker.xml"); then
     say "  picker: first cell"
     # shellcheck disable=SC2086
@@ -297,9 +317,33 @@ wait_label() {
 
 # The editor is what every operation lands on, and it is recognisable by the
 # Done button. Anything else at the deadline is captured as-is for triage.
+# Early exit: if the home screen is back and the "Working..." dialog is gone,
+# the operation already ended (usually with an error snackbar) - waiting out
+# the full ceiling just burns minutes. Two consecutive such polls are required
+# so the brief moment between the picker closing and the dialog appearing does
+# not count.
 wait_result() {
-  local tag="$1" limit="${2:-120}"
-  wait_label "$tag" "Done" "$limit" && return 0
+  local tag="$1" limit="${2:-120}" i=0 streak=0
+  while [ "$i" -lt "$limit" ]; do
+    dump "$tag-wait"
+    if where_desc "$OUT/$tag-wait.xml" "Done" >/dev/null 2>&1; then
+      say "  editor appeared after ${i}s"
+      return 0
+    fi
+    if grep -q 'content-desc="Quick Actions"' "$OUT/$tag-wait.xml" 2>/dev/null \
+       && ! grep -q 'Working' "$OUT/$tag-wait.xml" 2>/dev/null; then
+      streak=$((streak + 1))
+      if [ "$streak" -ge 2 ]; then
+        say "  back home without editor after ${i}s (operation ended)"
+        return 1
+      fi
+    else
+      streak=0
+    fi
+    sleep 3
+    i=$((i + 3))
+  done
+  say "  editor not seen within ${limit}s"
   return 1
 }
 
@@ -410,21 +454,21 @@ remove_bg|Remove BG|product.png|90
 enhance|Enhance|product.png|120
 portrait_blur|Portrait blur|product.png|120
 auto_frame|Auto frame|corner.png|90
-shadow|Shadow|product.png|120
+shadow|Shadow|cutout.png|120
 relight|Relight|product.png|150
 white_balance|White balance|product.png|60
-brighten_face|Brighten face|product.png|90
-straighten|Straighten|product.png|90
-fix_angle|Fix angle|product.png|90
-deblur|Deblur|product.png|150
-low_light|Low light|product.png|90
-upscale_true|Upscale true|product.png|240
-upscale_crisp|Upscale crisp|product.png|240
+brighten_face|Brighten face|person.png|90
+straighten|Straighten|tilted.png|90
+fix_angle|Fix angle|persp.png|90
+deblur|Deblur|blur.png|150
+low_light|Low light|dark.png|90
+upscale_true|Upscale true|small.png|240
+upscale_crisp|Upscale crisp|small.png|240
 read_label|Read label|text_label.png|90
 erase_text|Erase text|text_label.png|150
 searchable|Searchable image|text_label.png|150
-person_cutout|Person cut-out|product.png|240
-face_light|Face light|product.png|240
+person_cutout|Person cut-out|person.png|240
+face_light|Face light|person.png|240
 quality|Quality|product.png|90
 "
 
@@ -453,6 +497,7 @@ for row in "${ROWS[@]}"; do
   snap "$tag-result"
   dump "$tag-result"
   pull_new "$tag"
+  grab_log "$tag"
 done
 
 # --- route-based tools ---------------------------------------------------
@@ -489,7 +534,7 @@ route_step() {
     publish)
       wait_label "$tag-op" "Prepare the image" 60 || true
       dump "$tag-op"; tap_desc "$OUT/$tag-op.xml" "Prepare the image" || true
-      wait_label "$tag-verify" "Open in editor" "$secs" || true
+      sleep 6
       ;;
     extend)
       wait_label "$tag-op" "Portrait 4:5" 60 || true
@@ -500,8 +545,11 @@ route_step() {
       ;;
   esac
 
-  # publish verifies in place; the other three land on the editor.
+  # publish verifies in place; the verdict and its button sit below the fold
+  # of its ListView and are absent from the semantics dump until scrolled to.
   if [ "$kind" = publish ]; then
+    adb shell input swipe 360 1200 360 500 300 < /dev/null || true
+    sleep 2
     wait_label "$tag-final" "Open in editor" "$secs" || true
   else
     wait_result "$tag" "$secs" || true
@@ -510,6 +558,7 @@ route_step() {
   snap "$tag-result"
   dump "$tag-result"
   pull_new "$tag"
+  grab_log "$tag"
 }
 
 route_step tap_to_select "Tap to select" product.png tapselect 180

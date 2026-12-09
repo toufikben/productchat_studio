@@ -93,6 +93,7 @@ jobs:
           cp docs/evidence/01_remove_bg/before.png  ci-fixtures/product.png
           cp docs/evidence/03_auto_frame/before.png ci-fixtures/corner.png
           cp docs/evidence/04_remove_text/before.png ci-fixtures/text_label.png
+          cp .github/ci/fixtures/*.png ci-fixtures/
           ls -l ci-fixtures
       - name: Cache models
         uses: actions/cache@v4

@@ -62,8 +62,10 @@ FEATURES: dict[str, tuple[str, str, str]] = {
                    "the letters gone, the packaging intact"),
     "searchable": ("Searchable image", "PP-OCRv5 det + rec + MI-GAN",
                    "the text kept as searchable data and painted out"),
-    "person_cutout": ("Person cut-out", "BiRefNet lite", "a clean person matte"),
-    "face_light": ("Face light", "BiRefNet lite + depth", "the face lit, the body kept"),
+    "person_cutout": ("Person cut-out", "MediaPipe Selfie Multiclass 256",
+                      "a clean person matte"),
+    "face_light": ("Face light", "MediaPipe Selfie Multiclass 256",
+                   "the face lit, the body kept"),
     "quality": ("Quality", "NIMA aesthetic + technical", "two scores, not one"),
     "tap_to_select": ("Tap to select", "MediaPipe Interactive Segmenter (Magic Touch)",
                       "only the touched object kept"),
@@ -101,6 +103,16 @@ def split_pair(tag_dir: Path) -> tuple[Path | None, Path | None, str]:
     files = [p for p in sorted(tag_dir.iterdir()) if p.is_file()]
     if not files:
         return None, None, ""
+
+    # A text result (read_label writes `<stem>_text_<micros>.txt`): the pixels
+    # are unchanged, so the input copy is both before and after, and the caller
+    # records the recognised text from the txt file itself.
+    texts = [p for p in files if p.suffix.lower() == ".txt"]
+    images = [p for p in files if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")]
+    if texts and len(images) == 1 and not any(
+        o.name.startswith(images[0].stem) and o != images[0] for o in images
+    ):
+        return images[0], texts[0], "_text"
 
     best: tuple[Path, Path, str] | None = None
     for src in files:
@@ -192,6 +204,18 @@ def main() -> int:
         if after is None:
             record["verdict"] = "no output file written"
             record["artifacts"]["after"] = None
+        target = dest / tag
+        target.mkdir(parents=True, exist_ok=True)
+        if after is None:
+            pass
+        elif after.suffix.lower() == ".txt":
+            # Text-only result: pixels unchanged by construction.
+            record["artifacts"]["after"] = record["artifacts"]["before"]
+            record["recognised_text"] = after.read_text(encoding="utf-8", errors="replace")
+            record["measured"] = measure(before, before)
+            shutil.copy2(before, target / "before.png")
+            shutil.copy2(before, target / "after.png")
+            shutil.copy2(after, target / after.name)
         else:
             record["artifacts"]["after"] = (
                 f"{after.name} ({after.stat().st_size} B, sha256 {sha256(after)[:16]})"
@@ -200,9 +224,6 @@ def main() -> int:
                 record["measured"] = measure(before, after)
             except Exception as exc:  # Pillow missing or unreadable bytes
                 record["measured"] = {"error": str(exc)}
-
-            target = dest / tag
-            target.mkdir(parents=True, exist_ok=True)
             shutil.copy2(before, target / "before.png")
             shutil.copy2(after, target / f"after{after.suffix}")
 

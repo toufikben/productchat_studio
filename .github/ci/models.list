@@ -25,3 +25,5 @@ https://huggingface.co/litert-community/depth-anything-v2-small/resolve/main/tfl
 https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model_fp16.onnx	birefnet_lite_fp16.onnx
 https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task	interactive_segmentation.task
 https://huggingface.co/litert-community/real-esrgan-x4v3-litert/resolve/main/realesr_general_x4v3.tflite	realesr_general_x4v3.tflite
+https://huggingface.co/litert-community/UniSal-Saliency-LiteRT/resolve/main/unisal_fp16.tflite	unisal_fp16.tflite
+https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/main/selfie_multiclass_256x256.tflite	selfie_multiclass_256x256.tflite
