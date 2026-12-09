@@ -136,7 +136,11 @@ class PortraitEngine {
       for (var y = 0; y < source.height; y++) {
         for (var x = 0; x < source.width; x++) {
           final p = source.getPixel(x, y);
-          final a = (sized.getPixel(x, y).r * 255).round().clamp(0, 255);
+          // The mask is a uint8 image: `.r` is already 0..255. Multiplying by
+          // 255 again saturates the alpha wherever the coverage exceeds 1/255,
+          // which turned every person cut-out into a fully opaque copy of the
+          // photo (measured on the emulator: alpha all 255, zero pixel diff).
+          final a = sized.getPixel(x, y).r.round().clamp(0, 255);
           out.setPixelRgba(
             x,
             y,
@@ -213,17 +217,21 @@ class PortraitEngine {
       // well-lit portrait look bleached and a dark one look untouched, because
       // the same gain is a different fraction of the headroom each one has.
       var sum = 0.0;
-      var count = 0;
+      var weightSum = 0.0;
       for (var y = 0; y < source.height; y++) {
         for (var x = 0; x < source.width; x++) {
-          final w = sized.getPixel(x, y).r;
+          // `.r` on a uint8 mask is 0..255; coverage is that divided by 255.
+          // Using the raw value here made the measured mean ~255x too large,
+          // the headroom clamped to zero, the gain zero, and the "lift" an
+          // exact copy of the input.
+          final w = sized.getPixel(x, y).r / 255;
           if (w < 0.05) continue;
           final p = source.getPixel(x, y);
           sum += (0.299 * p.r + 0.587 * p.g + 0.114 * p.b) * w;
-          count++;
+          weightSum += w;
         }
       }
-      if (count == 0) {
+      if (weightSum == 0) {
         return EditResult(
           ok: false,
           error: 'PORTRAIT_NO_SUBJECT',
@@ -234,7 +242,7 @@ class PortraitEngine {
       // How much headroom the region has, as a fraction of full scale. A face
       // already at 220/255 has almost none, and forcing the full gain on it
       // clips the highlights instead of opening the shadows.
-      final mean = sum / count;
+      final mean = sum / weightSum;
       final headroom = (255 - mean) / 255;
       final gain = maxGain * headroom.clamp(0.0, 1.0);
 
@@ -253,7 +261,7 @@ class PortraitEngine {
       for (var y = 0; y < source.height; y++) {
         for (var x = 0; x < source.width; x++) {
           final p = source.getPixel(x, y);
-          final w = sized.getPixel(x, y).r.toDouble();
+          final w = sized.getPixel(x, y).r / 255;
           if (w < 0.01) {
             _copyPixel(source, out, x, y);
             continue;

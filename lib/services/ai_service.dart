@@ -272,7 +272,13 @@ class AiService {
         // The three declared price tiers were dead: creditsPerBackgroundPro (2)
         // and Ultra (3) had no reference anywhere, so every quality level was
         // billed as `fast` (1). Price now tracks the work actually performed.
-        final String quality = removeBgQuality.toLowerCase();
+        // The tier arrives either as the named parameter or in `params` - the
+        // gate forwards only `params`, and the one caller that selects a tier
+        // (Replace background, which asks for `balanced`) passes it there.
+        // Reading only the named parameter silently ran MODNet `fast` for a
+        // BiRefNet job: byte-identical output proved it on the emulator.
+        final String quality =
+            ((params['quality'] as String?) ?? removeBgQuality).toLowerCase();
         EditResult result;
         final int cost;
         switch (quality) {

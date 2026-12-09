@@ -30,6 +30,15 @@ FIXTURES_DIR="${FIXTURES_DIR:-ci-fixtures}"
 PIC=/sdcard/Pictures/pcm
 mkdir -p "$OUT"
 
+# Optional comma-separated tag filter (workflow_dispatch `only` input), so a
+# single failed feature can be re-run without re-driving the whole sweep.
+ONLY="${ONLY:-}"
+wanted() {
+  [ -z "$ONLY" ] && return 0
+  case ",$ONLY," in *",$1,"*) return 0 ;; esac
+  return 1
+}
+
 say() { echo "[ci] $*"; }
 
 snap() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
@@ -137,7 +146,7 @@ pull_new() {
 # LiteRT/ONNX bridges and Flutter's error reporting do - when an operation
 # fails without writing an output this is the only evidence of why.
 grab_log() {
-  adb shell logcat -d -t 300 < /dev/null > "$OUT/$1.logcat.txt" 2>/dev/null || true
+  adb shell "logcat -d --pid=\$(pidof $PKG) -t 600" < /dev/null > "$OUT/$1.logcat.txt" 2>/dev/null || true
 }
 
 # The launcher ANR dialog is not the app, and reads as a dead screen otherwise.
@@ -330,7 +339,8 @@ wait_result() {
       say "  editor appeared after ${i}s"
       return 0
     fi
-    if grep -q 'content-desc="Quick Actions"' "$OUT/$tag-wait.xml" 2>/dev/null \
+    if { grep -q 'content-desc="Quick Actions"' "$OUT/$tag-wait.xml" 2>/dev/null \
+       || grep -q 'content-desc="Model packs"' "$OUT/$tag-wait.xml" 2>/dev/null; } \
        && ! grep -q 'Working' "$OUT/$tag-wait.xml" 2>/dev/null; then
       streak=$((streak + 1))
       if [ "$streak" -ge 2 ]; then
@@ -476,6 +486,7 @@ mapfile -t ROWS < <(printf '%s\n' "$SWEEP" | grep -v '^[[:space:]]*$')
 say "sweeping ${#ROWS[@]} features"
 for row in "${ROWS[@]}"; do
   IFS='|' read -r tag label fixture secs <<< "$row"
+  wanted "$tag" || continue
   say "=== $tag ($label) ==="
   # Stage before the picker opens: the picker reads MediaStore once, so a file
   # scanned after it is on screen would not appear in the grid.
@@ -506,6 +517,7 @@ done
 # contract otherwise.
 route_step() {
   local tag="$1" label="$2" fixture="$3" kind="$4" secs="$5"
+  wanted "$tag" || return 0
   say "=== $tag ($label) ==="
   stage_fixture "$fixture"
   go_home

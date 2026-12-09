@@ -15,6 +15,10 @@ on:
         description: Why this run exists (goes in the run name notes only)
         required: false
         default: manual
+      only:
+        description: Comma-separated feature tags to run (empty = full sweep)
+        required: false
+        default: ''
   # Self-test: run only when the harness itself changes. `workflow_dispatch`
   # alone would be enough, but it needs this file on the default branch, and
   # this workflow is only meaningful alongside the branch that builds it.
@@ -122,6 +126,7 @@ jobs:
           OUT_DIR: ci-out
           MODELS_DIR: ci-models
           FIXTURES_DIR: ci-fixtures
+          ONLY: ${{ inputs.only }}
         with:
           api-level: 34
           target: google_apis
