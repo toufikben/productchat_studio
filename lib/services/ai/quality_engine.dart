@@ -164,11 +164,11 @@ class QualityEngine {
     }
 
     try {
-      // Written as PNG, not copied. The scores travel in PNG `iTXt` chunks, and
-      // a JPEG copy has no chunk to write into: `withText` would insert bytes
-      // before the last twelve of a JPEG's stream and corrupt it, while the
-      // operation reported success. Re-encoding also guarantees the file is
-      // something `PngMetadata` can extend.
+      // Written as PNG, not copied: re-encoding guarantees a PNG the metadata
+      // layer can extend later. The scores themselves travel in
+      // `EditResult.metadata` (below), not in the file - an earlier version of
+      // this comment claimed iTXt chunks that were never written; the
+      // emulator evidence PNG indeed carries no text chunks.
       final bytes = await File(inputPath).readAsBytes();
       final decoded = img.decodeImage(bytes);
       if (decoded == null) {

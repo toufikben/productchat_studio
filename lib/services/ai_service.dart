@@ -273,10 +273,12 @@ class AiService {
         // and Ultra (3) had no reference anywhere, so every quality level was
         // billed as `fast` (1). Price now tracks the work actually performed.
         // The tier arrives either as the named parameter or in `params` - the
-        // gate forwards only `params`, and the one caller that selects a tier
-        // (Replace background, which asks for `balanced`) passes it there.
-        // Reading only the named parameter silently ran MODNet `fast` for a
-        // BiRefNet job: byte-identical output proved it on the emulator.
+        // gate forwards only `params`. (Replace background used to pass
+        // `balanced` there; reading only the named parameter silently ran
+        // MODNet for it, and honouring the tier then measured BiRefNet at
+        // ~6GB PSS - killed by the LMK on an 8GB emulator. That screen now
+        // takes the standard cut-out explicitly, and the tiers below fall
+        // back to MODNet when BiRefNet fails cleanly.)
         final String quality =
             ((params['quality'] as String?) ?? removeBgQuality).toLowerCase();
         EditResult result;
@@ -297,11 +299,19 @@ class AiService {
             }
             cost = AppConstants.creditsPerBackgroundFast;
           case 'balanced':
-            result = await _birefnet.removeBg(imagePath);
-            cost = AppConstants.creditsPerBackgroundPro;
           case 'best':
             result = await _birefnet.removeBg(imagePath);
-            cost = AppConstants.creditsPerBackgroundUltra;
+            if (!result.ok) {
+              // BiRefNet is opt-in via the developer quality setting only;
+              // a clean load/run failure degrades to the standard cut-out
+              // instead of failing the operation. (A low-memory kill cannot
+              // be caught - hence the 8GB floor on the spec - but every
+              // survivable failure lands here.)
+              result = await _modnet.removeBg(imagePath);
+            }
+            cost = quality == 'balanced'
+                ? AppConstants.creditsPerBackgroundPro
+                : AppConstants.creditsPerBackgroundUltra;
           default:
             return const EditResult.failure(
                 'Unsupported background-removal quality');

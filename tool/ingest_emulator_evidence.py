@@ -69,7 +69,7 @@ FEATURES: dict[str, tuple[str, str, str]] = {
     "quality": ("Quality", "NIMA aesthetic + technical", "two scores, not one"),
     "tap_to_select": ("Tap to select", "MediaPipe Interactive Segmenter (Magic Touch)",
                       "only the touched object kept"),
-    "backdrop": ("Replace background", "BiRefNet lite + software composite",
+    "backdrop": ("Replace background", "MODNet + software composite",
                  "the product on the chosen backdrop with a contact shadow"),
     "publish": ("Prepare for sale", "none (software flatten/pad/resize)",
                 "a marketplace-ready file that passes the same check"),

@@ -115,7 +115,11 @@ class ModelSpec {
       'portraitBlur',
       'replaceBg',
     ],
-    minRamMb: 4096,
+    // Measured, not guessed: the fp16 graph at 1024x1024 on the CPU EP peaks
+    // at ~6.0GB PSS and was LMK-killed on an 8GB emulator (exit-info reason
+    // LOW_MEMORY, run 48329649158). 4096MB advertised a floor the process
+    // cannot stand on.
+    minRamMb: 8192,
     corePack: true,
   );
 

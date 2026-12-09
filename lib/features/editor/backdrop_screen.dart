@@ -70,10 +70,14 @@ class _BackdropScreenState extends ConsumerState<BackdropScreen> {
       return;
     }
 
+    // No quality tier here: the cut-out feeds a composite, and the tier that
+    // used to be requested (`balanced`, BiRefNet) peaks at ~6GB PSS on CPU -
+    // measured, then killed by the low-memory killer on an 8GB emulator.
+    // MODNet's edge inside a coloured backdrop composite does not justify a
+    // dead process, so this screen takes the standard cut-out.
     final result = await gate.run(
       widget.imagePath,
       EditOp.removeBg,
-      params: const {'quality': 'balanced'},
     );
 
     if (!mounted) return;

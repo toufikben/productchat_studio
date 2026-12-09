@@ -552,6 +552,8 @@ route_step() {
       ;;
     backdrop)
       # The cut-out runs as the screen opens; Apply is dead until it lands.
+      # (MODNet since the tier fix: BiRefNet peaks ~6GB PSS and was LMK-killed
+      # on this emulator - see backdrop_screen.dart and the exit-info dumps.)
       wait_enabled "$tag-op" "Apply" "$secs" || true
       dump "$tag-op"; tap_desc "$OUT/$tag-op.xml" "Charcoal" || true
       sleep 1
