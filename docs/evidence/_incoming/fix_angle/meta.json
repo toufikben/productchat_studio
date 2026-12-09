@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_squared",
   "artifacts": {
-    "before": "1000000022.png (7039 B, sha256 7d12391acfab9f0a)",
-    "after": "1000000022_squared_1796806170238854.png (10867 B, sha256 3f0b4c30a70dbccc)"
+    "before": "1000000023.png (7039 B, sha256 7d12391acfab9f0a)",
+    "after": "1000000023_squared_1796810131933139.png (10867 B, sha256 3f0b4c30a70dbccc)"
   },
   "measured": {
     "before_size": [

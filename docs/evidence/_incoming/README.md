@@ -1,14 +1,18 @@
 ﻿# Incoming emulator captures
 
 Staged by `tool/ingest_emulator_evidence.py` from the emulator-verify artifact
-of run 48261687305 (commit 70ee587): the full 24-tool sweep on the x86_64
-emulator with all 18 models staged. Promotion into numbered evidence folders
+of run 48272649744 (commit cdd53a7). Promotion into numbered evidence folders
 is a human decision - an emulator capture is a weaker claim than a capture
-from the physical device, and several of these supersede the offline
-reproductions that the index in `../README.md` currently flags.
+from the physical device.
 
-Quality is the one failure in this run: no output file was written. Its
-logcat is in the run artifact (`quality.logcat.txt`). Person cut-out and
-face light captured in this run are exact copies of their inputs - a mask
-double-scaling defect in `portrait_engine.dart`, fixed in the commit that
-follows this staging; re-capture pending.
+Status in this run:
+- Person cut-out and face light now work (mask-scale fix in cdd53a7):
+  person alpha is a soft matte (31.6% transparent), face light changes
+  16.7% of pixels.
+- Quality wrote no output. Diagnosis from its logcat: the native bridge
+  received a 224x3 input ("Input has 2016 floats, graph expects 150528") -
+  runTensor read NHWC shape indices as if NCHW. Fixed alongside this staging.
+- Replace background wrote no output and the app process died during the
+  BiRefNet cut-out (launcher on the result screenshot). The session now
+  loads with BASIC_OPT and no NNAPI EP; the next run also records the
+  activity exit-info so a repeat death names its reason.

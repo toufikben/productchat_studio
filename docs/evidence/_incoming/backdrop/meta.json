@@ -4,29 +4,12 @@
   "model": "BiRefNet lite + software composite",
   "what_a_correct_pair_shows": "the product on the chosen backdrop with a contact shadow",
   "source": "emulator (x86_64), app built by emulator-verify.yml",
-  "output_suffix": "_modnet_backdrop",
+  "output_suffix": null,
   "artifacts": {
-    "before": "1000000023.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000023_modnet_backdrop_1796807279420745.png (36197 B, sha256 c4c156edf9bf6305)"
+    "before": "1000000024.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": null
   },
-  "measured": {
-    "before_size": [
-      900,
-      1200
-    ],
-    "after_size": [
-      900,
-      1200
-    ],
-    "alpha": {
-      "min": 255,
-      "max": 255,
-      "transparent_share": 0.0,
-      "opaque_share": 1.0
-    },
-    "mean_abs_diff": 36.85,
-    "changed_share": 0.7089
-  },
+  "verdict": "no output file written",
   "screenshots": {
     "picker": "backdrop-picker.png",
     "result": "backdrop-result.png"

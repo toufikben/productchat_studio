@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_lit",
   "artifacts": {
-    "before": "1000000020.png (9745 B, sha256 136a32018db56ce9)",
-    "after": "1000000020_lit_1796806334346378.png (41606 B, sha256 eee5f99368ea289a)"
+    "before": "1000000021.png (9745 B, sha256 136a32018db56ce9)",
+    "after": "1000000021_lit_1796810353806678.png (41606 B, sha256 eee5f99368ea289a)"
   },
   "measured": {
     "before_size": [

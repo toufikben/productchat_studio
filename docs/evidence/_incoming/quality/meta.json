@@ -6,7 +6,7 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": null,
   "artifacts": {
-    "before": "1000000023.png (11825 B, sha256 cc35efce67862fa9)",
+    "before": "1000000024.png (11825 B, sha256 cc35efce67862fa9)",
     "after": null
   },
   "verdict": "no output file written",

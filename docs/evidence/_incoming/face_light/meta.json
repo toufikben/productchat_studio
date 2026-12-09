@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_portrait_light",
   "artifacts": {
-    "before": "1000000021.png (292528 B, sha256 9bb6c90cd91366ff)",
-    "after": "1000000021_portrait_light_1796806948597661.png (294052 B, sha256 42eaea99fcba4bb2)"
+    "before": "1000000022.png (292528 B, sha256 9bb6c90cd91366ff)",
+    "after": "1000000022_portrait_light_1796811161036314.png (307230 B, sha256 2234a5d5cfc4f794)"
   },
   "measured": {
     "before_size": [
@@ -18,8 +18,8 @@
       768,
       768
     ],
-    "mean_abs_diff": 0.0,
-    "changed_share": 0.0
+    "mean_abs_diff": 2.65,
+    "changed_share": 0.167
   },
   "screenshots": {
     "picker": "face_light-picker.png",

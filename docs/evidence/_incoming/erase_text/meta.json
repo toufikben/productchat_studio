@@ -6,8 +6,8 @@
   "source": "emulator (x86_64), app built by emulator-verify.yml",
   "output_suffix": "_migan",
   "artifacts": {
-    "before": "1000000025.png (24657 B, sha256 3b45fae43e215142)",
-    "after": "1000000025_migan.png (29490 B, sha256 c35630daede9c5e2)"
+    "before": "1000000026.png (24657 B, sha256 3b45fae43e215142)",
+    "after": "1000000026_migan.png (29490 B, sha256 c35630daede9c5e2)"
   },
   "measured": {
     "before_size": [
