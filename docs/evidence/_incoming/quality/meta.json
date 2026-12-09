@@ -1,0 +1,17 @@
+{
+  "feature": "Quality",
+  "tool": "Quality",
+  "model": "NIMA aesthetic + technical",
+  "what_a_correct_pair_shows": "two scores, not one",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": null,
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": null
+  },
+  "verdict": "no output file written",
+  "screenshots": {
+    "picker": "quality-picker.png",
+    "result": "quality-result.png"
+  }
+}

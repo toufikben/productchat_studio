@@ -1,0 +1,28 @@
+{
+  "feature": "Brighten face",
+  "tool": "Brighten face",
+  "model": "YuNet",
+  "what_a_correct_pair_shows": "the face lifted, nothing else",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_faces",
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000021_faces_1796779876623381.png (139705 B, sha256 95fa74c51a6bcd0d)"
+  },
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      900,
+      1200
+    ],
+    "mean_abs_diff": 2.0,
+    "changed_share": 0.0661
+  },
+  "screenshots": {
+    "picker": "brighten_face-picker.png",
+    "result": "brighten_face-result.png"
+  }
+}

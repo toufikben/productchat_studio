@@ -1,0 +1,17 @@
+{
+  "feature": "Auto frame",
+  "tool": "Auto frame",
+  "model": "UniSal",
+  "what_a_correct_pair_shows": "the crop lands on the subject",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": null,
+  "artifacts": {
+    "before": "1000000020.png (6075 B, sha256 ff06a756211b1138)",
+    "after": null
+  },
+  "verdict": "no output file written",
+  "screenshots": {
+    "picker": "auto_frame-picker.png",
+    "result": "auto_frame-result.png"
+  }
+}

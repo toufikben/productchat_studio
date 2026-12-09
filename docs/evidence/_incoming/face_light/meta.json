@@ -1,0 +1,17 @@
+{
+  "feature": "Face light",
+  "tool": "Face light",
+  "model": "MediaPipe Selfie Multiclass 256",
+  "what_a_correct_pair_shows": "the face lit, the body kept",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": null,
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": null
+  },
+  "verdict": "no output file written",
+  "screenshots": {
+    "picker": "face_light-picker.png",
+    "result": "face_light-result.png"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "feature": "Prepare for sale",
+  "tool": "Prepare for sale",
+  "model": "none (software flatten/pad/resize)",
+  "what_a_correct_pair_shows": "a marketplace-ready file that passes the same check",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_publish",
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000021_publish_1796781935137329.jpg (64608 B, sha256 1492faa8a0f7a4d4)"
+  },
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      1000,
+      1333
+    ],
+    "scale": 1.111,
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
+  "screenshots": {
+    "picker": "publish-picker.png",
+    "result": "publish-result.png"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "feature": "Straighten",
+  "tool": "Straighten",
+  "model": "M-LSD tiny",
+  "what_a_correct_pair_shows": "the horizon becomes level",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_straight",
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000021_straight_1796779921224371.png (29903 B, sha256 3c36757d50cb0aa3)"
+  },
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      909,
+      1207
+    ],
+    "scale": 1.01,
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
+  "screenshots": {
+    "picker": "straighten-picker.png",
+    "result": "straighten-result.png"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "feature": "Read label",
+  "tool": "Read label",
+  "model": "PP-OCRv5 det + rec",
+  "what_a_correct_pair_shows": "the recognised text matches the print",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": null,
+  "artifacts": {
+    "before": "1000000022.png (24657 B, sha256 3b45fae43e215142)",
+    "after": null
+  },
+  "verdict": "no output file written",
+  "screenshots": {
+    "picker": "read_label-picker.png",
+    "result": "read_label-result.png"
+  }
+}

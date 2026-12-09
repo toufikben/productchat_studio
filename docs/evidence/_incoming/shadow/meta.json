@@ -1,0 +1,34 @@
+{
+  "feature": "Shadow",
+  "tool": "Shadow",
+  "model": "Depth-Anything-V2 small",
+  "what_a_correct_pair_shows": "a grounded contact shadow under the product",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_shadow",
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000021_shadow_1796779732015869.png (13479 B, sha256 981e7c925850c6dc)"
+  },
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      900,
+      1200
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
+  "screenshots": {
+    "picker": "shadow-picker.png",
+    "result": "shadow-result.png"
+  }
+}

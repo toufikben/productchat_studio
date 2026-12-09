@@ -1,0 +1,34 @@
+{
+  "feature": "Tap to select",
+  "tool": "Tap to select",
+  "model": "MediaPipe Interactive Segmenter (Magic Touch)",
+  "what_a_correct_pair_shows": "only the touched object kept",
+  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "output_suffix": "_tapcut",
+  "artifacts": {
+    "before": "1000000021.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000000021_tapcut_1796781834967016.png (42355 B, sha256 d384e10829440764)"
+  },
+  "measured": {
+    "before_size": [
+      900,
+      1200
+    ],
+    "after_size": [
+      900,
+      1200
+    ],
+    "alpha": {
+      "min": 0,
+      "max": 255,
+      "transparent_share": 0.8974,
+      "opaque_share": 0.0663
+    },
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
+  "screenshots": {
+    "picker": "tap_to_select-picker.png",
+    "result": "tap_to_select-result.png"
+  }
+}
