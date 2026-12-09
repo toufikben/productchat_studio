@@ -29,7 +29,6 @@ MODELS_DIR="${MODELS_DIR:-ci-models}"
 FIXTURES_DIR="${FIXTURES_DIR:-ci-fixtures}"
 PIC=/sdcard/Pictures/pcm
 mkdir -p "$OUT"
-MARK=$(mktemp)
 
 say() { echo "[ci] $*"; }
 
@@ -108,26 +107,30 @@ sys.exit(1)
 PY
 }
 
-# Directory listing of the app's cache, minus the non-uuid `data` entry.
-cache_dirs() {
-  adb shell run-as "$PKG" sh -c 'ls cache 2>/dev/null' 2>/dev/null | tr -d '\r' | grep -v '^data$' | sort
+# Every image file the app wrote since the mark: the input copy the picker
+# made and the result the operation wrote next to it. A marker file is touched
+# before each feature and `find -newer` is used instead of guessing at
+# subdirectories - the picker and the ops do not agree on a directory name, and
+# an earlier `ls cache` attempt silently listed the data dir root instead of
+# cache (adb flattens argv, so `sh -c 'ls cache'` ran plain `ls`).
+mark_outputs() {
+  adb shell "run-as $PKG sh -c 'touch files/.ci_mark'" < /dev/null 2>/dev/null || true
 }
 
-# Copy every cache dir that appeared since $MARK into $OUT/$1/.
 pull_new() {
-  local tag="$1" d f n
-  n=0
-  while read -r d; do
-    [ -n "$d" ] || continue
-    grep -qx "$d" "$MARK" && continue
-    mkdir -p "$OUT/$tag"
-    for f in $(adb shell run-as "$PKG" ls "cache/$d" 2>/dev/null < /dev/null | tr -d '\r'); do
-      adb exec-out run-as "$PKG" cat "cache/$d/$f" < /dev/null > "$OUT/$tag/$f" 2>/dev/null || true
-      n=$((n + 1))
-    done
-    say "  $tag <- cache/$d ($(ls "$OUT/$tag" 2>/dev/null | wc -l) files total)"
-  done < <(cache_dirs)
-  [ "$n" -gt 0 ] || say "  $tag: no new cache dir"
+  local tag="$1" f n=0
+  mkdir -p "$OUT/$tag"
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    case "$f" in
+      ./files/models/*|./files/.ci_mark) continue ;;
+      *.png|*.jpg|*.jpeg|*.webp) ;;
+      *) continue ;;
+    esac
+    adb exec-out run-as "$PKG" cat "$f" < /dev/null > "$OUT/$tag/$(basename "$f")" 2>/dev/null || true
+    n=$((n + 1))
+  done < <(adb shell "run-as $PKG sh -c 'find . -type f -newer files/.ci_mark'" 2>/dev/null | tr -d '\r' | sort)
+  say "  $tag: $n image file(s) written"
 }
 
 # The launcher ANR dialog is not the app, and reads as a dead screen otherwise.
@@ -274,6 +277,77 @@ pick() {
   return 1
 }
 
+# Poll until a label is on screen. Used to wait for a result instead of a fixed
+# sleep: the emulator's speed varies by model and by first-run initialisation,
+# and a fixed sleep either wastes minutes or captures a spinner.
+wait_label() {
+  local tag="$1" needle="$2" limit="${3:-120}" i=0
+  while [ "$i" -lt "$limit" ]; do
+    dump "$tag-wait"
+    if where_desc "$OUT/$tag-wait.xml" "$needle" >/dev/null 2>&1; then
+      say "  '$needle' appeared after ${i}s"
+      return 0
+    fi
+    sleep 3
+    i=$((i + 3))
+  done
+  say "  '$needle' not seen within ${limit}s"
+  return 1
+}
+
+# The editor is what every operation lands on, and it is recognisable by the
+# Done button. Anything else at the deadline is captured as-is for triage.
+wait_result() {
+  local tag="$1" limit="${2:-120}"
+  wait_label "$tag" "Done" "$limit" && return 0
+  return 1
+}
+
+# Like where_desc, but only matches a node that is actually enabled. Used to
+# tell "the Apply button exists" from "the Apply button will do something",
+# which is the difference between a tap that runs the operation and a tap that
+# is silently ignored while a model is still loading.
+where_desc_enabled() {
+  local xml="$1" needle="$2"
+  [ -f "$xml" ] || return 1
+  python3 - "$xml" "$needle" <<'PY'
+import re, sys
+xml, needle = sys.argv[1], sys.argv[2].lower()
+s = open(xml, encoding='utf-8', errors='replace').read()
+for tag in re.findall(r'<node[^>]*>', s):
+    vals = []
+    for field in ('content-desc', 'text'):
+        m = re.search(field + r'="([^"]*)"', tag)
+        if m:
+            vals.append(m.group(1))
+    if needle not in ' '.join(vals).lower():
+        continue
+    if 'enabled="true"' not in tag:
+        continue
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tag)
+    if b:
+        x1, y1, x2, y2 = (int(v) for v in b.groups())
+        print((x1 + x2) // 2, (y1 + y2) // 2)
+        sys.exit(0)
+sys.exit(1)
+PY
+}
+
+wait_enabled() {
+  local tag="$1" needle="$2" limit="${3:-120}" i=0
+  while [ "$i" -lt "$limit" ]; do
+    dump "$tag-wait"
+    if where_desc_enabled "$OUT/$tag-wait.xml" "$needle" >/dev/null 2>&1; then
+      say "  '$needle' enabled after ${i}s"
+      return 0
+    fi
+    sleep 3
+    i=$((i + 3))
+  done
+  say "  '$needle' never became enabled (${limit}s)"
+  return 1
+}
+
 # ------------------------------------------------------------------------
 adb wait-for-device
 adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done' < /dev/null
@@ -295,10 +369,15 @@ say "installing $apk"
 adb install -r -g "$apk" || { say "install failed"; exit 1; }
 
 if [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
+  adb shell rm -rf /data/local/tmp/mm < /dev/null 2>/dev/null || true
   adb shell mkdir -p /data/local/tmp/mm < /dev/null
   adb push "$MODELS_DIR"/. /data/local/tmp/mm/ </dev/null >/dev/null 2>&1 || true
-  adb shell run-as "$PKG" sh -c 'mkdir -p files/models && cp /data/local/tmp/mm/* files/models/' < /dev/null
-  say "models in app: $(adb shell run-as "$PKG" ls files/models 2>/dev/null < /dev/null | wc -l)"
+  # /data/local/tmp is 0711 shell:shell: the app uid can traverse it but cannot
+  # LIST it, so a `cp /data/local/tmp/mm/*` from run-as fails on the glob. Make
+  # the staging dir world-readable and the copy works.
+  adb shell chmod -R a+rX /data/local/tmp/mm < /dev/null || true
+  adb shell "run-as $PKG sh -c 'mkdir -p files/models && cp -f /data/local/tmp/mm/* files/models/'" < /dev/null || true
+  say "models on stage: $(adb shell ls /data/local/tmp/mm 2>/dev/null < /dev/null | wc -l), in app: $(adb shell run-as "$PKG" ls files/models 2>/dev/null < /dev/null | wc -l)"
 fi
 
 adb shell mkdir -p "$PIC" < /dev/null
@@ -322,28 +401,31 @@ snap 00-home
 dump 00-home
 
 # --- feature sweep ------------------------------------------------------
-# tag|tile label|fixture|seconds to allow the model
+# tag|tile label|fixture|maximum seconds to wait for the editor
+# (these are ceilings, not sleeps: wait_result polls and returns as soon as the
+# editor appears, so a generous number costs nothing on success and only buys a
+# slow model the time it needs on the CPU emulator)
 SWEEP="
-remove_bg|Remove BG|product.png|30
-enhance|Enhance|product.png|40
-portrait_blur|Portrait blur|product.png|40
-auto_frame|Auto frame|corner.png|30
-shadow|Shadow|product.png|40
-relight|Relight|product.png|40
-white_balance|White balance|product.png|20
-brighten_face|Brighten face|product.png|30
-straighten|Straighten|product.png|25
-fix_angle|Fix angle|product.png|25
-deblur|Deblur|product.png|45
-low_light|Low light|product.png|25
-upscale_true|Upscale true|product.png|60
-upscale_crisp|Upscale crisp|product.png|60
-read_label|Read label|text_label.png|30
-erase_text|Erase text|text_label.png|45
-searchable|Searchable image|text_label.png|35
-person_cutout|Person cut-out|product.png|45
-face_light|Face light|product.png|30
-quality|Quality|product.png|30
+remove_bg|Remove BG|product.png|90
+enhance|Enhance|product.png|120
+portrait_blur|Portrait blur|product.png|120
+auto_frame|Auto frame|corner.png|90
+shadow|Shadow|product.png|120
+relight|Relight|product.png|150
+white_balance|White balance|product.png|60
+brighten_face|Brighten face|product.png|90
+straighten|Straighten|product.png|90
+fix_angle|Fix angle|product.png|90
+deblur|Deblur|product.png|150
+low_light|Low light|product.png|90
+upscale_true|Upscale true|product.png|240
+upscale_crisp|Upscale crisp|product.png|240
+read_label|Read label|text_label.png|90
+erase_text|Erase text|text_label.png|150
+searchable|Searchable image|text_label.png|150
+person_cutout|Person cut-out|product.png|240
+face_light|Face light|product.png|240
+quality|Quality|product.png|90
 "
 
 mapfile -t ROWS < <(printf '%s\n' "$SWEEP" | grep -v '^[[:space:]]*$')
@@ -356,7 +438,7 @@ for row in "${ROWS[@]}"; do
   stage_fixture "$fixture"
   go_home
   if ! ensure_home; then snap "$tag-NO-HOME"; continue; fi
-  cache_dirs > "$MARK"
+  mark_outputs
   if ! open_tile "$tag" "$label"; then
     snap "$tag-NOT-FOUND"
     continue
@@ -366,11 +448,73 @@ for row in "${ROWS[@]}"; do
     snap "$tag-NO-PICK"
     continue
   fi
-  sleep "$secs"
+  wait_result "$tag" "$secs" || true
   dismiss_dialogs
   snap "$tag-result"
   dump "$tag-result"
   pull_new "$tag"
 done
+
+# --- route-based tools ---------------------------------------------------
+# These do not run straight from the picker callback: each opens its own screen
+# and needs one or two more taps before the operation starts. Same capture
+# contract otherwise.
+route_step() {
+  local tag="$1" label="$2" fixture="$3" kind="$4" secs="$5"
+  say "=== $tag ($label) ==="
+  stage_fixture "$fixture"
+  go_home
+  if ! ensure_home; then snap "$tag-NO-HOME"; return 0; fi
+  mark_outputs
+  if ! open_tile "$tag" "$label"; then snap "$tag-NOT-FOUND"; return 0; fi
+  sleep 5
+  if ! pick "$tag" "$fixture"; then snap "$tag-NO-PICK"; return 0; fi
+  sleep 4
+
+  case "$kind" in
+    tapselect)
+      # Point at the product, wait for Apply to come alive, then run it.
+      adb shell input tap 360 800 < /dev/null || true
+      sleep 3
+      wait_enabled "$tag-op" "Apply" 15 || true
+      dump "$tag-op"; tap_desc "$OUT/$tag-op.xml" "Apply" || true
+      ;;
+    backdrop)
+      # The cut-out runs as the screen opens; Apply is dead until it lands.
+      wait_enabled "$tag-op" "Apply" "$secs" || true
+      dump "$tag-op"; tap_desc "$OUT/$tag-op.xml" "Charcoal" || true
+      sleep 1
+      dump "$tag-op2"; tap_desc "$OUT/$tag-op2.xml" "Apply" || true
+      ;;
+    publish)
+      wait_label "$tag-op" "Prepare the image" 60 || true
+      dump "$tag-op"; tap_desc "$OUT/$tag-op.xml" "Prepare the image" || true
+      wait_label "$tag-verify" "Open in editor" "$secs" || true
+      ;;
+    extend)
+      wait_label "$tag-op" "Portrait 4:5" 60 || true
+      dump "$tag-op"; tap_desc "$OUT/$tag-op.xml" "Portrait 4:5" || true
+      sleep 2
+      wait_enabled "$tag-op2" "Apply" 15 || true
+      dump "$tag-op2"; tap_desc "$OUT/$tag-op2.xml" "Apply" || true
+      ;;
+  esac
+
+  # publish verifies in place; the other three land on the editor.
+  if [ "$kind" = publish ]; then
+    wait_label "$tag-final" "Open in editor" "$secs" || true
+  else
+    wait_result "$tag" "$secs" || true
+  fi
+  dismiss_dialogs
+  snap "$tag-result"
+  dump "$tag-result"
+  pull_new "$tag"
+}
+
+route_step tap_to_select "Tap to select" product.png tapselect 180
+route_step backdrop "Replace background" product.png backdrop 300
+route_step publish "Prepare for sale" product.png publish 150
+route_step extend "Extend canvas" product.png extend 150
 
 say "sweep complete"

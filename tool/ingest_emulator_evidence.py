@@ -65,6 +65,14 @@ FEATURES: dict[str, tuple[str, str, str]] = {
     "person_cutout": ("Person cut-out", "BiRefNet lite", "a clean person matte"),
     "face_light": ("Face light", "BiRefNet lite + depth", "the face lit, the body kept"),
     "quality": ("Quality", "NIMA aesthetic + technical", "two scores, not one"),
+    "tap_to_select": ("Tap to select", "MediaPipe Interactive Segmenter (Magic Touch)",
+                      "only the touched object kept"),
+    "backdrop": ("Replace background", "BiRefNet lite + software composite",
+                 "the product on the chosen backdrop with a contact shadow"),
+    "publish": ("Prepare for sale", "none (software flatten/pad/resize)",
+                "a marketplace-ready file that passes the same check"),
+    "extend": ("Extend canvas", "MI-GAN + software padding",
+               "the canvas grown with generated margins"),
 }
 
 #: Suffixes the app appends, so the input copy can be told from the results even
