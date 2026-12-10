@@ -3,11 +3,11 @@
   "tool": "Straighten",
   "model": "M-LSD tiny",
   "what_a_correct_pair_shows": "the horizon becomes level",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_straight",
   "artifacts": {
-    "before": "1000000029.png (61057 B, sha256 70f4575a72bfd69c)",
-    "after": "1000000029_straight_1796833070839179.png (115376 B, sha256 6e3e6e4079d3e6f8)"
+    "before": "1000101115.png (61057 B, sha256 70f4575a72bfd69c)",
+    "after": "1000101115_straight_1796880427171545.png (161655 B, sha256 37d418ddfd38c5b2)"
   },
   "measured": {
     "before_size": [
@@ -15,10 +15,10 @@
       1200
     ],
     "after_size": [
-      1082,
-      1329
+      1194,
+      1400
     ],
-    "scale": 1.202,
+    "scale": 1.327,
     "mean_abs_diff": null,
     "note": "sizes differ; rescale before comparing"
   },

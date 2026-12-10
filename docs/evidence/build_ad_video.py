@@ -101,7 +101,10 @@ def find_after(folder: Path) -> Path | None:
     plain = folder / "after.png"
     if plain.exists():
         return plain
-    candidates = sorted(folder.glob("after*.png"))
+    # after.jpg too: publish writes JPEG (the marketplace-ready file).
+    candidates = sorted(
+        list(folder.glob("after*.png")) + list(folder.glob("after*.jpg"))
+    )
     good = [
         p for p in candidates
         if not any(m in p.name.upper() for m in REJECT_MARKERS)
@@ -305,13 +308,17 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(HERE / "reel.mp4"))
     ap.add_argument("--only", default="", help="build only this folder name")
+    ap.add_argument("--root", default=str(HERE),
+                    help="folder whose subfolders are the pairs "
+                         "(default: these numbered folders; use _incoming for the full sweep)")
     args = ap.parse_args()
 
     if shutil.which("ffmpeg") is None:
         print("ffmpeg not on PATH", file=sys.stderr)
         return 2
 
-    folders = sorted(p for p in HERE.iterdir() if p.is_dir())
+    root = Path(args.root)
+    folders = sorted(p for p in root.iterdir() if p.is_dir())
     if args.only:
         folders = [p for p in folders if p.name == args.only]
 

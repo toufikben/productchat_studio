@@ -3,11 +3,11 @@
   "tool": "Extend canvas",
   "model": "MI-GAN + software padding",
   "what_a_correct_pair_shows": "the canvas grown with generated margins",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_extend",
   "artifacts": {
-    "before": "1000000026.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000026_extend_1796834204404271.png (70714 B, sha256 a6817b3d793aa2d1)"
+    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000101112_extend_1796904105975784.png (70726 B, sha256 17a61a0b61119097)"
   },
   "measured": {
     "before_size": [

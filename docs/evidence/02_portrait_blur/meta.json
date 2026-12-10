@@ -11,7 +11,7 @@
   "runtime": "LiteRT CompiledModel, GPU, fp32",
   "graph": "input [1,3,518,686] NCHW ImageNet -> output [1,518,686] raw, reading LitertOutput.auto",
   "input": "before.png 900x1200, a bottle on a fabric backdrop",
-  "output": "after.png 900x1200 - EMULATOR CAPTURE of the shipped app (x86_64 emulator, run 48343559075, commit d662683); see provenance",
+  "output": "after.png 900x1200 - PHONE CAPTURE of the shipped app (arm64 device IR7X5DJ7KZGEHMS8, commit d662683); see provenance",
   "output_stale_device_capture": "after_STALE_pre_fix_curve.png - the earlier on-device result, kept as evidence of a defect",
   "provenance": {
     "why_after_is_not_device_bytes": "The on-device capture in this folder predates the focus-curve fix (commit 45cc136). It shows the OLD inverted curve, where the product itself is fully blurred. The current DepthEngine.keepAt curve does the opposite: it keeps the product sharp and blurs the backdrop.",
@@ -30,6 +30,13 @@
         "note": "small pixel diff because the synthetic backdrop is a smooth gradient; the blur is visible at the silhouette and horizon in after.png"
       },
       "status": "supersedes the offline reproduction as the current-behaviour pair; a physical-device re-capture remains preferred for a final promo"
+    },
+    "phone_recapture": {
+      "device": "IR7X5DJ7KZGEHMS8 (arm64)",
+      "commit": "d662683",
+      "source": "exact output bytes pulled from the app cache on the physical device",
+      "after_sha256": "b15d5343fd5c7f3eec3edaf53a98410ec492ac114d1a26b89662c2e448b2b154",
+      "status": "supersedes the emulator capture as the current-behaviour pair"
     }
   },
   "measured_offline_repro": {

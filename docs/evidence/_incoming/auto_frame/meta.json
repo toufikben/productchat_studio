@@ -3,11 +3,11 @@
   "tool": "Auto frame",
   "model": "UniSal",
   "what_a_correct_pair_shows": "the crop lands on the subject",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_framed",
   "artifacts": {
-    "before": "1000000021.png (6075 B, sha256 ff06a756211b1138)",
-    "after": "1000000021_framed_1796832825036032.png (1509 B, sha256 24a8391a590d5131)"
+    "before": "1000101107.png (6075 B, sha256 ff06a756211b1138)",
+    "after": "1000101107_framed_1796876789177112.png (1509 B, sha256 24a8391a590d5131)"
   },
   "measured": {
     "before_size": [

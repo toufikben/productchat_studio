@@ -172,6 +172,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--artifact", default=str(DEFAULT_ARTIFACT))
     ap.add_argument("--dest", default=str(DEST))
+    ap.add_argument("--source", default="emulator (x86_64), app built by emulator-verify.yml",
+                    help="provenance string recorded in every meta.json")
     args = ap.parse_args()
 
     artifact = Path(args.artifact)
@@ -195,7 +197,7 @@ def main() -> int:
             "tool": tool,
             "model": model,
             "what_a_correct_pair_shows": claim,
-            "source": "emulator (x86_64), app built by emulator-verify.yml",
+            "source": args.source,
             "output_suffix": suffix or None,
             "artifacts": {
                 "before": f"{before.name} ({before.stat().st_size} B, sha256 {sha256(before)[:16]})",

@@ -3,11 +3,11 @@
   "tool": "Low light",
   "model": "CPGA-Net",
   "what_a_correct_pair_shows": "the dark lifted, noise not amplified",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_lit",
   "artifacts": {
-    "before": "1000000023.png (9745 B, sha256 136a32018db56ce9)",
-    "after": "1000000023_lit_1796833276421081.png (41606 B, sha256 eee5f99368ea289a)"
+    "before": "1000101109.png (9745 B, sha256 136a32018db56ce9)",
+    "after": "1000101109_lit_1796877724924412.png (45163 B, sha256 a5634d8f648711db)"
   },
   "measured": {
     "before_size": [
@@ -24,7 +24,7 @@
       "transparent_share": 0.0,
       "opaque_share": 1.0
     },
-    "mean_abs_diff": 128.43,
+    "mean_abs_diff": 128.34,
     "changed_share": 1.0
   },
   "screenshots": {

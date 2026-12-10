@@ -174,7 +174,7 @@ dismiss_dialogs() {
 # be dismissed before the app can be driven.
 picker_open() {
   dump "_overlay"
-  grep -q 'providers.media.module' "$OUT/_overlay.xml" 2>/dev/null && return 0
+  grep -qE 'providers.media.module|photopicker' "$OUT/_overlay.xml" 2>/dev/null && return 0
   grep -q "isn't responding" "$OUT/_overlay.xml" 2>/dev/null && return 0
   return 1
 }
@@ -189,6 +189,43 @@ dismiss_overlays() {
     adb shell input keyevent 4 < /dev/null || true
     sleep 2
   done
+}
+
+# Foreground package, or empty when it cannot be read.
+foreground_pkg() {
+  adb shell dumpsys activity activities < /dev/null 2>/dev/null \
+    | grep -m1 'topResumedActivity' \
+    | sed -n 's/.* \([a-zA-Z0-9_.]*\)\/\..*/\1/p' | tr -d '\r'
+}
+
+# One-inspector rule (AGENTS.md): the physical phone is shared. If a foreign
+# app is in the foreground, wait until it closes (launcher in foreground =
+# free). On the CI emulator the foreground at boot is the launcher, so this
+# returns immediately. Polls are capped; past the cap we proceed with a loud
+# warning rather than timing out a CI job - the cap is 2h by default, far
+# beyond any legitimate wait.
+wait_device_free() {
+  local polls="${DEVICE_WAIT_POLLS:-480}" i pkg
+  for i in $(seq 1 "$polls"); do
+    pkg=$(foreground_pkg)
+    case "$pkg" in
+      ""|*"launcher"*|*"Launcher"*|"$PKG")
+        [ -n "$pkg" ] && say "device free (foreground: ${pkg:-unknown})"
+        return 0 ;;
+    esac
+    i=1; [ "$i" -eq 1 ] && say "device busy with $pkg - waiting for it to close"
+    sleep 15
+  done
+  say "WARNING: device still busy after ${polls} polls; proceeding anyway"
+}
+
+# Hand-off: close our app and return to the launcher so the next inspector
+# sees a free device. Runs at the end of every sweep, pass or fail.
+handoff_close() {
+  adb shell am force-stop "$PKG" >/dev/null 2>&1 < /dev/null || true
+  adb shell input keyevent 3 < /dev/null || true   # HOME
+  sleep 3
+  say "app closed; device handed off (foreground: $(foreground_pkg))"
 }
 
 # Restart to a known state: onboarding is already seen, so this lands on home.
@@ -279,6 +316,12 @@ stage_fixture() {
   adb shell content delete --uri content://media/external/images/media \
     --where "relative_path like 'Pictures/pcm%'" >/dev/null 2>&1 < /dev/null || true
   adb push "$FIXTURES_DIR/$keep" "$PIC/$keep" >/dev/null 2>&1 || true
+  # MediaStore takes DATE_TAKEN from the file mtime, and adb push preserves
+  # the source mtime - a fixture pushed from an old checkout sorts deep in
+  # the grid on a real gallery. Touch it to now so it is the newest photo,
+  # which also makes its picker caption ("Photo taken on ...") predictable:
+  # match that caption instead of trusting grid position.
+  adb shell touch "$PIC/$keep" < /dev/null || true
   # API 34 still honours the scan intent from the shell uid, and the volume scan
   # is the belt to that brace: the picker reads MediaStore, and MediaProvider
   # indexes on its own schedule.
@@ -287,27 +330,58 @@ stage_fixture() {
   adb shell content call --uri content://media/ --method scan_volume \
     --arg external_primary >/dev/null 2>&1 < /dev/null || true
   sleep 3
+  # Caption the picker will show for this fixture, e.g. "Dec 9, 2026 20:37".
+  # Derived from the touched file's own mtime, not the wall clock after the
+  # scan: at a minute boundary the two disagree, the match misses, and the
+  # first-cell fallback on a real gallery selects a stranger's photo (seen on
+  # the physical device - portrait blur ran on a personal screenshot).
+  local epoch mon day hh mm names stat_t
+  names=(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
+  epoch=$(adb shell stat -c %Y "$PIC/$keep" < /dev/null 2>/dev/null | tr -d '\r')
+  if [ -n "${epoch:-}" ]; then
+    stat_t=$(date -d "@$epoch" "+%m %d %H %M %Y" 2>/dev/null || true)
+    read -r mon day hh mm yyyy <<< "$stat_t"
+    if [ -n "${mon:-}" ]; then
+      printf '%s %s, %s %s:%s\n' "${names[$((10#$mon - 1))]}" "$((10#$day))" "$yyyy" "$hh" "$mm" > "$OUT/.fixture_when"
+    fi
+  fi
 }
 
 pick() {
-  local tag="$1" fixture="$2" xy i
+  local tag="$1" fixture="$2" xy i needle=""
   # Wait for the picker window itself. A fixed sleep after the tile tap races
   # the picker opening; a dump taken too early shows the home screen, and the
   # old name match then tapped "ProductChat Studio" (needle "product").
   for i in 1 2 3 4 5 6 7 8; do
     dump "$tag-picker"
-    grep -q 'providers.media.module' "$OUT/$tag-picker.xml" 2>/dev/null && break
+    grep -qE 'providers.media.module|photopicker' "$OUT/$tag-picker.xml" 2>/dev/null && break
     sleep 2
   done
   snap "$tag-picker"
-  if xy=$(where_first_tile "$OUT/$tag-picker.xml"); then
+  [ -f "$OUT/.fixture_when" ] && needle=$(cat "$OUT/.fixture_when")
+  if [ -n "$needle" ] && xy=$(where_desc "$OUT/$tag-picker.xml" "$needle"); then
+    say "  picker: timestamp match ($needle)"
+    # shellcheck disable=SC2086
+    adb shell input tap $xy
+  elif xy=$(where_first_tile "$OUT/$tag-picker.xml"); then
     say "  picker: first cell"
     # shellcheck disable=SC2086
     adb shell input tap $xy
-    return 0
+  else
+    say "  picker: nothing selectable"
+    return 1
   fi
-  say "  picker: nothing selectable"
-  return 1
+  # Some OEM pickers (ColorOS-over-AOSP photopicker) are multi-select: tapping
+  # a cell only checks it and waits for Done. Single-select pickers close on
+  # tap and this dump shows the app instead - no Done, no tap, no harm.
+  sleep 2
+  dump "$tag-picker2"
+  if grep -qE 'providers.media.module|photopicker' "$OUT/$tag-picker2.xml" 2>/dev/null \
+     && grep -q '"Done"' "$OUT/$tag-picker2.xml" 2>/dev/null; then
+    say "  picker: confirming with Done"
+    tap_desc "$OUT/$tag-picker2.xml" "Done" || true
+  fi
+  return 0
 }
 
 # Poll until a label is on screen. Used to wait for a result instead of a fixed
@@ -339,7 +413,10 @@ wait_result() {
   local tag="$1" limit="${2:-120}" i=0 streak=0
   while [ "$i" -lt "$limit" ]; do
     dump "$tag-wait"
-    if where_desc "$OUT/$tag-wait.xml" "Done" >/dev/null 2>&1; then
+    if where_desc "$OUT/$tag-wait.xml" "Done" >/dev/null 2>&1 \
+       && where_desc "$OUT/$tag-wait.xml" "Reset" >/dev/null 2>&1; then
+      # Both: the picker's own Done bar (multi-select OEM pickers) has no
+      # Reset; the editor has both. Done alone false-positived on the phone.
       say "  editor appeared after ${i}s"
       return 0
     fi
@@ -410,6 +487,9 @@ wait_enabled() {
 adb wait-for-device
 adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done' < /dev/null
 say "booted"
+
+# One-inspector rule: never start on a device another session is driving.
+wait_device_free
 
 adb shell wm size 720x1604 < /dev/null
 adb shell wm density 320 < /dev/null
@@ -596,5 +676,7 @@ route_step extend "Extend canvas" product.png extend 150
 
 kill "$LOGCAT_PID" 2>/dev/null || true
 wait "$LOGCAT_PID" 2>/dev/null || true
+
+handoff_close
 
 say "sweep complete"

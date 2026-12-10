@@ -3,11 +3,11 @@
   "tool": "Read label",
   "model": "PP-OCRv5 det + rec",
   "what_a_correct_pair_shows": "the recognised text matches the print",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_text",
   "artifacts": {
-    "before": "1000000028.png (24657 B, sha256 3b45fae43e215142)",
-    "after": "1000000028.png (24657 B, sha256 3b45fae43e215142)"
+    "before": "1000101114.png (24657 B, sha256 3b45fae43e215142)",
+    "after": "1000101114.png (24657 B, sha256 3b45fae43e215142)"
   },
   "recognised_text": "﻿AROMA\nCOFFEE 250g\nBEST BEFORE 12/2027\nLOT 4471-B",
   "measured": {

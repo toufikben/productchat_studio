@@ -3,11 +3,11 @@
   "tool": "Prepare for sale",
   "model": "none (software flatten/pad/resize)",
   "what_a_correct_pair_shows": "a marketplace-ready file that passes the same check",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_publish",
   "artifacts": {
-    "before": "1000000026.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000026_publish_1796834129312633.jpg (64608 B, sha256 1492faa8a0f7a4d4)"
+    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000101112_publish_1796903565859581.jpg (64608 B, sha256 1492faa8a0f7a4d4)"
   },
   "measured": {
     "before_size": [

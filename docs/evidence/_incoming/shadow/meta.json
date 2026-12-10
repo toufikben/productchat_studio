@@ -3,11 +3,11 @@
   "tool": "Shadow",
   "model": "Depth-Anything-V2 small",
   "what_a_correct_pair_shows": "a grounded contact shadow under the product",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_shadow",
   "artifacts": {
-    "before": "1000000022.png (29737 B, sha256 3cf6be6d227215b6)",
-    "after": "1000000022_shadow_1796832883735847.png (36479 B, sha256 d83d77686f9221d7)"
+    "before": "1000101108.png (29737 B, sha256 3cf6be6d227215b6)",
+    "after": "1000101108_shadow_1796876897490303.png (36619 B, sha256 29faec6fdf386421)"
   },
   "measured": {
     "before_size": [
@@ -21,11 +21,11 @@
     "alpha": {
       "min": 0,
       "max": 255,
-      "transparent_share": 0.8772,
+      "transparent_share": 0.8769,
       "opaque_share": 0.0331
     },
-    "mean_abs_diff": 0.15,
-    "changed_share": 0.0033
+    "mean_abs_diff": 0.16,
+    "changed_share": 0.0035
   },
   "screenshots": {
     "picker": "shadow-picker.png",

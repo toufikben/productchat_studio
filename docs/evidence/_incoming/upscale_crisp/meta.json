@@ -3,11 +3,11 @@
   "tool": "Upscale crisp",
   "model": "Real-ESRGAN x4v3",
   "what_a_correct_pair_shows": "4x sharper than interpolation",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_x4_crisp",
   "artifacts": {
-    "before": "1000000027.png (6063 B, sha256 ab12e8da273e50eb)",
-    "after": "1000000027_x4_crisp_1796833629221748.png (561169 B, sha256 ace0860a6de854bc)"
+    "before": "1000101113.png (6063 B, sha256 ab12e8da273e50eb)",
+    "after": "1000101113_x4_crisp_1796880774236205.png (751074 B, sha256 e0266f279f93d07c)"
   },
   "measured": {
     "before_size": [

@@ -3,11 +3,11 @@
   "tool": "Erase text",
   "model": "PP-OCRv5 det + MI-GAN",
   "what_a_correct_pair_shows": "the letters gone, the packaging intact",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_migan",
   "artifacts": {
-    "before": "1000000028.png (24657 B, sha256 3b45fae43e215142)",
-    "after": "1000000028_migan.png (29490 B, sha256 c35630daede9c5e2)"
+    "before": "1000101114.png (24657 B, sha256 3b45fae43e215142)",
+    "after": "1000101114_migan.png (31222 B, sha256 af061cebc46c29d9)"
   },
   "measured": {
     "before_size": [

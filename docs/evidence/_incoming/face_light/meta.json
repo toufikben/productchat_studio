@@ -3,11 +3,11 @@
   "tool": "Face light",
   "model": "MediaPipe Selfie Multiclass 256",
   "what_a_correct_pair_shows": "the face lit, the body kept",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_portrait_light",
   "artifacts": {
-    "before": "1000000024.png (292528 B, sha256 9bb6c90cd91366ff)",
-    "after": "1000000024_portrait_light_1796833887280865.png (307230 B, sha256 2234a5d5cfc4f794)"
+    "before": "1000101110.png (292528 B, sha256 9bb6c90cd91366ff)",
+    "after": "1000101110_portrait_light_1796902523941003.png (307231 B, sha256 8bf2f9a9c4e64fb9)"
   },
   "measured": {
     "before_size": [

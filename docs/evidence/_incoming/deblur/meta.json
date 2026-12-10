@@ -3,11 +3,11 @@
   "tool": "Deblur",
   "model": "NAFNet",
   "what_a_correct_pair_shows": "shake removed, detail kept",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_sharp",
   "artifacts": {
-    "before": "1000000018.png (35140 B, sha256 58308e19c6c7fffa)",
-    "after": "1000000018_sharp_1796833221034199.png (486310 B, sha256 49df821bede81736)"
+    "before": "1000101106.png (35140 B, sha256 58308e19c6c7fffa)",
+    "after": "1000101106_sharp_1796877609642014.png (486358 B, sha256 511b6e04d38c9402)"
   },
   "measured": {
     "before_size": [

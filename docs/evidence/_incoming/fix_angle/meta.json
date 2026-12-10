@@ -3,11 +3,11 @@
   "tool": "Fix angle",
   "model": "M-LSD tiny",
   "what_a_correct_pair_shows": "the keystone squared up",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_squared",
   "artifacts": {
-    "before": "1000000025.png (7039 B, sha256 7d12391acfab9f0a)",
-    "after": "1000000025_squared_1796833115915316.png (10867 B, sha256 3f0b4c30a70dbccc)"
+    "before": "1000101111.png (7039 B, sha256 7d12391acfab9f0a)",
+    "after": "1000101111_squared_1796877449003915.png (14784 B, sha256 60555cb3f6490d21)"
   },
   "measured": {
     "before_size": [
@@ -15,10 +15,10 @@
       1200
     ],
     "after_size": [
-      461,
-      818
+      462,
+      816
     ],
-    "scale": 0.512,
+    "scale": 0.513,
     "mean_abs_diff": null,
     "note": "sizes differ; rescale before comparing"
   },

@@ -3,11 +3,11 @@
   "tool": "Replace background",
   "model": "MODNet + software composite",
   "what_a_correct_pair_shows": "the product on the chosen backdrop with a contact shadow",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_modnet_backdrop",
   "artifacts": {
-    "before": "1000000026.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000026_modnet_backdrop_1796834072374779.png (36197 B, sha256 c4c156edf9bf6305)"
+    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000101112_modnet_backdrop_1796903433851091.png (35748 B, sha256 425a29bd31fd0274)"
   },
   "measured": {
     "before_size": [
@@ -24,8 +24,8 @@
       "transparent_share": 0.0,
       "opaque_share": 1.0
     },
-    "mean_abs_diff": 36.85,
-    "changed_share": 0.7089
+    "mean_abs_diff": 36.82,
+    "changed_share": 0.7088
   },
   "screenshots": {
     "picker": "backdrop-picker.png",

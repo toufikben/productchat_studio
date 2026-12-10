@@ -3,11 +3,11 @@
   "tool": "Portrait blur",
   "model": "Depth-Anything-V2 small",
   "what_a_correct_pair_shows": "the background blurred, the product sharp",
-  "source": "emulator (x86_64), app built by emulator-verify.yml",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
   "output_suffix": "_portrait",
   "artifacts": {
-    "before": "1000000026.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000000026_portrait_1796832780076784.png (42817 B, sha256 5f6ae00fd2f90f80)"
+    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
+    "after": "1000101112_portrait_1796876696237497.png (44790 B, sha256 b15d5343fd5c7f3e)"
   },
   "measured": {
     "before_size": [
@@ -18,8 +18,8 @@
       900,
       1200
     ],
-    "mean_abs_diff": 0.38,
-    "changed_share": 0.0152
+    "mean_abs_diff": 0.48,
+    "changed_share": 0.0204
   },
   "screenshots": {
     "picker": "portrait_blur-picker.png",
