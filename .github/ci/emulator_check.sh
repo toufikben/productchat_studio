@@ -43,8 +43,19 @@ say() { echo "[ci] $*"; }
 
 snap() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null || true; }
 dump() {
+  # Delete the previous dump first: on the physical device uiautomator
+  # intermittently fails and leaves the old /sdcard/ui.xml in place, and a
+  # stale dump once made ensure_home chase an Editor screen that was no
+  # longer there. Retry once when the result is missing/empty.
+  rm -f "$OUT/$1.xml"
+  adb shell rm -f /sdcard/ui.xml </dev/null >/dev/null 2>&1 || true
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
   adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" 2>/dev/null || true
+  if [ ! -s "$OUT/$1.xml" ]; then
+    sleep 2
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" 2>/dev/null || true
+  fi
 }
 tap() { adb shell input tap "$1" "$2"; sleep "${3:-2}"; }
 
@@ -234,7 +245,7 @@ go_home() {
   adb shell input keyevent 4 < /dev/null || true
   adb shell am force-stop "$PKG" >/dev/null 2>&1 < /dev/null || true
   adb shell input keyevent 4 < /dev/null || true
-  adb shell am start -n "$PKG/.MainActivity" >/dev/null 2>&1 < /dev/null || true
+  adb shell am start -n "$PKG/.MainActivity" -f 0x10008000 >/dev/null 2>&1 < /dev/null || true
   sleep 10
 }
 
@@ -255,7 +266,7 @@ walk_onboarding() {
 # Block until the home screen is actually on top.
 ensure_home() {
   local i
-  for i in 1 2 3 4 5 6; do
+  for i in 1 2 3 4 5 6 7 8 9 10; do
     dismiss_dialogs
     dump _state
     if grep -q 'content-desc="Quick Actions"' "$OUT/_state.xml" 2>/dev/null; then
@@ -264,6 +275,19 @@ ensure_home() {
     if grep -q 'content-desc="Start creating"' "$OUT/_state.xml" 2>/dev/null \
        || grep -q 'content-desc="Next"' "$OUT/_state.xml" 2>/dev/null; then
       walk_onboarding
+      continue
+    fi
+    if grep -q 'content-desc="Editor"' "$OUT/_state.xml" 2>/dev/null; then
+      # Relaunch restored the editor (saved task state on the physical
+      # device). Use the editor's own Back button - the system BACK key
+      # exits the app to the launcher instead.
+      tap_desc "$OUT/_state.xml" "Back" || adb shell input keyevent 4 < /dev/null || true
+      sleep 3
+      continue
+    fi
+    if grep -q 'com.android.launcher' "$OUT/_state.xml" 2>/dev/null; then
+      adb shell am start -n "$PKG/.MainActivity" -f 0x10008000 >/dev/null 2>&1 < /dev/null || true
+      sleep 8
       continue
     fi
     if grep -q 'providers.media.module' "$OUT/_state.xml" 2>/dev/null; then

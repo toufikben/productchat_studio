@@ -9,7 +9,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
 import java.io.FileOutputStream
-import java.util.zip.ZipFile
+import java.util.zip.ZipInputStream
 
 /**
  * Magic Touch interactive segmentation - the "tap the product" cut-out.
@@ -387,11 +387,51 @@ class MagicTouchChannel : MethodChannel.MethodCallHandler {
         // each session for nothing.
         if (target.exists() && target.length() > 0) return target
 
-        ZipFile(bundle).use { zip ->
-            val found = zip.getEntry(entry)
-                ?: throw IllegalStateException("$entry missing from the bundle")
-            zip.getInputStream(found).use { input ->
-                FileOutputStream(target).use { out -> input.copyTo(out) }
+        // The .task bundle is not a plain zip: it starts with two zero bytes
+        // before the first local-file-header signature (measured on the
+        // shipped artifact: 00 00 50 4B 03 04...). ZipFile rejects that
+        // prefix outright on current Android ("Entry at offset zero has
+        // invalid LFH signature 4b500000", physical-device logcat) while
+        // older libcore tolerated it via the end-of-central-directory search
+        // - which is why this worked on the API 34 emulator and failed on
+        // the phone. Scan to the first LFH signature and stream from there.
+        bundle.inputStream().use { raw ->
+            val header = ByteArray(4)
+            var matched = false
+            var prev = -1
+            var b: Int
+            var scanned = 0L
+            val limit = 64L * 1024
+            while (raw.read().also { b = it } != -1 && scanned <= limit) {
+                scanned++
+                if (prev == 0x50 && b == 0x4B) {
+                    val n1 = raw.read()
+                    val n2 = raw.read()
+                    if (n1 == 0x03 && n2 == 0x04) {
+                        matched = true
+                        header[0] = 0x50; header[1] = 0x4B
+                        header[2] = 0x03; header[3] = 0x04
+                        break
+                    }
+                }
+                prev = b
+            }
+            check(matched) { "no zip local-file-header in the first 64KB of ${bundle.name}" }
+            val joined = java.io.SequenceInputStream(
+                java.io.ByteArrayInputStream(header), raw
+            )
+            ZipInputStream(joined).use { zip ->
+                var found = false
+                var e = zip.nextEntry
+                while (e != null) {
+                    if (e.name == entry) {
+                        FileOutputStream(target).use { out -> zip.copyTo(out) }
+                        found = true
+                        break
+                    }
+                    e = zip.nextEntry
+                }
+                check(found) { "$entry missing from the bundle" }
             }
         }
         return target
