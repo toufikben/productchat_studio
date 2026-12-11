@@ -48,7 +48,6 @@ dump() {
   # stale dump once made ensure_home chase an Editor screen that was no
   # longer there. Retry once when the result is missing/empty.
   rm -f "$OUT/$1.xml"
-  adb shell rm -f /sdcard/ui.xml </dev/null >/dev/null 2>&1 || true
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
   adb shell cat /sdcard/ui.xml > "$OUT/$1.xml" 2>/dev/null || true
   if [ ! -s "$OUT/$1.xml" ]; then
