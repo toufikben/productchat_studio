@@ -704,3 +704,4 @@ wait "$LOGCAT_PID" 2>/dev/null || true
 handoff_close
 
 say "sweep complete"
+# NOTE: this workflow needs the repo PUBLIC (or paid Actions minutes) - a private repo on the free plan fails every job at billing before starting.
