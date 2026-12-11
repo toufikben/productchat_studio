@@ -7,9 +7,11 @@ import com.google.ai.edge.litert.Accelerator
 import com.google.ai.edge.litert.CompiledModel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileOutputStream
-import java.util.zip.ZipInputStream
+import java.util.zip.Inflater
+import java.util.zip.InflaterInputStream
 
 /**
  * Magic Touch interactive segmentation - the "tap the product" cut-out.
@@ -387,54 +389,87 @@ class MagicTouchChannel : MethodChannel.MethodCallHandler {
         // each session for nothing.
         if (target.exists() && target.length() > 0) return target
 
-        // The .task bundle is not a plain zip: it starts with two zero bytes
-        // before the first local-file-header signature (measured on the
-        // shipped artifact: 00 00 50 4B 03 04...). ZipFile rejects that
-        // prefix outright on current Android ("Entry at offset zero has
-        // invalid LFH signature 4b500000", physical-device logcat) while
-        // older libcore tolerated it via the end-of-central-directory search
-        // - which is why this worked on the API 34 emulator and failed on
-        // the phone. Scan to the first LFH signature and stream from there.
-        bundle.inputStream().use { raw ->
-            val header = ByteArray(4)
-            var matched = false
-            var prev = -1
-            var b: Int
-            var scanned = 0L
-            val limit = 64L * 1024
-            while (raw.read().also { b = it } != -1 && scanned <= limit) {
-                scanned++
-                if (prev == 0x50 && b == 0x4B) {
-                    val n1 = raw.read()
-                    val n2 = raw.read()
-                    if (n1 == 0x03 && n2 == 0x04) {
-                        matched = true
-                        header[0] = 0x50; header[1] = 0x4B
-                        header[2] = 0x03; header[3] = 0x04
-                        break
-                    }
-                }
-                prev = b
+        // The .task bundle is not a plain zip, in two measured ways:
+        //  1. It starts with two zero bytes before the first local-file-header
+        //     signature (00 00 50 4B 03 04...). ZipFile rejects the prefix
+        //     outright on current Android ("Entry at offset zero has invalid
+        //     LFH signature 4b500000", physical-device logcat).
+        //  2. ZipInputStream then stops after the first entry on this bundle
+        //     (reproduced on desktop JDK 17: sequential LFH iteration ends
+        //     after the 2.27MB stored decoder entry; the encoder entry is
+        //     never yielded). Older libcore tolerated both quirks, which is
+        //     why this worked on the API 34 emulator and failed on the phone.
+        // So: parse local file headers by hand. Entries are walked in order
+        // from the first LFH signature; stored data is copied, deflated data
+        // is inflated raw. The bundle is 30MB, so reading it whole is fine.
+        val bytes = bundle.readBytes()
+        fun u16(off: Int) = (bytes[off].toInt() and 0xFF) or ((bytes[off + 1].toInt() and 0xFF) shl 8)
+        fun u32(off: Int) = u16(off).toLong() or (u16(off + 2).toLong() shl 16)
+
+        var pos = -1
+        var i = 0
+        val scanLimit = minOf(bytes.size - 4, 64 * 1024)
+        while (i < scanLimit) {
+            if (bytes[i] == 0x50.toByte() && bytes[i + 1] == 0x4B.toByte() &&
+                bytes[i + 2] == 0x03.toByte() && bytes[i + 3] == 0x04.toByte()
+            ) {
+                // plain zip files start at 0; bundles are offset by a prefix.
+                pos = i
+                break
             }
-            check(matched) { "no zip local-file-header in the first 64KB of ${bundle.name}" }
-            val joined = java.io.SequenceInputStream(
-                java.io.ByteArrayInputStream(header), raw
-            )
-            ZipInputStream(joined).use { zip ->
-                var found = false
-                var e = zip.nextEntry
-                while (e != null) {
-                    if (e.name == entry) {
-                        FileOutputStream(target).use { out -> zip.copyTo(out) }
-                        found = true
-                        break
-                    }
-                    e = zip.nextEntry
-                }
-                check(found) { "$entry missing from the bundle" }
-            }
+            i++
         }
-        return target
+        check(pos >= 0) { "no zip local-file-header in the first 64KB of ${bundle.name}" }
+
+        while (pos + 30 <= bytes.size &&
+            bytes[pos] == 0x50.toByte() && bytes[pos + 1] == 0x4B.toByte() &&
+            bytes[pos + 2] == 0x03.toByte() && bytes[pos + 3] == 0x04.toByte()
+        ) {
+            val method = u16(pos + 8)
+            val compSize = u32(pos + 18)
+            val nameLen = u16(pos + 26)
+            val extraLen = u16(pos + 28)
+            val nameStart = pos + 30
+            val dataStart = nameStart + nameLen + extraLen
+            val name = String(bytes, nameStart, nameLen, Charsets.UTF_8)
+            check(dataStart + compSize <= bytes.size) { "entry $name overruns the bundle" }
+            if (name == entry) {
+                FileOutputStream(target).use { out ->
+                    val slice = ByteArrayInputStream(bytes, dataStart, compSize.toInt())
+                    when (method) {
+                        0 -> slice.copyTo(out)
+                        8 -> InflaterInputStream(slice, Inflater(true)).use { it.copyTo(out) }
+                        else -> throw IllegalStateException("unsupported zip method $method for $entry")
+                    }
+                }
+                return target
+            }
+            // Entries are not back-to-back: measured layout has two zero
+            // bytes before every local header (first at offset 2, encoder
+            // at 2268078 while decoder data ends at 2268076). Resync by
+            // scanning for the next signature and validating the header
+            // there (sane name length, in-bounds data) before trusting it.
+            var next = dataStart + compSize.toInt()
+            var found = -1
+            while (next + 30 <= bytes.size) {
+                if (bytes[next] == 0x50.toByte() && bytes[next + 1] == 0x4B.toByte() &&
+                    bytes[next + 2] == 0x03.toByte() && bytes[next + 3] == 0x04.toByte()) {
+                    val nLen = u16(next + 26)
+                    val eLen = u16(next + 28)
+                    val nComp = u32(next + 18)
+                    val nMethod = u16(next + 8)
+                    if (nLen in 1..512 && (nMethod == 0 || nMethod == 8) &&
+                        next + 30L + nLen + eLen + nComp <= bytes.size) {
+                        found = next
+                        break
+                    }
+                }
+                next++
+            }
+            if (found < 0) break
+            pos = found
+        }
+        throw IllegalStateException("$entry missing from the bundle")
     }
 
     private fun post(block: () -> Unit) {
