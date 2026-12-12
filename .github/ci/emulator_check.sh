@@ -709,3 +709,4 @@ say "sweep complete"
 # Retry of the portrait ANR isolate build (previous attempt hit Maven Central 429).
 # brighten_faces pixel lift moved to a background isolate (ANR fix) - this run verifies it.
 # straighten sign + MODNet degenerate-alpha fallback - this run verifies both.
+# Repo public again for Actions minutes while the straighten/alpha-fallback verification runs.
