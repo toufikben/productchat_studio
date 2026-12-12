@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
 import '../../models/edit_request.dart';
@@ -135,17 +136,30 @@ class FaceEngine {
       );
     }
 
-    final source = img.decodeImage(await File(inputPath).readAsBytes());
+    final sourceBytes = await File(inputPath).readAsBytes();
+    final source = img.decodeImage(sourceBytes);
     if (source == null) {
       return EditResult(
           ok: false, error: 'DECODE_FAILED', duration: sw.elapsed);
     }
 
     final safe = amount.clamp(0.0, 1.0).toDouble();
-    final out = _applyLift(source, faces, safe);
+    // The lift loops over every pixel (plus a sqrt per in-box pixel). On the
+    // UI isolate that ANR-kills the app on hi-res portraits - measured on
+    // device: input dispatch timed out after 10s during brighten (exit-info
+    // reason ANR), freezing the Working dialog until the system killed the
+    // process. Same treatment as PortraitEngine: background isolate.
+    final png = await compute(_applyLiftIsolate, <String, Object>{
+      'source': sourceBytes,
+      'faces': <List<double>>[
+        for (final f in faces)
+          <double>[f.centerX.toDouble(), f.centerY.toDouble(), f.radius],
+      ],
+      'amount': safe,
+    });
 
     final path = nextOutputPath(inputPath, '_faces');
-    await File(path).writeAsBytes(img.encodePng(out), flush: true);
+    await File(path).writeAsBytes(png, flush: true);
 
     return EditResult(
       ok: true,
@@ -154,109 +168,6 @@ class FaceEngine {
       duration: sw.elapsed,
       metadata: {'faces': faces.length.toString()},
     );
-  }
-
-  /// The lift itself, separated from IO so it can be tested without a model.
-  ///
-  /// ## The curve
-  ///
-  /// A gamma lift, not a multiply. Multiplying a shadowed face by 1.4 clips the
-  /// forehead first - the one part that was already correctly exposed - and
-  /// leaves the eyes still dark. Gamma raises the dark end more than the bright
-  /// end, which is the shape of the problem: the face is not uniformly dark, it
-  /// is dark in the shadows and correct in the highlights.
-  ///
-  /// ## The falloff
-  ///
-  /// Each face contributes a weight that is 1 at the centre and reaches 0 at
-  /// [DetectedFace.radius], combined by taking the maximum rather than the sum.
-  /// Summing makes overlapping circles brighter than single ones, so a face next
-  /// to a second person comes out patchy.
-  img.Image _applyLift(
-    img.Image source,
-    List<DetectedFace> faces,
-    double amount,
-  ) {
-    final out = img.Image(
-      width: source.width,
-      height: source.height,
-      numChannels: source.numChannels,
-    );
-
-    // One gamma table: the exponent is fixed for the whole operation, so the
-    // only per-pixel work is the weighted blend between the original and the
-    // lifted value.
-    final gamma = 1.0 / (1.0 + amount * 1.2);
-    final lifted = Uint8List(256);
-    for (var v = 0; v < 256; v++) {
-      lifted[v] =
-          (255.0 * math.pow(v / 255.0, gamma)).round().clamp(0, 255).toInt();
-    }
-
-    // A bounding box over all faces keeps the per-pixel loop off the parts of
-    // the photo no face can reach.
-    var minX = source.width, minY = source.height, maxX = 0, maxY = 0;
-    for (final f in faces) {
-      final r = f.radius.ceil();
-      minX = math.min(minX, f.centerX - r);
-      minY = math.min(minY, f.centerY - r);
-      maxX = math.max(maxX, f.centerX + r);
-      maxY = math.max(maxY, f.centerY + r);
-    }
-    minX = math.max(0, minX);
-    minY = math.max(0, minY);
-    maxX = math.min(source.width, maxX);
-    maxY = math.min(source.height, maxY);
-
-    for (var y = 0; y < source.height; y++) {
-      for (var x = 0; x < source.width; x++) {
-        final p = source.getPixel(x, y);
-
-        var weight = 0.0;
-        if (x >= minX && x <= maxX && y >= minY && y <= maxY) {
-          for (final f in faces) {
-            final dx = x - f.centerX;
-            final dy = y - f.centerY;
-            final r = f.radius;
-            if (r <= 0) continue;
-            final d = math.sqrt(dx * dx + dy * dy) / r;
-            if (d >= 1) continue;
-            // Smoothstep, so the edge of the lift is not a visible circle: a
-            // linear falloff leaves a Mach band where the gradient stops.
-            final t = 1 - d;
-            final w = t * t * (3 - 2 * t);
-            if (w > weight) weight = w;
-          }
-        }
-
-        if (weight <= 0) {
-          out.setPixelRgba(
-            x,
-            y,
-            p.r.toInt(),
-            p.g.toInt(),
-            p.b.toInt(),
-            source.numChannels == 4 ? p.a.toInt() : 255,
-          );
-          continue;
-        }
-
-        final w = weight * amount;
-        final r = p.r.toInt();
-        final g = p.g.toInt();
-        final b = p.b.toInt();
-
-        out.setPixelRgba(
-          x,
-          y,
-          (r + (lifted[r] - r) * w).round().clamp(0, 255).toInt(),
-          (g + (lifted[g] - g) * w).round().clamp(0, 255).toInt(),
-          (b + (lifted[b] - b) * w).round().clamp(0, 255).toInt(),
-          source.numChannels == 4 ? p.a.toInt() : 255,
-        );
-      }
-    }
-    return out;
   }
 
   /// Decodes YuNet's outputs into boxes in source pixels.
@@ -531,4 +442,102 @@ class FaceEngine {
       inputScale: 1.0,
     );
   }
+}
+
+/// The lift itself, for a background isolate. Faces arrive as
+/// `[centerX, centerY, radius]` triples in source pixels.
+///
+/// A gamma lift, not a multiply: multiplying a shadowed face by 1.4 clips
+/// the forehead first (already correctly exposed) and leaves the eyes
+/// dark; gamma raises the dark end more than the bright end. Each face
+/// contributes a weight that is 1 at the centre and 0 at its radius,
+/// combined by maximum (summing makes overlapping circles patchy).
+img.Image _applyLiftTop(
+  img.Image source,
+  List<List<double>> faces,
+  double amount,
+) {
+  final out = img.Image(
+    width: source.width,
+    height: source.height,
+    numChannels: source.numChannels,
+  );
+
+  final gamma = 1.0 / (1.0 + amount * 1.2);
+  final lifted = Uint8List(256);
+  for (var v = 0; v < 256; v++) {
+    lifted[v] =
+        (255.0 * math.pow(v / 255.0, gamma)).round().clamp(0, 255).toInt();
+  }
+
+  var minX = source.width, minY = source.height, maxX = 0, maxY = 0;
+  for (final f in faces) {
+    final r = f[2].ceil();
+    minX = math.min(minX, f[0].toInt() - r);
+    minY = math.min(minY, f[1].toInt() - r);
+    maxX = math.max(maxX, f[0].toInt() + r);
+    maxY = math.max(maxY, f[1].toInt() + r);
+  }
+  minX = math.max(0, minX);
+  minY = math.max(0, minY);
+  maxX = math.min(source.width, maxX);
+  maxY = math.min(source.height, maxY);
+
+  for (var y = 0; y < source.height; y++) {
+    for (var x = 0; x < source.width; x++) {
+      final p = source.getPixel(x, y);
+
+      var weight = 0.0;
+      if (x >= minX && x <= maxX && y >= minY && y <= maxY) {
+        for (final f in faces) {
+          final dx = x - f[0];
+          final dy = y - f[1];
+          final r = f[2];
+          if (r <= 0) continue;
+          final d = math.sqrt(dx * dx + dy * dy) / r;
+          if (d >= 1) continue;
+          // Smoothstep, so the edge of the lift is not a visible circle.
+          final t = 1 - d;
+          final w = t * t * (3 - 2 * t);
+          if (w > weight) weight = w;
+        }
+      }
+
+      if (weight <= 0) {
+        out.setPixelRgba(
+          x,
+          y,
+          p.r.toInt(),
+          p.g.toInt(),
+          p.b.toInt(),
+          source.numChannels == 4 ? p.a.toInt() : 255,
+        );
+        continue;
+      }
+
+      final w = weight * amount;
+      final r = p.r.toInt();
+      final g = p.g.toInt();
+      final b = p.b.toInt();
+
+      out.setPixelRgba(
+        x,
+        y,
+        (r + (lifted[r] - r) * w).round().clamp(0, 255).toInt(),
+        (g + (lifted[g] - g) * w).round().clamp(0, 255).toInt(),
+        (b + (lifted[b] - b) * w).round().clamp(0, 255).toInt(),
+        source.numChannels == 4 ? p.a.toInt() : 255,
+      );
+    }
+  }
+  return out;
+}
+
+/// Isolate entry for the face lift (see FaceEngine.brightenFaces).
+Uint8List _applyLiftIsolate(Map<String, Object> args) {
+  final source = img.decodeImage(args['source']! as Uint8List)!;
+  final faces = (args['faces']! as List<List<double>>);
+  final amount = args['amount']! as double;
+  final out = _applyLiftTop(source, faces, amount);
+  return Uint8List.fromList(img.encodePng(out));
 }
