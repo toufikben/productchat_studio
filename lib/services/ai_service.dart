@@ -250,6 +250,17 @@ class AiService {
   final PortraitEngine _portrait = PortraitEngine();
   final MagicTouchService _magicTouch = MagicTouchService();
 
+  /// True when [path] is a readable image whose alpha is degenerate
+  /// (see [alphaIsDegenerate]). Unreadable files are not degenerate.
+  Future<bool> _alphaDegenerate(String path) async {
+    try {
+      final decoded = img.decodeImage(await File(path).readAsBytes());
+      return decoded != null && alphaIsDegenerate(decoded);
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<EditResult> apply(
     String imagePath,
     EditOp op, {
@@ -294,6 +305,15 @@ class AiService {
             // and the heuristic answered. Falls back to the heuristic only when
             // MODNet is absent, so a partial pack still cuts out something.
             result = await _modnet.removeBg(imagePath);
+            if (result.ok && await _alphaDegenerate(result.outputPath!)) {
+              // MODNet can succeed with an empty matte on product-only
+              // photos (measured: 99.7% transparent on a white bottle on
+              // light concrete - the subject vanished). An empty cut-out
+              // presented as success is worse than the heuristic, so a
+              // degenerate alpha falls through to it exactly like a
+              // missing model does.
+              result = await _border.removeBg(imagePath);
+            }
             if (!result.ok) {
               result = await _border.removeBg(imagePath);
             }

@@ -526,9 +526,13 @@ class GeometryEngine {
               180 /
               math.pi;
 
+      // Sign verified on device: copyRotate's positive angle turns the
+      // image counter-clockwise as viewed, while tiltDegrees is defined as
+      // "clockwise correction needed" - applying it as-is rotated a CCW
+      // fixture further CCW (measured: 8° fixture came out ~20° tilted).
       final rotated = img.copyRotate(
         source,
-        angle: corrected,
+        angle: -corrected,
         interpolation: img.Interpolation.cubic,
       );
 

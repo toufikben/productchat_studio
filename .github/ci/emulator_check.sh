@@ -708,3 +708,4 @@ say "sweep complete"
 # person_cutout compositing moved to a background isolate (ANR fix) - this run verifies it.
 # Retry of the portrait ANR isolate build (previous attempt hit Maven Central 429).
 # brighten_faces pixel lift moved to a background isolate (ANR fix) - this run verifies it.
+# straighten sign + MODNet degenerate-alpha fallback - this run verifies both.

@@ -27,3 +27,25 @@ img.Image flattenOntoWhite(img.Image src) {
   img.fill(bg, color: img.ColorRgb8(255, 255, 255));
   return img.compositeImage(bg, src);
 }
+
+/// True when an RGBA result's alpha is degenerate: essentially nothing is
+/// opaque. MODNet is a portrait-matting graph; on product-only photos it
+/// can return ok=true with an all-transparent matte (measured on device:
+/// 99.7% of pixels below alpha 20 on a white-bottle product shot, the
+/// subject vanishing entirely). Callers fall back to the border heuristic
+/// instead of presenting an empty cut-out as success. Sampled every 8th
+/// pixel so the check itself stays cheap on hi-res inputs. Unreadable or
+/// alpha-less images are not degenerate (nothing to judge).
+bool alphaIsDegenerate(img.Image image) {
+  if (image.numChannels < 4) return false;
+  var opaque = 0;
+  var sampled = 0;
+  for (var y = 0; y < image.height; y += 8) {
+    for (var x = 0; x < image.width; x += 8) {
+      sampled++;
+      if (image.getPixel(x, y).a > 200) opaque++;
+    }
+  }
+  if (sampled == 0) return false;
+  return opaque / sampled < 0.01;
+}
