@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
 import '../../models/edit_request.dart';
@@ -108,7 +110,8 @@ class PortraitEngine {
     }
 
     try {
-      final source = img.decodeImage(await File(inputPath).readAsBytes());
+      final sourceBytes = await File(inputPath).readAsBytes();
+      final source = img.decodeImage(sourceBytes);
       if (source == null) {
         return EditResult(
           ok: false,
@@ -117,48 +120,22 @@ class PortraitEngine {
         );
       }
 
-      // The mask is 256px; the photo is not. Resample to the photo's geometry
-      // so every mask pixel indexes the pixel it was computed from. Cubic
-      // rather than nearest: a nearest-neighbour upscale of a 256px mask puts
-      // visible 16-pixel stair-steps on the silhouette of a 4000px photo.
-      final sized = _resizeMask(mask.mask!, source.width, source.height);
-
       final radius = (feather ??
               math.max(1.0, math.min(source.width, source.height) * 0.004))
           .clamp(0.0, 40.0);
 
-      final out = img.Image(
-        width: source.width,
-        height: source.height,
-        numChannels: 4,
-      );
-
-      for (var y = 0; y < source.height; y++) {
-        for (var x = 0; x < source.width; x++) {
-          final p = source.getPixel(x, y);
-          // The mask is a uint8 image: `.r` is already 0..255. Multiplying by
-          // 255 again saturates the alpha wherever the coverage exceeds 1/255,
-          // which turned every person cut-out into a fully opaque copy of the
-          // photo (measured on the emulator: alpha all 255, zero pixel diff).
-          final a = sized.getPixel(x, y).r.round().clamp(0, 255);
-          out.setPixelRgba(
-            x,
-            y,
-            p.r.round().clamp(0, 255),
-            p.g.round().clamp(0, 255),
-            p.b.round().clamp(0, 255),
-            a,
-          );
-        }
-      }
-
-      // Blur only the alpha, keeping the colour untouched: blurring the RGB of
-      // a transparent pixel pulls the background colour into the edge, which
-      // shows as a grey halo against any new backdrop.
-      final feathered = radius >= 1 ? _blurAlpha(out, radius.round()) : out;
-
+      // The per-pixel composite + alpha blur run in a background isolate.
+      // On the main isolate they ANR the app on hi-res photos: measured on
+      // device, a 1800x1350 portrait took the main thread past the 10s
+      // input-dispatch limit and the system killed the process (exit-info
+      // reason ANR) mid-operation, writing nothing.
+      final png = await compute(_compositeCutoutIsolate, <String, Object>{
+        'source': sourceBytes,
+        'mask': img.encodePng(mask.mask!),
+        'radius': radius.round(),
+      });
       final path = nextOutputPath(inputPath, '_cutout');
-      await File(path).writeAsBytes(img.encodePng(feathered));
+      await File(path).writeAsBytes(png);
 
       return EditResult(
         ok: true,
@@ -202,7 +179,8 @@ class PortraitEngine {
     }
 
     try {
-      final source = img.decodeImage(await File(inputPath).readAsBytes());
+      final sourceBytes = await File(inputPath).readAsBytes();
+      final source = img.decodeImage(sourceBytes);
       if (source == null) {
         return EditResult(
           ok: false,
@@ -211,27 +189,14 @@ class PortraitEngine {
         );
       }
 
-      final sized = _resizeMask(mask.mask!, source.width, source.height);
-
-      // Measure the region before lifting it. Lifting by a fixed amount makes a
-      // well-lit portrait look bleached and a dark one look untouched, because
-      // the same gain is a different fraction of the headroom each one has.
-      var sum = 0.0;
-      var weightSum = 0.0;
-      for (var y = 0; y < source.height; y++) {
-        for (var x = 0; x < source.width; x++) {
-          // `.r` on a uint8 mask is 0..255; coverage is that divided by 255.
-          // Using the raw value here made the measured mean ~255x too large,
-          // the headroom clamped to zero, the gain zero, and the "lift" an
-          // exact copy of the input.
-          final w = sized.getPixel(x, y).r / 255;
-          if (w < 0.05) continue;
-          final p = source.getPixel(x, y);
-          sum += (0.299 * p.r + 0.587 * p.g + 0.114 * p.b) * w;
-          weightSum += w;
-        }
-      }
-      if (weightSum == 0) {
+      // Measure + lift in a background isolate for the same ANR reason as
+      // cutout: two full-frame pixel loops on the main isolate.
+      final png = await compute(_beautyLightIsolate, <String, Object>{
+        'source': sourceBytes,
+        'mask': img.encodePng(mask.mask!),
+        'maxGain': maxGain,
+      });
+      if (png == null) {
         return EditResult(
           ok: false,
           error: 'PORTRAIT_NO_SUBJECT',
@@ -239,48 +204,8 @@ class PortraitEngine {
         );
       }
 
-      // How much headroom the region has, as a fraction of full scale. A face
-      // already at 220/255 has almost none, and forcing the full gain on it
-      // clips the highlights instead of opening the shadows.
-      final mean = sum / weightSum;
-      final headroom = (255 - mean) / 255;
-      final gain = maxGain * headroom.clamp(0.0, 1.0);
-
-      // Gamma below 1 lifts midtones without moving black or white, which is
-      // what "open the shadows" means. A linear multiply would do the same
-      // thing here, but gamma keeps skin tones from shifting hue the way a
-      // per-channel multiply does.
-      final gamma = 1.0 / (1.0 + gain);
-
-      final out = img.Image(
-        width: source.width,
-        height: source.height,
-        numChannels: source.numChannels,
-      );
-
-      for (var y = 0; y < source.height; y++) {
-        for (var x = 0; x < source.width; x++) {
-          final p = source.getPixel(x, y);
-          final w = sized.getPixel(x, y).r / 255;
-          if (w < 0.01) {
-            _copyPixel(source, out, x, y);
-            continue;
-          }
-
-          final r = _lift(p.r.toDouble(), gamma, w);
-          final g = _lift(p.g.toDouble(), gamma, w);
-          final b = _lift(p.b.toDouble(), gamma, w);
-
-          if (out.numChannels >= 4) {
-            out.setPixelRgba(x, y, r, g, b, p.a.round().clamp(0, 255));
-          } else {
-            out.setPixelRgb(x, y, r, g, b);
-          }
-        }
-      }
-
       final path = nextOutputPath(inputPath, '_portrait_light');
-      await File(path).writeAsBytes(img.encodePng(out));
+      await File(path).writeAsBytes(png);
 
       return EditResult(
         ok: true,
@@ -388,76 +313,161 @@ class PortraitEngine {
     return (classes: soft, error: null);
   }
 
-  /// Resamples a single-channel mask to an arbitrary size.
-  img.Image _resizeMask(img.Image mask, int width, int height) {
-    if (mask.width == width && mask.height == height) return mask;
-    return img.copyResize(
-      mask,
-      width: width,
-      height: height,
-      interpolation: img.Interpolation.cubic,
-    );
+}
+
+/// Resamples a single-channel mask to an arbitrary size.
+img.Image _resizeMaskTop(img.Image mask, int width, int height) {
+  if (mask.width == width && mask.height == height) return mask;
+  return img.copyResize(
+    mask,
+    width: width,
+    height: height,
+    interpolation: img.Interpolation.cubic,
+  );
+}
+
+/// Blurs the alpha channel in place, leaving RGB alone.
+img.Image _blurAlphaTop(img.Image source, int radius) {
+  if (radius < 1) return source;
+
+  // Extract alpha as its own greyscale image, blur that, and write it back.
+  // Separable and lossless with respect to colour, which is the point: a
+  // straight gaussian on the RGBA image would smear the background colour
+  // into the edge.
+  final alpha =
+      img.Image(width: source.width, height: source.height, numChannels: 1);
+  for (var y = 0; y < source.height; y++) {
+    for (var x = 0; x < source.width; x++) {
+      final a = source.getPixel(x, y).a.round().clamp(0, 255);
+      alpha.setPixelRgb(x, y, a, 0, 0);
+    }
   }
 
-  /// Blurs the alpha channel in place, leaving RGB alone.
-  img.Image _blurAlpha(img.Image source, int radius) {
-    if (radius < 1) return source;
+  final blurred = img.gaussianBlur(alpha, radius: radius);
 
-    // Extract alpha as its own greyscale image, blur that, and write it back.
-    // Separable and lossless with respect to colour, which is the point: a
-    // straight gaussian on the RGBA image would smear the background colour
-    // into the edge.
-    final alpha =
-        img.Image(width: source.width, height: source.height, numChannels: 1);
-    for (var y = 0; y < source.height; y++) {
-      for (var x = 0; x < source.width; x++) {
-        final a = source.getPixel(x, y).a.round().clamp(0, 255);
-        alpha.setPixelRgb(x, y, a, 0, 0);
+  final out =
+      img.Image(width: source.width, height: source.height, numChannels: 4);
+  for (var y = 0; y < source.height; y++) {
+    for (var x = 0; x < source.width; x++) {
+      final p = source.getPixel(x, y);
+      out.setPixelRgba(
+        x,
+        y,
+        p.r.round().clamp(0, 255),
+        p.g.round().clamp(0, 255),
+        p.b.round().clamp(0, 255),
+        blurred.getPixel(x, y).r.round().clamp(0, 255),
+      );
+    }
+  }
+  return out;
+}
+
+void _copyPixelTop(img.Image from, img.Image to, int x, int y) {
+  final p = from.getPixel(x, y);
+  if (to.numChannels >= 4) {
+    to.setPixelRgba(
+        x,
+        y,
+        p.r.round().clamp(0, 255),
+        p.g.round().clamp(0, 255),
+        p.b.round().clamp(0, 255),
+        p.a.round().clamp(0, 255));
+  } else {
+    to.setPixelRgb(x, y, p.r.round().clamp(0, 255), p.g.round().clamp(0, 255),
+        p.b.round().clamp(0, 255));
+  }
+}
+
+/// Applies the lift to one channel, weighted by mask coverage.
+int _liftTop(double value, double gamma, double weight) {
+  final lifted = math.pow(value.clamp(0.0, 255.0) / 255.0, gamma) * 255.0;
+  // Blend by coverage rather than gating on a threshold: a binary mask puts a
+  // visible line where the cheek meets the background.
+  final blended = value * (1 - weight) + lifted * weight;
+  return blended.round().clamp(0, 255);
+}
+
+/// Cut-out compositing for a background isolate (see PortraitEngine.cutout).
+Uint8List _compositeCutoutIsolate(Map<String, Object> args) {
+  final source =
+      img.decodeImage(args['source']! as Uint8List)!;
+  final mask = img.decodeImage(args['mask']! as Uint8List)!;
+  final radius = args['radius']! as int;
+  final sized = _resizeMaskTop(mask, source.width, source.height);
+  final out = img.Image(
+    width: source.width,
+    height: source.height,
+    numChannels: 4,
+  );
+  for (var y = 0; y < source.height; y++) {
+    for (var x = 0; x < source.width; x++) {
+      final p = source.getPixel(x, y);
+      // The mask is a uint8 image: `.r` is already 0..255.
+      final a = sized.getPixel(x, y).r.round().clamp(0, 255);
+      out.setPixelRgba(
+        x,
+        y,
+        p.r.round().clamp(0, 255),
+        p.g.round().clamp(0, 255),
+        p.b.round().clamp(0, 255),
+        a,
+      );
+    }
+  }
+  // Blur only the alpha, keeping the colour untouched.
+  final feathered = radius >= 1 ? _blurAlphaTop(out, radius) : out;
+  return Uint8List.fromList(img.encodePng(feathered));
+}
+
+/// Face-light measure+lift for a background isolate. Null = no subject.
+Uint8List? _beautyLightIsolate(Map<String, Object> args) {
+  final source = img.decodeImage(args['source']! as Uint8List)!;
+  final mask = img.decodeImage(args['mask']! as Uint8List)!;
+  final maxGain = args['maxGain']! as double;
+  final sized = _resizeMaskTop(mask, source.width, source.height);
+
+  var sum = 0.0;
+  var weightSum = 0.0;
+  for (var y = 0; y < source.height; y++) {
+    for (var x = 0; x < source.width; x++) {
+      // `.r` on a uint8 mask is 0..255; coverage is that divided by 255.
+      final w = sized.getPixel(x, y).r / 255;
+      if (w < 0.05) continue;
+      final p = source.getPixel(x, y);
+      sum += (0.299 * p.r + 0.587 * p.g + 0.114 * p.b) * w;
+      weightSum += w;
+    }
+  }
+  if (weightSum == 0) return null;
+
+  final mean = sum / weightSum;
+  final headroom = (255 - mean) / 255;
+  final gain = maxGain * headroom.clamp(0.0, 1.0);
+  final gamma = 1.0 / (1.0 + gain);
+
+  final out = img.Image(
+    width: source.width,
+    height: source.height,
+    numChannels: source.numChannels,
+  );
+  for (var y = 0; y < source.height; y++) {
+    for (var x = 0; x < source.width; x++) {
+      final p = source.getPixel(x, y);
+      final w = sized.getPixel(x, y).r / 255;
+      if (w < 0.01) {
+        _copyPixelTop(source, out, x, y);
+        continue;
+      }
+      final r = _liftTop(p.r.toDouble(), gamma, w);
+      final g = _liftTop(p.g.toDouble(), gamma, w);
+      final b = _liftTop(p.b.toDouble(), gamma, w);
+      if (out.numChannels >= 4) {
+        out.setPixelRgba(x, y, r, g, b, p.a.round().clamp(0, 255));
+      } else {
+        out.setPixelRgb(x, y, r, g, b);
       }
     }
-
-    final blurred = img.gaussianBlur(alpha, radius: radius);
-
-    final out =
-        img.Image(width: source.width, height: source.height, numChannels: 4);
-    for (var y = 0; y < source.height; y++) {
-      for (var x = 0; x < source.width; x++) {
-        final p = source.getPixel(x, y);
-        out.setPixelRgba(
-          x,
-          y,
-          p.r.round().clamp(0, 255),
-          p.g.round().clamp(0, 255),
-          p.b.round().clamp(0, 255),
-          blurred.getPixel(x, y).r.round().clamp(0, 255),
-        );
-      }
-    }
-    return out;
   }
-
-  void _copyPixel(img.Image from, img.Image to, int x, int y) {
-    final p = from.getPixel(x, y);
-    if (to.numChannels >= 4) {
-      to.setPixelRgba(
-          x,
-          y,
-          p.r.round().clamp(0, 255),
-          p.g.round().clamp(0, 255),
-          p.b.round().clamp(0, 255),
-          p.a.round().clamp(0, 255));
-    } else {
-      to.setPixelRgb(x, y, p.r.round().clamp(0, 255), p.g.round().clamp(0, 255),
-          p.b.round().clamp(0, 255));
-    }
-  }
-
-  /// Applies the lift to one channel, weighted by mask coverage.
-  int _lift(double value, double gamma, double weight) {
-    final lifted = math.pow(value.clamp(0.0, 255.0) / 255.0, gamma) * 255.0;
-    // Blend by coverage rather than gating on a threshold: a binary mask puts a
-    // visible line where the cheek meets the background.
-    final blended = value * (1 - weight) + lifted * weight;
-    return blended.round().clamp(0, 255);
-  }
+  return Uint8List.fromList(img.encodePng(out));
 }
