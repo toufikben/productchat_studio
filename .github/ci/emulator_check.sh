@@ -706,3 +706,4 @@ say "sweep complete"
 # NOTE: this workflow needs the repo PUBLIC (or paid Actions minutes) - a private repo on the free plan fails every job at billing before starting.
 # tap_to_select now unzips via a manual LFH walk (see MagicTouchChannel) - this run verifies it end-to-end.
 # person_cutout compositing moved to a background isolate (ANR fix) - this run verifies it.
+# Retry of the portrait ANR isolate build (previous attempt hit Maven Central 429).
