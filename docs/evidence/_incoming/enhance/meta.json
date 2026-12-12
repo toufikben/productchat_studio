@@ -3,20 +3,20 @@
   "tool": "Enhance",
   "model": "NAFNet",
   "what_a_correct_pair_shows": "detail restored without a halo",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
   "output_suffix": "_enhanced",
   "artifacts": {
-    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000101112_enhanced_1796876598868324.png (51605 B, sha256 2b84be7c57f8f48c)"
+    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101112_enhanced_1797049470960067.png (5475341 B, sha256 69bceb4e3124f3f3)"
   },
   "measured": {
     "before_size": [
-      900,
-      1200
+      1189,
+      1800
     ],
     "after_size": [
-      1800,
-      2400
+      2378,
+      3600
     ],
     "scale": 2.0,
     "alpha": {

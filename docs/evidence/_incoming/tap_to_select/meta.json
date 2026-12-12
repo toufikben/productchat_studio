@@ -3,13 +3,30 @@
   "tool": "Tap to select",
   "model": "MediaPipe Interactive Segmenter (Magic Touch)",
   "what_a_correct_pair_shows": "only the touched object kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
-  "output_suffix": null,
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_tapcut",
   "artifacts": {
-    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": null
+    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101112_tapcut_1797052195683356.png (2008439 B, sha256 93c162655765b08f)"
   },
-  "verdict": "no output file written",
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1189,
+      1800
+    ],
+    "alpha": {
+      "min": 0,
+      "max": 255,
+      "transparent_share": 0.6646,
+      "opaque_share": 0.3253
+    },
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
   "screenshots": {
     "picker": "tap_to_select-picker.png",
     "result": "tap_to_select-result.png"

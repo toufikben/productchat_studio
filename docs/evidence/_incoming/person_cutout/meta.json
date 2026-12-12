@@ -3,30 +3,13 @@
   "tool": "Person cut-out",
   "model": "MediaPipe Selfie Multiclass 256",
   "what_a_correct_pair_shows": "a clean person matte",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
-  "output_suffix": "_cutout",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": null,
   "artifacts": {
-    "before": "1000101110.png (292528 B, sha256 9bb6c90cd91366ff)",
-    "after": "1000101110_cutout_1796902417685892.png (379886 B, sha256 b9421a22a73a2c74)"
+    "before": "1000101345.png (2622876 B, sha256 1da1b29c91c8690e)",
+    "after": null
   },
-  "measured": {
-    "before_size": [
-      768,
-      768
-    ],
-    "after_size": [
-      768,
-      768
-    ],
-    "alpha": {
-      "min": 19,
-      "max": 251,
-      "transparent_share": 0.2925,
-      "opaque_share": 0.0
-    },
-    "mean_abs_diff": 0.0,
-    "changed_share": 0.0
-  },
+  "verdict": "no output file written",
   "screenshots": {
     "picker": "person_cutout-picker.png",
     "result": "person_cutout-result.png"

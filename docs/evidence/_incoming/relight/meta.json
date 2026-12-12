@@ -3,23 +3,23 @@
   "tool": "Relight",
   "model": "Depth-Anything-V2 small + BiRefNet",
   "what_a_correct_pair_shows": "the dark side lifted, the structure kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
   "output_suffix": "_relight",
   "artifacts": {
-    "before": "1000101112.png (11825 B, sha256 cc35efce67862fa9)",
-    "after": "1000101112_relight_1796877003209828.png (123977 B, sha256 5596a566f5cb72a7)"
+    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101112_relight_1797049843101751.png (2066663 B, sha256 45b9240f89803871)"
   },
   "measured": {
     "before_size": [
-      900,
-      1200
+      1189,
+      1800
     ],
     "after_size": [
-      900,
-      1200
+      1189,
+      1800
     ],
-    "mean_abs_diff": 8.54,
-    "changed_share": 0.3826
+    "mean_abs_diff": 16.71,
+    "changed_share": 0.9597
   },
   "screenshots": {
     "picker": "relight-picker.png",

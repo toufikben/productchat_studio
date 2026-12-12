@@ -3,20 +3,20 @@
   "tool": "Upscale true",
   "model": "EDSR x4",
   "what_a_correct_pair_shows": "4x with real detail",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
   "output_suffix": "_x4_faithful",
   "artifacts": {
-    "before": "1000101113.png (6063 B, sha256 ab12e8da273e50eb)",
-    "after": "1000101113_x4_faithful_1796880596026252.png (528554 B, sha256 7d1491ee73ed63dc)"
+    "before": "1000101347.png (156506 B, sha256 0abb515c4eebed4a)",
+    "after": "1000101347_x4_faithful_1797050745302709.png (2433984 B, sha256 4d6b9fffc2064fa6)"
   },
   "measured": {
     "before_size": [
-      300,
-      400
+      297,
+      450
     ],
     "after_size": [
-      1200,
-      1600
+      1188,
+      1800
     ],
     "scale": 4.0,
     "alpha": {

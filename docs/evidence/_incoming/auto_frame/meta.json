@@ -3,22 +3,22 @@
   "tool": "Auto frame",
   "model": "UniSal",
   "what_a_correct_pair_shows": "the crop lands on the subject",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
   "output_suffix": "_framed",
   "artifacts": {
-    "before": "1000101107.png (6075 B, sha256 ff06a756211b1138)",
-    "after": "1000101107_framed_1796876789177112.png (1509 B, sha256 24a8391a590d5131)"
+    "before": "1000101342.png (590577 B, sha256 86c67ddb35c551b5)",
+    "after": "1000101342_framed_1797049655068836.png (502839 B, sha256 cf4936e90b320225)"
   },
   "measured": {
     "before_size": [
-      900,
-      1200
+      1200,
+      1600
     ],
     "after_size": [
-      364,
-      364
+      752,
+      752
     ],
-    "scale": 0.404,
+    "scale": 0.627,
     "mean_abs_diff": null,
     "note": "sizes differ; rescale before comparing"
   },

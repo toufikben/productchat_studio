@@ -3,23 +3,23 @@
   "tool": "Brighten face",
   "model": "YuNet",
   "what_a_correct_pair_shows": "the face lifted, nothing else",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
   "output_suffix": "_faces",
   "artifacts": {
-    "before": "1000101110.png (292528 B, sha256 9bb6c90cd91366ff)",
-    "after": "1000101110_faces_1796877218219132.png (360736 B, sha256 3cc3525ba480baab)"
+    "before": "1000101345.png (2622876 B, sha256 1da1b29c91c8690e)",
+    "after": "1000101345_faces_1797050128517130.png (2939675 B, sha256 c6b7057ccbde9864)"
   },
   "measured": {
     "before_size": [
-      768,
-      768
+      1800,
+      1350
     ],
     "after_size": [
-      768,
-      768
+      1800,
+      1350
     ],
-    "mean_abs_diff": 2.12,
-    "changed_share": 0.0309
+    "mean_abs_diff": 5.49,
+    "changed_share": 0.1613
   },
   "screenshots": {
     "picker": "brighten_face-picker.png",

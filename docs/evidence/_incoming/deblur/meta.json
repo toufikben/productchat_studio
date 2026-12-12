@@ -3,20 +3,20 @@
   "tool": "Deblur",
   "model": "NAFNet",
   "what_a_correct_pair_shows": "shake removed, detail kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, app built by emulator-verify.yml (d662683), installed via adb",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
   "output_suffix": "_sharp",
   "artifacts": {
-    "before": "1000101106.png (35140 B, sha256 58308e19c6c7fffa)",
-    "after": "1000101106_sharp_1796877609642014.png (486358 B, sha256 511b6e04d38c9402)"
+    "before": "1000101341.png (634605 B, sha256 433d652efa32ee5a)",
+    "after": "1000101341_sharp_1797050470847044.png (1349568 B, sha256 670630dc76c5baa9)"
   },
   "measured": {
     "before_size": [
-      900,
-      1200
+      1189,
+      1800
     ],
     "after_size": [
-      900,
-      1200
+      1189,
+      1800
     ],
     "alpha": {
       "min": 255,
@@ -24,8 +24,8 @@
       "transparent_share": 0.0,
       "opaque_share": 1.0
     },
-    "mean_abs_diff": 25.23,
-    "changed_share": 0.2637
+    "mean_abs_diff": 0.94,
+    "changed_share": 0.0061
   },
   "screenshots": {
     "picker": "deblur-picker.png",
