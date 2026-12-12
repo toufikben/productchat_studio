@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/notification_service.dart';
+import '../onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,8 +23,13 @@ class _SplashScreenState extends State<SplashScreen> {
     try {
       await NotificationService.init();
     } catch (_) {}
-    await Future.delayed(const Duration(milliseconds: 1800));
-    if (mounted) context.go('/home');
+    await Future<void>.delayed(const Duration(milliseconds: 1800));
+    if (!mounted) return;
+    // The walkthrough runs once. It used to exist but was unreachable: the
+    // splash always went to `/home`, so a new user met a grid of twenty tools
+    // with no explanation and no privacy answer. Sending them here first is the
+    // whole point of having pages for it.
+    context.go(OnboardingScreen.needsRun() ? '/onboarding' : '/home');
   }
 
   @override
@@ -55,13 +62,13 @@ class _SplashScreenState extends State<SplashScreen> {
                     .scale(duration: 600.ms, curve: Curves.easeOutBack)
                     .fadeIn(),
                 const SizedBox(height: 24),
-                Text('ProductChat Studio',
+                Text(AppLocalizations.of(c).appName,
                         style: Theme.of(c).textTheme.displayLarge)
                     .animate()
                     .fadeIn(delay: 300.ms)
                     .slideY(begin: 0.3),
                 const SizedBox(height: 8),
-                Text('Conversational AI for Product Photos',
+                Text(AppLocalizations.of(c).splashTagline,
                         style: Theme.of(c).textTheme.bodyMedium)
                     .animate()
                     .fadeIn(delay: 500.ms),

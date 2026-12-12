@@ -23,6 +23,12 @@ class PromoCode {
 
 class PromoResult {
   final bool ok;
+
+  /// A stable token, not a sentence: `PROMO_OK`, `PROMO_EMPTY`,
+  /// `PROMO_USED`, `PROMO_INVALID`, `PROMO_EXPIRED`, or `PROMO_OK:<type>:<n>`.
+  ///
+  /// The service has no BuildContext, so it cannot translate. Returning a token
+  /// lets the screen supply the words in the user's language.
   final String message;
   final PromoCode? code;
   const PromoResult({required this.ok, required this.message, this.code});
@@ -64,22 +70,23 @@ class PromoCodeService {
     final normalized = code.trim().toUpperCase();
 
     if (normalized.isEmpty) {
-      return const PromoResult(ok: false, message: 'Enter a code');
+      return const PromoResult(ok: false, message: 'PROMO_EMPTY');
     }
 
-    final used = List<String>.from(Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List);
+    final used = List<String>.from(
+        Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List);
     if (used.contains(normalized)) {
-      return const PromoResult(ok: false, message: 'Code already used');
+      return const PromoResult(ok: false, message: 'PROMO_USED');
     }
 
     final promo = _builtInCodes[normalized];
     if (promo == null) {
-      return const PromoResult(ok: false, message: 'Invalid code');
+      return const PromoResult(ok: false, message: 'PROMO_INVALID');
     }
 
     // ─── فحص الصلاحية ───
     if (promo.expiresAt != null && DateTime.now().isAfter(promo.expiresAt!)) {
-      return const PromoResult(ok: false, message: 'Code expired');
+      return const PromoResult(ok: false, message: 'PROMO_EXPIRED');
     }
 
     // ─── تطبيق المكافأة ───
@@ -107,22 +114,28 @@ class PromoCodeService {
 
     return PromoResult(
       ok: true,
-      message: _successMessage(promo),
+      message: _successToken(promo),
       code: promo,
     );
   }
 
-  String _successMessage(PromoCode promo) {
+  String _successToken(PromoCode promo) {
+    // The reward's size is data the sentence needs, so it travels in the token.
     switch (promo.type) {
-      case 'credits': return '+${promo.value} credits added';
-      case 'free_pro': return 'Pro activated for ${promo.value} days';
-      case 'discount': return '${promo.value}% discount applied';
-      default: return 'Code applied';
+      case 'credits':
+        return 'PROMO_OK:credits:${promo.value}';
+      case 'free_pro':
+        return 'PROMO_OK:free_pro:${promo.value}';
+      case 'discount':
+        return 'PROMO_OK:discount:${promo.value}';
+      default:
+        return 'PROMO_OK';
     }
   }
 
   int getUsedCount() =>
-      (Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List).length;
+      (Hive.box<dynamic>('settings').get(_usedKey, defaultValue: []) as List)
+          .length;
 
   Future<void> clearHistory() async {
     await Hive.box<dynamic>('settings').put(_usedKey, <String>[]);

@@ -1,0 +1,34 @@
+{
+  "feature": "Deblur",
+  "tool": "Deblur",
+  "model": "NAFNet",
+  "what_a_correct_pair_shows": "shake removed, detail kept",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_sharp",
+  "artifacts": {
+    "before": "1000101341.png (634605 B, sha256 433d652efa32ee5a)",
+    "after": "1000101341_sharp_1797050470847044.png (1349568 B, sha256 670630dc76c5baa9)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1189,
+      1800
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": 0.94,
+    "changed_share": 0.0061
+  },
+  "screenshots": {
+    "picker": "deblur-picker.png",
+    "result": "deblur-result.png"
+  }
+}

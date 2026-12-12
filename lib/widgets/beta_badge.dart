@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
+import '../l10n/app_localizations.dart';
+import 'beta_l10n.dart';
 
-/// BetaBadge — شارة "BETA" صغيرة قابلة للنقر.
+/// BetaBadge — small tappable "BETA" tag.
+///
+/// Takes the `FeatureFlags` key rather than a finished sentence: the note shown
+/// when the tag is tapped has to be translated, and translation needs a
+/// BuildContext, which a registry entry cannot hold.
 class BetaBadge extends StatelessWidget {
-  final String? message;
+  final String flagKey;
 
-  const BetaBadge({super.key, this.message});
+  const BetaBadge({super.key, required this.flagKey});
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +26,14 @@ class BetaBadge extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(6),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.bolt, size: 10, color: Colors.white),
-            SizedBox(width: 2),
+            const Icon(Icons.bolt, size: 10, color: Colors.white),
+            const SizedBox(width: 2),
             Text(
-              'BETA',
-              style: TextStyle(
+              AppLocalizations.of(context)?.betaBadge ?? 'BETA',
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 9,
                 fontWeight: FontWeight.w700,
@@ -41,6 +47,7 @@ class BetaBadge extends StatelessWidget {
   }
 
   void _showSheet(BuildContext context) {
+    final t = AppLocalizations.of(context);
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: AppColors.surface,
@@ -77,9 +84,9 @@ class BetaBadge extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Beta Feature',
-              style: TextStyle(
+            Text(
+              t?.betaFeatureTitle ?? 'Beta Feature',
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
@@ -87,7 +94,7 @@ class BetaBadge extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              message ??
+              t?.betaNoteFor(flagKey) ??
                   'This feature is in beta. '
                       'Your feedback helps us improve it.',
               style: const TextStyle(
@@ -109,7 +116,7 @@ class BetaBadge extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text('Got it'),
+                child: Text(t?.betaGotIt ?? 'Got it'),
               ),
             ),
           ],
@@ -119,7 +126,7 @@ class BetaBadge extends StatelessWidget {
   }
 }
 
-/// ComingSoonBadge — شارة "قريباً".
+/// ComingSoonBadge — the "SOON" tag.
 class ComingSoonBadge extends StatelessWidget {
   const ComingSoonBadge({super.key});
 
@@ -131,18 +138,18 @@ class ComingSoonBadge extends StatelessWidget {
         color: AppColors.textTertiary.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(6),
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
+          const Icon(
             Icons.schedule,
             size: 10,
             color: AppColors.textTertiary,
           ),
-          SizedBox(width: 2),
+          const SizedBox(width: 2),
           Text(
-            'SOON',
-            style: TextStyle(
+            AppLocalizations.of(context)?.soonBadge ?? 'SOON',
+            style: const TextStyle(
               color: AppColors.textTertiary,
               fontSize: 9,
               fontWeight: FontWeight.w700,

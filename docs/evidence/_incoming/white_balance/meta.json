@@ -1,0 +1,28 @@
+{
+  "feature": "White balance",
+  "tool": "White balance",
+  "model": "none (grey-world estimate)",
+  "what_a_correct_pair_shows": "the colour cast removed, no model run",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_balanced",
+  "artifacts": {
+    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101112_balanced_1797049918360085.png (2124055 B, sha256 ff8201d568b7c257)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1189,
+      1800
+    ],
+    "mean_abs_diff": 5.52,
+    "changed_share": 0.0009
+  },
+  "screenshots": {
+    "picker": "white_balance-picker.png",
+    "result": "white_balance-result.png"
+  }
+}

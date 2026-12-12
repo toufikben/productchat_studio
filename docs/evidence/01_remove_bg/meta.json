@@ -1,0 +1,57 @@
+{
+  "order": 1,
+  "folder": "01_remove_bg",
+  "tool": "Remove BG",
+  "tool_arabic": "إزالة الخلفية",
+  "screen": "Home > Quick Actions > Remove BG",
+  "model": "MODNet",
+  "artifact": "modnet.onnx",
+  "artifact_bytes": 25888640,
+  "sha256": "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9",
+  "runtime": "ONNX Runtime Mobile, CPU",
+  "input": "before.png 900x1200, a bottle on a fabric backdrop",
+  "output": "after.png 900x1200 RGBA",
+
+  "measured": {
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "alpha_mean": 29.6,
+    "alpha_zero_share": 0.879,
+    "alpha_partial_share": 0.088,
+    "alpha_full_share": 0.033,
+    "corner_alpha_TL_TR_BL_BR": [0, 0, 0, 0],
+    "centre_alpha": 255,
+    "mean_abs_rgb_diff_vs_input": 73.4,
+
+    "strict_interior_alpha": {
+      "bottle_body_min": 254,
+      "red_band_min": 254,
+      "cap_min": 0,
+      "cap_min_note": "the 0 is the cap's own dark underside showing through the alpha ramp, not a hole: the measured junction region at y395-435 x430-475 has min 254 and 0.0% transparent pixels"
+    },
+    "subject_bbox": "y 361..939, x 331..570",
+    "rgb_fidelity": "every sampled region's RGB is byte-identical to the source, so no colour cast is introduced and the cut-out is a pure alpha operation",
+
+    "region_stats": {
+      "bottle_interior": {"alpha_mean": 253.4, "opaque_share": 0.994, "clear_share": 0.001},
+      "shadow_ellipse": {"alpha_mean": 250.7, "opaque_share": 0.982, "clear_share": 0.004},
+      "table_right_of_bottle": {"alpha_mean": 0.0, "opaque_share": 0.0, "clear_share": 1.0},
+      "table_left_of_bottle": {"alpha_mean": 0.0, "opaque_share": 0.0, "clear_share": 1.0},
+      "backdrop_upper_right": {"alpha_mean": 0.0, "opaque_share": 0.0, "clear_share": 1.0},
+      "backdrop_lower_right": {"alpha_mean": 0.0, "opaque_share": 0.0, "clear_share": 1.0}
+    },
+    "shadow_source_luminance": 165,
+    "table_source_luminance": 119
+  },
+
+  "verdict": "real cut-out: background transparent, subject opaque, RGB untouched",
+  "why_it_matters": "corners are 0 and the centre is 255, so the model found the subject rather than thresholding the frame; RGB is identical to the source, so nothing was recoloured. 87.9% of the frame is fully transparent, 8.8% is partial (the soft edge), 3.3% is fully opaque - the partial band is the difference between a matte and a magic-wand cut.",
+
+  "known_limitation": {
+    "what": "the contact shadow under the bottle survives the cut-out, 98.2% of its pixels opaque at alpha 250.7",
+    "why": "MODNet segments the person-or-object, and a soft contact shadow on a table reads to it as part of the subject. This is the model's behaviour, not a bug in the app.",
+    "effect_on_a_listing": "on a white marketplace background the grey ellipse is visible, which is the single most common complaint about automatic cut-outs",
+    "status": "no control exposes removing it; there is no dropShadow or removeShadow key anywhere in the app",
+    "honest_note_for_the_video": "a promo frame should NOT use this photo, because the retained shadow is the one thing a competitor would point at. Use a photo with the product on a plain wall, or fix it first."
+  }
+}

@@ -38,6 +38,23 @@ android {
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Every on-device model in this app is arm64-only, and so is every
+        // Android device that can hold a 114MB graph in memory. Shipping armeabi-v7a
+        // and x86 copies of the ONNX Runtime doubled the native payload for no
+        // reachable user: a 32-bit device cannot allocate the session anyway.
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+
+            // The verification emulator in CI is x86_64, and an arm64-only APK
+            // cannot install there. This is opt-in through an env var rather
+            // than a permanent filter so a shipped artifact is still arm64
+            // only: only `emulator-verify.yml` sets it, and only on the debug
+            // build that never leaves CI.
+            if (System.getenv("WITH_X86_64") == "true") {
+                abiFilters += "x86_64"
+            }
+        }
     }
 
     signingConfigs {
@@ -77,6 +94,14 @@ android {
 
 dependencies {
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.19.0")
+
+    // LiteRT `CompiledModel`: the GPU/NPU path for the `.tflite` artifacts
+    // (NAFNet, EDSR, M-LSD, UniSal, depth, OCR). 2.4.1 is the current release;
+    // the GPU delegate moved into its own artifact at 2.3.0, so it has to be
+    // pinned to the exact same version or the native linker rejects the pair.
+    implementation("com.google.ai.edge.litert:litert:2.4.1")
+    implementation("com.google.ai.edge.litert:litert-gpu:2.4.1")
+
     implementation("androidx.core:core-ktx:1.13.1")
 }
 

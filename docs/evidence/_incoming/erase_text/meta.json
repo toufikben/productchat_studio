@@ -1,0 +1,34 @@
+{
+  "feature": "Erase text",
+  "tool": "Erase text",
+  "model": "PP-OCRv5 det + MI-GAN",
+  "what_a_correct_pair_shows": "the letters gone, the packaging intact",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_migan",
+  "artifacts": {
+    "before": "1000101348.png (3775204 B, sha256 688bfa31bb7cd65d)",
+    "after": "1000101348_migan.png (2848871 B, sha256 7a9bf0ae8a8134f6)"
+  },
+  "measured": {
+    "before_size": [
+      1350,
+      1800
+    ],
+    "after_size": [
+      1350,
+      1800
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": 25.54,
+    "changed_share": 0.2745
+  },
+  "screenshots": {
+    "picker": "erase_text-picker.png",
+    "result": "erase_text-result.png"
+  }
+}

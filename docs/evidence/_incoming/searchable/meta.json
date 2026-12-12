@@ -1,0 +1,28 @@
+{
+  "feature": "Searchable image",
+  "tool": "Searchable image",
+  "model": "PP-OCRv5 det + rec + MI-GAN",
+  "what_a_correct_pair_shows": "the text kept as searchable data and painted out",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_searchable",
+  "artifacts": {
+    "before": "1000101348.png (3775204 B, sha256 688bfa31bb7cd65d)",
+    "after": "1000101348_searchable_1797051234777608.png (3793123 B, sha256 e08244b1af1cb44a)"
+  },
+  "measured": {
+    "before_size": [
+      1350,
+      1800
+    ],
+    "after_size": [
+      1350,
+      1800
+    ],
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
+  "screenshots": {
+    "picker": "searchable-picker.png",
+    "result": "searchable-result.png"
+  }
+}

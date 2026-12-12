@@ -1,0 +1,13 @@
+{
+  "product.png": "real_product_sunscreen.jpg (Wikimedia Commons, full res)",
+  "text_label.png": "real_label_coffee.jpg (Wikimedia Commons, full res)",
+  "dark.png": "real_perfume_dark.jpg (Wikimedia Commons, full res, unmodified except resize)",
+  "blur.png": "gaussian blur of product.png",
+  "tilted.png": "product.png rotated 8 degrees",
+  "small.png": "product.png downscaled (upscale input)",
+  "corner.png": "product.png placed top-left on sampled concrete tone",
+  "persp.png": "keystone warp of real_label_coffee.jpg",
+  "person.png": "real_person_woman.jpg (Wikimedia Commons, full res)",
+  "watch.png": "real_watch.jpg (Wikimedia Commons, full res)",
+  "cutout.png": "MODNet (app artifact modnet.onnx) run locally on product photo"
+}

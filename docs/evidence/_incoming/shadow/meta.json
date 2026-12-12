@@ -1,0 +1,34 @@
+{
+  "feature": "Shadow",
+  "tool": "Shadow",
+  "model": "Depth-Anything-V2 small",
+  "what_a_correct_pair_shows": "a grounded contact shadow under the product",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_shadow",
+  "artifacts": {
+    "before": "1000101343.png (770378 B, sha256 91363d4a0a8c6344)",
+    "after": "1000101343_shadow_1797049740649953.png (165584 B, sha256 12e780d4bcdb8437)"
+  },
+  "measured": {
+    "before_size": [
+      676,
+      1024
+    ],
+    "after_size": [
+      676,
+      1024
+    ],
+    "alpha": {
+      "min": 0,
+      "max": 255,
+      "transparent_share": 0.9202,
+      "opaque_share": 0.0001
+    },
+    "mean_abs_diff": 134.1,
+    "changed_share": 0.9212
+  },
+  "screenshots": {
+    "picker": "shadow-picker.png",
+    "result": "shadow-result.png"
+  }
+}

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'theme.dart';
+import '../l10n/app_localizations.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/home/home_screen.dart';
@@ -10,7 +11,11 @@ import '../features/chat/chat_screen.dart';
 import '../features/chat/chat_studio_screen.dart';
 import '../features/chat/chat_history_screen.dart';
 import '../features/editor/editor_screen.dart';
+import '../features/editor/backdrop_screen.dart';
 import '../features/editor/mask_painter_screen.dart';
+import '../features/editor/tap_to_select_screen.dart';
+import '../features/editor/publish_screen.dart';
+import '../features/editor/extend_screen.dart';
 import '../features/editor/presets_screen.dart';
 import '../features/editor/filters_screen.dart';
 import '../features/editor/compare_screen.dart';
@@ -69,7 +74,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/editor',
         builder: (_, s) => EditorScreen(
-          imagePath: _stringExtra(s.extra) ?? _stringExtra(s.uri.queryParameters['imagePath']),
+          imagePath: _stringExtra(s.extra) ??
+              _stringExtra(s.uri.queryParameters['imagePath']),
         ),
       ),
       GoRoute(
@@ -77,8 +83,52 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) {
           final path = _stringExtra(s.extra);
           return path == null
-              ? const _InvalidRouteScreen(message: 'An image is required.')
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : MaskPainterScreen(imagePath: path);
+        },
+      ),
+      // Replace background collects a colour choice, so it opens on the photo
+      // rather than running from a tile.
+      GoRoute(
+        path: '/backdrop',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : BackdropScreen(imagePath: path);
+        },
+      ),
+      // Tap to select needs the photo before it opens: the gesture it collects
+      // is meaningless without one.
+      GoRoute(
+        path: '/tap-select',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : TapToSelectScreen(imagePath: path);
+        },
+      ),
+      // Preparing a listing needs the photo, because the marketplace choice
+      // determines how that photo is reshaped.
+      GoRoute(
+        path: '/publish',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : PublishScreen(imagePath: path);
+        },
+      ),
+      // Extending the canvas needs the photo twice over: its size determines
+      // every plan the screen offers.
+      GoRoute(
+        path: '/extend',
+        builder: (_, s) {
+          final path = _stringExtra(s.extra);
+          return path == null
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
+              : ExtendScreen(imagePath: path);
         },
       ),
       GoRoute(path: '/presets', builder: (_, __) => const PresetsScreen()),
@@ -87,7 +137,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) {
           final path = _stringExtra(s.extra);
           return path == null
-              ? const _InvalidRouteScreen(message: 'An image is required.')
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : FiltersScreen(imagePath: path);
         },
       ),
@@ -98,7 +148,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           final before = args?['before'];
           final after = args?['after'];
           if (before == null || after == null) {
-            return const _InvalidRouteScreen(message: 'Comparison images are required.');
+            return const _InvalidRouteScreen(
+                message: 'ROUTE_COMPARISON_REQUIRED');
           }
           return CompareScreen(
             beforePath: before,
@@ -113,7 +164,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) {
           final path = _stringExtra(s.extra);
           return path == null
-              ? const _InvalidRouteScreen(message: 'An image is required.')
+              ? const _InvalidRouteScreen(message: 'ROUTE_IMAGE_REQUIRED')
               : AIDescriptionScreen(imagePath: path);
         },
       ),
@@ -185,11 +236,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           children: [
             const Icon(Icons.error_outline, size: 64, color: AppColors.danger),
             const SizedBox(height: 16),
-            Text('Page not found', style: Theme.of(c).textTheme.titleLarge),
+            Text(AppLocalizations.of(c)?.routePageNotFound ?? 'Page not found',
+                style: Theme.of(c).textTheme.titleLarge),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => c.go('/home'),
-              child: const Text('Go Home'),
+              child: Text(AppLocalizations.of(c)?.routeGoHome ?? 'Go Home'),
             ),
           ],
         ),
@@ -198,7 +250,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-String? _stringExtra(Object? extra) => extra is String && extra.trim().isNotEmpty ? extra : null;
+String? _stringExtra(Object? extra) =>
+    extra is String && extra.trim().isNotEmpty ? extra : null;
 
 Map<String, String>? _stringMapExtra(Object? extra) {
   if (extra is! Map) return null;
@@ -215,9 +268,30 @@ class _InvalidRouteScreen extends StatelessWidget {
   final String message;
   const _InvalidRouteScreen({required this.message});
 
+  /// Resolves the route's token into the user's language.
+  ///
+  /// The route table writes `ROUTE_IMAGE_REQUIRED`, not a sentence: a builder
+  /// in the route table has no BuildContext, so a finished string there could
+  /// never be translated. Anything that is not a known token passes through
+  /// unchanged, so a route added later with a real message still renders.
+  String _resolve(BuildContext context, String token) {
+    final t = AppLocalizations.of(context);
+    if (t == null) return token;
+    switch (token) {
+      case 'ROUTE_IMAGE_REQUIRED':
+        return t.routeImageRequired;
+      case 'ROUTE_COMPARISON_REQUIRED':
+        return t.routeComparisonRequired;
+      default:
+        return token;
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Unable to open')),
-        body: Center(child: Text(message)),
+        appBar: AppBar(
+            title: Text(AppLocalizations.of(context)?.routeUnableToOpen ??
+                'Unable to open')),
+        body: Center(child: Text(_resolve(context, message))),
       );
 }

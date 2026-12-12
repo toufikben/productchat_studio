@@ -18,18 +18,15 @@ enum FeatureTier { stable, beta, comingSoon, disabled }
 class FeatureFlag {
   final String key;
   final FeatureTier tier;
-  final String? betaMessage;
   final DateTime? expectedRelease;
 
   const FeatureFlag({
     required this.key,
     required this.tier,
-    this.betaMessage,
     this.expectedRelease,
   });
 
-  bool get isEnabled =>
-      tier == FeatureTier.stable || tier == FeatureTier.beta;
+  bool get isEnabled => tier == FeatureTier.stable || tier == FeatureTier.beta;
   bool get isBeta => tier == FeatureTier.beta;
   bool get isComingSoon => tier == FeatureTier.comingSoon;
 }
@@ -37,82 +34,57 @@ class FeatureFlag {
 class FeatureFlags {
   static const Map<String, FeatureFlag> _registry = {
     // ─── ✅ Stable ───
-    'backgroundRemoval': FeatureFlag(
-        key: 'backgroundRemoval', tier: FeatureTier.stable),
-    'basicEnhance':
-        FeatureFlag(key: 'basicEnhance', tier: FeatureTier.stable),
+    'backgroundRemoval':
+        FeatureFlag(key: 'backgroundRemoval', tier: FeatureTier.stable),
+    'basicEnhance': FeatureFlag(key: 'basicEnhance', tier: FeatureTier.stable),
     'shadowPresets':
         FeatureFlag(key: 'shadowPresets', tier: FeatureTier.stable),
-    'textEditor':
-        FeatureFlag(key: 'textEditor', tier: FeatureTier.stable),
-    'layerEditor':
-        FeatureFlag(key: 'layerEditor', tier: FeatureTier.stable),
+    'textEditor': FeatureFlag(key: 'textEditor', tier: FeatureTier.stable),
+    'layerEditor': FeatureFlag(key: 'layerEditor', tier: FeatureTier.stable),
     'export': FeatureFlag(key: 'export', tier: FeatureTier.stable),
     'history': FeatureFlag(key: 'history', tier: FeatureTier.stable),
     'billing': FeatureFlag(key: 'billing', tier: FeatureTier.stable),
-    'modelCenter':
-        FeatureFlag(key: 'modelCenter', tier: FeatureTier.stable),
+    'modelCenter': FeatureFlag(key: 'modelCenter', tier: FeatureTier.stable),
     'voiceCommands':
         FeatureFlag(key: 'voiceCommands', tier: FeatureTier.stable),
     'smartAnalysis':
         FeatureFlag(key: 'smartAnalysis', tier: FeatureTier.stable),
     'filters': FeatureFlag(key: 'filters', tier: FeatureTier.stable),
-    'cropRotate':
-        FeatureFlag(key: 'cropRotate', tier: FeatureTier.stable),
+    'cropRotate': FeatureFlag(key: 'cropRotate', tier: FeatureTier.stable),
     'backgroundBlur':
         FeatureFlag(key: 'backgroundBlur', tier: FeatureTier.stable),
-    'zipExport':
-        FeatureFlag(key: 'zipExport', tier: FeatureTier.stable),
+    'zipExport': FeatureFlag(key: 'zipExport', tier: FeatureTier.stable),
     'exif': FeatureFlag(key: 'exif', tier: FeatureTier.stable),
-    'watermark':
-        FeatureFlag(key: 'watermark', tier: FeatureTier.stable),
-    'chatStudio':
-        FeatureFlag(key: 'chatStudio', tier: FeatureTier.stable),
+    'watermark': FeatureFlag(key: 'watermark', tier: FeatureTier.stable),
+    'chatStudio': FeatureFlag(key: 'chatStudio', tier: FeatureTier.stable),
     'floatingNavBar':
         FeatureFlag(key: 'floatingNavBar', tier: FeatureTier.stable),
     // Fix H5: compliance كانت مفقودة من _registry تماماً.
     // ComplianceService مكتمل والشاشة موجودة في الـ router;
     // تسجيلها هنا كـ stable يجعل FeatureFlags.compliance يُعيد true.
-    'compliance':
-        FeatureFlag(key: 'compliance', tier: FeatureTier.stable),
-    'promoCode':
-        FeatureFlag(key: 'promoCode', tier: FeatureTier.stable),
+    'compliance': FeatureFlag(key: 'compliance', tier: FeatureTier.stable),
+    'promoCode': FeatureFlag(key: 'promoCode', tier: FeatureTier.stable),
 
     // ─── ⚡ Beta ───
-    'miGan': FeatureFlag(
-        key: 'miGan',
-        tier: FeatureTier.beta,
-        betaMessage: 'First use requires ~80MB model download'),
-    'lamaInpaint': FeatureFlag(
-        key: 'lamaInpaint',
-        tier: FeatureTier.beta,
-        betaMessage: 'First use requires ~105MB model download'),
-    'realEsrgan': FeatureFlag(
-        key: 'realEsrgan',
-        tier: FeatureTier.beta,
-        betaMessage: 'First use requires ~64MB model download'),
-    'batchProcessing': FeatureFlag(
-        key: 'batchProcessing',
-        tier: FeatureTier.beta,
-        betaMessage: 'Beta: batches up to 50 images recommended'),
-    'brandIdentity': FeatureFlag(
-        key: 'brandIdentity',
-        tier: FeatureTier.beta,
-        betaMessage: 'Beta — your feedback helps us improve'),
-    'recipesAutomation': FeatureFlag(
-        key: 'recipesAutomation',
-        tier: FeatureTier.beta,
-        betaMessage: 'One-tap recipes — beta quality'),
-    'relightAdvanced': FeatureFlag(
-        key: 'relightAdvanced',
-        tier: FeatureTier.beta,
-        betaMessage: 'Advanced lighting — feedback appreciated'),
+    'miGan': FeatureFlag(key: 'miGan', tier: FeatureTier.beta),
+    // `lamaInpaint` was beta, i.e. enabled, while docs/MODEL_INVENTORY.md
+    // records MI-GAN's runtime as "not pinned" and AI_HANDOFF.md says to keep
+    // it disabled until the commercial question is settled. LaMa is also the
+    // one model whose Places2 provenance is unresolved. Disabled, not beta.
+    'lamaInpaint': FeatureFlag(key: 'lamaInpaint', tier: FeatureTier.disabled),
+    'realEsrgan': FeatureFlag(key: 'realEsrgan', tier: FeatureTier.beta),
+    'batchProcessing':
+        FeatureFlag(key: 'batchProcessing', tier: FeatureTier.beta),
+    'brandIdentity': FeatureFlag(key: 'brandIdentity', tier: FeatureTier.beta),
+    'recipesAutomation':
+        FeatureFlag(key: 'recipesAutomation', tier: FeatureTier.beta),
+    'relightAdvanced':
+        FeatureFlag(key: 'relightAdvanced', tier: FeatureTier.beta),
 
     // ─── 🚧 Coming Soon ───
-    'conversationalEdit': FeatureFlag(
-        key: 'conversationalEdit', tier: FeatureTier.comingSoon),
-    'referral':
-        FeatureFlag(key: 'referral', tier: FeatureTier.comingSoon),
+    'conversationalEdit':
+        FeatureFlag(key: 'conversationalEdit', tier: FeatureTier.comingSoon),
+    'referral': FeatureFlag(key: 'referral', tier: FeatureTier.comingSoon),
     'marketplace':
         FeatureFlag(key: 'marketplace', tier: FeatureTier.comingSoon),
   };
@@ -128,14 +100,13 @@ class FeatureFlags {
   }
 
   static FeatureFlag flag(String key) {
-    final base = _registry[key] ??
-        FeatureFlag(key: key, tier: FeatureTier.disabled);
+    final base =
+        _registry[key] ?? FeatureFlag(key: key, tier: FeatureTier.disabled);
     final remoteTierStr = _remoteOverrides[key];
     if (remoteTierStr == null) return base;
     return FeatureFlag(
       key: base.key,
       tier: _tierFromString(remoteTierStr),
-      betaMessage: base.betaMessage,
       expectedRelease: base.expectedRelease,
     );
   }
@@ -177,9 +148,8 @@ class FeatureFlags {
       _registry.values.toList(growable: false);
   static List<FeatureFlag> get betaFeatures =>
       _registry.values.where((f) => f.isBeta).toList(growable: false);
-  static List<FeatureFlag> get comingSoonFeatures => _registry.values
-      .where((f) => f.isComingSoon)
-      .toList(growable: false);
+  static List<FeatureFlag> get comingSoonFeatures =>
+      _registry.values.where((f) => f.isComingSoon).toList(growable: false);
 
   static FeatureTier _tierFromString(String s) {
     switch (s.toLowerCase()) {

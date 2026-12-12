@@ -1,0 +1,29 @@
+{
+  "feature": "Fix angle",
+  "tool": "Fix angle",
+  "model": "M-LSD tiny",
+  "what_a_correct_pair_shows": "the keystone squared up",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_squared",
+  "artifacts": {
+    "before": "1000101346.png (1744643 B, sha256 dcaf631e6f2f8b51)",
+    "after": "1000101346_squared_1797050298110907.png (1594202 B, sha256 a90bc51499332571)"
+  },
+  "measured": {
+    "before_size": [
+      1000,
+      1333
+    ],
+    "after_size": [
+      840,
+      1210
+    ],
+    "scale": 0.84,
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
+  "screenshots": {
+    "picker": "fix_angle-picker.png",
+    "result": "fix_angle-result.png"
+  }
+}

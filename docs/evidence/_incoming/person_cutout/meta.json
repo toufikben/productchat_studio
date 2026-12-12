@@ -1,0 +1,17 @@
+{
+  "feature": "Person cut-out",
+  "tool": "Person cut-out",
+  "model": "MediaPipe Selfie Multiclass 256",
+  "what_a_correct_pair_shows": "a clean person matte",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": null,
+  "artifacts": {
+    "before": "1000101345.png (2622876 B, sha256 1da1b29c91c8690e)",
+    "after": null
+  },
+  "verdict": "no output file written",
+  "screenshots": {
+    "picker": "person_cutout-picker.png",
+    "result": "person_cutout-result.png"
+  }
+}

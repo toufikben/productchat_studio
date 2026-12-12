@@ -1,4 +1,4 @@
-name: Quality Check
+﻿name: Quality Check
 
 on:
   pull_request:
@@ -49,15 +49,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          COUNT=$(
-            grep -rn "print(" lib/ --include='*.dart' \
-              | grep -v "avoid_print" \
-              | wc -l || true
+          # Match a *bare* `print(` call only. The previous pattern was the
+          # substring `print(`, which also matched `debugPrint(` (the
+          # Flutter-sanctioned logger this app uses for every non-fatal init
+          # failure) and `PurchaseSecurity.fingerprint(` — so the gate failed on
+          # correct code and could never pass. Requiring a non-identifier
+          # character before `print(` and excluding the `debugPrint`/`fingerprint`
+          # spellings keeps the check honest: a real stray `print(` still fails.
+          MATCHES=$(
+            grep -rnE '(^|[^A-Za-z0-9_$.])print\(' lib/ --include='*.dart' \
+              | grep -v 'avoid_print' || true
           )
 
+          COUNT=$(printf '%s\n' "$MATCHES" | grep -c . || true)
           echo "Debug prints found: $COUNT"
 
           if [ "$COUNT" -gt 0 ]; then
+            echo "$MATCHES"
             echo "::error::Debug print statements found: $COUNT"
             exit 1
           fi

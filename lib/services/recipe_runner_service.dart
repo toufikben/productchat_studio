@@ -1,18 +1,16 @@
 import '../models/recipe.dart';
-import 'ai_service.dart' hide ExportService;
-import 'ai/relight_service.dart';
-import 'ai/colorize_service.dart';
+import 'ai_service.dart';
+import 'ai/lighting_engine.dart';
 import 'compliance_service.dart';
 import 'watermark_service.dart';
 
 /// RecipeRunnerService — ينفذ سلسلة عمليات Recipe بالكامل.
 class RecipeRunnerService {
   final _border = BorderCutService();
-  final _shadow = ShadowService();
+  final _lighting = LightingEngine();
   final _enhance = BasicEnhanceService();
-  final _relight = RelightService();
-  final _colorize = ColorizeService();
-  final _export = ExportService();
+
+  final _export = ComplianceExportService();
   final _watermark = WatermarkService();
 
   Future<RecipeResult> run(
@@ -46,7 +44,7 @@ class RecipeRunnerService {
       // ─── Step 3: Shadow ───
       if (recipe.steps['shadow'] != null) {
         onProgress?.call('Adding shadow', 0.5);
-        final r = await _shadow.addShadow(
+        final r = await _lighting.shadow(
           currentPath,
           type: recipe.steps['shadow'] as String? ?? 'natural',
         );
@@ -57,7 +55,7 @@ class RecipeRunnerService {
       // ─── Step 4: Relight ───
       if (recipe.steps['relight'] != null) {
         onProgress?.call('Relighting', 0.6);
-        final r = await _relight.relight(
+        final r = await _lighting.relight(
           currentPath,
           style: recipe.steps['relight'] as String? ?? 'studio',
         );

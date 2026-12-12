@@ -1,0 +1,35 @@
+{
+  "feature": "Extend canvas",
+  "tool": "Extend canvas",
+  "model": "MI-GAN + software padding",
+  "what_a_correct_pair_shows": "the canvas grown with generated margins",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_extend",
+  "artifacts": {
+    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101112_extend_1797052752854777.png (2369599 B, sha256 27944d9409e5c6fb)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1440,
+      1800
+    ],
+    "scale": 1.211,
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
+  "screenshots": {
+    "picker": "extend-picker.png",
+    "result": "extend-result.png"
+  }
+}

@@ -6,6 +6,7 @@ import 'package:productchat_studio/services/batch_service.dart';
 import 'package:productchat_studio/services/memory_policy.dart';
 import 'package:productchat_studio/services/history_service.dart';
 import 'package:productchat_studio/services/storage_service.dart';
+import 'package:productchat_studio/services/error_messages.dart';
 import 'package:productchat_studio/services/smart_product_photo_engine.dart';
 import 'package:productchat_studio/models/edit_result.dart';
 
@@ -16,7 +17,10 @@ void main() {
         await SmartProductPhotoEngine().run('/tmp/does-not-exist.png');
     expect(result.ok, isFalse);
     expect(result.completedSteps, isEmpty);
-    expect(result.error, contains('not found'));
+    // The engine reports a token, not a sentence: the sentence is built in the
+    // reader's language further up. Asserting on English here is what let a
+    // hard-coded sentence sit in the pipeline in the first place.
+    expect(classifyError(result.error).kind, ErrorKind.smartNoInput);
   });
 
   test('planner produces a deterministic plan for clean and complex fixtures',

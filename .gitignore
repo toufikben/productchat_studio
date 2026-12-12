@@ -90,3 +90,13 @@ key.properties
 *.iws
 .vscode/*
 !.vscode/settings.json
+
+commitmsg.txt
+
+# Downloaded build artifacts: a debug APK is ~240 MB, over GitHub's 100 MB
+# file limit, so committing one makes every later push fail.
+/apk/
+*.apk
+
+# Scratch commit message file
+commitmsg.txt

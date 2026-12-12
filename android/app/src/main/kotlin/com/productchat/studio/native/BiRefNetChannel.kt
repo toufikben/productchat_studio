@@ -72,16 +72,24 @@ class BiRefNetChannel(
             val options = OrtSession.SessionOptions().apply {
                 setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceAtMost(4))
                 setInterOpNumThreads(1)
-                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                // BASIC_OPT, not ALL_OPT: this is the largest graph in the app
+                // (114MB fp16) and full optimisation materialises it several
+                // times over at load. On the 4GB CI emulator the process died
+                // outright during the backdrop cut-out (launcher on screen, no
+                // error surface) - consistent with the optimiser arena being
+                // killed, not with an inference exception, which this code
+                // catches and reports. MODNet (25MB) keeps ALL_OPT; it is
+                // proven on both device classes.
+                setOptimizationLevel(OrtSession.SessionOptions.OptLevel.BASIC_OPT)
                 try {
                     addConfigEntry("session.intra_op.allow_spinning", "0")
                 } catch (_: Throwable) {
                 }
-                try {
-                    addNnapi()
-                } catch (t: Throwable) {
-                    Log.w(TAG, "NNAPI unavailable; using CPU", t)
-                }
+                // No NNAPI EP here. The graph is fp16, which NNAPI does not
+                // execute, so the EP only adds a second compile attempt and a
+                // partitioning fallback; on the emulator its reference driver
+                // is a CPU with extra steps. MODNet keeps NNAPI (fp32 graph,
+                // proven working).
             }
 
             synchronized(lock) {
@@ -210,6 +218,15 @@ class BiRefNetChannel(
         }
     }
 
+    /**
+     * Background removal.
+     *
+     * The ONNX session, the 1024x1024 pre-processing and the PNG encode all run
+     * on a worker thread. Running them on the MethodChannel thread blocked the
+     * platform UI thread for the whole inference and froze the app on its most
+     * used action. Every callback is posted back to the main looper because
+     * MethodChannel.Result is only safe to touch from there.
+     */
     private fun handleRemoveBg(call: MethodCall, result: MethodChannel.Result) {
         val path = call.argument<String>("path")
         if (path.isNullOrBlank()) {
@@ -222,58 +239,79 @@ class BiRefNetChannel(
             return
         }
 
-        var image: Bitmap? = null
-        var output: Bitmap? = null
-        try {
-            image = decodeBitmap(path)
-                ?: run {
-                    result.error("DECODE_FAILED", "Unable to decode input image", null)
-                    return
+        Thread {
+            var image: Bitmap? = null
+            var output: Bitmap? = null
+            try {
+                val source = decodeBitmap(path)
+                if (source == null) {
+                    postError(result, "DECODE_FAILED", "Unable to decode input image")
+                    return@Thread
                 }
-            val source = image ?: run {
-                result.error("DECODE_FAILED", "Unable to decode input image", null)
-                return
-            }
-            output = synchronized(lock) { runInference(source) }
-            if (output == null) {
-                result.error("INFERENCE_FAILED", "BiRefNet inference failed", null)
-                return
-            }
+                image = source
 
-            val outputPath =
-                derivedOutputPath(path, "_nobg_${System.currentTimeMillis()}")
-            FileOutputStream(outputPath).use { stream ->
-                if (!output!!.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
-                    result.error("OUTPUT_INVALID", "Unable to encode BiRefNet output", null)
-                    return
+                val processed = synchronized(lock) { runInference(source) }
+                if (processed == null) {
+                    postError(result, "INFERENCE_FAILED", "BiRefNet inference failed")
+                    return@Thread
                 }
-            }
+                output = processed
 
-            val outputFile = File(outputPath)
-            val verified = BitmapFactory.decodeFile(outputPath)
-            val valid = outputFile.exists() && outputFile.length() > 0L &&
-                verified != null && verified.width > 0 && verified.height > 0 && verified.hasAlpha()
-            verified?.recycle()
-            if (!valid) {
-                result.error("OUTPUT_INVALID", "BiRefNet output is invalid", null)
-                return
-            }
+                val outputPath =
+                    derivedOutputPath(path, "_nobg_${System.currentTimeMillis()}")
+                FileOutputStream(outputPath).use { stream ->
+                    if (!processed.compress(Bitmap.CompressFormat.PNG, 100, stream)) {
+                        postError(result, "OUTPUT_INVALID", "Unable to encode BiRefNet output")
+                        return@Thread
+                    }
+                }
 
-            result.success(
-                mapOf(
-                    "ok" to true,
-                    "outputPath" to outputPath,
-                    "width" to output!!.width,
-                    "height" to output!!.height,
-                    "mode" to "birefnet_alpha_matting",
+                val outputFile = File(outputPath)
+                val verified = BitmapFactory.decodeFile(outputPath)
+                val valid = outputFile.exists() && outputFile.length() > 0L &&
+                    verified != null && verified.width > 0 && verified.height > 0 &&
+                    verified.hasAlpha()
+                verified?.recycle()
+                if (!valid) {
+                    postError(result, "OUTPUT_INVALID", "BiRefNet output is invalid")
+                    return@Thread
+                }
+
+                val width = processed.width
+                val height = processed.height
+                postSuccess(
+                    result,
+                    mapOf(
+                        "ok" to true,
+                        "outputPath" to outputPath,
+                        "width" to width,
+                        "height" to height,
+                        "mode" to "birefnet_alpha_matting",
+                    ),
                 )
-            )
-        } catch (t: Throwable) {
-            Log.e(TAG, "BiRefNet removeBg failed", t)
-            result.error("INFERENCE_FAILED", t.message ?: "BiRefNet processing failed", null)
-        } finally {
-            try { image?.recycle() } catch (_: Throwable) { }
-            try { output?.recycle() } catch (_: Throwable) { }
+            } catch (t: Throwable) {
+                Log.e(TAG, "BiRefNet removeBg failed", t)
+                postError(
+                    result,
+                    "INFERENCE_FAILED",
+                    t.message ?: "BiRefNet processing failed",
+                )
+            } finally {
+                try { image?.recycle() } catch (_: Throwable) { }
+                try { output?.recycle() } catch (_: Throwable) { }
+            }
+        }.start()
+    }
+
+    private fun postSuccess(result: MethodChannel.Result, value: Any?) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            result.success(value)
+        }
+    }
+
+    private fun postError(result: MethodChannel.Result, code: String, message: String?) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            result.error(code, message, null)
         }
     }
 

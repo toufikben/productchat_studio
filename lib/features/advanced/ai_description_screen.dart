@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/ai_description_service.dart';
 import '../../widgets/app_widgets.dart';
 
@@ -55,9 +56,10 @@ class _S extends ConsumerState<AIDescriptionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Description'),
+        title: Text(t?.aiDescriptionTitle ?? 'AI Description'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -68,24 +70,27 @@ class _S extends ConsumerState<AIDescriptionScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(child: Text('Error: $_error'))
+              ? Center(
+                  child: Text(
+                      t?.aiDescriptionError('$_error') ?? 'Error: $_error'))
               : _buildResult(),
     );
   }
 
   Widget _buildResult() {
+    final t = AppLocalizations.of(context);
     final r = _result!;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         _Section(
-          title: 'Title',
+          title: t?.aiDescTitleLabel ?? 'Title',
           content: r.title,
           onCopy: () => _copy(r.title),
         ),
         const SizedBox(height: 16),
         _Section(
-          title: 'Description',
+          title: t?.aiDescBodyLabel ?? 'Description',
           content: r.description,
           onCopy: () => _copy(r.description),
         ),
@@ -96,9 +101,12 @@ class _S extends ConsumerState<AIDescriptionScreen> {
           children: [
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => setState(() => _language = _language == 'ar' ? 'en' : 'ar'),
+                onPressed: () =>
+                    setState(() => _language = _language == 'ar' ? 'en' : 'ar'),
                 icon: const Icon(Icons.language),
-                label: Text(_language == 'ar' ? 'Switch to English' : 'التبديل للعربية'),
+                label: Text(_language == 'ar'
+                    ? t?.aiDescSwitchToEnglish ?? 'Switch to English'
+                    : t?.aiDescSwitchToArabic ?? 'Switch to Arabic'),
               ),
             ),
           ],
@@ -109,7 +117,7 @@ class _S extends ConsumerState<AIDescriptionScreen> {
 
   void _copy(String text) {
     Clipboard.setData(ClipboardData(text: text));
-    showSuccessSnack(context, 'Copied');
+    showSuccessSnack(context, AppLocalizations.of(context)?.copied ?? 'Copied');
   }
 }
 
@@ -152,7 +160,8 @@ class _Section extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            SelectableText(content, style: Theme.of(context).textTheme.bodyLarge),
+            SelectableText(content,
+                style: Theme.of(context).textTheme.bodyLarge),
           ],
         ),
       );
@@ -163,33 +172,39 @@ class _TagsSection extends StatelessWidget {
   const _TagsSection({required this.tags});
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('Tags',
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                )),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: tags.map((t) => Chip(
-                    label: Text(t),
-                    backgroundColor: AppColors.primary.withValues(alpha: 0.15),
-                    labelStyle: const TextStyle(color: AppColors.primary),
-                  )).toList(),
-            ),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l?.aiDescTagsLabel ?? 'Tags',
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              )),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: tags
+                .map((t) => Chip(
+                      label: Text(t),
+                      backgroundColor:
+                          AppColors.primary.withValues(alpha: 0.15),
+                      labelStyle: const TextStyle(color: AppColors.primary),
+                    ))
+                .toList(),
+          ),
+        ],
+      ),
+    );
+  }
 }

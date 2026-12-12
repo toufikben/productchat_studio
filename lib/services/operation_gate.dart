@@ -1,0 +1,283 @@
+import 'dart:io';
+
+import '../core/constants.dart';
+import '../models/edit_request.dart';
+import 'ai_service.dart';
+import 'billing_service.dart';
+import 'free_watermark_service.dart';
+import 'png_metadata.dart';
+
+/// Gate refusal tokens.
+///
+/// The gate has no BuildContext, so it cannot translate. These are resolved by
+/// `error_l10n.dart` in the UI layer; `classifyError` recognises them so a
+/// caller that routes a block reason through the normal error path still gets a
+/// translated sentence rather than a token on screen.
+const gateProRequired = 'GATE_PRO_REQUIRED';
+const gateQuotaExhausted = 'GATE_QUOTA_EXHAUSTED';
+const gateCredits = 'GATE_CREDITS';
+
+/// Failures that happen during the operation rather than before it.
+const gateWatermarkFailed = 'GATE_WATERMARK_FAILED';
+const gateCreditsMoved = 'GATE_CREDITS_MOVED';
+const gateQuotaRace = 'GATE_QUOTA_RACE';
+
+/// The one place an operation is charged for.
+///
+/// ## Why this exists
+///
+/// The editor and the chat each had their own copy of the pricing rules, and
+/// they disagreed. The chat let a free user spend *credits* it does not have,
+/// so its gate never fired and the operation failed later with "credits changed
+/// before the operation completed". The editor required Pro for everything
+/// except background removal, which contradicted the "3 free images this month"
+/// counter the paywall and the subscription screen both display. And the
+/// dashboard's seven actions charged nothing at all, because they called
+/// [AiService.apply] directly.
+///
+/// Three implementations of one rule, each wrong in a different direction. This
+/// is the single implementation: decide whether the operation is allowed, run
+/// it, then charge exactly once in the currency the tier uses — the monthly
+/// allowance for Free, credits for Pro.
+///
+/// ## Charging after, not before
+///
+/// The amount charged is the service's own `creditsUsed`, not an estimate.
+/// Pre-charging an estimate and refunding the difference is how a failed
+/// operation ends up costing the user: the refund path runs after an exception
+/// it does not expect. Here a failed operation is never charged, because the
+/// charge is only reached when the result reports success.
+class OperationGate {
+  final BillingService _billing;
+  final FreeWatermarkService _watermark;
+  final AiService _ai;
+
+  OperationGate({
+    BillingService? billing,
+    FreeWatermarkService? watermark,
+    AiService? ai,
+  })  : _billing = billing ?? billingService,
+        _watermark = watermark ?? freeWatermarkService,
+        _ai = ai ?? AiService();
+
+  /// Operations the Free tier cannot reach at all.
+  ///
+  /// These are not "expensive"; they are the ones whose output a free user
+  /// cannot act on meaningfully — a mask-driven edit needs a mask the free tier
+  /// has no tool to draw, and the conversational path is unavailable offline.
+  /// Everything else is limited by the monthly allowance instead.
+  static const proOnlyOps = <EditOp>{
+    EditOp.conversational,
+    EditOp.inpaint,
+  };
+
+  /// What [op] costs in credits for a Pro user.
+  ///
+  /// Kept next to the gate rather than in each screen so a price change cannot
+  /// reach one surface and miss another. Mirrors the services' reported
+  /// `creditsUsed`.
+  static int costOf(EditOp op) => switch (op) {
+        EditOp.removeBg => AppConstants.creditsPerBackgroundFast,
+        EditOp.shadow => AppConstants.creditsPerShadow,
+        EditOp.enhance => AppConstants.creditsPerEnhance,
+        EditOp.relight => AppConstants.creditsPerRelight,
+        EditOp.autoWhiteBalance => AppConstants.creditsPerWhiteBalance,
+        EditOp.inpaint => AppConstants.creditsPerInpaint,
+        EditOp.export => AppConstants.creditsPerExport,
+        EditOp.conversational => AppConstants.creditsPerConversational,
+        EditOp.recipe => AppConstants.creditsPerConversational,
+        EditOp.batch => AppConstants.creditsPerShadow,
+        EditOp.portraitBlur => AppConstants.creditsPerRelight,
+        EditOp.deblur => AppConstants.creditsPerEnhance,
+        EditOp.lowLight => AppConstants.creditsPerShadow,
+        EditOp.upscaleFaithful => AppConstants.creditsPerEnhance * 2,
+        EditOp.upscaleCrisp => AppConstants.creditsPerEnhance * 2,
+        // Reading is cheap — one detector pass, or one recogniser pass per
+        // detected line. Erasing is priced with inpainting because that is what
+        // it does. Searchable export costs what a read costs, because that is
+        // all it adds to the file.
+        EditOp.readLabel => AppConstants.creditsPerShadow,
+        EditOp.removeText => AppConstants.creditsPerInpaint,
+        EditOp.searchableExport => AppConstants.creditsPerShadow,
+        // Geometry is one detector pass plus a resample - the cheapest pair of
+        // operations here, and priced with shadow for the same reason: the work
+        // is a single pass over the picture, not a reconstruction.
+        EditOp.autoStraighten => AppConstants.creditsPerShadow,
+        EditOp.perspectiveFix => AppConstants.creditsPerRelight,
+        // Two 224px MobileNet passes, no resampling of the output - the
+        // cheapest operation here, priced with shadow.
+        EditOp.qualityCheck => AppConstants.creditsPerShadow,
+        // One 256px pass plus a crop - same cost as shadow.
+        EditOp.autoFrame => AppConstants.creditsPerShadow,
+        // One 640px detector pass, then arithmetic on the pixels. The detector
+        // is 256KB and the lift is a lookup table, so this costs what a shadow
+        // costs.
+        EditOp.faceBrighten => AppConstants.creditsPerShadow,
+        // One 256px six-class pass, then a mask resample to the photo's own
+        // size. Priced with the other single-pass operations; the per-pixel
+        // compositing is arithmetic, not another inference.
+        EditOp.portraitCutout => AppConstants.creditsPerShadow,
+        EditOp.beautyLight => AppConstants.creditsPerShadow,
+        // Two 768px graph runs - the encoder and the decoder - then a mask
+        // resample. The most expensive single operation here, priced with the
+        // upscalers rather than with the cheap single-pass ones.
+        EditOp.tapToSelect => AppConstants.creditsPerRelight,
+        // A cut-out plus per-pixel compositing. When the caller already
+        // holds a cut-out it is cheaper, but the price cannot depend on
+        // that without the gate inspecting params, so it is priced for
+        // the common case: the whole job.
+        EditOp.replaceBg =>
+          AppConstants.creditsPerBackgroundPro + AppConstants.creditsPerShadow,
+        // Preparing a listing runs no model: it composites, pads, resamples and
+        // re-encodes. That is a full-image pass per pixel, the same work
+        // `qualityCheck` does, so it is priced with shadow - not at zero, which
+        // the gate reserves for export alone, the one operation that merely
+        // moves bytes.
+        EditOp.publish => AppConstants.creditsPerShadow,
+        // One 1024px inpainting pass over a padded canvas, then a resample. The
+        // graph run is the cost, and it is the same graph object removal uses,
+        // so it is priced the same.
+        EditOp.extendCanvas => AppConstants.creditsPerInpaint,
+      };
+
+  /// The reason [op] is unavailable right now, or null when it is allowed.
+  ///
+  /// Returns a *token*, not a sentence. This gate has no BuildContext, and the
+  /// three sentences it used to return were the ones a Free user saw most often
+  /// in the whole app - every gated tap produced one - in English. The tokens
+  /// are resolved by `error_l10n.dart`, which lives in the UI layer.
+  String? blockReason(EditOp op) {
+    // Development bypass: see [AppConstants.devUnlimited]. Checked here rather
+    // than in the billing services so a single flag disables every gate -
+    // pro-only, quota and credits - without touching production behaviour.
+    if (AppConstants.devUnlimited) return null;
+
+    final isPro = _billing.proService.isPro;
+
+    if (!isPro && proOnlyOps.contains(op)) {
+      return gateProRequired;
+    }
+    if (!isPro) {
+      if (!_billing.freeQuota.canUse()) {
+        return '$gateQuotaExhausted:${AppConstants.freeMonthlyQuota}';
+      }
+      return null;
+    }
+    final cost = costOf(op);
+    if (!_billing.canSpend(cost)) {
+      return gateCredits;
+    }
+    return null;
+  }
+
+  /// Runs [op] if it is allowed, charges for it once, and returns the result.
+  ///
+  /// A Free user's output is watermarked before it is returned, for every
+  /// operation and not just background removal — a free watermark that only
+  /// applies to one tool is not a watermark, it is a reason to use the others.
+  Future<EditResult> run(
+    String imagePath,
+    EditOp op, {
+    Map<String, dynamic> params = const {},
+  }) async {
+    final block = blockReason(op);
+    if (block != null) return EditResult.failure(block);
+
+    // Development bypass: run the operation with no charge and no watermark, so
+    // a verification pass can repeat an operation as often as it needs to. The
+    // real path below is untouched for every build without the flag.
+    if (AppConstants.devUnlimited) {
+      return _ai.apply(imagePath, op, params: params);
+    }
+
+    final isPro = _billing.proService.isPro;
+
+    final result = await _ai.apply(imagePath, op, params: params);
+    if (!result.ok || result.outputPath == null) return result;
+
+    var outputPath = result.outputPath!;
+
+    // A Free user's picture is watermarked; a Free user's *text* is not.
+    //
+    // The watermark decodes its input as an image. A read-label result is a
+    // `.txt` file, so the watermark returned null and the gate reported
+    // "Unable to apply the Free watermark" — which meant reading text simply
+    // did not work on the Free tier, for a tool whose entire output is text.
+    // Watermarking text makes no sense either: the words are the output, and
+    // there is nowhere in them to hide a brand.
+    if (!isPro && op.canWatermark) {
+      final watermarked = await _watermark.apply(outputPath);
+      if (watermarked == null) {
+        return const EditResult.failure(gateWatermarkFailed);
+      }
+      outputPath = watermarked;
+
+      // The watermark re-encoded the picture, so any text the operation had
+      // embedded is gone. Put it back: a searchable export whose words were
+      // dropped by the branding step is a correctly-branded useless file.
+      if (result.metadata.isNotEmpty) {
+        final restored = await _reembed(outputPath, result.metadata);
+        if (restored != null) outputPath = restored;
+      }
+    }
+
+    // Charge only now, with the amount the service actually reports.
+    final charged = isPro
+        ? await _billing.spend(result.creditsUsed)
+        : await _billing.freeQuota.consume();
+    if (!charged) {
+      return EditResult.failure(
+        isPro ? gateCreditsMoved : gateQuotaRace,
+      );
+    }
+
+    // The watermarked copy replaced the raw output; the raw one is an
+    // intermediate the user never sees, and leaving it behind doubles the disk
+    // cost of every free operation.
+    if (outputPath != result.outputPath) {
+      try {
+        await File(result.outputPath!).delete();
+      } catch (_) {
+        // Best effort. A leftover intermediate is not worth failing a
+        // successful edit over.
+      }
+    }
+
+    return EditResult(
+      ok: true,
+      outputPath: outputPath,
+      creditsUsed: isPro ? result.creditsUsed : 0,
+      duration: result.duration,
+      metadata: result.metadata,
+    );
+  }
+
+  /// Re-embeds [metadata] into the PNG at [path].
+  ///
+  /// Returns the same path on success, so the caller can use the result
+  /// uniformly. Returns null when the file cannot be rewritten, leaving the
+  /// watermark in place: branding the file and losing its text is a worse
+  /// outcome than branding it and reporting success, and refusing the whole
+  /// operation because a chunk could not be written would be worse still.
+  Future<String?> _reembed(String path, Map<String, String> metadata) async {
+    try {
+      final file = File(path);
+      if (!await file.exists()) return null;
+      final text = PngMetadata.readText(await file.readAsBytes());
+      // Already present: a Pro result never reaches here, but an operation that
+      // wrote its own chunk and needed no watermark would, and rewriting it
+      // would duplicate every keyword.
+      if (metadata.entries.every((e) => text[e.key] == e.value)) return path;
+
+      final bytes = await file.readAsBytes();
+      var out = bytes;
+      for (final entry in metadata.entries) {
+        out = PngMetadata.withText(out, entry.key, entry.value);
+      }
+      await file.writeAsBytes(out, flush: true);
+      return path;
+    } catch (_) {
+      return null;
+    }
+  }
+}

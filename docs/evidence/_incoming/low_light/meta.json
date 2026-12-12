@@ -1,0 +1,34 @@
+{
+  "feature": "Low light",
+  "tool": "Low light",
+  "model": "CPGA-Net",
+  "what_a_correct_pair_shows": "the dark lifted, noise not amplified",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_lit",
+  "artifacts": {
+    "before": "1000101344.png (1446465 B, sha256 47ac6a97d405af28)",
+    "after": "1000101344_lit_1797050588855363.png (3014702 B, sha256 4a158d1a6cccec87)"
+  },
+  "measured": {
+    "before_size": [
+      1200,
+      1800
+    ],
+    "after_size": [
+      1200,
+      1800
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": 58.07,
+    "changed_share": 0.9993
+  },
+  "screenshots": {
+    "picker": "low_light-picker.png",
+    "result": "low_light-result.png"
+  }
+}

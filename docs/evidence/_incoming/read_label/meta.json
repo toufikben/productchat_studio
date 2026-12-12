@@ -1,0 +1,29 @@
+{
+  "feature": "Read label",
+  "tool": "Read label",
+  "model": "PP-OCRv5 det + rec",
+  "what_a_correct_pair_shows": "the recognised text matches the print",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_text",
+  "artifacts": {
+    "before": "1000101348.png (3775204 B, sha256 688bfa31bb7cd65d)",
+    "after": "1000101348.png (3775204 B, sha256 688bfa31bb7cd65d)"
+  },
+  "recognised_text": "﻿咖啡種\n8\nervings Per Package等包份\nAmount Per Serving每份总\nCalorisalrso\ncGaremem\n% Dally Value每日取值b\nTotalFat总脂防2.5g克\n4%\nSaturatedFat的和2.5g克\nEMIUMQUA\n13%\nTransFat转化脂肪0g/克\nCholestorol胆固醇Omg毫克\n0%\nVegetable Fat(Palm Base)\nSodium钠30mg毫克\n1%\num12\ncCaseanateowb\nroten\nTotalCarbohydrate总碳水化合物15g克\n5%\n48NSA\ncnaanawb\nMakParodcl\nDietaryFibre膳食纤维2g克\n8%\n用化\nSugars糖11g/克\n白酸钠\nNS4S10\ncaN4enwb\n10\n14a\n抗结剂\ncYnaYwb\nProtein蛋白質1g/克\n和即溶啡（12%\n含有微量的牛奶\nVitaminA维他命A\nVitaminC维他命C0%\nm2\ncCalcnamwb\ncanan\nOONOnUmael\n每日摄取值以两干卡路里热量准\nPLEASERECYCLE\n冲調法：DIRECTION：\nHot\nvigorously and serve.\nlced\nandnaw\n熱\n將一包咖啡粉倒入一杯熱沸水中（100毫升）\n用力揽拌后，即可享用·\n冰\n將一包咖啡粉倒入半杯熱沸水中（50毫升）\n加入一茶匙煉奶，攪拌后再加入冰塊，即可享用\nDistributed By/经销商\nMYCAFEARETNGNDRANG\nFomulated & PackedBy\nDAILY RECIPE INDUSTRIE\n4\n(M)SDN.BHD.(651760-M）\nTel604-5889699Fax604-5886199\nwww.coffeetree.com.my\nBestBefore/此日期前最住：\n16072027 L1019\nREDMI NOTE 13 PRO\n2026.03.22 14:26",
+  "measured": {
+    "before_size": [
+      1350,
+      1800
+    ],
+    "after_size": [
+      1350,
+      1800
+    ],
+    "mean_abs_diff": 0.0,
+    "changed_share": 0.0
+  },
+  "screenshots": {
+    "picker": "read_label-picker.png",
+    "result": "read_label-result.png"
+  }
+}
