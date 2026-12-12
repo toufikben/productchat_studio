@@ -3,23 +3,23 @@
   "tool": "Face light",
   "model": "MediaPipe Selfie Multiclass 256",
   "what_a_correct_pair_shows": "the face lit, the body kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs, ANR-isolate build (245fad3/6c23726)",
   "output_suffix": "_portrait_light",
   "artifacts": {
-    "before": "1000101345.png (2622876 B, sha256 1da1b29c91c8690e)",
-    "after": "1000101345_portrait_light_1797052001998762.png (2775652 B, sha256 cd0185c24baa35bf)"
+    "before": "1000101345.png (2601401 B, sha256 d84e8d51a410c995)",
+    "after": "1000101345_portrait_light_1797092788120070.png (2737246 B, sha256 869b32e411dbca5b)"
   },
   "measured": {
     "before_size": [
-      1800,
-      1350
+      1350,
+      1800
     ],
     "after_size": [
-      1800,
-      1350
+      1350,
+      1800
     ],
-    "mean_abs_diff": 3.44,
-    "changed_share": 0.1383
+    "mean_abs_diff": 3.47,
+    "changed_share": 0.1417
   },
   "screenshots": {
     "picker": "face_light-picker.png",

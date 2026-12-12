@@ -1,24 +1,22 @@
 # Incoming captures — physical phone, REAL photographs (primary)
 
-Staged by `tool/ingest_emulator_evidence.py` from the physical-device sweep
+Staged by `tool/ingest_emulator_evidence.py` from physical-device sweeps
 (device IR7X5DJ7KZGEHMS8, arm64) run with **real high-resolution photographs**
-(Wikimedia Commons, CC-licensed — see `docs/evidence/fixtures-real/` and each
-file's provenance there), not synthetic drawings. Every pair's input photo
-was SHA-verified against its fixture byte-for-byte.
+(Wikimedia Commons, CC-licensed — see `docs/evidence/fixtures-real/`), not
+synthetic drawings. Every pair's input photo was SHA-verified.
 
-- 23 of 24 tools wrote outputs.
-- `person_cutout` wrote none: the app ANR-killed mid-operation on the
-  1800px portrait (exit-info reason ANR; main-isolate pixel loops). Fixed by
-  moving compositing to a background isolate (commit 245fad3); phone retest
-  with the new build is pending a stable device window. The emulator pair
-  for this tool (run 48343559075, git history) worked at 768px.
-- `tap_to_select` PASSED on the phone with the manual LFH unzip fix
-  (commit a68ec37) — the .task bundle's 2-byte prefix defeated ZipFile on
-  this Android version while the API 34 emulator tolerated it.
-- `publish` wrote its marketplace JPEG; the in-app verdict was captured
-  this time ("Open in editor" seen).
-- Read-label OCR on the dense bilingual coffee label is noisy at small
-  sizes (honest result; the clean synthetic label read perfectly).
+**24 of 24 tools wrote outputs on the phone.** Notable findings, all fixed
+and re-verified on device:
+- `tap_to_select`: .task bundle has a 2-byte prefix before the first zip
+  header; current-Android ZipFile rejects it and ZipInputStream stops after
+  the first entry. Fixed with a manual LFH walk (a68ec37) — passes on phone.
+- `person_cutout` + `brighten_face`: main-isolate pixel loops ANR-killed
+  the app on hi-res portraits (exit-info ANR). Fixed via background isolates
+  (245fad3, 6c23726) — both pass on the 1350x1800 real portrait, and the
+  user-visible freeze the owner reported was this ANR, now eliminated.
+- `backdrop` uses the standard MODNet cut-out: BiRefNet peaks ~6GB PSS and
+  was LMK-killed on an 8GB emulator (d662683).
 
-The previous synthetic-phone staging is in git history (commit 135586e);
-the emulator staging before it in bd05f32.
+Promotion into numbered folders remains a human decision; `02_portrait_blur`
+carries the phone capture. The emulator staging (run 48343559075) and the
+synthetic-phone staging are in git history (bd05f32, 135586e).
