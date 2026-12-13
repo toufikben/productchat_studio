@@ -711,3 +711,4 @@ say "sweep complete"
 # straighten sign + MODNet degenerate-alpha fallback - this run verifies both.
 # Repo public again for Actions minutes while the straighten/alpha-fallback verification runs.
 # fast tier now runs U2Netp first (MODNet degenerate on products) - this run verifies the chain.
+# U2Netp fast-tier integration build - verifies alpha fallback chain end-to-end.
