@@ -1,0 +1,174 @@
+"""QA gate for between/after evidence pairs.
+
+Every pair must pass mechanical checks before it is staged as evidence:
+  - output exists and is not byte-identical to the input (no-op detection)
+  - alpha ops: opaque coverage in a sane band (degenerate-matte detection
+    catches the MODNet empty-cutout failure directly)
+  - edits: mean abs diff above a floor (a no-op posing as success)
+  - upscale ops: exactly the expected scale factor
+  - read_label: recognised text present and non-trivial
+  - composites with alpha are re-rendered on a checkerboard next to the
+    pair's folder is NOT done here; stats only, previews are separate.
+
+Exit code 1 when any pair FAILs, so this can gate staging/commit.
+
+Usage:
+    python tool/qa_pairs.py docs/evidence/_incoming
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageChops
+
+EXPECTED_SCALE = {"upscale_true": 4.0, "upscale_crisp": 4.0}
+ALPHA_OPS = {"remove_bg", "person_cutout", "tap_to_select", "shadow", "backdrop"}
+
+
+def alpha_stats(img: Image.Image) -> dict:
+    a = img.getchannel("A")
+    hist = a.histogram()
+    total = a.width * a.height
+    return {
+        "opaque_share": hist[255] / total,
+        "clear_share": sum(hist[:20]) / total,
+        "mean": sum(i * c for i, c in enumerate(hist)) / total,
+    }
+
+
+def diff_stats(before: Image.Image, after: Image.Image) -> dict:
+    b = before.convert("RGB")
+    a = after.convert("RGB")
+    if a.size != b.size:
+        a = a.resize(b.size)
+    diff = ImageChops.difference(b, a).convert("L")
+    hist = diff.histogram()
+    total = diff.width * diff.height
+    mean = sum(i * c for i, c in enumerate(hist)) / total
+    changed = sum(c for i, c in enumerate(hist) if i > 8) / total
+    return {"mean_abs_diff": round(mean, 2), "changed_share": round(changed, 4)}
+
+
+def check(tag: str, folder: Path) -> tuple[str, str]:
+    meta_path = folder / "meta.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    before_p = folder / "before.png"
+    afters = sorted(folder.glob("after*.png")) or sorted(folder.glob("after*.jpg"))
+    if not before_p.exists():
+        return "FAIL", "missing before.png"
+    if not afters:
+        return "FAIL", "missing after image"
+
+    before = Image.open(before_p)
+    after = Image.open(afters[0])
+
+    if tag in EXPECTED_SCALE:
+        scale = after.size[0] / max(1, before.size[0])
+        if abs(scale - EXPECTED_SCALE[tag]) > 0.05:
+            return "FAIL", f"scale {scale:.2f} != {EXPECTED_SCALE[tag]}"
+        return "PASS", f"scale {scale:.1f}x"
+
+    if tag == "quality":
+        # By design the output is a pixel-identical copy; the two NIMA
+        # scores travel in EditResult metadata, not in the file. Existence
+        # of the annotated copy is the producible evidence here.
+        return "PASS", "annotated copy written (scores in metadata)"
+
+    if tag == "searchable":
+        # By design: pixels unchanged, recognised text embedded as a PNG
+        # text chunk (Description). Verify the chunk, not the pixels.
+        raw = (folder / afters[0].name).read_bytes()
+        text = ""
+        i = 8
+        while i + 12 <= len(raw):
+            import struct as _st
+            length = _st.unpack(">I", raw[i:i + 4])[0]
+            ctype = raw[i + 4:i + 8].decode("ascii", "replace")
+            chunk = raw[i + 8:i + 8 + length]
+            if ctype == "tEXt" and b"\x00" in chunk:
+                k, v = chunk.split(b"\x00", 1)
+                if k.decode("ascii", "replace") == "Description":
+                    text = v.decode("utf-8", "replace")
+            elif ctype == "iTXt":
+                # keyword\0 compFlag compMethod lang\0 translated\0 text
+                if b"\x00" in chunk:
+                    kw, rest = chunk.split(b"\x00", 1)
+                    if kw.decode("ascii", "replace") == "Description" and len(rest) > 2:
+                        rest = rest[2:]  # skip compression flag + method
+                        for _ in range(2):  # skip language + translated
+                            if b"\x00" in rest:
+                                rest = rest.split(b"\x00", 1)[1]
+                        text = rest.decode("utf-8", "replace")
+            i += 12 + length
+        if len(text.strip()) < 20:
+            return "FAIL", f"no embedded Description text ({len(text)} chars)"
+        return "PASS", f"embedded text {len(text)} chars"
+
+    if meta.get("verdict") == "no output file written":
+        return "FAIL", "no output (recorded failure)"
+
+    if tag == "read_label":
+        text = (meta.get("recognised_text") or "").strip()
+        if len(text) < 8:
+            return "FAIL", f"recognised text too short ({len(text)} chars)"
+        return "PASS", f"ocr {len(text)} chars"
+
+    d = diff_stats(before, after)
+    if d["mean_abs_diff"] == 0.0 and d["changed_share"] == 0.0 and after.mode != "RGBA":
+        return "FAIL", "pixel-identical no-op"
+
+    if tag in ALPHA_OPS or after.mode == "RGBA":
+        if after.mode != "RGBA":
+            return "WARN", f"opaque result; diff {d}"
+        st = alpha_stats(after)
+        if tag == "backdrop":
+            # composite on a backdrop colour: fully opaque is correct, but
+            # an empty matte composites to a flat colour field with no
+            # product in it (measured failure). The centre must vary.
+            if st["opaque_share"] < 0.99:
+                return "FAIL", f"backdrop not opaque ({st['opaque_share']:.4f})"
+            w, h = after.size
+            centre = after.convert("L").crop((w // 5, h // 5, 4 * w // 5, 4 * h // 5))
+            px = list(centre.getdata())
+            mean = sum(px) / len(px)
+            var = sum((v - mean) ** 2 for v in px) / len(px)
+            if var ** 0.5 < 12:
+                return "FAIL", f"no product visible in centre (std {var ** 0.5:.1f})"
+            return "PASS", f"opaque composite, centre std {var ** 0.5:.1f}, diff {d['mean_abs_diff']}"
+        if st["opaque_share"] < 0.01 and st["clear_share"] > 0.9:
+            return "FAIL", f"degenerate matte (opaque {st['opaque_share']:.4f}, mean alpha {st['mean']:.1f})"
+        if tag == "shadow":
+            # shadow input was already a cut-out; result alpha follows it
+            return "PASS", f"alpha mean {st['mean']:.1f}, opaque {st['opaque_share']:.3f}"
+        return "PASS", f"opaque {st['opaque_share']:.3f}, clear {st['clear_share']:.3f}, diff {d['mean_abs_diff']}"
+
+    if d["mean_abs_diff"] < 0.05:
+        return "FAIL", f"near no-op (diff {d})"
+    if d["changed_share"] < 0.02:
+        return "WARN", f"subtle change only (diff {d})"
+    return "PASS", f"diff {d['mean_abs_diff']}, changed {d['changed_share']}"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("root")
+    args = ap.parse_args()
+    root = Path(args.root)
+    fails = warns = 0
+    for folder in sorted(p for p in root.iterdir() if p.is_dir()):
+        verdict, note = check(folder.name, folder)
+        if verdict == "FAIL":
+            fails += 1
+        elif verdict == "WARN":
+            warns += 1
+        print(f"{verdict:4s} {folder.name:16s} {note}")
+    print(f"\n{fails} FAIL, {warns} WARN")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

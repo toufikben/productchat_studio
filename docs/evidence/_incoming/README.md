@@ -20,3 +20,6 @@ and re-verified on device:
 Promotion into numbered folders remains a human decision; `02_portrait_blur`
 carries the phone capture. The emulator staging (run 48343559075) and the
 synthetic-phone staging are in git history (bd05f32, 135586e).
+
+- `shadow` pair still predates the cut-out fix (its input cut-out was
+  MODNet-degenerate); refresh pending a phone rerun with the U2Netp cut-out.

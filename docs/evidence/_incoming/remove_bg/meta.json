@@ -1,13 +1,13 @@
 {
   "feature": "Remove BG",
   "tool": "Remove BG",
-  "model": "MODNet",
+  "model": "U2Netp",
   "what_a_correct_pair_shows": "the subject kept, the background gone",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
-  "output_suffix": "_modnet",
+  "source": "emulator matrix run 49166163514, REAL photograph fixtures (fixtures-real), fixed build",
+  "output_suffix": "_u2net",
   "artifacts": {
-    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
-    "after": "1000101112_modnet.png (28346 B, sha256 3e6bcaba14ce16d8)"
+    "before": "before.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000000024_u2net.png -> after.png (904090 B, sha256 09899deaebfdf1cd)"
   },
   "measured": {
     "before_size": [
@@ -20,15 +20,15 @@
     ],
     "alpha": {
       "min": 0,
-      "max": 245,
-      "transparent_share": 0.9971,
-      "opaque_share": 0.0
-    },
-    "mean_abs_diff": 147.29,
-    "changed_share": 0.9894
+      "max": 255,
+      "transparent_share": 0.659,
+      "opaque_share": 0.3294,
+      "mean": 84.7
+    }
   },
   "screenshots": {
     "picker": "remove_bg-picker.png",
     "result": "remove_bg-result.png"
-  }
+  },
+  "recapture": "NEW: emulator matrix 49166163514 (Dec 13 2026). Replaces old MODNet phone pair."
 }
