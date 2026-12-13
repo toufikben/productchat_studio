@@ -312,7 +312,6 @@ class PortraitEngine {
     }
     return (classes: soft, error: null);
   }
-
 }
 
 /// Resamples a single-channel mask to an arbitrary size.
@@ -366,13 +365,8 @@ img.Image _blurAlphaTop(img.Image source, int radius) {
 void _copyPixelTop(img.Image from, img.Image to, int x, int y) {
   final p = from.getPixel(x, y);
   if (to.numChannels >= 4) {
-    to.setPixelRgba(
-        x,
-        y,
-        p.r.round().clamp(0, 255),
-        p.g.round().clamp(0, 255),
-        p.b.round().clamp(0, 255),
-        p.a.round().clamp(0, 255));
+    to.setPixelRgba(x, y, p.r.round().clamp(0, 255), p.g.round().clamp(0, 255),
+        p.b.round().clamp(0, 255), p.a.round().clamp(0, 255));
   } else {
     to.setPixelRgb(x, y, p.r.round().clamp(0, 255), p.g.round().clamp(0, 255),
         p.b.round().clamp(0, 255));
@@ -390,8 +384,7 @@ int _liftTop(double value, double gamma, double weight) {
 
 /// Cut-out compositing for a background isolate (see PortraitEngine.cutout).
 Uint8List _compositeCutoutIsolate(Map<String, Object> args) {
-  final source =
-      img.decodeImage(args['source']! as Uint8List)!;
+  final source = img.decodeImage(args['source']! as Uint8List)!;
   final mask = img.decodeImage(args['mask']! as Uint8List)!;
   final radius = args['radius']! as int;
   final sized = _resizeMaskTop(mask, source.width, source.height);
