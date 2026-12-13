@@ -28,6 +28,7 @@ import 'ai/canvas_extend_service.dart';
 import 'ai/publication_service.dart';
 import 'ai/magic_touch_service.dart';
 import 'ai/modnet_service.dart';
+import 'ai/u2net_service.dart';
 import 'ai/portrait_engine.dart';
 import 'ai/quality_engine.dart';
 import 'ai/restoration_service.dart';
@@ -234,6 +235,7 @@ class AiService {
   final MIGanService _migan = MIGanService();
   final BiRefNetService _birefnet = BiRefNetService();
   final ModNetService _modnet = ModNetService();
+  final U2NetService _u2net = U2NetService();
   final BackdropService _backdrop = BackdropService();
   final PublicationService _publication = PublicationService();
   final CanvasExtendService _extend = CanvasExtendService();
@@ -296,22 +298,17 @@ class AiService {
         final int cost;
         switch (quality) {
           case 'fast':
-            // MODNet, not the PatchMatch border heuristic. PatchMatch samples
-            // the frame's edges and floods inwards: it is right for a product
-            // on a plain seamless background and wrong the moment the shot has
-            // any texture behind the product, and it has no model to fall back
-            // on. MODNet is 25.9MB, already in this pack, and was downloaded by
-            // every user without a single caller - the artifact was paid for
-            // and the heuristic answered. Falls back to the heuristic only when
-            // MODNet is absent, so a partial pack still cuts out something.
-            result = await _modnet.removeBg(imagePath);
+            // U2Netp salient-object segmentation is primary: MODNet is
+            // portrait matting and measured degenerate (empty matte) on
+            // real product-only photos, while U2Netp segments the same
+            // photos cleanly at 4.6MB. MODNet remains the next rung (it is
+            // the better matte for people/hair), and the border heuristic
+            // is last resort for absent packs only.
+            result = await _u2net.removeBg(imagePath);
             if (result.ok && await _alphaDegenerate(result.outputPath!)) {
-              // MODNet can succeed with an empty matte on product-only
-              // photos (measured: 99.7% transparent on a white bottle on
-              // light concrete - the subject vanished). An empty cut-out
-              // presented as success is worse than the heuristic, so a
-              // degenerate alpha falls through to it exactly like a
-              // missing model does.
+              result = await _modnet.removeBg(imagePath);
+            }
+            if (result.ok && await _alphaDegenerate(result.outputPath!)) {
               result = await _border.removeBg(imagePath);
             }
             if (!result.ok) {
@@ -327,7 +324,10 @@ class AiService {
               // instead of failing the operation. (A low-memory kill cannot
               // be caught - hence the 8GB floor on the spec - but every
               // survivable failure lands here.)
-              result = await _modnet.removeBg(imagePath);
+              result = await _u2net.removeBg(imagePath);
+              if (result.ok && await _alphaDegenerate(result.outputPath!)) {
+                result = await _modnet.removeBg(imagePath);
+              }
             }
             cost = quality == 'balanced'
                 ? AppConstants.creditsPerBackgroundPro

@@ -107,6 +107,16 @@ class AppConstants {
   /// Real checksum of `Xenova/modnet` `onnx/model.onnx` (25,888,640 B).
   static const modelModNetSha256 =
       '07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9';
+
+  /// U2Netp salient-object segmentation (rembg release mirror of the
+  /// original U2-Net weights, fp32, 4,574,861 B). The fast tier's primary
+  /// cut-out model: MODNet is portrait matting and measured degenerate
+  /// (99.7% transparent) on real product photos, while U2Netp segments
+  /// the same photos cleanly (local ONNX verification, Dec 2026).
+  static const modelU2NetUrl =
+      'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx';
+  static const modelU2NetSha256 =
+      '309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8';
   static const dreamLiteEnabled = false;
 
   // ─── LiteRT artifacts (all served straight from litert-community) ───

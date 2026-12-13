@@ -76,6 +76,7 @@ class ModelSpec {
     'birefnet_lite_fp16.onnx': ModelSpec.birefnet,
     'migan.onnx': ModelSpec.migan,
     'modnet.onnx': ModelSpec.modnet,
+    'u2netp.onnx': ModelSpec.u2net,
     // Pack A extras
     'interactive_segmentation.task': ModelSpec.magicTouch,
     'unisal_fp16.tflite': ModelSpec.unisal,
@@ -149,6 +150,24 @@ class ModelSpec {
     runtime: ModelRuntime.onnx,
     pack: ModelPack.cutAndClean,
     featureIds: ['removeBg'],
+    corePack: true,
+  );
+
+  /// Salient-object cut-out (U2Netp, 4.6MB fp32). The fast tier's primary:
+  /// MODNet is portrait matting and measured degenerate (empty matte) on
+  /// real product photos, while U2Netp segments the same photos cleanly
+  /// (local ONNX verification + device sweep, Dec 2026).
+  static const u2net = ModelSpec(
+    id: 'u2netp',
+    displayName: 'Product cut-out',
+    url: AppConstants.modelU2NetUrl,
+    fileName: 'u2netp.onnx',
+    sha256: AppConstants.modelU2NetSha256,
+    sizeBytes: 4574861,
+    runtime: ModelRuntime.onnx,
+    pack: ModelPack.cutAndClean,
+    featureIds: ['removeBg', 'replaceBg'],
+    minRamMb: 2048,
     corePack: true,
   );
 
@@ -530,6 +549,7 @@ class ModelManager {
   static const birefnet = ModelSpec.birefnet;
   static const migan = ModelSpec.migan;
   static const modnet = ModelSpec.modnet;
+  static const u2net = ModelSpec.u2net;
   static const magicTouch = ModelSpec.magicTouch;
   static const unisal = ModelSpec.unisal;
   static const depthAnything = ModelSpec.depthAnything;

@@ -27,3 +27,4 @@ https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouc
 https://huggingface.co/litert-community/real-esrgan-x4v3-litert/resolve/main/realesr_general_x4v3.tflite	realesr_general_x4v3.tflite
 https://huggingface.co/litert-community/UniSal-Saliency-LiteRT/resolve/main/unisal_fp16.tflite	unisal_fp16.tflite
 https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/main/selfie_multiclass_256x256.tflite	selfie_multiclass_256x256.tflite
+https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx	u2netp.onnx
