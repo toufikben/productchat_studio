@@ -1,0 +1,149 @@
+name: Emulator Matrix
+
+# Parallel per-group emulator verification. Each matrix job drives ONE group
+# of features on its own emulator with the REAL photographs
+# (docs/evidence/fixtures-real/) and uploads only that group's captures, so a
+# failure is isolated to its group and its artifact can be inspected (and
+# deleted) independently. The full sweep stays in emulator-verify.yml; this
+# matrix exists to verify a fix/finding fast, in parallel, without waiting
+# for the phone or for a 24-feature serial run.
+#
+# Groups mirror the defect clusters found on the physical device:
+#   alpha     remove_bg + backdrop   (MODNet degenerate-matte fallback)
+#   geometry  straighten + fix_angle (straighten sign fix)
+#   portrait  person_cutout/face_light/brighten_face (isolate ANR fixes)
+#   touch     tap_to_select          (manual LFH unzip of the .task bundle)
+on:
+  push:
+    branches: [feat/model-packs-phase0]
+    paths:
+      - .github/workflows/emulator-matrix.yml
+      - .github/ci/**
+      - lib/services/ai/**
+      - lib/services/ai_service.dart
+      - lib/services/output_paths.dart
+      - android/**
+
+permissions:
+  contents: read
+
+jobs:
+  build-x86:
+    name: Build x86_64 debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /usr/local/lib/R/site-library \
+            /usr/lib/R/site-library /usr/share/swift /opt/az \
+            /usr/local/share/powershell
+          sudo apt-get clean
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate localization
+        run: flutter gen-l10n
+      - name: Build debug APK (arm64 + x86_64)
+        env:
+          WITH_X86_64: 'true'
+        run: flutter build apk --debug --dart-define=DEV_UNLIMITED=true
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-x86-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 2
+
+  verify:
+    name: ${{ matrix.group }} (${{ matrix.only }})
+    needs: build-x86
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: alpha
+            only: remove_bg,backdrop
+          - group: geometry
+            only: straighten,fix_angle
+          - group: portrait
+            only: person_cutout,face_light,brighten_face
+          - group: touch
+            only: tap_to_select
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Download x86_64 APK
+        uses: actions/download-artifact@v4
+        with:
+          name: app-debug-x86-${{ github.sha }}
+      - name: Collect REAL fixtures
+        # Same real photographs the phone sweep used (docs/evidence/fixtures-real),
+        # so an emulator result here is comparable to the device result.
+        run: |
+          mkdir -p ci-fixtures
+          cp docs/evidence/fixtures-real/*.png ci-fixtures/
+          ls -l ci-fixtures
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: ci-models
+          key: pcm-models-${{ hashFiles('.github/ci/models.list') }}
+      - name: Fetch models
+        run: |
+          mkdir -p ci-models
+          while IFS=$'\t' read -r url name; do
+            case "$url" in \#*|url|"") continue;; esac
+            [ -s "ci-models/$name" ] && continue
+            echo "fetching $name"
+            curl -sSL --retry 3 --fail -o "ci-models/$name" "$url"
+          done < .github/ci/models.list
+          ls -l ci-models
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot emulator and run group checks
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          OUT_DIR: ci-out
+          MODELS_DIR: ci-models
+          FIXTURES_DIR: ci-fixtures
+          ONLY: ${{ matrix.only }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          ram-size: 8192M
+          heap-size: 512M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/ci/emulator_check.sh
+      - name: Upload group evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-evidence-${{ matrix.group }}-${{ github.sha }}
+          path: ci-out/
+          if-no-files-found: warn
+          retention-days: 2
