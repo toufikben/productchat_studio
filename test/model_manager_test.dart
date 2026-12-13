@@ -304,6 +304,7 @@ void main() {
         ModelSpec.ocrRec,
         ModelSpec.ocrDict,
         ModelSpec.selfieMulticlass,
+        ModelSpec.u2net,
       ];
 
       final indexed = ModelSpec.all.toSet();
