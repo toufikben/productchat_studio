@@ -18,6 +18,8 @@ name: Emulator Matrix
 #   text      erase_text             (MI-GAN smudge on dense small text)
 #   adjust    auto_frame/white_balance/enhance/portrait_blur/publish
 #             (subtle-effect tools get natural-condition fixtures)
+#   rest      relight/quality/read_label/searchable/extend
+#             (the tools no matrix group covered - full 24-tool sweep)
 on:
   push:
     branches: [feat/model-packs-phase0]
@@ -101,6 +103,8 @@ jobs:
             only: erase_text
           - group: adjust
             only: auto_frame,white_balance,enhance,portrait_blur,publish
+          - group: rest
+            only: relight,quality,read_label,searchable,extend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
