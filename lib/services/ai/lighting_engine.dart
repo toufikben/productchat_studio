@@ -131,10 +131,17 @@ class LightingEngine {
           final m = mask[i];
           if (m <= 0.01) continue;
 
-          // Project along the light direction. A point lifted by h lands
-          // further away, and a point resting on the surface does not move.
+          // Project onto the ground plane along the light direction. A
+          // point resting at the base (rowHeight 0) lands at the base; a
+          // lifted point lands on the ground BELOW the base, displaced by
+          // the light's ground reach. The previous form (y + dy*f) could
+          // never escape the silhouette below the base while dy < span -
+          // every deposit landed back inside the subject and the visible
+          // shadow was a 1px edge outline (measured on the U2Netp cut-out:
+          // no ground shadow at all). Ground reach is a fraction of the
+          // subject's own height, so the shadow scales with the product.
           final tx = (x + light.dx * rowHeight).round();
-          final ty = (y + light.dy * rowHeight).round();
+          final ty = (bottomY + light.dy * heightSpan * rowHeight).round();
           if (tx < 0 || tx >= work.width || ty < 0 || ty >= work.height) {
             continue;
           }
@@ -538,17 +545,20 @@ class LightingEngine {
 
   /// Where a `type` puts the light, in image space.
   ///
-  /// `dy` is positive downwards, so a key from the upper left has a negative
-  /// `dy` and the shadow falls down and to the right — the direction a viewer
-  /// reads as "light above and to the left".
+  /// `dx` is a sideways drift in working-image pixels (small: the ground
+  /// shadow of a standing product stays roughly under it). `dy` is the
+  /// ground reach as a fraction of the subject's height: the top of the
+  /// subject casts ~`dy` of its own height below the base, the base casts
+  /// nothing. Sign convention as before: lower-right falloff reads as a
+  /// key light above and to the left.
   ({
     double dx,
     double dy,
     double softness,
   }) _shadowLight(String type) => switch (type) {
-        'hard' => (dx: 26.0, dy: 40.0, softness: 0.0015),
-        'natural' => (dx: 18.0, dy: 30.0, softness: 0.010),
-        _ => (dx: 14.0, dy: 24.0, softness: 0.022),
+        'hard' => (dx: 26.0, dy: 0.09, softness: 0.0015),
+        'natural' => (dx: 18.0, dy: 0.06, softness: 0.010),
+        _ => (dx: 14.0, dy: 0.045, softness: 0.022),
       };
 
   /// Direction and quality of a relight setup, as a unit light vector.
