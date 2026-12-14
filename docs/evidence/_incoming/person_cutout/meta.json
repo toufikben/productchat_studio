@@ -1,34 +1,34 @@
 {
   "feature": "Person cut-out",
   "tool": "Person cut-out",
-  "model": "MediaPipe Selfie Multiclass 256",
+  "model": "MODNet (portrait matting)",
   "what_a_correct_pair_shows": "a clean person matte",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs, ANR-isolate build (245fad3/6c23726)",
+  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
   "output_suffix": "_cutout",
   "artifacts": {
-    "before": "1000101345.png (2601401 B, sha256 d84e8d51a410c995)",
-    "after": "1000101345_cutout_1797092593755873.png (3050395 B, sha256 600e4575af579591)"
+    "before": "person.png -> before.png (2776033 B, sha256 fa17fc527a878648)",
+    "after": "1000000025_modnet.png -> after.png (1160380 B, sha256 60424f419725c0a6)"
   },
   "measured": {
     "before_size": [
-      1350,
-      1800
+      1174,
+      1400
     ],
     "after_size": [
-      1350,
-      1800
+      1174,
+      1400
     ],
     "alpha": {
-      "min": 15,
-      "max": 252,
-      "transparent_share": 0.004,
-      "opaque_share": 0.0
-    },
-    "mean_abs_diff": 0.0,
-    "changed_share": 0.0
+      "min": 0,
+      "max": 255,
+      "transparent_share": 0.6623,
+      "opaque_share": 0.3271,
+      "mean": 84.1
+    }
   },
   "screenshots": {
     "picker": "person_cutout-picker.png",
     "result": "person_cutout-result.png"
-  }
+  },
+  "recapture": "weak-items round 2 (natural-condition fixtures)"
 }

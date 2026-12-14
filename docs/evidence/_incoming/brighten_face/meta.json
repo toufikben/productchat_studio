@@ -3,26 +3,25 @@
   "tool": "Brighten face",
   "model": "YuNet",
   "what_a_correct_pair_shows": "the face lifted, nothing else",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs, ANR-isolate build (245fad3/6c23726)",
+  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
   "output_suffix": "_faces",
   "artifacts": {
-    "before": "1000101345.png (2601401 B, sha256 d84e8d51a410c995)",
-    "after": "1000101345_faces_1797094437745106.png (2915588 B, sha256 5e29eff272845957)"
+    "before": "person.png -> before.png (2776033 B, sha256 fa17fc527a878648)",
+    "after": "1000000025_faces_1797243229088882.png -> after.png (2886954 B, sha256 d2a2269c9f1bf8c9)"
   },
   "measured": {
     "before_size": [
-      1350,
-      1800
+      1174,
+      1400
     ],
     "after_size": [
-      1350,
-      1800
-    ],
-    "mean_abs_diff": 4.49,
-    "changed_share": 0.1207
+      1174,
+      1400
+    ]
   },
   "screenshots": {
     "picker": "brighten_face-picker.png",
     "result": "brighten_face-result.png"
-  }
+  },
+  "recapture": "weak-items round 2 (natural-condition fixtures)"
 }

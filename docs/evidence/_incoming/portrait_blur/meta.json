@@ -1,28 +1,27 @@
 {
   "feature": "Portrait blur",
   "tool": "Portrait blur",
-  "model": "Depth-Anything-V2 small",
+  "model": "DepthAnything",
   "what_a_correct_pair_shows": "the background blurred, the product sharp",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
   "output_suffix": "_portrait",
   "artifacts": {
-    "before": "1000101112.png (1783235 B, sha256 8d73690133b752ed)",
-    "after": "1000101112_portrait_1797049575628407.png (1443788 B, sha256 d1f1ebde903dcd6d)"
+    "before": "busyportrait.png -> before.png (2277931 B, sha256 1866d00ad8380c20)",
+    "after": "1000000021_portrait_1797243264641154.png -> after.png (1964222 B, sha256 9921d56fb852925d)"
   },
   "measured": {
     "before_size": [
-      1189,
-      1800
+      1400,
+      960
     ],
     "after_size": [
-      1189,
-      1800
-    ],
-    "mean_abs_diff": 1.23,
-    "changed_share": 0.0131
+      1400,
+      960
+    ]
   },
   "screenshots": {
     "picker": "portrait_blur-picker.png",
     "result": "portrait_blur-result.png"
-  }
+  },
+  "recapture": "weak-items round 2 (natural-condition fixtures)"
 }

@@ -3,32 +3,32 @@
   "tool": "Low light",
   "model": "CPGA-Net",
   "what_a_correct_pair_shows": "the dark lifted, noise not amplified",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
   "output_suffix": "_lit",
   "artifacts": {
-    "before": "1000101344.png (1446465 B, sha256 47ac6a97d405af28)",
-    "after": "1000101344_lit_1797050588855363.png (3014702 B, sha256 4a158d1a6cccec87)"
+    "before": "dark.png -> before.png (1880303 B, sha256 2c178480204e9162)",
+    "after": "1000000022_lit_1797243475595678.png -> after.png (2773248 B, sha256 d902d7866a1f75e0)"
   },
   "measured": {
     "before_size": [
-      1200,
-      1800
+      1400,
+      933
     ],
     "after_size": [
-      1200,
-      1800
+      1400,
+      933
     ],
     "alpha": {
       "min": 255,
       "max": 255,
       "transparent_share": 0.0,
-      "opaque_share": 1.0
-    },
-    "mean_abs_diff": 58.07,
-    "changed_share": 0.9993
+      "opaque_share": 1.0,
+      "mean": 255.0
+    }
   },
   "screenshots": {
     "picker": "low_light-picker.png",
     "result": "low_light-result.png"
-  }
+  },
+  "recapture": "weak-items round 2 (natural-condition fixtures)"
 }

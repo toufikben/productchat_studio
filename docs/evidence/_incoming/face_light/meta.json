@@ -1,28 +1,27 @@
 {
   "feature": "Face light",
   "tool": "Face light",
-  "model": "MediaPipe Selfie Multiclass 256",
+  "model": "SelfieMulticlass",
   "what_a_correct_pair_shows": "the face lit, the body kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs, ANR-isolate build (245fad3/6c23726)",
+  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
   "output_suffix": "_portrait_light",
   "artifacts": {
-    "before": "1000101345.png (2601401 B, sha256 d84e8d51a410c995)",
-    "after": "1000101345_portrait_light_1797092788120070.png (2737246 B, sha256 869b32e411dbca5b)"
+    "before": "person.png -> before.png (2776033 B, sha256 fa17fc527a878648)",
+    "after": "1000000025_portrait_light_1797243347745732.png -> after.png (2839443 B, sha256 aa45f5d1957139ae)"
   },
   "measured": {
     "before_size": [
-      1350,
-      1800
+      1174,
+      1400
     ],
     "after_size": [
-      1350,
-      1800
-    ],
-    "mean_abs_diff": 3.47,
-    "changed_share": 0.1417
+      1174,
+      1400
+    ]
   },
   "screenshots": {
     "picker": "face_light-picker.png",
     "result": "face_light-result.png"
-  }
+  },
+  "recapture": "weak-items round 2 (natural-condition fixtures)"
 }
