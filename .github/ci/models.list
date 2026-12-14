@@ -1,4 +1,4 @@
-# Models the emulator run pushes into the app before driving it.
+﻿# Models the emulator run pushes into the app before driving it.
 #
 # The app downloads these itself from Settings -> Model packs, but a fresh
 # emulator has none, and driving a download UI is slower and flakier than
@@ -16,7 +16,7 @@ https://huggingface.co/litert-community/M-LSD-tiny-LiteRT/resolve/main/mlsd_fp16
 https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_aesthetic_fp16.tflite	nima_aesthetic_fp16.tflite
 https://huggingface.co/litert-community/NIMA-LiteRT/resolve/main/nima_technical_fp16.tflite	nima_technical_fp16.tflite
 https://huggingface.co/litert-community/EDSR-x4-LiteRT/resolve/main/edsr.tflite	edsr.tflite
-https://huggingface.co/litert-community/NAFNet-GoPro-width32-LiteRT/resolve/main/nafnet_fp16.tflite	nafnet_fp16.tflite
+https://huggingface.co/mlboydaisuke/NAFNet-GoPro-width32-OpenVINO/resolve/main/nafnet_fp16.onnx	nafnet_fp16.onnx
 https://huggingface.co/litert-community/YuNet-Face-LiteRT/resolve/main/yunet_fp16.tflite	yunet_fp16.tflite
 https://huggingface.co/litert-community/CPGA-Net-LowLight-LiteRT/resolve/main/cpga_fp16.tflite	cpga_fp16.tflite
 https://huggingface.co/Toufikben/productchat-models/resolve/main/migan.onnx	migan.onnx

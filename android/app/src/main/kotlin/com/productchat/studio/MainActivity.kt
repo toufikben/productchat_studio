@@ -9,6 +9,7 @@ import com.productchat.studio.native.SeikaChannel
 import com.productchat.studio.native.ModelComparisonChannel
 import com.productchat.studio.native.MODNetChannel
 import com.productchat.studio.native.U2NetChannel
+import com.productchat.studio.native.NafnetChannel
 import com.productchat.studio.native.MagicTouchChannel
 import com.productchat.studio.native.MIGanChannel
 import com.productchat.studio.native.BiRefNetChannel
@@ -33,6 +34,7 @@ class MainActivity : FlutterActivity() {
         registerSafely("birefnet") { register(flutterEngine, BiRefNetChannel.CHANNEL, BiRefNetChannel(this)) }
         registerSafely("modnet") { register(flutterEngine, MODNetChannel.CHANNEL, MODNetChannel(this)) }
         registerSafely("u2net") { register(flutterEngine, U2NetChannel.CHANNEL, U2NetChannel(this)) }
+        registerSafely("nafnet") { register(flutterEngine, NafnetChannel.CHANNEL, NafnetChannel(this)) }
         // One bridge for every `.tflite` artifact. Registered once here rather
         // than per model, matching the design of the channel itself.
         registerSafely("magictouch") {

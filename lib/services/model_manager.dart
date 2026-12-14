@@ -88,7 +88,7 @@ class ModelSpec {
     'nima_aesthetic_fp16.tflite': ModelSpec.nimaAesthetic,
     'nima_technical_fp16.tflite': ModelSpec.nimaTechnical,
     // Pack C
-    'nafnet_fp16.tflite': ModelSpec.nafNet,
+    'nafnet_fp16.onnx': ModelSpec.nafNet,
     'edsr.tflite': ModelSpec.edsr,
     'realesr_general_x4v3.tflite': ModelSpec.esrganX4v3,
     // Pack D
@@ -332,17 +332,19 @@ class ModelSpec {
   /// taken one-handed, which is the common case for a seller photographing a
   /// product on a table.
   ///
-  /// 38.3MB, correlation 1.000000 against the reference output. Needs FP32
-  /// GPU precision: its residual stream reaches ~175, well past FP16's 65504
-  /// only in aggregate, and the FP16 delegate produced grid artifacts.
+  /// ONNX form of the litert-community weights (75.8MB fp32 graph): the
+  /// tflite form explodes into confetti on dark HDR tiles under Android
+  /// LiteRT 2.4.1 (GPU and CPU, ARM and x86_64 — measured Dec 2026) while
+  /// the same weights are sane under desktop LiteRT and ORT. ORT CPU
+  /// kernels keep the LayerNorm activations in fp32 range on those tiles.
   static const nafNet = ModelSpec(
     id: 'nafnet',
     displayName: 'Sharpen & steady',
     url: AppConstants.modelNafNetUrl,
-    fileName: 'nafnet_fp16.tflite',
+    fileName: 'nafnet_fp16.onnx',
     sha256: AppConstants.modelNafNetSha256,
-    sizeBytes: 38314240,
-    runtime: ModelRuntime.litertTflite,
+    sizeBytes: 75757684,
+    runtime: ModelRuntime.onnx,
     pack: ModelPack.detail,
     featureIds: ['deblur'],
   );

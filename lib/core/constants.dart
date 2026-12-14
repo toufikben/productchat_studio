@@ -171,10 +171,13 @@ class AppConstants {
       '34fe245d9b6ae14f48cc1b0e276b93d18b905083dafe24f502e862dd8b81f0fa';
 
   // Pack C — detail recovery.
+  // ONNX conversion (tf2onnx) of the same litert-community tflite weights.
+  // The tflite graph explodes on dark HDR tiles under Android LiteRT
+  // (measured, Dec 2026) while ONNX Runtime CPU stays sane on them.
   static const modelNafNetUrl =
-      'https://huggingface.co/litert-community/NAFNet-GoPro-width32-LiteRT/resolve/main/nafnet_fp16.tflite';
+      'https://huggingface.co/mlboydaisuke/NAFNet-GoPro-width32-OpenVINO/resolve/main/nafnet_fp16.onnx';
   static const modelNafNetSha256 =
-      '8e749782f7c8a6e462ba7b457724edd089216fa3a25f9d5f83d0caaae7158507';
+      '9e3e1699ffddf39a17a9572ef7da7030da6b96827f681b60e59c041a5523d6e3';
 
   static const modelEdsrUrl =
       'https://huggingface.co/litert-community/EDSR-x4-LiteRT/resolve/main/edsr.tflite';

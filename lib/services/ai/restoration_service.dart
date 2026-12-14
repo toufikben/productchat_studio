@@ -8,6 +8,7 @@ import '../../models/edit_request.dart';
 import '../model_manager.dart';
 import '../output_paths.dart';
 import 'litert_service.dart';
+import 'nafnet_service.dart';
 
 /// Single-image restoration: motion deblur, denoise, and low-light rescue.
 ///
@@ -38,9 +39,11 @@ import 'litert_service.dart';
 /// and it keeps the tile count (and the memory) bounded.
 class RestorationService {
   final LitertService _litert;
+  final NafnetOnnxService _nafnet;
 
-  RestorationService({LitertService? litert})
-      : _litert = litert ?? LitertService.shared;
+  RestorationService({LitertService? litert, NafnetOnnxService? nafnet})
+      : _litert = litert ?? LitertService.shared,
+        _nafnet = nafnet ?? NafnetOnnxService();
 
   /// The graph's fixed contract, from the model card.
   static const _tile = 256;
@@ -53,23 +56,11 @@ class RestorationService {
   /// Longest side of the working copy, in pixels.
   static const maxLongEdge = 1600;
 
-  /// Motion deblur and denoise.
-  ///
-  /// `requireFp32` is mandatory. The model card records that the reduced
-  /// precision delegate produces a grid pattern instead of an error, because
-  /// NAFNet's residual stream carries values well outside FP16's range.
-  ///
-  /// `restoreSize` is deliberately false: tiles are already the size the graph
-  /// wants, so any resizing here would shrink each tile before it was blended.
-  static const nafNetGraph = LitertGraph(
-    id: 'nafnet',
-    spec: ModelSpec.nafNet,
-    inputShape: [1, 3, _tile, _tile],
-    outputShape: [1, 3, _tile, _tile],
-    inputLayout: 'nchw',
-    output: LitertOutput.unit,
-    requireFp32: true,
-  );
+  // NAFNet no longer runs as a LitertGraph: the tflite form explodes on
+  // dark HDR tiles under Android LiteRT (measured Dec 2026 - confetti
+  // mosaic output, GPU and CPU, ARM and x86_64, while the same weights
+  // are sane on desktop). Deblur now runs the ONNX form via
+  // NafnetOnnxService; see NafnetChannel.
 
   /// Low-light rescue. 94KB, and unlike NAFNet it is stable in reduced
   /// precision — it is small enough that its activations stay in range.
@@ -82,9 +73,9 @@ class RestorationService {
     output: LitertOutput.unit,
   );
 
-  /// Removes motion blur and compression noise.
+  /// Removes motion blur and compression noise (ONNX NAFNet, tiled).
   Future<EditResult> deblur(String inputPath) =>
-      _runTiled(nafNetGraph, inputPath, '_sharp', sanityCheck: true);
+      _runTiledOnnx(inputPath, '_sharp');
 
   /// Lifts a photo taken in a room too dark for the sensor.
   Future<EditResult> lowLight(String inputPath) =>
@@ -94,6 +85,165 @@ class RestorationService {
       // grid survived the blend). 64px costs more tiles of a 94KB graph -
       // cheap - and gives the disagreement room to average out.
       _runTiled(lowLightGraph, inputPath, '_lit', overlap: 64);
+
+  /// Deblur via ONNX NAFNet tiles: same bounded/padded/feathered assembly
+  /// as [_runTiled], per-tile inference through [NafnetOnnxService]. The
+  /// MAD sanity guard stays as defence in depth: a tile whose output has
+  /// diverged from its input falls back to the source tile instead of
+  /// blending garbage into the photo.
+  Future<EditResult> _runTiledOnnx(String inputPath, String suffix) async {
+    final sw = Stopwatch()..start();
+    final source = File(inputPath);
+    if (inputPath.trim().isEmpty ||
+        !await source.exists() ||
+        await source.length() <= 0) {
+      return const EditResult.failure('Image file was not found');
+    }
+
+    Directory? scratch;
+    try {
+      final decoded = img.decodeImage(await source.readAsBytes());
+      if (decoded == null) {
+        return EditResult(
+          ok: false,
+          error: 'Decode failed',
+          duration: sw.elapsed,
+        );
+      }
+
+      final working = _bounded(decoded, maxLongEdge);
+      final padded = _padToTile(working);
+      final xs = _origins(padded.width);
+      final ys = _origins(padded.height);
+
+      final plane = padded.width * padded.height;
+      final accR = Float32List(plane);
+      final accG = Float32List(plane);
+      final accB = Float32List(plane);
+      final accW = Float32List(plane);
+
+      final window = Float64List(_tile);
+      for (var i = 0; i < _tile; i++) {
+        final s = math.sin(math.pi * (i + 0.5) / _tile);
+        window[i] = 0.08 + 0.92 * s * s;
+      }
+
+      scratch = await Directory.systemTemp.createTemp('pc_restore_');
+
+      for (final oy in ys) {
+        for (final ox in xs) {
+          final crop = img.copyCrop(
+            padded,
+            x: ox,
+            y: oy,
+            width: _tile,
+            height: _tile,
+          );
+          final tileIn = '${scratch.path}${Platform.pathSeparator}'
+              'in_${ox}_$oy.png';
+          await File(tileIn).writeAsBytes(img.encodePng(crop));
+
+          final ran = await _nafnet.restoreTile(tileIn);
+          if (!ran.ok || ran.outputPath == null) {
+            return EditResult(
+              ok: false,
+              error: ran.error ?? 'RESTORE_FAILED',
+              duration: sw.elapsed,
+            );
+          }
+          var restored = img.decodeImage(
+            await File(ran.outputPath!).readAsBytes(),
+          );
+          if (restored == null || _tileGarbage(crop, restored)) {
+            restored = crop;
+          }
+
+          for (var y = 0; y < _tile; y++) {
+            final wy = window[y];
+            final rowBase = (oy + y) * padded.width;
+            for (var x = 0; x < _tile; x++) {
+              final w = wy * window[x];
+              final p = restored.getPixel(x, y);
+              final i = rowBase + ox + x;
+              accR[i] += p.r * w;
+              accG[i] += p.g * w;
+              accB[i] += p.b * w;
+              accW[i] += w;
+            }
+          }
+
+          try {
+            await File(tileIn).delete();
+            await File(ran.outputPath!).delete();
+          } catch (_) {}
+        }
+      }
+
+      final out = img.Image(
+        width: padded.width,
+        height: padded.height,
+        numChannels: 4,
+      );
+      for (var y = 0; y < padded.height; y++) {
+        for (var x = 0; x < padded.width; x++) {
+          final i = y * padded.width + x;
+          final w = accW[i];
+          if (w <= 0) {
+            final p = padded.getPixel(x, y);
+            out.setPixelRgba(x, y, p.r, p.g, p.b, p.a);
+            continue;
+          }
+          final src = padded.getPixel(x, y);
+          out.setPixelRgba(
+            x,
+            y,
+            (accR[i] / w).round().clamp(0, 255),
+            (accG[i] / w).round().clamp(0, 255),
+            (accB[i] / w).round().clamp(0, 255),
+            src.a.round().clamp(0, 255),
+          );
+        }
+      }
+
+      final cropped = img.copyCrop(
+        out,
+        x: 0,
+        y: 0,
+        width: working.width,
+        height: working.height,
+      );
+      final finished =
+          cropped.width == decoded.width && cropped.height == decoded.height
+              ? cropped
+              : img.copyResize(
+                  cropped,
+                  width: decoded.width,
+                  height: decoded.height,
+                  interpolation: img.Interpolation.cubic,
+                );
+
+      final path = nextOutputPath(inputPath, suffix);
+      await File(path).writeAsBytes(img.encodePng(finished));
+      return EditResult(
+        ok: true,
+        outputPath: path,
+        creditsUsed: 1,
+        duration: sw.elapsed,
+      );
+    } catch (e) {
+      return EditResult(
+        ok: false,
+        error: 'RESTORE_FAILED: $e',
+        duration: sw.elapsed,
+      );
+    } finally {
+      if (scratch != null) {
+        try {
+          await scratch.delete(recursive: true);
+        } catch (_) {}
+      }
+    }
+  }
 
   /// Applies [graph] tile by tile and writes one blended image.
   Future<EditResult> _runTiled(
@@ -153,6 +303,7 @@ class RestorationService {
       }
 
       scratch = await Directory.systemTemp.createTemp('pc_restore_');
+      var cpuUsable = true;
 
       for (final oy in ys) {
         for (final ox in xs) {
@@ -192,23 +343,43 @@ class RestorationService {
           // the tile. The CPU session then stays loaded for the rest of
           // the loop, so this costs one recompile, not one per tile.
           if (sanityCheck && restored != null && _tileGarbage(crop, restored)) {
-            final reran = await _litert.run(
-              graph,
-              tileIn,
-              suffix: '_out',
-              forceCpu: true,
-            );
-            if (reran.ok && reran.outputPath != null) {
-              final again = img.decodeImage(
-                await File(reran.outputPath!).readAsBytes(),
+            img.Image? again;
+            if (cpuUsable) {
+              final reran = await _litert.run(
+                graph,
+                tileIn,
+                suffix: '_out',
+                forceCpu: true,
               );
-              if (again != null) restored = again;
-              try {
-                await File(ran.outputPath!).delete();
-                await File(reran.outputPath!).delete();
-              } catch (_) {}
-              sanityCheck = false;
+              if (reran.ok && reran.outputPath != null) {
+                again = img.decodeImage(
+                  await File(reran.outputPath!).readAsBytes(),
+                );
+                try {
+                  await File(reran.outputPath!).delete();
+                } catch (_) {}
+              }
             }
+            if (again != null && !_tileGarbage(crop, again)) {
+              // CPU produced a sane tile: the GPU delegate was the
+              // problem. The CPU session stays loaded for the rest of
+              // the loop, so no per-tile recompile.
+              restored = again;
+              sanityCheck = false;
+            } else {
+              // Neither delegate survives this tile type (measured:
+              // dark HDR tiles explode in Android LiteRT kernels while
+              // the same graph is sane on desktop XNNPACK and on
+              // low-contrast tiles). Blending garbage in would destroy
+              // the photo under a success result - fall back to the
+              // source tile (deblur no-ops here, photo preserved) and
+              // stop paying a CPU recompile per garbage tile.
+              cpuUsable = false;
+              restored = crop;
+            }
+            try {
+              await File(ran.outputPath!).delete();
+            } catch (_) {}
           }
           if (restored == null) {
             return EditResult(
