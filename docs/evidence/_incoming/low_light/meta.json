@@ -3,11 +3,11 @@
   "tool": "Low light",
   "model": "CPGA-Net",
   "what_a_correct_pair_shows": "the dark lifted, noise not amplified",
-  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, weak-items round 2 final verification (build 1e06dd9), REAL fixtures",
   "output_suffix": "_lit",
   "artifacts": {
     "before": "dark.png -> before.png (1880303 B, sha256 2c178480204e9162)",
-    "after": "1000000022_lit_1797243475595678.png -> after.png (2773248 B, sha256 d902d7866a1f75e0)"
+    "after": "1000101504_lit_1797266702728030.png -> after.png (2776214 B, sha256 1652c9246f24c9ee)"
   },
   "measured": {
     "before_size": [
@@ -30,5 +30,5 @@
     "picker": "low_light-picker.png",
     "result": "low_light-result.png"
   },
-  "recapture": "weak-items round 2 (natural-condition fixtures)"
+  "recapture": "phone-verified after emulator matrix; supersedes emulator staging"
 }

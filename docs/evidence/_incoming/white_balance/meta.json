@@ -3,11 +3,11 @@
   "tool": "White balance",
   "model": "software (grey-world)",
   "what_a_correct_pair_shows": "the colour cast removed, no model run",
-  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, weak-items round 2 final verification (build 1e06dd9), REAL fixtures",
   "output_suffix": "_balanced",
   "artifacts": {
     "before": "dark.png -> before.png (1880303 B, sha256 2c178480204e9162)",
-    "after": "1000000024_balanced_1797243362672173.png -> after.png (1981659 B, sha256 c9b107bbd8e75f05)"
+    "after": "1000101504_balanced_1797266155009275.png -> after.png (1981659 B, sha256 c9b107bbd8e75f05)"
   },
   "measured": {
     "before_size": [
@@ -23,5 +23,5 @@
     "picker": "white_balance-picker.png",
     "result": "white_balance-result.png"
   },
-  "recapture": "weak-items round 2 (natural-condition fixtures)"
+  "recapture": "phone-verified after emulator matrix; supersedes emulator staging"
 }
