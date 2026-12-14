@@ -13,7 +13,7 @@ woman with visible hands/arms/legs (A tourist woman portrait),
 | Tool | Was | Verdict now | Evidence |
 |---|---|---|---|
 | shadow | FAIL (degenerate, invisible shadow) | **FIXED** | Geometry bug: deposits at `y+dy·f`, `dy=30px < span` ⇒ shadow could never land below the base. Now projected onto the ground plane (`bottomY + dy·span·f`). Matrix 49260732938: soft ground shadow renders; qa_pairs PASS (was FAIL). |
-| deblur | subtle on mild synthetic blur | **Emulator-only garbage; phone/desktop sane** | Emulator x86_64 LiteRT returns confetti tiles (GPU SwiftShader *and* CPU). Same file/preprocessing: desktop ai-edge-litert MAD 0.4–2.5 (sane), physical ARM phone output sane (old pair). Classified ENVIRONMENT (LiteRT x86_64 kernel bug), not app code. Tile-sanity CPU-retry guard kept as safety. Final check on phone with natural blur fixture. |
+| deblur | subtle on mild synthetic blur | **FIXED (model runtime swap)** | Android LiteRT 2.4.1 explodes on dark HDR tiles (confetti mosaic) on GPU *and* CPU, ARM phone *and* x86_64 emulator, while the same weights are sane under desktop LiteRT (MAD 0.4–2.5) and the current phone build reproduces the Dec-12 low-contrast output byte-for-byte — content-triggered kernel numerics, no code regression. Deblur now runs the ONNX form of the same weights (ORT CPU fp32 kernels): verified sane on the night fixture on emulator (matrix 49373607773) and pixel-identical on the physical phone (MAD 0.0 vs emulator). Effect on the light-trail fixture is subtle (static scene already in focus; MAD vs input 0.36); on Gaussian-blur product photos the sharpening measured +62% gradient energy (Dec 12). MAD tile guard with source-tile fallback retained. |
 | low_light | CPGA tile seams | **Improved** | Overlap 32→64px: seams mostly gone on night-market photo (matrix 49260732938). |
 | erase_text | MI-GAN whole-frame smear | **Improved, still limited** | Tiled 512px native-res MI-GAN (desktop A/B + matrix 49268148008): plain areas clean blank; dense ruled tables still smudge (MI-GAN limit). LaMa tested (bands): cleaner tables but 208MB + ~68s/tile desktop CPU ⇒ rejected on size/runtime evidence. |
 | person_cutout | selfie mask fades limbs/hands | **FIXED (model swap)** | MODNet (already in catalogue) now first, selfie fallback on degenerate alpha. Desktop A/B + emulator: hands/legs fully opaque (matrix 49260732938). |
@@ -31,7 +31,13 @@ Also fixed en route (found by this round, all verified on emulator):
 - Harness NO-HOME losses (portrait/adjust groups): regenerating Pixel
   Launcher ANR dialog → dismiss now taps "Close app" on 2nd strike.
 
-Phone (ARM) verification of the weak set is the final step
-(deblur natural-blur, tiled erase, MODNet person cut-out, shadow,
-portrait_blur, low_light, white_balance, brighten_face, face_light) —
-pending device availability at time of writing.
+Phone (ARM) verification of the weak set completed last (build
+1e06dd9 for eight tools; deblur on the ONNX build 2638b21): all nine
+tools produced sane outputs on the physical device, and the staged
+`_incoming` pairs for those tools are the phone captures. One
+mid-run collision with another inspector's app (Rafiq, then KidGuard)
+was handled per the one-inspector rule — our sweep stopped/withheld
+taps and resumed only after the device was free; the other sessions
+were not touched. Deblur's phone output was written before the first
+collision and pulled afterwards (pixel-identical to the emulator
+ONNX output, MAD 0.0).

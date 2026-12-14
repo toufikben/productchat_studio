@@ -1,34 +1,28 @@
 {
   "feature": "Deblur",
   "tool": "Deblur",
-  "model": "NAFNet",
+  "model": "NAFNet-GoPro width32 (ONNX Runtime)",
   "what_a_correct_pair_shows": "shake removed, detail kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 2638b21 (ONNX deblur), REAL natural motion-blur photograph (DZ6 2612)",
   "output_suffix": "_sharp",
   "artifacts": {
-    "before": "1000101341.png (634605 B, sha256 433d652efa32ee5a)",
-    "after": "1000101341_sharp_1797050470847044.png (1349568 B, sha256 670630dc76c5baa9)"
+    "before": "blur.png (1509076 B, sha256 5c93817da25a3082)",
+    "after": "1000101500_sharp_1797286896619825.png (1664541 B, sha256 ad463a4950738f45)"
   },
   "measured": {
     "before_size": [
-      1189,
-      1800
+      1400,
+      931
     ],
     "after_size": [
-      1189,
-      1800
+      1400,
+      931
     ],
-    "alpha": {
-      "min": 255,
-      "max": 255,
-      "transparent_share": 0.0,
-      "opaque_share": 1.0
-    },
-    "mean_abs_diff": 0.94,
-    "changed_share": 0.0061
+    "note": "effect subtle on light-trail fixture (static scene in focus); strong on Gaussian-blur product fixture (gradient energy +62% measured Dec 12 phone run)"
   },
   "screenshots": {
     "picker": "deblur-picker.png",
     "result": "deblur-result.png"
-  }
+  },
+  "recapture": "weak-items round 2 final: LiteRT tflite exploded on this fixture (Android kernels); ONNX form verified sane on emulator + phone (outputs pixel-identical)"
 }
