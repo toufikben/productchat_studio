@@ -234,11 +234,16 @@ class LitertChannel : MethodChannel.MethodCallHandler {
     ): CompiledModel {
         fun optionsFor(accel: Accelerator): CompiledModel.Options {
             val options = CompiledModel.Options(accel)
-            val gpuPrecision = when (precision.lowercase()) {
+            // GPU options only on a GPU session: setting them on CPU
+            // options makes LiteRT 2.4 reject the compile, which silently
+            // killed every CPU fallback/retry for accurate-precision
+            // graphs (measured: the deblur tile-sanity CPU rerun never
+            // produced a pixel - output byte-identical to the GPU run).
+            val gpuPrecision = if (accel == Accelerator.GPU) when (precision.lowercase()) {
                 "accurate" -> CompiledModel.GpuOptions.Precision.FP32
                 "fast" -> CompiledModel.GpuOptions.Precision.FP16
                 else -> null
-            }
+            } else null
             if (gpuPrecision != null) {
                 options.gpuOptions = CompiledModel.GpuOptions(precision = gpuPrecision)
             }
