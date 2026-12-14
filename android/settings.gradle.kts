@@ -12,6 +12,10 @@ pluginManagement {
 
     repositories {
         google()
+        // Google's Maven Central mirror first: repo.maven.apache.org
+        // intermittently 429s shared CI IPs and kills the build before
+        // Kotlin compiles (measured twice, Dec 2026). Same artifacts.
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
         mavenCentral()
         gradlePluginPortal()
     }

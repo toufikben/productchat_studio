@@ -63,7 +63,13 @@ jobs:
       - name: Build debug APK (arm64 + x86_64)
         env:
           WITH_X86_64: 'true'
-        run: flutter build apk --debug --dart-define=DEV_UNLIMITED=true
+        # Retry once: dependency fetches can still flake (429s) even
+        # through the mirror; a second attempt reuses the warm cache.
+        run: |
+          flutter build apk --debug --dart-define=DEV_UNLIMITED=true || {
+            sleep 45
+            flutter build apk --debug --dart-define=DEV_UNLIMITED=true
+          }
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

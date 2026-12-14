@@ -4,6 +4,7 @@ import com.android.build.api.dsl.LibraryExtension
 allprojects {
     repositories {
         google()
+        maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
         mavenCentral()
     }
 }
