@@ -470,10 +470,21 @@ class AiService {
       // earns its 16MB: a product cut-out has no notion of hair or skin, so
       // neither of these can be built on BiRefNet's alpha edge.
       case EditOp.portraitCutout:
-        return _portrait.cutout(
-          imagePath,
-          feather: (params['feather'] as num?)?.toDouble(),
-        );
+        // MODNet first: portrait matting is its designed job, and measured
+        // desktop A/B (Dec 2026, seated-woman fixture with visible hands,
+        // arms and legs) its matte keeps limbs fully opaque where the
+        // 256px selfie-multiclass mask fades them soft. The `feather`
+        // param only applies to the segmenter path below - MODNet's matte
+        // is already soft. An empty matte or an absent pack falls through
+        // to the segmenter, exactly like the fast removeBg chain.
+        var cut = await _modnet.removeBg(imagePath);
+        if (!cut.ok || await _alphaDegenerate(cut.outputPath!)) {
+          cut = await _portrait.cutout(
+            imagePath,
+            feather: (params['feather'] as num?)?.toDouble(),
+          );
+        }
+        return cut;
       case EditOp.beautyLight:
         return _portrait.beautyLight(
           imagePath,

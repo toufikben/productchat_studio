@@ -224,8 +224,9 @@ class LitertService {
   /// Loads [graph] if it is not already loaded.
   ///
   /// Returns null on success, or a human-readable reason on failure.
-  Future<String?> _ensureLoaded(LitertGraph graph) async {
-    if (_loaded.contains(graph.id)) return null;
+  Future<String?> _ensureLoaded(LitertGraph graph,
+      {bool forceCpu = false}) async {
+    if (!forceCpu && _loaded.contains(graph.id)) return null;
 
     final spec = graph.spec;
     final path = await _models.readyPath(spec);
@@ -246,7 +247,10 @@ class LitertService {
         {
           'modelId': graph.id,
           'path': path,
-          'accelerator': 'gpu',
+          // CPU on request: some GPU stacks (measured: SwiftShader FP32 on
+          // the emulator) silently return confetti tiles for NAFNet instead
+          // of erroring, so the caller can force a CPU recompile per tile.
+          'accelerator': forceCpu ? 'cpu' : 'gpu',
           'precision': graph.requireFp32 ? 'accurate' : 'auto',
           'inputShape': graph.inputShape,
           'outputShape': graph.outputShape,
@@ -274,6 +278,7 @@ class LitertService {
     LitertGraph graph,
     String inputPath, {
     String suffix = '_litert',
+    bool forceCpu = false,
   }) async {
     final sw = Stopwatch()..start();
 
@@ -289,7 +294,7 @@ class LitertService {
     // fire between compiling a graph and running it.
     _inFlight++;
 
-    final loadError = await _ensureLoaded(graph);
+    final loadError = await _ensureLoaded(graph, forceCpu: forceCpu);
     if (loadError != null) {
       _releaseInFlight();
       return EditResult(ok: false, error: loadError, duration: sw.elapsed);

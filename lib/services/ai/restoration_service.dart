@@ -84,18 +84,25 @@ class RestorationService {
 
   /// Removes motion blur and compression noise.
   Future<EditResult> deblur(String inputPath) =>
-      _runTiled(nafNetGraph, inputPath, '_sharp');
+      _runTiled(nafNetGraph, inputPath, '_sharp', sanityCheck: true);
 
   /// Lifts a photo taken in a room too dark for the sensor.
   Future<EditResult> lowLight(String inputPath) =>
-      _runTiled(lowLightGraph, inputPath, '_lit');
+      // Wider overlap than deblur: CPGA expects exposure per tile, so
+      // neighbouring tiles disagree on tone and the 32px feather cannot
+      // hide the seam (measured on a real night-market photo: a faint
+      // grid survived the blend). 64px costs more tiles of a 94KB graph -
+      // cheap - and gives the disagreement room to average out.
+      _runTiled(lowLightGraph, inputPath, '_lit', overlap: 64);
 
   /// Applies [graph] tile by tile and writes one blended image.
   Future<EditResult> _runTiled(
     LitertGraph graph,
     String inputPath,
-    String suffix,
-  ) async {
+    String suffix, {
+    int overlap = _overlap,
+    bool sanityCheck = false,
+  }) async {
     final sw = Stopwatch()..start();
 
     if (inputPath.trim().isEmpty) {
@@ -127,8 +134,8 @@ class RestorationService {
       // tile would be blended back into the wrong geometry and show as a smear.
       final padded = _padToTile(working);
 
-      final xs = _origins(padded.width);
-      final ys = _origins(padded.height);
+      final xs = _origins(padded.width, overlap);
+      final ys = _origins(padded.height, overlap);
 
       final plane = padded.width * padded.height;
       final accR = Float32List(plane);
@@ -173,7 +180,36 @@ class RestorationService {
           }
 
           final restoredBytes = await File(ran.outputPath!).readAsBytes();
-          final restored = img.decodeImage(restoredBytes);
+          var restored = img.decodeImage(restoredBytes);
+
+          // Tile sanity guard (NAFNet only). Measured on the SwiftShader
+          // emulator: the FP32 GPU delegate returns confetti-noise tiles
+          // instead of erroring, and blending confetti in produces a
+          // mosaic photo under a success result. A deblur tile should
+          // stay close to its input (sharpening moves pixels a little);
+          // a mean abs diff beyond repair range means the delegate, not
+          // the photo, is wrong - recompile that graph on CPU and rerun
+          // the tile. The CPU session then stays loaded for the rest of
+          // the loop, so this costs one recompile, not one per tile.
+          if (sanityCheck && restored != null && _tileGarbage(crop, restored)) {
+            final reran = await _litert.run(
+              graph,
+              tileIn,
+              suffix: '_out',
+              forceCpu: true,
+            );
+            if (reran.ok && reran.outputPath != null) {
+              final again = img.decodeImage(
+                await File(reran.outputPath!).readAsBytes(),
+              );
+              if (again != null) restored = again;
+              try {
+                await File(ran.outputPath!).delete();
+                await File(reran.outputPath!).delete();
+              } catch (_) {}
+              sanityCheck = false;
+            }
+          }
           if (restored == null) {
             return EditResult(
               ok: false,
@@ -284,9 +320,26 @@ class RestorationService {
   }
 
   /// Every tile origin along one axis, ending flush with the far edge.
-  static List<int> _origins(int length) {
+  /// Mean abs diff over a strided sample; a garbage tile scores far above
+  /// any plausible deblur adjustment, a sharpened tile far below it.
+  static bool _tileGarbage(img.Image a, img.Image b) {
+    if (a.width != b.width || a.height != b.height) return true;
+    var sum = 0.0;
+    var n = 0;
+    for (var y = 0; y < a.height; y += 4) {
+      for (var x = 0; x < a.width; x += 4) {
+        final pa = a.getPixel(x, y);
+        final pb = b.getPixel(x, y);
+        sum += (pa.r - pb.r).abs() + (pa.g - pb.g).abs() + (pa.b - pb.b).abs();
+        n += 3;
+      }
+    }
+    return n == 0 || sum / n > 40;
+  }
+
+  static List<int> _origins(int length, [int overlap = _overlap]) {
     if (length <= _tile) return const [0];
-    final stride = _tile - _overlap;
+    final stride = _tile - overlap;
     final out = <int>[];
     for (var p = 0; p + _tile < length; p += stride) {
       if (out.isEmpty || p > out.last) out.add(p);

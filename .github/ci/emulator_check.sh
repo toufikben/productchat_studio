@@ -171,8 +171,17 @@ dismiss_dialogs() {
     if grep -q "isn't responding" "$OUT/_dialog.xml" 2>/dev/null \
        || grep -q 'text="Wait"' "$OUT/_dialog.xml" 2>/dev/null; then
       say "  dismissing a system dialog"
-      tap_desc "$OUT/_dialog.xml" "Wait" || adb shell input keyevent 4 || true
-      sleep 4
+      # First strike: Wait. A launcher that ANRs again immediately is
+      # frozen, not busy - Close app kills and restarts it fresh, which
+      # is the only thing that worked when the dialog regenerated across
+      # a whole job (portrait+adjust groups, Dec 2026: every tool
+      # NO-HOME behind a regenerated launcher ANR).
+      if [ "$i" -ge 2 ] && grep -q 'text="Close app"' "$OUT/_dialog.xml" 2>/dev/null; then
+        tap_desc "$OUT/_dialog.xml" "Close app" || adb shell input keyevent 4 || true
+      else
+        tap_desc "$OUT/_dialog.xml" "Wait" || adb shell input keyevent 4 || true
+      fi
+      sleep 6
       continue
     fi
     return 0
