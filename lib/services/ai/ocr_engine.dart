@@ -266,35 +266,215 @@ class OcrEngine {
       _fillBox(mask, region, source.width, source.height);
     }
 
-    // The mask is an intermediate the user never sees, and writing it beside
-    // the photo would leave a stray black-and-white image in their album.
-    final maskFile = File(
-      '${Directory.systemTemp.path}${Platform.pathSeparator}'
-      'ocr_mask_${DateTime.now().microsecondsSinceEpoch}.png',
-    );
-    try {
-      await maskFile.writeAsBytes(img.encodePng(mask));
+    // Erasure is the inpainting graph's job, applied tile by tile at
+    // native resolution (see _eraseTiled). A single whole-frame pass
+    // squeezes the label into the graph's 512px input, and measured on
+    // the dense coffee-sachet label the result is smeared streaks where
+    // the table was - the text is gone but the label is ruined. Tiling
+    // at native crop size keeps each glyph band at full resolution.
+    return _eraseTiled(source, mask, inputPath, sw);
+  }
 
-      // Erasure is the inpainting graph's job. Painting the region flat would
-      // leave a smudge where the text was, which on a product label is more
-      // obviously wrong than the text itself.
-      final erased = await _migan.inpaint(inputPath, maskFile.path);
-      if (!erased.ok) {
-        return EditResult(ok: false, error: erased.error, duration: sw.elapsed);
+  /// Erases [mask] (white = erase) from [source] with tiled MI-GAN passes:
+  /// 512px crops at native resolution, 128px overlap, feather-blended -
+  /// the same tiling contract as RestorationService. Tiles whose mask
+  /// crop is empty skip inference entirely. Only masked pixels in the
+  /// output come from the blend; everything else is the source pixel, so
+  /// a tile the graph fills creatively cannot leak outside the boxes.
+  Future<EditResult> _eraseTiled(
+    img.Image source,
+    img.Image mask,
+    String inputPath,
+    Stopwatch sw,
+  ) async {
+    const tile = 512;
+    const stride = 384;
+    const maxEdge = 1600;
+
+    // Bound the working size (memory + tile count), mask resampled with
+    // it and kept binary.
+    var work = source;
+    var workMask = mask;
+    final longest = math.max(source.width, source.height);
+    if (longest > maxEdge) {
+      final s = maxEdge / longest;
+      final nw = math.max(1, (source.width * s).round());
+      final nh = math.max(1, (source.height * s).round());
+      work = img.copyResize(
+        source,
+        width: nw,
+        height: nh,
+        interpolation: img.Interpolation.average,
+      );
+      workMask = img.copyResize(mask, width: nw, height: nh);
+      for (var y = 0; y < nh; y++) {
+        for (var x = 0; x < nw; x++) {
+          final p = workMask.getPixel(x, y);
+          final v = p.r > 127 ? 255 : 0;
+          workMask.setPixelRgb(x, y, v, v, v);
+        }
       }
+    }
+
+    final w = work.width;
+    final h = work.height;
+    final plane = w * h;
+    final accR = Float32List(plane);
+    final accG = Float32List(plane);
+    final accB = Float32List(plane);
+    final accW = Float32List(plane);
+
+    final window = Float64List(tile);
+    for (var i = 0; i < tile; i++) {
+      final s = math.sin(math.pi * (i + 0.5) / tile);
+      window[i] = 0.08 + 0.92 * s * s;
+    }
+
+    Directory? scratch;
+    try {
+      scratch = await Directory.systemTemp.createTemp('pc_erase_');
+      final xs = _tileOrigins(w, tile, stride);
+      final ys = _tileOrigins(h, tile, stride);
+
+      for (final oy in ys) {
+        for (final ox in xs) {
+          final tw = math.min(tile, w - ox);
+          final th = math.min(tile, h - oy);
+          final crop = img.copyCrop(work, x: ox, y: oy, width: tw, height: th);
+          final cropMask = img.copyCrop(
+            workMask,
+            x: ox,
+            y: oy,
+            width: tw,
+            height: th,
+          );
+
+          var hasMask = false;
+          for (var y = 0; y < th && !hasMask; y++) {
+            for (var x = 0; x < tw; x++) {
+              if (cropMask.getPixel(x, y).r > 127) {
+                hasMask = true;
+                break;
+              }
+            }
+          }
+
+          img.Image restored = crop;
+          if (hasMask) {
+            final tileIn = '${scratch.path}${Platform.pathSeparator}'
+                'in_${ox}_$oy.png';
+            final tileMask = '${scratch.path}${Platform.pathSeparator}'
+                'mask_${ox}_$oy.png';
+            await File(tileIn).writeAsBytes(img.encodePng(crop));
+            await File(tileMask).writeAsBytes(img.encodePng(cropMask));
+            final ran = await _migan.inpaint(tileIn, tileMask);
+            if (!ran.ok || ran.outputPath == null) {
+              return EditResult(
+                ok: false,
+                error: ran.error ?? 'ERASE_FAILED',
+                duration: sw.elapsed,
+              );
+            }
+            final decoded = img.decodeImage(
+              await File(ran.outputPath!).readAsBytes(),
+            );
+            if (decoded == null) {
+              return EditResult(
+                ok: false,
+                error: 'ERASE_OUTPUT_UNREADABLE',
+                duration: sw.elapsed,
+              );
+            }
+            restored = (decoded.width == tw && decoded.height == th)
+                ? decoded
+                : img.copyResize(decoded, width: tw, height: th);
+            try {
+              await File(tileIn).delete();
+              await File(tileMask).delete();
+              await File(ran.outputPath!).delete();
+            } catch (_) {}
+          }
+
+          for (var y = 0; y < th; y++) {
+            final wy = window[y];
+            final rowBase = (oy + y) * w;
+            for (var x = 0; x < tw; x++) {
+              final weight = wy * window[x];
+              final p = restored.getPixel(x, y);
+              final i = rowBase + ox + x;
+              accR[i] += p.r * weight;
+              accG[i] += p.g * weight;
+              accB[i] += p.b * weight;
+              accW[i] += weight;
+            }
+          }
+        }
+      }
+
+      final out = img.Image(width: w, height: h, numChannels: 4);
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          final i = y * w + x;
+          final srcPx = work.getPixel(x, y);
+          if (workMask.getPixel(x, y).r <= 127 || accW[i] <= 0) {
+            out.setPixelRgba(x, y, srcPx.r, srcPx.g, srcPx.b, srcPx.a);
+          } else {
+            out.setPixelRgba(
+              x,
+              y,
+              (accR[i] / accW[i]).round().clamp(0, 255),
+              (accG[i] / accW[i]).round().clamp(0, 255),
+              (accB[i] / accW[i]).round().clamp(0, 255),
+              srcPx.a,
+            );
+          }
+        }
+      }
+
+      // Back to the caller's dimensions if the working copy was bounded.
+      final finished =
+          (out.width == source.width && out.height == source.height)
+              ? out
+              : img.copyResize(
+                  out,
+                  width: source.width,
+                  height: source.height,
+                  interpolation: img.Interpolation.cubic,
+                );
+
+      final path = nextOutputPath(inputPath, '_migan');
+      await File(path).writeAsBytes(img.encodePng(finished));
       return EditResult(
         ok: true,
-        outputPath: erased.outputPath,
+        outputPath: path,
         creditsUsed: 3,
         duration: sw.elapsed,
       );
+    } catch (e) {
+      return EditResult(
+        ok: false,
+        error: 'ERASE_FAILED: $e',
+        duration: sw.elapsed,
+      );
     } finally {
-      try {
-        if (await maskFile.exists()) await maskFile.delete();
-      } catch (_) {
-        // Best effort: a leftover temp file costs nothing.
+      if (scratch != null) {
+        try {
+          await scratch.delete(recursive: true);
+        } catch (_) {}
       }
     }
+  }
+
+  /// Every tile origin along one axis, ending flush with the far edge.
+  static List<int> _tileOrigins(int length, int tile, int stride) {
+    if (length <= tile) return const [0];
+    final out = <int>[];
+    for (var p = 0; p + tile < length; p += stride) {
+      if (out.isEmpty || p > out.last) out.add(p);
+    }
+    final last = length - tile;
+    if (out.isEmpty || last > out.last) out.add(last);
+    return out;
   }
 
   /// The photo, unchanged, carrying its text as metadata.

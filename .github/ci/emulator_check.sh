@@ -601,7 +601,7 @@ low_light|Low light|dark.png|90
 upscale_true|Upscale true|small.png|240
 upscale_crisp|Upscale crisp|small.png|240
 read_label|Read label|text_label.png|90
-erase_text|Erase text|text_label.png|150
+erase_text|Erase text|text_label.png|300
 searchable|Searchable image|text_label.png|150
 person_cutout|Person cut-out|person.png|240
 face_light|Face light|person.png|240

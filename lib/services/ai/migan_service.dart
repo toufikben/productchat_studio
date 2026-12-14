@@ -115,7 +115,12 @@ class MIGanService {
         );
       }
 
-      await ensureLoaded();
+      // Tiled erasure calls inpaint once per tile; reloading (and
+      // recompiling) the session on every tile would dominate the run.
+      // isLoaded is the native side's own flag, so trust it when set.
+      if (!await isLoaded()) {
+        await ensureLoaded();
+      }
 
       final out = await _channel.invokeMapMethod<String, dynamic>(
         'inpaint',
