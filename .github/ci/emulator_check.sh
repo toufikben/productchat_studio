@@ -727,3 +727,4 @@ say "sweep complete"
 # plus the re-fixtured portrait tools. portrait_blur now runs on the busy
 # portrait, white_balance on the mixed-light night market.
 # Retry: previous matrix build died on Maven Central 429 (kotlin-stdlib pom), not code.
+# Phone-verification build: weak-items set reruns on the physical ARM phone last (deblur CPU-retry + tiled erase + MODNet person chain).
