@@ -726,3 +726,4 @@ say "sweep complete"
 # U2Netp-produced cutout.png for shadow - verifies restore/text/adjust groups
 # plus the re-fixtured portrait tools. portrait_blur now runs on the busy
 # portrait, white_balance on the mixed-light night market.
+# Retry: previous matrix build died on Maven Central 429 (kotlin-stdlib pom), not code.
