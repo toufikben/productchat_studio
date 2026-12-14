@@ -579,11 +579,11 @@ say "native log capture started (host pid $LOGCAT_PID)"
 SWEEP="
 remove_bg|Remove BG|product.png|90
 enhance|Enhance|product.png|120
-portrait_blur|Portrait blur|product.png|120
+portrait_blur|Portrait blur|busyportrait.png|120
 auto_frame|Auto frame|corner.png|90
 shadow|Shadow|cutout.png|120
 relight|Relight|product.png|150
-white_balance|White balance|product.png|60
+white_balance|White balance|dark.png|60
 brighten_face|Brighten face|person.png|90
 straighten|Straighten|tilted.png|90
 fix_angle|Fix angle|persp.png|90
@@ -712,3 +712,8 @@ say "sweep complete"
 # Repo public again for Actions minutes while the straighten/alpha-fallback verification runs.
 # fast tier now runs U2Netp first (MODNet degenerate on products) - this run verifies the chain.
 # U2Netp fast-tier integration build - verifies alpha fallback chain end-to-end.
+# Weak-items round 2: natural-condition fixtures (real motion blur, night
+# market, busy-background portrait, seated woman with visible limbs) and a
+# U2Netp-produced cutout.png for shadow - verifies restore/text/adjust groups
+# plus the re-fixtured portrait tools. portrait_blur now runs on the busy
+# portrait, white_balance on the mixed-light night market.

@@ -1,13 +1,14 @@
 {
   "product.png": "real_product_sunscreen.jpg (Wikimedia Commons, full res)",
   "text_label.png": "real_label_coffee.jpg (Wikimedia Commons, full res)",
-  "dark.png": "real_perfume_dark.jpg (Wikimedia Commons, full res, unmodified except resize)",
-  "blur.png": "gaussian blur of product.png",
+  "dark.png": "REAL natural-condition photograph: File:DFC 1946 Night market scene along a busy street food vendors and brightly lit shops attract people milling under awnings and neon signs.jpg via Wikimedia Commons (CC BY-SA 4.0, artist: PattayaPatrol), https://commons.wikimedia.org/wiki/File:DFC_1946_Night_market_scene_along_a_busy_street_food_vendors_and_brightly_lit_shops_attract_people_milling_under_awnings_and_neon_signs.jpg, resized to 1600w, EXIF-transposed",
+  "blur.png": "REAL natural-condition photograph: File:DZ6 2612 Nighttime rush streaking headlights blur across a busy city intersection under glowing streetlights.jpg via Wikimedia Commons (CC BY-SA 4.0, artist: PattayaPatrol), https://commons.wikimedia.org/wiki/File:DZ6_2612_Nighttime_rush_streaking_headlights_blur_across_a_busy_city_intersection_under_glowing_streetlights.jpg, resized to 1600w, EXIF-transposed",
   "tilted.png": "product.png rotated 8 degrees",
   "small.png": "product.png downscaled (upscale input)",
   "corner.png": "product.png placed top-left on sampled concrete tone",
   "persp.png": "keystone warp of real_label_coffee.jpg",
-  "person.png": "real_person_woman.jpg (Wikimedia Commons, full res)",
+  "person.png": "REAL natural-condition photograph: File:A tourist woman portrait (34873116772).jpg via Wikimedia Commons (CC BY 2.0, artist: Pedro Ribeiro Simões from Lisboa, Portugal), https://commons.wikimedia.org/wiki/File:A_tourist_woman_portrait_(34873116772).jpg, resized to 1600w, EXIF-transposed",
   "watch.png": "real_watch.jpg (Wikimedia Commons, full res)",
-  "cutout.png": "MODNet (app artifact modnet.onnx) run locally on product photo"
+  "cutout.png": "U2Netp cut-out of product.png produced by the app itself (emulator matrix run 49166163514, remove_bg after) - replaces MODNet-degenerate local cutout",
+  "busyportrait.png": "REAL natural-condition photograph: File:Fishmonger smiling.jpg via Wikimedia Commons (CC0, artist: Wilfredo Rodríguez (Wilfredor)), https://commons.wikimedia.org/wiki/File:Fishmonger_smiling.jpg, resized to 1600w, EXIF-transposed"
 }

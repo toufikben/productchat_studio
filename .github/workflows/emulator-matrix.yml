@@ -13,6 +13,11 @@ name: Emulator Matrix
 #   geometry  straighten + fix_angle (straighten sign fix)
 #   portrait  person_cutout/face_light/brighten_face (isolate ANR fixes)
 #   touch     tap_to_select          (manual LFH unzip of the .task bundle)
+#   restore   shadow/deblur/low_light/upscale (weak-items round 2: natural
+#             motion-blur + night fixtures, U2Netp cut-out input for shadow)
+#   text      erase_text             (MI-GAN smudge on dense small text)
+#   adjust    auto_frame/white_balance/enhance/portrait_blur/publish
+#             (subtle-effect tools get natural-condition fixtures)
 on:
   push:
     branches: [feat/model-packs-phase0]
@@ -84,6 +89,12 @@ jobs:
             only: person_cutout,face_light,brighten_face
           - group: touch
             only: tap_to_select
+          - group: restore
+            only: shadow,deblur,low_light,upscale_true,upscale_crisp
+          - group: text
+            only: erase_text
+          - group: adjust
+            only: auto_frame,white_balance,enhance,portrait_blur,publish
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
