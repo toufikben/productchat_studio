@@ -127,7 +127,24 @@ class FaceEngine {
   }) async {
     final sw = Stopwatch()..start();
 
-    final faces = await detect(inputPath);
+    final detected = await detect(inputPath);
+    if (detected.isEmpty) {
+      return EditResult(
+        ok: false,
+        error: 'NO_FACE_FOUND',
+        duration: sw.elapsed,
+      );
+    }
+
+    // Drop small spurious detections: YuNet at 0.6 also fires on wall
+    // texture/bokeh-sized patches, and each false box lifts its own
+    // little circle - measured on the schoolboy fixture as a field of
+    // bright spots across the background. Faces worth lifting in a
+    // seller photo are a substantial fraction of the largest face;
+    // anything under 35% of it is treated as noise. (face_light does
+    // not use YuNet and is unaffected.)
+    final maxRadius = detected.map((f) => f.radius).reduce(math.max);
+    final faces = detected.where((f) => f.radius >= maxRadius * 0.35).toList();
     if (faces.isEmpty) {
       return EditResult(
         ok: false,
