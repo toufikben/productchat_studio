@@ -100,7 +100,7 @@ jobs:
           - group: restore
             only: shadow,deblur,low_light,upscale_true,upscale_crisp
           - group: text
-            only: erase_text
+            only: erase_text,read_label,searchable
           - group: adjust
             only: auto_frame,white_balance,enhance,portrait_blur,publish
           - group: rest

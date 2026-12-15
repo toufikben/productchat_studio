@@ -232,12 +232,13 @@ class RestorationService {
         width: working.width,
         height: working.height,
       );
-      // Mild unsharp after assembly (not per tile, so no tile-boundary
-      // halos): desktop A/B showed pass-2 + unsharp(0.5, r2) at +44%
-      // gradient energy on the Gaussian-blur tile vs +8% single-pass,
-      // with halos still mild. This is the "big improvement" the
-      // single pass lacked on light-trail photos as well (+6% -> +46%).
-      final sharpened = _unsharp(cropped, amount: 0.5, radius: 2);
+      // Unsharp after assembly (not per tile, so no tile-boundary
+      // halos). Strength tuned by desktop A/B on both fixtures:
+      // 2-pass + unsharp(0.5) gave +41-44% gradient energy - still
+      // judged "very weak" by eye on the night fixture; 2-pass +
+      // unsharp(1.0, r2) gives +62-75% with halos still mild at tile
+      // view. 3 passes adds ~30% runtime for ~+6% more - not worth it.
+      final sharpened = _unsharp(cropped, amount: 1.0, radius: 2);
       final finished =
           sharpened.width == decoded.width && sharpened.height == decoded.height
               ? sharpened

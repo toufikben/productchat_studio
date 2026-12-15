@@ -133,7 +133,7 @@ class BasicEnhanceService {
         interpolation: img.Interpolation.cubic,
       );
       if (denoise) out = img.gaussianBlur(out, radius: 1);
-      if (sharpen) out = _unsharp(out, amount: 0.5, radius: 1);
+      if (sharpen) out = _unsharp(out, amount: 0.9, radius: 2);
 
       final path = _outputPath(inputPath, '_enhanced');
       final encoded = img.encodePng(out);
@@ -380,7 +380,7 @@ class AiService {
         return _lighting.shadow(
           imagePath,
           type: (params['type'] as String?) ?? 'natural',
-          intensity: (params['intensity'] as num?)?.toDouble() ?? 0.5,
+          intensity: (params['intensity'] as num?)?.toDouble() ?? 0.65,
         );
 
       case EditOp.relight:
