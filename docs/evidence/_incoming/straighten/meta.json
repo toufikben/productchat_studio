@@ -3,11 +3,11 @@
   "tool": "Straighten",
   "model": "M-LSD tiny",
   "what_a_correct_pair_shows": "the horizon becomes level",
-  "source": "emulator matrix run 49166163514, REAL photograph fixtures (fixtures-real), fixed build",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
   "output_suffix": "_straight",
   "artifacts": {
-    "before": "before.png (1800834 B, sha256 0f7633e3e4ef08e8)",
-    "after": "1000000029_straight_1797197887802690.png -> after.png (1998202 B, sha256 2c00daba9e183ee7)"
+    "before": "tilted.png -> before.png (1800834 B, sha256 0f7633e3e4ef08e8)",
+    "after": "1000101349_straight_1797344262061434.png -> after.png (1877606 B, sha256 2ed994cae7a4f3ce)"
   },
   "measured": {
     "before_size": [
@@ -15,13 +15,13 @@
       1800
     ],
     "after_size": [
-      1660,
-      2067
+      1415,
+      1940
     ]
   },
   "screenshots": {
     "picker": "straighten-picker.png",
     "result": "straighten-result.png"
   },
-  "recapture": "NEW: emulator matrix 49166163514 (Dec 13 2026). Replaces old MODNet phone pair."
+  "recapture": "phone-verified round-3 fix"
 }

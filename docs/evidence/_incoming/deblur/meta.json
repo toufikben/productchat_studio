@@ -3,11 +3,11 @@
   "tool": "Deblur",
   "model": "NAFNet-GoPro width32 (ONNX Runtime)",
   "what_a_correct_pair_shows": "shake removed, detail kept",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 2638b21 (ONNX deblur), REAL natural motion-blur photograph (DZ6 2612)",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
   "output_suffix": "_sharp",
   "artifacts": {
-    "before": "blur.png (1509076 B, sha256 5c93817da25a3082)",
-    "after": "1000101500_sharp_1797286896619825.png (1664541 B, sha256 ad463a4950738f45)"
+    "before": "blur.png -> before.png (1509076 B, sha256 5c93817da25a3082)",
+    "after": "1000101500_sharp_1797344605365510.png -> after.png (1949239 B, sha256 c31844778f907e17)"
   },
   "measured": {
     "before_size": [
@@ -18,11 +18,17 @@
       1400,
       931
     ],
-    "note": "effect subtle on light-trail fixture (static scene in focus); strong on Gaussian-blur product fixture (gradient energy +62% measured Dec 12 phone run)"
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0,
+      "mean": 255.0
+    }
   },
   "screenshots": {
     "picker": "deblur-picker.png",
     "result": "deblur-result.png"
   },
-  "recapture": "weak-items round 2 final: LiteRT tflite exploded on this fixture (Android kernels); ONNX form verified sane on emulator + phone (outputs pixel-identical)"
+  "recapture": "phone-verified round-3 fix"
 }

@@ -3,19 +3,19 @@
   "tool": "Brighten face",
   "model": "YuNet",
   "what_a_correct_pair_shows": "the face lifted, nothing else",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, weak-items round 2 final verification (build 1e06dd9), REAL fixtures",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
   "output_suffix": "_faces",
   "artifacts": {
-    "before": "person.png -> before.png (2776033 B, sha256 fa17fc527a878648)",
-    "after": "1000101505_faces_1797266291698955.png -> after.png (2886847 B, sha256 a93c3635ec1466d1)"
+    "before": "person.png -> before.png (1081633 B, sha256 6cd5b7c80aabb691)",
+    "after": "1000101505_faces_1797344162893672.png -> after.png (1116150 B, sha256 b80d5ba265dde8a7)"
   },
   "measured": {
     "before_size": [
-      1174,
+      1050,
       1400
     ],
     "after_size": [
-      1174,
+      1050,
       1400
     ]
   },
@@ -23,5 +23,5 @@
     "picker": "brighten_face-picker.png",
     "result": "brighten_face-result.png"
   },
-  "recapture": "phone-verified after emulator matrix; supersedes emulator staging"
+  "recapture": "phone-verified round-3 fix"
 }

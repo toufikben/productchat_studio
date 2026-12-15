@@ -3,11 +3,11 @@
   "tool": "Shadow",
   "model": "DepthAnything + ground projection",
   "what_a_correct_pair_shows": "a grounded contact shadow under the product",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, weak-items round 2 final verification (build 1e06dd9), REAL fixtures",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
   "output_suffix": "_shadow",
   "artifacts": {
     "before": "cutout.png -> before.png (927295 B, sha256 2c2d98ad721868a2)",
-    "after": "1000101503_shadow_1797266075400148.png -> after.png (938365 B, sha256 aee81393d1e2bdd4)"
+    "after": "1000101503_shadow_1797344072656236.png -> after.png (940941 B, sha256 e555260f290832fd)"
   },
   "measured": {
     "before_size": [
@@ -21,14 +21,14 @@
     "alpha": {
       "min": 0,
       "max": 255,
-      "transparent_share": 0.6391,
+      "transparent_share": 0.6298,
       "opaque_share": 0.3294,
-      "mean": 85.5
+      "mean": 86.4
     }
   },
   "screenshots": {
     "picker": "shadow-picker.png",
     "result": "shadow-result.png"
   },
-  "recapture": "phone-verified after emulator matrix; supersedes emulator staging"
+  "recapture": "phone-verified round-3 fix"
 }
