@@ -732,3 +732,4 @@ say "sweep complete"
 # the 150s editor ceiling cut it before the result was written, so the
 # ceiling is 420s. A lone in-flight scratch tile may appear in the pull;
 # treat *_sharp_* as the real output.
+# Retry: matrix build hit Maven 429 again (kotlin-stdlib pom via portal fallback).
