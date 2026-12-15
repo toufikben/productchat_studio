@@ -153,7 +153,9 @@ class BasicEnhanceService {
 
   img.Image _unsharp(img.Image src,
       {required double amount, required int radius}) {
-    final blurred = img.gaussianBlur(src, radius: radius);
+    // gaussianBlur blurs in place (same image returned) - blur a copy,
+    // or (src - blurred) is zero and this "sharpen" only softens.
+    final blurred = img.gaussianBlur(img.Image.from(src), radius: radius);
     final out = img.Image(width: src.width, height: src.height, numChannels: 4);
     for (var y = 0; y < src.height; y++) {
       for (var x = 0; x < src.width; x++) {

@@ -518,12 +518,18 @@ class RestorationService {
 
   /// Every tile origin along one axis, ending flush with the far edge.
   /// Unsharp mask: source + amount * (source - gaussian(source)).
+  ///
+  /// The clone matters: image pkg's gaussianBlur blurs IN PLACE and
+  /// returns the same image, so blurring `src` directly makes
+  /// (source - blurred) identically zero and the "sharpened" output is
+  /// just the blurred source (measured: gradient energy identical to
+  /// the pure blur). Blur a copy instead.
   static img.Image _unsharp(
     img.Image src, {
     required double amount,
     required int radius,
   }) {
-    final blurred = img.gaussianBlur(src, radius: radius);
+    final blurred = img.gaussianBlur(img.Image.from(src), radius: radius);
     final out = img.Image(
       width: src.width,
       height: src.height,
