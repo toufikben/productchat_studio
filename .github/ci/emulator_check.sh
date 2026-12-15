@@ -596,7 +596,7 @@ white_balance|White balance|dark.png|60
 brighten_face|Brighten face|person.png|90
 straighten|Straighten|tilted.png|90
 fix_angle|Fix angle|persp.png|90
-deblur|Deblur|blur.png|420
+deblur|Deblur|blur.png|600
 low_light|Low light|dark.png|90
 upscale_true|Upscale true|small.png|240
 upscale_crisp|Upscale crisp|small.png|240

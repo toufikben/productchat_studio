@@ -70,7 +70,7 @@ class LightingEngine {
   Future<EditResult> shadow(
     String inputPath, {
     String type = 'natural',
-    double intensity = 0.35,
+    double intensity = 0.5,
   }) async {
     final sw = Stopwatch()..start();
 
@@ -556,9 +556,9 @@ class LightingEngine {
     double dy,
     double softness,
   }) _shadowLight(String type) => switch (type) {
-        'hard' => (dx: 26.0, dy: 0.09, softness: 0.0015),
-        'natural' => (dx: 18.0, dy: 0.06, softness: 0.010),
-        _ => (dx: 14.0, dy: 0.045, softness: 0.022),
+        'hard' => (dx: 26.0, dy: 0.12, softness: 0.0015),
+        'natural' => (dx: 18.0, dy: 0.085, softness: 0.013),
+        _ => (dx: 14.0, dy: 0.06, softness: 0.022),
       };
 
   /// Direction and quality of a relight setup, as a unit light vector.

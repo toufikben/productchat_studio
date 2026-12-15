@@ -378,7 +378,7 @@ class AiService {
         return _lighting.shadow(
           imagePath,
           type: (params['type'] as String?) ?? 'natural',
-          intensity: (params['intensity'] as num?)?.toDouble() ?? 0.35,
+          intensity: (params['intensity'] as num?)?.toDouble() ?? 0.5,
         );
 
       case EditOp.relight:
@@ -463,7 +463,7 @@ class AiService {
       case EditOp.faceBrighten:
         return _face.brightenFaces(
           imagePath,
-          amount: (params['amount'] as num?)?.toDouble() ?? 0.35,
+          amount: (params['amount'] as num?)?.toDouble() ?? 0.5,
         );
 
       // Portrait. Two products from one six-class segmenter, which is why it

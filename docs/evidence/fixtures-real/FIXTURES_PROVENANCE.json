@@ -7,7 +7,7 @@
   "small.png": "product.png downscaled (upscale input)",
   "corner.png": "product.png placed top-left on sampled concrete tone",
   "persp.png": "keystone warp of real_label_coffee.jpg",
-  "person.png": "REAL natural-condition photograph: File:A tourist woman portrait (34873116772).jpg via Wikimedia Commons (CC BY 2.0, artist: Pedro Ribeiro Simões from Lisboa, Portugal), https://commons.wikimedia.org/wiki/File:A_tourist_woman_portrait_(34873116772).jpg, resized to 1600w, EXIF-transposed",
+  "person.png": "REAL natural-condition photograph: File:The child is smiling brightly.jpg via Wikimedia Commons (CC BY-SA 4.0, artist: Hauwasysy), https://commons.wikimedia.org/wiki/File:The_child_is_smiling_brightly.jpg, resized to max 1400px, EXIF-transposed. Replaces the tourist-woman fixture (round 3: different subject for the people tools).",
   "watch.png": "real_watch.jpg (Wikimedia Commons, full res)",
   "cutout.png": "U2Netp cut-out of product.png produced by the app itself (emulator matrix run 49166163514, remove_bg after) - replaces MODNet-degenerate local cutout",
   "busyportrait.png": "REAL natural-condition photograph: File:Fishmonger smiling.jpg via Wikimedia Commons (CC0, artist: Wilfredo Rodríguez (Wilfredor)), https://commons.wikimedia.org/wiki/File:Fishmonger_smiling.jpg, resized to 1600w, EXIF-transposed"

@@ -123,7 +123,7 @@ class FaceEngine {
   /// and resampling it does not lose the thing being applied.
   Future<EditResult> brightenFaces(
     String inputPath, {
-    double amount = 0.35,
+    double amount = 0.5,
   }) async {
     final sw = Stopwatch()..start();
 
@@ -515,7 +515,11 @@ img.Image _applyLiftTop(
         continue;
       }
 
-      final w = weight * amount;
+      // Blend by the spatial weight only. The gamma curve above already
+      // encodes `amount`; multiplying by amount again double-attenuated
+      // the lift (measured: face ROI +4/255 at the old defaults, where
+      // the curve alone promised +30 at the centre).
+      final w = weight;
       final r = p.r.toInt();
       final g = p.g.toInt();
       final b = p.b.toInt();

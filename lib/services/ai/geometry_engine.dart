@@ -526,13 +526,16 @@ class GeometryEngine {
               180 /
               math.pi;
 
-      // Sign verified on device: copyRotate's positive angle turns the
-      // image counter-clockwise as viewed, while tiltDegrees is defined as
-      // "clockwise correction needed" - applying it as-is rotated a CCW
-      // fixture further CCW (measured: 8° fixture came out ~20° tilted).
+      // Sign measured (round 3): image pkg copyRotate's positive angle
+      // rotates the image clockwise as viewed (forward map in
+      // copy_rotate.dart lines 82-83: a rightward point moves down for
+      // positive angle). tiltDegrees is the clockwise correction needed,
+      // so it must be applied as-is. The previous negation rotated an
+      // 8.8° fixture to -23.7° (Hough-measured on bottle edges) - the
+      // opposite of levelling. Do not reintroduce the minus sign.
       final rotated = img.copyRotate(
         source,
-        angle: -corrected,
+        angle: corrected,
         interpolation: img.Interpolation.cubic,
       );
 
