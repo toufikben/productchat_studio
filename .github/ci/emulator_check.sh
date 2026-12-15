@@ -733,3 +733,4 @@ say "sweep complete"
 # ceiling is 420s. A lone in-flight scratch tile may appear in the pull;
 # treat *_sharp_* as the real output.
 # Retry: matrix build hit Maven 429 again (kotlin-stdlib pom via portal fallback).
+# Retry: run16 build died on dependency fetch (429 window).
