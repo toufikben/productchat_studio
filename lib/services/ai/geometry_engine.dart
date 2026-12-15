@@ -80,11 +80,18 @@ class FrameGeometry {
   /// rectangle.
   final List<PointD>? quad;
 
+  /// True when the agreed group is the near-vertical one. The 512-square
+  /// stretch transforms a horizontal deviation and a vertical deviation
+  /// in opposite directions (see autoStraighten), so the caller needs to
+  /// know which axis dominated before un-stretching the angle.
+  final bool dominantVertical;
+
   const FrameGeometry({
     required this.tiltDegrees,
     required this.confidence,
     required this.agreedLength,
     this.quad,
+    this.dominantVertical = false,
   });
 
   /// Whether this geometry is strong enough to act on.
@@ -357,6 +364,7 @@ class GeometryEngine {
       confidence: confidence,
       agreedLength: covered,
       quad: _quadFrom(lines),
+      dominantVertical: weighted.abs() > 45,
     );
   }
 
@@ -517,14 +525,19 @@ class GeometryEngine {
 
       // The angle is measured in 512-space, where the detector stretched the
       // photo to a square. On a non-square photo that stretch changes every
-      // slope, so the estimate must be corrected back into the photo's own
-      // aspect ratio before it is applied. Without this a 3:4 portrait rotates
-      // by a visibly wrong amount - the error scales with the aspect ratio.
+      // slope, so the estimate must be un-stretched before it is applied.
+      // The transform direction depends on which axis dominated: for a
+      // horizontal deviation, tan(angle) scales by 1/aspect going back to
+      // photo space; for a vertical deviation (angle measured from the
+      // vertical, which is what tiltDegrees is after the ±90 normalisation
+      // in measure()) it scales by aspect instead. Applying the horizontal
+      // formula to a vertical-dominant photo over-rotates by ~1/aspect² -
+      // measured: an 8.8° fixture rotating to +9.0° instead of level.
       final aspect = source.width / source.height;
-      final corrected =
-          math.atan(math.tan(geometry.tiltDegrees * math.pi / 180) / aspect) *
-              180 /
-              math.pi;
+      final tiltRad = geometry.tiltDegrees * math.pi / 180;
+      final corrected = geometry.dominantVertical
+          ? math.atan(math.tan(tiltRad) * aspect) * 180 / math.pi
+          : math.atan(math.tan(tiltRad) / aspect) * 180 / math.pi;
 
       // Sign measured (round 3): image pkg copyRotate's positive angle
       // rotates the image clockwise as viewed (forward map in
