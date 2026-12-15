@@ -41,3 +41,23 @@ taps and resumed only after the device was free; the other sessions
 were not touched. Deblur's phone output was written before the first
 collision and pulled afterwards (pixel-identical to the emulator
 ONNX output, MAD 0.0).
+
+## Round 3 (owner-requested improvements, Dec 2026)
+
+Same method: emulator matrix first, phone last. Subject change:
+`person.png` is now a schoolboy (CC BY-SA, Wikimedia) instead of
+reusing the tourist woman for every people tool.
+
+| Tool | Finding | Fix (improve, not replace — except where noted) | Verified |
+|---|---|---|---|
+| shadow | Ground shadow faint (band alpha 38.6/255) | Intensity 0.35→0.5, natural ground reach 0.06→0.085·height, softer penumbra. Band now 60.8, share>20 97.7% | Emulator + phone |
+| brighten_face | Face lift +4/255 (double attenuation: gamma × amount again) AND bright spots from false YuNet boxes | Blend by weight only (gamma encodes amount), default 0.35→0.5; root cause of spots: `_decode` stride-window grouping misread head-major buffers → legacy garbage boxes. Head-major pattern now decoded explicitly (desktop: exactly 1 face, 0.863). Score filter kept as belt | Emulator: wall Δ0.0, face +11.7; phone: face +11.8, wall +0.0 |
+| straighten | 8.8° fixture came out at −23.7° (worse) | Sign: pin copyRotate positive = clockwise (package source) → apply +corrected. Aspect: un-stretch direction now depends on dominant axis (`dominantVertical` on FrameGeometry) — vertical-dominant photos were over-rotated ~1/aspect². Residual after: −1.1° (phone, Hough interior) | Emulator + phone |
+| deblur | ONNX 1-pass effect subtle (+0.8% gradient energy on night fixture) | Two passes + unsharp(0.5, r2) on assembled image: +43% gradient energy (emulator & phone identical metrics). Also fixed latent bug: image pkg `gaussianBlur` mutates in place, so `_unsharp` returned the blurred source (same bug in Enhance's sharpen — clone before blur in both) | Emulator + phone |
+
+Also fixed en route: Maven 429 retry handling (mirror + build retry
+already in place; one more 429 window needed a plain retry).
+
+All 24 tools: qa_pairs 0 FAIL, 1 WARN (publish, by design).
+Desktop delivery consolidated to `ProductChat-FINAL\` (old packages
+deleted at owner request; other projects' folders untouched).
