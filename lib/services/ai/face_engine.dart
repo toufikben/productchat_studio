@@ -250,6 +250,57 @@ class FaceEngine {
 
     var cursor = 0;
     if (sizes.length == 12) {
+      // Head-major pattern (measured on the current export, Dec 2026):
+      // the twelve buffers arrive grouped by head kind - three cls
+      // (strides 8/16/32), three obj, three box, three landmarks -
+      // NOT stride-major. The windowed search below assumes
+      // stride-major and finds no complete head set in this layout,
+      // silently falling through to the legacy single-buffer decode
+      // and its garbage boxes (bright spots across the background).
+      // When the sizes match the head-major pattern exactly, assign
+      // by group position instead.
+      final cellsOf = <int>[
+        for (final s in const [8, 16, 32]) (inputSize ~/ s) * (inputSize ~/ s),
+      ];
+      final headMajor = <int>[
+        cellsOf[0],
+        cellsOf[1],
+        cellsOf[2],
+        cellsOf[0],
+        cellsOf[1],
+        cellsOf[2],
+        cellsOf[0] * boxValues,
+        cellsOf[1] * boxValues,
+        cellsOf[2] * boxValues,
+        cellsOf[0] * landmarkValues,
+        cellsOf[1] * landmarkValues,
+        cellsOf[2] * landmarkValues,
+      ];
+      var patternMatches = true;
+      for (var i = 0; i < 12; i++) {
+        if (sizes[i] != headMajor[i]) patternMatches = false;
+      }
+      if (patternMatches) {
+        final startsHM = <int>[];
+        var cur = 0;
+        for (final s in sizes) {
+          startsHM.add(cur);
+          cur += s;
+        }
+        for (var si = 0; si < 3; si++) {
+          heads.add((
+            stride: const [8, 16, 32][si],
+            cells: cellsOf[si],
+            cls: startsHM[si],
+            obj: startsHM[3 + si],
+            box: startsHM[6 + si],
+            boxStride: boxValues,
+            landmarks: startsHM[9 + si],
+          ));
+        }
+      }
+    }
+    if (heads.isEmpty && sizes.length == 12) {
       // Walk the reported buffers, grouping by element count. A stride's cls and
       // obj are both `cells`; its box is `cells * 4`; its landmarks `cells * 10`.
       final starts = <int>[];
