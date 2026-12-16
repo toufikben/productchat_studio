@@ -12,7 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      HAS_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      # Secret names must match the repository secrets exactly
+      # (ANDROID_*). The old KEYSTORE_* names never matched, so every
+      # CI AAB was signed with the ephemeral fallback key below - an
+      # artifact Play rejects for internal testing.
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -37,17 +41,27 @@ jobs:
       - name: Decode Keystore
         if: ${{ env.HAS_KEYSTORE == 'true' }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/release-key.jks
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/app/release-key.jks
 
       - name: Create key.properties
         if: ${{ env.HAS_KEYSTORE == 'true' }}
         run: |
           cat > android/key.properties << EOF
-          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
+          storePassword=${{ secrets.ANDROID_STORE_PASSWORD }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
           storeFile=release-key.jks
           EOF
+
+      - name: Verify release signing identity
+        if: ${{ env.HAS_KEYSTORE == 'true' }}
+        run: |
+          # Fail loudly if the decoded keystore does not match the
+          # alias/passwords: a wrong-key AAB wastes a versionCode on
+          # upload. Print only the certificate fingerprint (public).
+          keytool -list -v -keystore android/app/release-key.jks \
+            -storepass "${{ secrets.ANDROID_STORE_PASSWORD }}" \
+            -alias "${{ secrets.ANDROID_KEY_ALIAS }}" | grep -E "Alias name|SHA256:"
 
       - name: Generate ephemeral signing key (fallback)
         if: ${{ env.HAS_KEYSTORE != 'true' }}

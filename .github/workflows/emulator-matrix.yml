@@ -168,3 +168,4 @@ jobs:
           path: ci-out/
           if-no-files-found: warn
           retention-days: 2
+# Release build (signed real-key AAB) for internal-testing purchase verification.
