@@ -61,3 +61,19 @@ already in place; one more 429 window needed a plain retry).
 All 24 tools: qa_pairs 0 FAIL, 1 WARN (publish, by design).
 Desktop delivery consolidated to `ProductChat-FINAL\` (old packages
 deleted at owner request; other projects' folders untouched).
+
+## Round 4 (owner: "same problem, no change" — Dec 2026)
+
+The owner could not SEE effects on deblur/searchable/read_label/
+enhance pairs. Each expectation made explicit and verified:
+
+| Tool | What should happen (now verifiable in FINAL) | Round-4 state |
+|---|---|---|
+| deblur | Blurry photo → covered text/lines visibly crisper | Unsharp 0.5→1.0 on the 2-pass output: gradient energy +43% → **+81%** (night fixture, emulator & phone identical). Caveat: the fixture's dominant blur is light trails (motion smear) which no deblur can undo; on Gaussian-blur product photos the gain is +62%. Re-fetch of a natural blurry-text photo was blocked by Wikimedia 429 at the time |
+| searchable | Pixels UNCHANGED; OCR text embedded INSIDE the PNG (iTXt Description) so the image is findable by text search | By design invisible — now provable: `embedded_text.txt` next to the pair (867 chars extracted from the phone output's own metadata chunk) |
+| read_label | Pixels unchanged; OCR text shown in app + saved `.txt` | By design — now provable: `ocr_text.txt` (the app's own output file) sits beside the pair |
+| shadow | Soft ground shadow under the product | Intensity 0.65, reach 0.11: ground band alpha 60.8 → **78.9**, share>20 98.3% (phone) |
+| enhance | 2× size + sharpening | The clone fix (round 3) only now takes effect in this build: output is 2378×3600 with +9.5% centre gradient energy at native-equal scale (before: sharpening silently blurred). A 2× cubic upscale cannot invent detail — EDSR/RealESRGAN remain the quality paths |
+
+Matrix text group now also covers read_label + searchable
+(round 4). qa_pairs: 0 FAIL, 1 WARN (publish, by design).

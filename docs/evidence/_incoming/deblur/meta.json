@@ -3,11 +3,11 @@
   "tool": "Deblur",
   "model": "NAFNet-GoPro width32 (ONNX Runtime)",
   "what_a_correct_pair_shows": "shake removed, detail kept",
-  "source": "emulator matrix run 49605657943 (round-4 build 45d1a54), REAL fixtures; phone re-verification pending device-free window",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 45d1a54 lineage (run17 APK), REAL fixtures, round-4 verification",
   "output_suffix": "_sharp",
   "artifacts": {
     "before": "blur.png -> before.png (1509076 B, sha256 5c93817da25a3082)",
-    "after": "1000000018_sharp_1797357828040384.png -> after.png (2120658 B, sha256 f46a2e1d6b39d88f)"
+    "after": "1000101500_sharp_1797399900567182.png -> after.png (2120627 B, sha256 c9d45504f01143d1)"
   },
   "measured": {
     "before_size": [
@@ -30,5 +30,5 @@
     "picker": "deblur-picker.png",
     "result": "deblur-result.png"
   },
-  "recapture": "round-4 strength (emulator stage; phone supersedes)"
+  "recapture": "phone-verified round-4 strength"
 }
