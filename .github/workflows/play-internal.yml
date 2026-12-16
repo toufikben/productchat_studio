@@ -1,0 +1,133 @@
+name: Play Internal Testing
+
+# Uploads a signed AAB to the Google Play *internal* testing track.
+#
+# Manual only. Never runs on push: an upload spends a versionCode, and a
+# versionCode cannot be reused even if the release is deleted.
+#
+# Required repository secrets (all previously absent - the repo had only the
+# four ANDROID_* upload-key secrets, which sign the bundle but cannot publish):
+#   PLAY_SERVICE_ACCOUNT_JSON  full JSON key of a service account that has
+#                              "Release to testing tracks" permission in
+#                              Play Console -> Users and permissions
+#
+# Until that secret exists this workflow fails at "Check credentials" with an
+# explicit message instead of half-running.
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Play track'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+      release_status:
+        description: 'Release status after upload'
+        required: true
+        default: 'completed'
+        type: choice
+        options:
+          - completed
+          - draft
+
+jobs:
+  upload:
+    name: Upload AAB to Play
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      HAS_PLAY_CREDENTIALS: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: 'stable'
+          cache: true
+
+      - name: Check credentials
+        run: |
+          if [ "$HAS_PLAY_CREDENTIALS" != "true" ]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set."
+            echo "A signed AAB is not enough to publish: Play accepts uploads"
+            echo "only from an authenticated Publishing API caller. Add the"
+            echo "service-account JSON as that secret, then re-run."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Decode upload keystore
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode \
+            > android/app/release-key.jks
+          cat > android/key.properties << EOF
+          storePassword=${{ secrets.ANDROID_STORE_PASSWORD }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          storeFile=release-key.jks
+          EOF
+
+      - name: Verify the bundle is signed with the upload key
+        run: |
+          keytool -list -v -keystore android/app/release-key.jks \
+            -storepass "${{ secrets.ANDROID_STORE_PASSWORD }}" \
+            -alias "${{ secrets.ANDROID_KEY_ALIAS }}" \
+            | grep -E "Alias name|SHA256:"
+
+      - name: Build signed AAB
+        run: |
+          flutter build appbundle --release \
+            --obfuscate \
+            --split-debug-info=build/symbols/android
+
+      - name: Upload symbols (needed to de-obfuscate Play crash reports)
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-symbols-${{ github.run_number }}
+          path: build/symbols/android/
+          retention-days: 30
+
+      - name: Upload to Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.productchat.studio
+          releaseFiles: build/app/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.track }}
+          status: ${{ inputs.release_status }}
+          mappingFile: build/symbols/android/mapping.txt
+
+      - name: Name the next manual step
+        run: |
+          echo "### Uploaded to the ${{ inputs.track }} track" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Remaining work is in Play Console and cannot be automated:" >> $GITHUB_STEP_SUMMARY
+          echo "1. Add yourself as an internal tester (Play Console -> Testing ->" >> $GITHUB_STEP_SUMMARY
+          echo "   Internal testing -> Testers)." >> $GITHUB_STEP_SUMMARY
+          echo "2. Create the in-app products with the exact IDs from" >> $GITHUB_STEP_SUMMARY
+          echo "   docs/PRICING.md, with the approved prices." >> $GITHUB_STEP_SUMMARY
+          echo "3. Install from the opt-in link and buy each product with a" >> $GITHUB_STEP_SUMMARY
+          echo "   license-test account." >> $GITHUB_STEP_SUMMARY
+
+      - name: Remove the keystore from the runner
+        if: always()
+        run: |
+          rm -f android/app/release-key.jks android/key.properties
