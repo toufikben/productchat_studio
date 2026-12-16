@@ -56,10 +56,11 @@ class SubscriptionStatusScreen extends ConsumerWidget {
                 Text(
                   pro.isLifetime
                       ? (t?.subLifetimePro ?? 'Lifetime Pro')
-                      : pro.isPro
-                          ? (t?.subProActive ?? 'Pro Active')
-                          : trial.isActive
-                              ? (t?.subFreeTrial ?? 'Free Trial')
+                      : pro.productId == 'trial' ||
+                              (!pro.isPro && trial.isActive)
+                          ? (t?.subFreeTrial ?? 'Free Trial')
+                          : pro.isPro
+                              ? (t?.subProActive ?? 'Pro Active')
                               : (t?.subFreeTier ?? 'Free Tier'),
                   style: const TextStyle(
                     color: Colors.white,
@@ -71,15 +72,18 @@ class SubscriptionStatusScreen extends ConsumerWidget {
                 Text(
                   pro.isLifetime
                       ? (t?.subForeverYours ?? 'Forever yours')
-                      : pro.isPro
-                          ? (t?.subRenewsIn(pro.daysRemaining) ??
-                              'Renews in ${pro.daysRemaining} days')
-                          : trial.isActive
-                              ? (t?.subDaysRemaining(trial.daysRemaining) ??
-                                  '${trial.daysRemaining} days remaining')
-                              : (t?.subFreeImagesLeft(quota.remaining,
-                                      AppConstants.freeMonthlyQuota) ??
-                                  '${quota.remaining}/${AppConstants.freeMonthlyQuota} free images this month'),
+                      : pro.productId == 'trial'
+                          ? (t?.subDaysRemaining(trial.daysRemaining) ??
+                              '${trial.daysRemaining} days remaining')
+                          : pro.isPro
+                              ? (t?.subRenewsIn(pro.daysRemaining) ??
+                                  'Renews in ${pro.daysRemaining} days')
+                              : trial.isActive
+                                  ? (t?.subDaysRemaining(trial.daysRemaining) ??
+                                      '${trial.daysRemaining} days remaining')
+                                  : (t?.subFreeImagesLeft(quota.remaining,
+                                          AppConstants.freeMonthlyQuota) ??
+                                      '${quota.remaining}/${AppConstants.freeMonthlyQuota} free images this month'),
                   style: const TextStyle(color: Colors.white70, fontSize: 13),
                 ),
               ],
