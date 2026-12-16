@@ -3,11 +3,11 @@
   "tool": "Searchable image",
   "model": "PP-OCRv5 det + rec + MI-GAN",
   "what_a_correct_pair_shows": "the text kept as searchable data and painted out",
-  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 2638b21, REAL fixtures (round-2 full-coverage pass)",
+  "source": "emulator matrix run 49605657943 (round-4 build 45d1a54), REAL fixtures; phone re-verification pending device-free window",
   "output_suffix": "_searchable",
   "artifacts": {
     "before": "text_label.png -> before.png (3775204 B, sha256 688bfa31bb7cd65d)",
-    "after": "1000101509_searchable_1797293339560239.png -> after.png (3793123 B, sha256 e08244b1af1cb44a)"
+    "after": "1000000029_searchable_1797357471920589.png -> after.png (3793189 B, sha256 413bc74a5897cbd7)"
   },
   "measured": {
     "before_size": [
@@ -23,5 +23,5 @@
     "picker": "searchable-picker.png",
     "result": "searchable-result.png"
   },
-  "recapture": "phone-verified current build (supersedes Dec-12 phone pair)"
+  "recapture": "round-4 strength (emulator stage; phone supersedes)"
 }
