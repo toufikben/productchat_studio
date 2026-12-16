@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import ai.onnxruntime.*
 import android.content.Context
@@ -140,7 +140,7 @@ class MODNetChannel(private val context: Context)
         // image_mean=[0.5,0.5,0.5] and image_std=[0.5,0.5,0.5], so the input the
         // model was trained and exported against is `pixel/255 - 1`, not
         // `pixel/255`. Feeding [0,1] shifted every activation and produced a
-        // washed-out, over-eroded matte — visibly wrong on hair and on light
+        // washed-out, over-eroded matte â€” visibly wrong on hair and on light
         // products against light backgrounds.
         val input = FloatArray(3 * plane)
         for (i in 0 until plane) {
@@ -171,7 +171,7 @@ class MODNetChannel(private val context: Context)
             //
             // The previous version composited the *512x512 downsample* with its
             // alpha and scaled the result back up, so every cut-out was returned
-            // at roughly a quarter of the source resolution — a 2000px product
+            // at roughly a quarter of the source resolution â€” a 2000px product
             // photo came back as a blurry 512px one. Only the matte is kept here;
             // the full-resolution original supplies the colour.
             val matte = Bitmap.createBitmap(

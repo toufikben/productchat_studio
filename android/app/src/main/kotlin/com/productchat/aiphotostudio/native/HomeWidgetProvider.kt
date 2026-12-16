@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -6,11 +6,11 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
-import com.productchat.studio.MainActivity
-import com.productchat.studio.R
+import com.productchat.aiphotostudio.MainActivity
+import com.productchat.aiphotostudio.R
 
 /**
- * HomeWidgetProvider — Android home screen widget.
+ * HomeWidgetProvider â€” Android home screen widget.
  * Provides quick access to the app.
  */
 class HomeWidgetProvider : AppWidgetProvider() {

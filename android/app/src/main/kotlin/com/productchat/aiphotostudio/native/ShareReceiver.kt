@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import android.app.Activity
 import android.content.Intent
@@ -7,7 +7,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.PluginRegistry
 
 /**
- * ShareReceiver — Handles images shared INTO the app from other apps.
+ * ShareReceiver â€” Handles images shared INTO the app from other apps.
  * Registered as ActivityResultListener for ACTION_SEND intents.
  */
 class ShareReceiver : PluginRegistry.ActivityResultListener {

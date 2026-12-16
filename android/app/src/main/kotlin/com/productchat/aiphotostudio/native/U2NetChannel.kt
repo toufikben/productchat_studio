@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import ai.onnxruntime.*
 import android.content.Context
@@ -12,11 +12,11 @@ import java.nio.FloatBuffer
 import kotlin.math.exp
 
 /**
- * U2Netp salient-object cut-out — the fast tier's primary model.
+ * U2Netp salient-object cut-out â€” the fast tier's primary model.
  *
  * MODNet is a portrait-matting graph: measured on real product photos
  * (white bottle on light concrete, metal watch on beige) its matte comes
- * back degenerate — 99.7% transparent, the subject gone — because the
+ * back degenerate â€” 99.7% transparent, the subject gone â€” because the
  * subject is not a person. U2Netp is a salient-object segmenter trained
  * for exactly this: measured locally against the same photos, its matte
  * covers the product cleanly where MODNet's collapses. At 4.6MB fp32 and

@@ -21,7 +21,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// inversion cannot be lost, doubled, or moved.
 void main() {
   final channel = File(
-    'android/app/src/main/kotlin/com/productchat/studio/native/MIGanChannel.kt',
+    'android/app/src/main/kotlin/com/productchat/aiphotostudio/native/MIGanChannel.kt',
   );
 
   String read() {

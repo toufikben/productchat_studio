@@ -35,7 +35,7 @@ import 'package:productchat_studio/services/ai/litert_service.dart';
 /// even a correctly-returned map collapsed to a single byte value.
 void main() {
   final channel = File(
-    'android/app/src/main/kotlin/com/productchat/studio/native/LitertChannel.kt',
+    'android/app/src/main/kotlin/com/productchat/aiphotostudio/native/LitertChannel.kt',
   );
 
   String bridge() {

@@ -1,6 +1,6 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
-import com.productchat.studio.native.PatchMatchRemover
+import com.productchat.aiphotostudio.native.PatchMatchRemover
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -10,7 +10,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.FileOutputStream
 
 /**
- * SeikaChannel — the fast PatchMatch cut-out, and nothing else.
+ * SeikaChannel â€” the fast PatchMatch cut-out, and nothing else.
  *
  * ## What used to be here
  *
@@ -19,7 +19,7 @@ import java.io.FileOutputStream
  * upscaling moved to `UpscaleService` on LiteRT, where the graph is tiled,
  * the factor is honoured per tile, and both EDSR and Real-ESRGAN run through
  * the same bridge as the rest of the catalogue. This class kept a second,
- * untiled upscaler that nothing could reach — an ONNX session held in memory
+ * untiled upscaler that nothing could reach â€” an ONNX session held in memory
  * for a code path that could not be entered.
  *
  * It was deleted rather than left as a fallback because a second upscaler that

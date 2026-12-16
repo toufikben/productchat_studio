@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -9,10 +9,10 @@ import android.content.Intent
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
-import com.productchat.studio.R
+import com.productchat.aiphotostudio.R
 
 /**
- * BatchForegroundService — Keeps batch processing alive when app is backgrounded.
+ * BatchForegroundService â€” Keeps batch processing alive when app is backgrounded.
  */
 class BatchForegroundService : Service() {
 

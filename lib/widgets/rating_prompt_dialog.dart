@@ -57,8 +57,8 @@ class RatingPromptDialog extends StatelessWidget {
                       await RatingPromptService.markRated();
                     } else {
                       await StoreRedirect.redirect(
-                        androidAppId: 'com.productchat.studio',
-                        iOSAppId: 'com.productchat.studio',
+                        androidAppId: 'com.productchat.aiphotostudio',
+                        iOSAppId: 'com.productchat.aiphotostudio',
                       );
                     }
                     if (context.mounted) Navigator.pop(context);

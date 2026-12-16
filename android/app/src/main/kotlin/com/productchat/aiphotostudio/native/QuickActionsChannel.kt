@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import android.content.Context
 import android.content.Intent
@@ -7,7 +7,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import com.productchat.studio.R
+import com.productchat.aiphotostudio.R
 
 class QuickActionsChannel(private val context: Context) : MethodChannel.MethodCallHandler {
     companion object { const val CHANNEL = "com.productchat/quick_actions"; private const val MAX_SHORTCUTS = 4 }
@@ -20,7 +20,7 @@ class QuickActionsChannel(private val context: Context) : MethodChannel.MethodCa
         try {
             val shortcuts = call.argument<List<Map<String, String>>>("shortcuts") ?: emptyList()
             val list = shortcuts.take(MAX_SHORTCUTS).map { shortcut ->
-                val intent = Intent(context, com.productchat.studio.MainActivity::class.java).apply {
+                val intent = Intent(context, com.productchat.aiphotostudio.MainActivity::class.java).apply {
                     action = Intent.ACTION_VIEW
                     putExtra("shortcut_type", shortcut["type"])
                     flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP

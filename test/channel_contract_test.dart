@@ -51,7 +51,7 @@ Map<String, Set<String>> _dartChannelCalls() {
 /// Every method name each Kotlin channel class handles.
 Map<String, Set<String>> _kotlinHandledMethods() {
   final native =
-      Directory('android/app/src/main/kotlin/com/productchat/studio/native');
+      Directory('android/app/src/main/kotlin/com/productchat/aiphotostudio/native');
   final handled = <String, Set<String>>{};
   if (!native.existsSync()) return handled;
 

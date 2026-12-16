@@ -1,20 +1,20 @@
-﻿package com.productchat.studio
+package com.productchat.aiphotostudio
 
 import android.content.Intent
 import android.util.Log
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
-import com.productchat.studio.native.SeikaChannel
-import com.productchat.studio.native.ModelComparisonChannel
-import com.productchat.studio.native.MODNetChannel
-import com.productchat.studio.native.U2NetChannel
-import com.productchat.studio.native.NafnetChannel
-import com.productchat.studio.native.MagicTouchChannel
-import com.productchat.studio.native.MIGanChannel
-import com.productchat.studio.native.BiRefNetChannel
-import com.productchat.studio.native.LitertChannel
-import com.productchat.studio.native.QuickActionsChannel
+import com.productchat.aiphotostudio.native.SeikaChannel
+import com.productchat.aiphotostudio.native.ModelComparisonChannel
+import com.productchat.aiphotostudio.native.MODNetChannel
+import com.productchat.aiphotostudio.native.U2NetChannel
+import com.productchat.aiphotostudio.native.NafnetChannel
+import com.productchat.aiphotostudio.native.MagicTouchChannel
+import com.productchat.aiphotostudio.native.MIGanChannel
+import com.productchat.aiphotostudio.native.BiRefNetChannel
+import com.productchat.aiphotostudio.native.LitertChannel
+import com.productchat.aiphotostudio.native.QuickActionsChannel
 
 class MainActivity : FlutterActivity() {
     companion object {

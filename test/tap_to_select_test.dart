@@ -133,7 +133,7 @@ void main() {
       // a plausible-looking matte of the wrong thing. Reading the source is the
       // only check that catches it without a device.
       final source = File(
-        'android/app/src/main/kotlin/com/productchat/studio/native/'
+        'android/app/src/main/kotlin/com/productchat/aiphotostudio/native/'
         'MagicTouchChannel.kt',
       ).readAsStringSync();
 

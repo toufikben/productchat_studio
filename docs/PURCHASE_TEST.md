@@ -20,7 +20,7 @@
    Play Console → Setup → API access → ربط مشروع Google Cloud → إنشاء
    Service account بمفتاح JSON → منحه صلاحية *Release to testing tracks* →
    لصق محتوى JSON في سر باسم `PLAY_SERVICE_ACCOUNT_JSON`.
-2. **إنشاء التطبيق في Play Console** بنفس الحزمة `com.productchat.studio`.
+2. **إنشاء التطبيق في Play Console** بنفس الحزمة `com.productchat.aiphotostudio`.
 3. **إنشاء المنتجات الستة** بالأسماء والأسعار المعتمدة في `docs/PRICING.md`.
 
 ## قائمة الشراء (تُنفَّذ مرة واحدة، بالترتيب)

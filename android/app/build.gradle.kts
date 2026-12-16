@@ -23,7 +23,7 @@ if (requestedReleaseBuild && !signingPropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.productchat.studio"
+    namespace = "com.productchat.aiphotostudio"
     compileSdk = 36
     ndkVersion = "28.2.13676358"
 
@@ -33,7 +33,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.productchat.studio"
+        applicationId = "com.productchat.aiphotostudio"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode

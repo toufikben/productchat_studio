@@ -1,11 +1,11 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import android.content.Context
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * ModelComparisonChannel — legacy comparison endpoint.
+ * ModelComparisonChannel â€” legacy comparison endpoint.
  *
  * Background-removal comparison was removed because MI-GAN and LaMa are not
  * background-removal engines. BiRefNet is the only balanced/best remover.

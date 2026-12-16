@@ -87,7 +87,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                 child: FilledButton.icon(
                   onPressed: () async {
                     final url =
-                        Uri.parse('market://details?id=com.productchat.studio');
+                        Uri.parse('market://details?id=com.productchat.aiphotostudio');
                     if (await canLaunchUrl(url)) {
                       await launchUrl(url,
                           mode: LaunchMode.externalApplication);

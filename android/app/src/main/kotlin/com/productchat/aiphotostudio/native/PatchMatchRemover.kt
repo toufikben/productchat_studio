@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import android.graphics.Bitmap
 import java.util.ArrayDeque

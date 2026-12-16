@@ -8,7 +8,7 @@ proposed in `docs/PRICING.md`; the listing text below matches them.
 | Field | Value |
 |---|---|
 | App name (≤30 chars) | ProductChat Studio |
-| Package | `com.productchat.studio` |
+| Package | `com.productchat.aiphotostudio` |
 | Category | Photography |
 | Tags | Photo editor, Product photos, Background remover, AI tools |
 | Contains ads | No |

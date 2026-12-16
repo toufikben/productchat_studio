@@ -1,4 +1,4 @@
-package com.productchat.studio.native
+package com.productchat.aiphotostudio.native
 
 import ai.onnxruntime.*
 import android.content.Context
@@ -11,12 +11,12 @@ import java.io.FileOutputStream
 import java.nio.FloatBuffer
 
 /**
- * NAFNet motion-deblur via ONNX Runtime — replaces the LiteRT tflite graph.
+ * NAFNet motion-deblur via ONNX Runtime â€” replaces the LiteRT tflite graph.
  *
  * Measured (Dec 2026): the identical weights (GoPro width32, fp16 storage)
- * are sane through desktop ai-edge-litert (MAD vs input 0.4–2.5 on night
- * tiles) but explode into confetti through Android LiteRT 2.4.1 — GPU,
- * CPU, ARM phone and x86_64 emulator alike — on dark/high-dynamic-range
+ * are sane through desktop ai-edge-litert (MAD vs input 0.4â€“2.5 on night
+ * tiles) but explode into confetti through Android LiteRT 2.4.1 â€” GPU,
+ * CPU, ARM phone and x86_64 emulator alike â€” on dark/high-dynamic-range
  * tiles, while staying sane on low-contrast ones. ONNX Runtime's CPU
  * kernels compute the LayerNorm/SimpleGate activations in fp32 and do
  * not explode on those tiles (desktop-verified before integration; the
