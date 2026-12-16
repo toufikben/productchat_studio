@@ -115,9 +115,18 @@ class MIGanService {
         );
       }
 
-      // Tiled erasure calls inpaint once per tile; reloading (and
-      // recompiling) the session on every tile would dominate the run.
-      // isLoaded is the native side's own flag, so trust it when set.
+      // The verified-model check must gate EVERY native call, including
+      // isLoaded: an unverified artifact must never reach the channel
+      // (contract test). Resolve + verify the path first, then the
+      // loaded check (tiled erasure calls inpaint per tile; reloading
+      // the session each time would dominate the run).
+      if (await _modelPath() == null) {
+        return EditResult(
+          ok: false,
+          error: 'MODEL_NOT_READY: MI-GAN model not verified',
+          duration: sw.elapsed,
+        );
+      }
       if (!await isLoaded()) {
         await ensureLoaded();
       }
