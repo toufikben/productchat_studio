@@ -177,8 +177,7 @@ class BillingService extends ChangeNotifier {
       products = response.productDetails;
       if (response.error != null) error = response.error!.message;
       if (response.notFoundIDs.isNotEmpty) {
-        error =
-            'Products not configured: ${response.notFoundIDs.join(', ')}';
+        error = 'Products not configured: ${response.notFoundIDs.join(', ')}';
       }
       await _restoreFromStore(store);
     } catch (value) {
@@ -189,8 +188,7 @@ class BillingService extends ChangeNotifier {
     }
   }
 
-  Future<void> _handlePurchasesSafely(
-      List<PurchaseDetails> purchases) async {
+  Future<void> _handlePurchasesSafely(List<PurchaseDetails> purchases) async {
     try {
       await _handlePurchases(purchases);
     } catch (value) {
@@ -209,8 +207,7 @@ class BillingService extends ChangeNotifier {
     try {
       final purchaseParam = PurchaseParam(productDetails: product);
       final sent = CreditProducts.isEntitlement(product.id)
-          ? await _storeOrDefault
-              .buyNonConsumable(purchaseParam: purchaseParam)
+          ? await _storeOrDefault.buyNonConsumable(purchaseParam: purchaseParam)
           : await _storeOrDefault.buyConsumable(
               purchaseParam: purchaseParam,
               autoConsume: true,
@@ -261,8 +258,7 @@ class BillingService extends ChangeNotifier {
 
   /// Computes the local expiry of a restored subscription from the Play
   /// transaction timestamp (epoch milliseconds, start of the current cycle).
-  static DateTime? _restoredExpiry(
-      String? transactionDate, Duration cycle) {
+  static DateTime? _restoredExpiry(String? transactionDate, Duration cycle) {
     final millis = int.tryParse(transactionDate ?? '');
     if (millis == null) return null;
     return DateTime.fromMillisecondsSinceEpoch(millis).add(cycle);
@@ -271,13 +267,11 @@ class BillingService extends ChangeNotifier {
   /// Refunds never surface on purchaseStream; they only appear as purchases
   /// missing from a fresh query. Real-time refund webhooks (server-side) are
   /// the reliable path; locally we deactivate on `expired` and log cancels.
-  Future<void> _handlePurchases(
-      List<PurchaseDetails> purchases) async {
+  Future<void> _handlePurchases(List<PurchaseDetails> purchases) async {
     // Fix H3: حدّد loading قبل الـ loop بناءً على وجود أي pending في الدفعة
     // الكاملة. الإصدار السابق كان يُعيّن loading لكل عنصر داخل الـ loop،
     // فينتهي بقيمة آخر عنصر بغض النظر عن الحالة الفعلية الكلية.
-    final hasPending =
-        purchases.any((p) => p.status == PurchaseStatus.pending);
+    final hasPending = purchases.any((p) => p.status == PurchaseStatus.pending);
     loading = hasPending;
 
     for (final purchase in purchases) {
@@ -330,8 +324,7 @@ class BillingService extends ChangeNotifier {
               final restoredExpiry =
                   _restoredExpiry(purchase.transactionDate, duration);
               if (restoredExpiry == null) {
-                error =
-                    'Restored purchase is missing its transaction date.';
+                error = 'Restored purchase is missing its transaction date.';
               } else {
                 await proService.restoreFromPurchase(
                   productId: purchase.productID,
@@ -342,8 +335,7 @@ class BillingService extends ChangeNotifier {
             }
             error = proService.isPro
                 ? null
-                : (error ??
-                    'Subscription could not be stored safely.');
+                : (error ?? 'Subscription could not be stored safely.');
           } else {
             error = 'Purchase verification data was unavailable.';
           }
@@ -361,8 +353,7 @@ class BillingService extends ChangeNotifier {
           if (purchaseId == null || amount == null) {
             error = 'Purchase could not be verified.';
           } else {
-            await ledger.addOnce(
-                purchaseId: purchaseId, amount: amount);
+            await ledger.addOnce(purchaseId: purchaseId, amount: amount);
             error = null;
           }
         }
@@ -386,8 +377,7 @@ class BillingService extends ChangeNotifier {
         try {
           await _storeOrDefault.completePurchase(purchase);
         } catch (value) {
-          error =
-              'Google Play could not finalize this purchase: $value';
+          error = 'Google Play could not finalize this purchase: $value';
         }
       }
     }
@@ -397,17 +387,16 @@ class BillingService extends ChangeNotifier {
     notifyListeners();
   }
 
-  String _productName(String id) =>
-      AppConstants.displayNames[id] ?? id;
+  String _productName(String id) => AppConstants.displayNames[id] ?? id;
 
   double _productAmount(String id) {
     const known = <String, double>{
       AppConstants.iapProMonthly: 4.99,
-      AppConstants.iapProYearly: 29.99,
+      AppConstants.iapProYearly: 9.99,
       AppConstants.iapCredits100: 4.99,
       AppConstants.iapCredits500: 19.99,
       AppConstants.iapCredits1200: 39.99,
-      AppConstants.iapLifetime: 79.99,
+      AppConstants.iapLifetime: 19.99,
     };
     return known[id] ?? 0.0;
   }

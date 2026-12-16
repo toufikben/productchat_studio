@@ -16,7 +16,12 @@ class AppConstants {
   );
 
   // ─── Quotas & Credits ───
-  static const freeMonthlyQuota = 3;
+  /// Free allowance per month, counted in operations (one per op).
+  /// 3 (the original value) read as a demo, not a product: both
+  /// competitors' free tiers allow ~90-100 exports/month. 30 weighted
+  /// ops ≈ 15-30 photos - enough to judge the app, small enough that
+  /// a serious seller upgrades. (Owner-approved pricing, Dec 2026.)
+  static const freeMonthlyQuota = 30;
   static const creditsPerBackgroundFast = 1;
   static const creditsPerBackgroundPro = 2;
   static const creditsPerBackgroundUltra = 3;
@@ -63,13 +68,18 @@ class AppConstants {
   };
 
   // ─── Fallback prices (USD) ───
+  // Owner-approved, Dec 2026: monthly $4.99, yearly $9.99 (two months
+  // for the price of one - deliberately aggressive: on-device AI has
+  // zero marginal cost to us), lifetime $19.99 once. Credit packs are
+  // kept only as a silent option for subscription-refusers; Pro no
+  // longer spends them (see OperationGate), so they are not promoted.
   static const fallbackPrices = {
     iapProMonthly: r'$4.99',
-    iapProYearly: r'$29.99',
+    iapProYearly: r'$9.99',
     iapCredits100: r'$4.99',
     iapCredits500: r'$19.99',
     iapCredits1200: r'$39.99',
-    iapLifetime: r'$79.99',
+    iapLifetime: r'$19.99',
   };
 
   static const creditsPerPack = {

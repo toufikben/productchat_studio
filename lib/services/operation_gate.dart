@@ -163,10 +163,13 @@ class OperationGate {
       }
       return null;
     }
-    final cost = costOf(op);
-    if (!_billing.canSpend(cost)) {
-      return gateCredits;
-    }
+    // Pro (subscription, lifetime AND the 7-day trial) spends NO credits:
+    // every model runs on the user's phone, so our marginal cost per
+    // operation is zero and metering it was charging twice for the same
+    // thing - a $4.99 subscription whose balance starts at zero and only
+    // moves via separate credit packs. Free spends its monthly
+    // allowance, never credits; packs stay purchasable as a silent
+    // legacy option but are spent nowhere.
     return null;
   }
 
@@ -221,14 +224,15 @@ class OperationGate {
       }
     }
 
-    // Charge only now, with the amount the service actually reports.
-    final charged = isPro
-        ? await _billing.spend(result.creditsUsed)
-        : await _billing.freeQuota.consume();
-    if (!charged) {
-      return EditResult.failure(
-        isPro ? gateCreditsMoved : gateQuotaRace,
-      );
+    // Charge only now. Pro/Lifetime/trial: never charged (on-device
+    // processing costs us nothing - see blockReason). Free: one slot of
+    // the monthly allowance, refunded automatically by never charging
+    // when the operation failed above.
+    if (!isPro) {
+      final charged = await _billing.freeQuota.consume();
+      if (!charged) {
+        return EditResult.failure(gateQuotaRace);
+      }
     }
 
     // The watermarked copy replaced the raw output; the raw one is an
