@@ -100,3 +100,5 @@ commitmsg.txt
 
 # Scratch commit message file
 commitmsg.txt
+
+docs/evidence/__pycache__/
