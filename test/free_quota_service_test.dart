@@ -14,10 +14,14 @@ void main() {
 
   test('consumes successful image slots and stops at the limit', () async {
     final quota = FreeQuotaService(storage: StorageService());
+    final limit = AppConstants.freeMonthlyQuota;
 
     expect(await quota.consume(), isTrue);
     expect(await quota.consume(images: 2), isTrue);
     expect(quota.used, 3);
+    // Fill the rest of the allowance (any limit >= 3 works), then stop.
+    expect(await quota.consume(images: limit - 3), isTrue);
+    expect(quota.used, limit);
     expect(quota.remaining, 0);
     expect(await quota.consume(), isFalse);
   });
@@ -26,7 +30,10 @@ void main() {
     final quota = FreeQuotaService(storage: StorageService());
 
     expect(await quota.consume(images: 0), isFalse);
-    expect(await quota.consume(images: 4), isFalse);
+    expect(
+      await quota.consume(images: AppConstants.freeMonthlyQuota + 1),
+      isFalse,
+    );
     expect(quota.used, 0);
   });
 

@@ -19,22 +19,23 @@ class VoicePreset {
   });
 
   Map<String, dynamic> toMap() => {
-    'id': id,
-    'phrase': phrase,
-    'operation': operation,
-    'params': params,
-    'createdAt': createdAt.toIso8601String(),
-  };
+        'id': id,
+        'phrase': phrase,
+        'operation': operation,
+        'params': params,
+        'createdAt': createdAt.toIso8601String(),
+      };
 
   factory VoicePreset.fromMap(Map<String, dynamic> m) => VoicePreset(
-    id: m['id'] as String? ?? '',
-    phrase: m['phrase'] as String? ?? '',
-    operation: m['operation'] as String? ?? '',
-    params: m['params'] is Map
-        ? Map<String, dynamic>.from(m['params'] as Map)
-        : <String, dynamic>{},
-    createdAt: DateTime.tryParse(m['createdAt'] as String? ?? '') ?? DateTime.now(),
-  );
+        id: m['id'] as String? ?? '',
+        phrase: m['phrase'] as String? ?? '',
+        operation: m['operation'] as String? ?? '',
+        params: m['params'] is Map
+            ? Map<String, dynamic>.from(m['params'] as Map)
+            : <String, dynamic>{},
+        createdAt: DateTime.tryParse(m['createdAt'] as String? ?? '') ??
+            DateTime.now(),
+      );
 }
 
 /// VoicePresetsService — يدير الأوامر الصوتية المحفوظة.
@@ -102,8 +103,14 @@ class VoicePresetsService {
     await add(phrase: 'remove background', operation: EditOp.removeBg);
     await add(phrase: 'enhance image', operation: EditOp.enhance);
     await add(phrase: 'add shadow', operation: EditOp.shadow);
-    await add(phrase: 'make it warm', operation: EditOp.relight, params: {'style': 'warm'});
-    await add(phrase: 'make it cool', operation: EditOp.relight, params: {'style': 'cool'});
-    await add(phrase: 'colorize', operation: EditOp.colorize);
+    await add(
+        phrase: 'make it warm',
+        operation: EditOp.relight,
+        params: {'style': 'warm'});
+    await add(
+        phrase: 'make it cool',
+        operation: EditOp.relight,
+        params: {'style': 'cool'});
+    await add(phrase: 'white balance', operation: EditOp.autoWhiteBalance);
   }
 }

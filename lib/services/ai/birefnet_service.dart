@@ -27,7 +27,10 @@ class BiRefNetService {
 
     final modelPath = await _models.readyPath(ModelManager.birefnet);
     if (modelPath == null) {
-      return const EditResult.failure('MODEL_NOT_READY');
+      return EditResult.failure(
+        'MODEL_NOT_READY: download ${ModelPack.cutAndClean.title} '
+        'in Settings → Model packs',
+      );
     }
 
     try {

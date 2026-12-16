@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/storage_service.dart';
 import '../../services/voice_search_service.dart';
 import '../../services/voice_service.dart';
@@ -64,10 +65,11 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final voice = ref.watch(voiceProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Voice Search')),
+      appBar: AppBar(title: Text(t?.voiceSearch ?? 'Voice Search')),
       body: Column(
         children: [
           Padding(
@@ -78,7 +80,8 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
                   child: TextField(
                     controller: _ctrl,
                     decoration: InputDecoration(
-                      hintText: 'Search... e.g. "background today"',
+                      hintText: t?.voiceSearchHint ??
+                          'Search... e.g. "background today"',
                       prefixIcon: const Icon(Icons.search),
                       suffixIcon: _ctrl.text.isNotEmpty
                           ? IconButton(
@@ -120,14 +123,17 @@ class _VoiceSearchScreenState extends ConsumerState<VoiceSearchScreen> {
           if (voice.isListening)
             Container(
               padding: const EdgeInsets.all(8),
-              child: Text('Listening: "${voice.lastTranscription}"',
+              child: Text(
+                  t?.voiceListeningWith(voice.lastTranscription) ??
+                      'Listening: "${voice.lastTranscription}"',
                   style:
                       const TextStyle(color: AppColors.primary, fontSize: 13)),
             ),
           Expanded(
             child: _results.isEmpty
-                ? const Center(
-                    child: Text('No results — try a different search'))
+                ? Center(
+                    child: Text(t?.voiceNoResults ??
+                        'No results — try a different search'))
                 : ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     itemCount: _results.length,

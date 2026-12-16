@@ -1,5 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Play Billing. Neither the Flutter in_app_purchase plugin nor its
+         Android implementation declares this permission, so without it the
+         uploaded AAB looks like a non-billing app: Play Console refuses to
+         create in-app products for it, and BillingClient.initConnection
+         fails at runtime with SERVICE_DISCONNECTED. -->
+    <uses-permission android:name="com.android.vending.BILLING" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />

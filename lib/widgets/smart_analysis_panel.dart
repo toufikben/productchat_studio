@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../core/theme.dart';
+import '../features/chat/suggestion_l10n.dart';
+import '../l10n/app_localizations.dart';
 import '../services/smart_analysis_service.dart';
 
 class SmartAnalysisPanel extends StatelessWidget {
@@ -17,7 +19,9 @@ class SmartAnalysisPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!result.ok || result.suggestions.isEmpty) return const SizedBox.shrink();
+    if (!result.ok || result.suggestions.isEmpty)
+      return const SizedBox.shrink();
+    final t = AppLocalizations.of(context)!;
 
     return Container(
       margin: const EdgeInsets.all(16),
@@ -40,17 +44,19 @@ class SmartAnalysisPanel extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: AppColors.primary, size: 20),
+              const Icon(Icons.auto_awesome,
+                  color: AppColors.primary, size: 20),
               const SizedBox(width: 8),
-              const Text('Smart Analysis',
-                  style: TextStyle(
+              Text(t.smartAnalysisTitle,
+                  style: const TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   )),
               const Spacer(),
               IconButton(
-                icon: const Icon(Icons.close, size: 18, color: AppColors.textTertiary),
+                icon: const Icon(Icons.close,
+                    size: 18, color: AppColors.textTertiary),
                 onPressed: onDismiss,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
@@ -87,14 +93,14 @@ class SmartAnalysisPanel extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(s.title,
+                              Text(s.titleFor(t),
                                   style: const TextStyle(
                                     color: AppColors.textPrimary,
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                   )),
                               const SizedBox(height: 2),
-                              Text(s.description,
+                              Text(s.descriptionFor(t),
                                   style: const TextStyle(
                                     color: AppColors.textSecondary,
                                     fontSize: 11,

@@ -1,0 +1,27 @@
+{
+  "feature": "Portrait blur",
+  "tool": "Portrait blur",
+  "model": "DepthAnything",
+  "what_a_correct_pair_shows": "the background blurred, the product sharp",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, weak-items round 2 final verification (build 1e06dd9), REAL fixtures",
+  "output_suffix": "_portrait",
+  "artifacts": {
+    "before": "busyportrait.png -> before.png (2277931 B, sha256 1866d00ad8380c20)",
+    "after": "1000101501_portrait_1797265971648153.png -> after.png (1964962 B, sha256 d4da40fafa9205df)"
+  },
+  "measured": {
+    "before_size": [
+      1400,
+      960
+    ],
+    "after_size": [
+      1400,
+      960
+    ]
+  },
+  "screenshots": {
+    "picker": "portrait_blur-picker.png",
+    "result": "portrait_blur-result.png"
+  },
+  "recapture": "phone-verified after emulator matrix; supersedes emulator staging"
+}

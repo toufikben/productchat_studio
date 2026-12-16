@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:productchat_studio/core/constants.dart';
 import 'package:productchat_studio/core/feature_flags.dart';
 
 void main() {
@@ -51,9 +52,9 @@ void main() {
       expect(FeatureFlags.useWatermark, true);
     });
 
-    test('free quota is 3', () {
+    test('free quota matches the approved constant', () {
       expect(FeatureFlags.useQuota, true);
-      expect(FeatureFlags.freeQuota, 3);
+      expect(FeatureFlags.freeQuota, AppConstants.freeMonthlyQuota);
     });
   });
 }

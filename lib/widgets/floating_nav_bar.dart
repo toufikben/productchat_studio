@@ -79,52 +79,65 @@ class FloatingNavBar extends StatelessWidget {
                 ),
               ],
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: items.asMap().entries.map((e) {
-                final i = e.key;
-                final item = e.value;
-                final selected = i == currentIndex;
-                return GestureDetector(
-                  onTap: () => onTap(i),
-                  behavior: HitTestBehavior.opaque,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: selected ? 16 : 12,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? AppColors.primary.withValues(alpha: 0.15)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          selected ? item.activeIcon : item.icon,
-                          color: selected
-                              ? AppColors.primary
-                              : AppColors.textSecondary,
-                          size: 22,
+            // A 320dp phone is the narrowest width the app supports, and the
+            // bar only gets 320 - 40 (edge margins) = 280dp of it. The selected
+            // item grows a text label, which costs about 116dp on its own while
+            // the other four need 46dp each - 300dp of content in a 280dp box,
+            // so Flutter overflowed the Row by 15px and painted the band over
+            // the bar. Below 344dp the labels are dropped: the icons stay
+            // legible and the selected item is still marked by its tinted pill,
+            // so nothing is lost but the words.
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final showLabels = constraints.maxWidth >= 344;
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: items.asMap().entries.map((e) {
+                    final i = e.key;
+                    final item = e.value;
+                    final selected = i == currentIndex;
+                    return GestureDetector(
+                      onTap: () => onTap(i),
+                      behavior: HitTestBehavior.opaque,
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 250),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: selected ? 16 : 12,
+                          vertical: 8,
                         ),
-                        if (selected) ...[
-                          const SizedBox(width: 6),
-                          Text(
-                            item.label,
-                            style: const TextStyle(
-                              color: AppColors.primary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
+                        decoration: BoxDecoration(
+                          color: selected
+                              ? AppColors.primary.withValues(alpha: 0.15)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              selected ? item.activeIcon : item.icon,
+                              color: selected
+                                  ? AppColors.primary
+                                  : AppColors.textSecondary,
+                              size: 22,
                             ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
+                            if (selected && showLabels) ...[
+                              const SizedBox(width: 6),
+                              Text(
+                                item.label,
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
                 );
-              }).toList(),
+              },
             ),
           ),
         ),

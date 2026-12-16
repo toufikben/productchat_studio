@@ -1,0 +1,58 @@
+{
+  "feature": "erase text",
+  "tool": "امسح النص / Erase text (EditOp.removeText)",
+  "model": "PP-OCRv5 det + rec (text mask) -> MI-GAN (inpaint)",
+  "model_files": {
+    "ppocr_det_fp16.tflite": "b635b1d7f0e171a19beda7e8f386a62d4f0a3a1c46ed42a09603a902f2059ccc",
+    "ppocr_rec_fp16.tflite": "ef7bb5aba20a1717101f0f112dd8cb1ed8b043ebaf96af05a395c6905ca66456",
+    "ppocrv5_dict.txt": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b",
+    "migan.onnx": "593eba0b7e04730f1b61c0a3cbca68d97d8d6a7ff5c6a44a7b9d7fcd880fc5ae"
+  },
+  "device": "IR7X5DJ7KZGEHMS8",
+  "app_build": "fe97e7c (APK from CI run 47978595637)",
+  "captured": "2026-12-08",
+  "fixture": {
+    "file": "fixture_text_label.png",
+    "source": "synthetic product label, 900x1200, four text lines in three sizes over a white panel, with a yellow striped band directly below the text",
+    "why_this_fixture": "the check has to separate 'the letters were removed' from 'the whole panel was painted', and it has to expose an inverted mask instantly. Large OCR-readable text gives a mask; the striped band must survive untouched if the polarity is right, and would vanish if white/black were swapped."
+  },
+  "artifacts": {
+    "before.png": "24657 B - exact bytes the app read (cache/<uuid>/1000101046.png)",
+    "after.png": "31222 B - exact bytes the app wrote (cache/<uuid>/1000101046_migan.png)"
+  },
+  "measured": {
+    "label_panel_360_720_x_230_670": {
+      "dark_ink_share_before": 0.0985,
+      "dark_ink_share_after": 0.0011
+    },
+    "yellow_stripe_band_780_1080_x_230_670": {
+      "yellow_share_before": 0.5600,
+      "yellow_share_after": 0.5600
+    },
+    "mean_abs_diff": {
+      "inside_label": 22.5,
+      "inside_stripe_band": 0.0,
+      "cardboard_outside_box": 0.0
+    },
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0
+    }
+  },
+  "verdict": "pass",
+  "why": [
+    "All four text lines are gone: dark ink inside the label fell from 9.85% to 0.11%.",
+    "The striped band is byte-identical in the region (0.0 mean absolute difference), which is the polarity proof: MI-GAN painted the OCR mask and nothing else.",
+    "Nothing outside the text areas changed - cardboard outside the box differs by 0.00.",
+    "The output stayed fully opaque (alpha min=max=255), so remove-text did not leak a matte channel into the save."
+  ],
+  "observations": [
+    "Two small dark smudges (roughly 3-6 px) remain near the top of the label where the OCR boxes for AROMA ended. They are the only residual ink and are visible at 100% zoom; at promo-video scale they are invisible. Cause is mask coverage at glyph descenders/box edges, not polarity.",
+    "Detection ran on the downscaled OCR input, so a very small label would produce a smaller mask; the fixture deliberately uses large text to isolate polarity from detection recall."
+  ],
+  "side_evidence_same_session": {
+    "what": "An earlier picker tap landed on a phone screenshot instead of the fixture; the app erased the UI text from it correctly (same polarity result on a real, cluttered image).",
+    "why_not_kept": "a screenshot of the app itself is not usable promo material, and the fixture measures the same property with numbers."
+  }
+}

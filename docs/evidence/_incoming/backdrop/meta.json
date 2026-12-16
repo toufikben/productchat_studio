@@ -1,0 +1,34 @@
+{
+  "feature": "Replace background",
+  "tool": "Replace background",
+  "model": "U2Netp + software composite",
+  "what_a_correct_pair_shows": "the product on the chosen backdrop with a contact shadow",
+  "source": "emulator matrix run 49166163514, REAL photograph fixtures (fixtures-real), fixed build",
+  "output_suffix": "_u2net_backdrop",
+  "artifacts": {
+    "before": "before.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000000024_u2net_backdrop_1797197974318641.png -> after.png (909368 B, sha256 d93b4f009c18ee7c)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1189,
+      1800
+    ],
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0,
+      "mean": 255.0
+    }
+  },
+  "screenshots": {
+    "picker": "backdrop-picker.png",
+    "result": "backdrop-result.png"
+  },
+  "recapture": "NEW: emulator matrix 49166163514 (Dec 13 2026). Replaces old MODNet phone pair."
+}

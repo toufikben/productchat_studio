@@ -1,4 +1,5 @@
 import '../models/edit_request.dart';
+
 /// VoiceSearchService — يبحث في السجل عن طريق الأوامر الصوتية.
 class VoiceSearchService {
   /// يحوّل نص البحث الصوتي إلى مرشحات.
@@ -7,12 +8,18 @@ class VoiceSearchService {
 
     // ─── Filter by operation ───
     EditOp? op;
-    if (q.contains('background') || q.contains('خلفية')) op = EditOp.removeBg;
-    else if (q.contains('enhance') || q.contains('تحسين')) op = EditOp.enhance;
-    else if (q.contains('shadow') || q.contains('ظل')) op = EditOp.shadow;
-    else if (q.contains('relight') || q.contains('إضاءة')) op = EditOp.relight;
-    else if (q.contains('colorize') || q.contains('تلوين')) op = EditOp.colorize;
-    else if (q.contains('inpaint') || q.contains('إزالة')) op = EditOp.inpaint;
+    if (q.contains('background') || q.contains('خلفية'))
+      op = EditOp.removeBg;
+    else if (q.contains('enhance') || q.contains('تحسين'))
+      op = EditOp.enhance;
+    else if (q.contains('shadow') || q.contains('ظل'))
+      op = EditOp.shadow;
+    else if (q.contains('relight') || q.contains('إضاءة'))
+      op = EditOp.relight;
+    else if (q.contains('white balance') || q.contains('توازن'))
+      op = EditOp.autoWhiteBalance;
+    else if (q.contains('inpaint') || q.contains('إزالة'))
+      op = EditOp.inpaint;
     else if (q.contains('export') || q.contains('تصدير')) op = EditOp.export;
 
     // ─── Filter by time ───

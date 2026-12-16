@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 
 class CompareScreen extends StatefulWidget {
   final String beforePath;
@@ -21,22 +22,25 @@ class _CompareScreenState extends State<CompareScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Compare')),
+      appBar: AppBar(title: Text(AppLocalizations.of(context).compareTitle)),
       body: LayoutBuilder(
         builder: (context, constraints) {
           return GestureDetector(
             onHorizontalDragUpdate: (d) => setState(() {
-              _position = (_position + d.delta.dx / constraints.maxWidth).clamp(0.0, 1.0);
+              _position = (_position + d.delta.dx / constraints.maxWidth)
+                  .clamp(0.0, 1.0);
             }),
             child: Stack(
               children: [
                 Positioned.fill(
-                  child: Image.file(File(widget.afterPath), fit: BoxFit.contain),
+                  child:
+                      Image.file(File(widget.afterPath), fit: BoxFit.contain),
                 ),
                 Positioned.fill(
                   child: ClipRect(
                     clipper: _LeftClipper(_position),
-                    child: Image.file(File(widget.beforePath), fit: BoxFit.contain),
+                    child: Image.file(File(widget.beforePath),
+                        fit: BoxFit.contain),
                   ),
                 ),
                 Positioned(
@@ -61,7 +65,8 @@ class _CompareScreenState extends State<CompareScreen> {
                         ),
                       ],
                     ),
-                    child: const Icon(Icons.drag_indicator, color: Colors.white),
+                    child:
+                        const Icon(Icons.drag_indicator, color: Colors.white),
                   ),
                 ),
                 Positioned(
@@ -83,13 +88,14 @@ class _CompareScreenState extends State<CompareScreen> {
   }
 
   Widget _label(String text) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-    decoration: BoxDecoration(
-      color: Colors.black54,
-      borderRadius: BorderRadius.circular(12),
-    ),
-    child: Text(text, style: const TextStyle(color: Colors.white, fontSize: 12)),
-  );
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: Colors.black54,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(text,
+            style: const TextStyle(color: Colors.white, fontSize: 12)),
+      );
 }
 
 class _LeftClipper extends CustomClipper<Rect> {
@@ -97,7 +103,8 @@ class _LeftClipper extends CustomClipper<Rect> {
   _LeftClipper(this.position);
 
   @override
-  Rect getClip(Size size) => Rect.fromLTRB(0, 0, size.width * position, size.height);
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(0, 0, size.width * position, size.height);
 
   @override
   bool shouldReclip(covariant _LeftClipper old) => old.position != position;

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
 class EditorPreset {
@@ -85,11 +86,12 @@ class PresetsScreen extends ConsumerStatefulWidget {
 class _PresetsScreenState extends ConsumerState<PresetsScreen> {
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final presets = ref.watch(presetsProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Editor Presets'),
+        title: Text(t?.presetsTitle ?? 'Editor Presets'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -98,10 +100,11 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
         ],
       ),
       body: presets.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.tune,
-              title: 'No presets yet',
-              subtitle: 'Save your favorite combinations of operations',
+              title: t?.presetsEmptyTitle ?? 'No presets yet',
+              subtitle: t?.presetsEmptySub ??
+                  'Save your favourite combinations of operations',
             )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
@@ -111,7 +114,9 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
                 child: ListTile(
                   leading: AppIcons.outline(Icons.tune, size: 40),
                   title: Text(presets[i].name),
-                  subtitle: Text('${presets[i].operations.length} operations'),
+                  subtitle: Text(
+                      t?.presetsCount(presets[i].operations.length) ??
+                          '${presets[i].operations.length} operations'),
                   trailing: IconButton(
                     icon: const Icon(Icons.delete_outline,
                         color: AppColors.danger),
@@ -131,17 +136,20 @@ class _PresetsScreenState extends ConsumerState<PresetsScreen> {
     final name = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('New Preset'),
+        title: Text(AppLocalizations.of(c)?.presetsNew ?? 'New Preset'),
         content: TextField(
           controller: ctrl,
-          decoration: const InputDecoration(hintText: 'Preset name'),
+          decoration: InputDecoration(
+              hintText:
+                  AppLocalizations.of(c)?.presetsNameHint ?? 'Preset name'),
         ),
         actions: [
           TextButton(
-              onPressed: () => Navigator.pop(c), child: const Text('Cancel')),
+              onPressed: () => Navigator.pop(c),
+              child: Text(AppLocalizations.of(c)?.cancel ?? 'Cancel')),
           FilledButton(
             onPressed: () => Navigator.pop(c, ctrl.text),
-            child: const Text('Save'),
+            child: Text(AppLocalizations.of(c)?.save ?? 'Save'),
           ),
         ],
       ),

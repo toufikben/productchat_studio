@@ -1,0 +1,27 @@
+{
+  "feature": "Auto frame",
+  "tool": "Auto frame",
+  "model": "UniSal",
+  "what_a_correct_pair_shows": "the crop lands on the subject",
+  "source": "emulator matrix run 49260732938, REAL photograph fixtures (fixtures-real)",
+  "output_suffix": "_framed",
+  "artifacts": {
+    "before": "corner.png -> before.png (590577 B, sha256 86c67ddb35c551b5)",
+    "after": "1000000022_framed_1797243315459302.png -> after.png (502839 B, sha256 cf4936e90b320225)"
+  },
+  "measured": {
+    "before_size": [
+      1200,
+      1600
+    ],
+    "after_size": [
+      752,
+      752
+    ]
+  },
+  "screenshots": {
+    "picker": "auto_frame-picker.png",
+    "result": "auto_frame-result.png"
+  },
+  "recapture": "weak-items round 2 (natural-condition fixtures)"
+}

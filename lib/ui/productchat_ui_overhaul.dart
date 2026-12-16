@@ -13,30 +13,13 @@ export '../features/chat/chat_studio_screen.dart' show ChatStudioScreen;
 export '../features/home/home_screen.dart' show HomeScreen;
 export '../widgets/floating_nav_bar.dart' show FloatingNavBar, NavItem;
 
-/// Feature gates for the ProductChat Studio 2.0 interface.
-class FeatureFlags {
-  static const backgroundRemoval = true;
-  static const shadowPresets = true;
-  static const basicEnhance = true;
-  static const textEditor = true;
-  static const layerEditor = true;
-  static const export = true;
-  static const history = true;
-  static const billing = true;
-  static const modelCenter = true;
-  static const voiceCommands = true;
-  static const miGan = false;
-  static const realEsrgan = false;
-  static const relight = false;
-  static const conversationalEdit = false;
-  static const recipesAutomation = false;
-  static const compliance = false;
-  static const batchProcessing = false;
-  static const brandIdentity = false;
-  static const referral = false;
-}
-
 /// Shared entry points for the redesigned UI.
+///
+/// The `FeatureFlags` class that used to live here was a second, unrelated
+/// source of truth: a bag of `const bool` with different values from the real
+/// registry in `core/feature_flags.dart`. Nothing imported it, and it would
+/// have silently disagreed with the registry the moment either side changed.
+/// `core/feature_flags.dart` is the only switchboard; use it.
 class ProductChatUiOverhaul {
   const ProductChatUiOverhaul._();
   static ThemeData get darkTheme => AppTheme.dark;

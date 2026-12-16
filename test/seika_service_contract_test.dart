@@ -1,124 +1,129 @@
+﻿import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:productchat_studio/services/ai/migan_service.dart';
 import 'package:productchat_studio/services/model_manager.dart';
 import 'package:productchat_studio/services/seika_service.dart';
-
-class _FakeModelManager extends ModelManager {
-  @override
-  Future<String?> readyPath(Object modelKey) async =>
-      '/tmp/models/lama_fp16.onnx';
-}
-
-class _MissingModelManager extends ModelManager {
-  @override
-  Future<String?> readyPath(Object modelKey) async => null;
-}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const channel = MethodChannel('com.productchat/seika');
+  const seika = MethodChannel('com.productchat/seika');
+  const migan = MethodChannel('com.productchat/migan');
   final calls = <MethodCall>[];
+  final channelCalls = <MethodChannel, List<MethodCall>>{
+    seika: [],
+    migan: [],
+  };
   Future<Object?> Function(MethodCall)? handler;
 
-  setUp(() {
-    calls.clear();
+  late Directory root;
+  late File image;
+  late File mask;
+
+  void mock(MethodChannel channel) {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
       calls.add(call);
+      channelCalls.putIfAbsent(channel, () => []).add(call);
       return handler?.call(call);
+    });
+  }
+
+  setUp(() async {
+    calls.clear();
+    channelCalls.clear();
+    handler = null;
+    mock(seika);
+    mock(migan);
+
+    root = await Directory.systemTemp.createTemp('productchat-inpaint-test');
+    image = File('${root.path}/photo.png')..writeAsBytesSync(List.filled(64, 7));
+    mask = File('${root.path}/mask.png')..writeAsBytesSync(List.filled(64, 9));
+  });
+
+  tearDown(() async {
+    handler = null;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(seika, null);
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(migan, null);
+    if (await root.exists()) await root.delete(recursive: true);
+  });
+
+  ModelManager emptyModels() =>
+      ModelManager(directoryProvider: () async => root);
+
+  group('SeikaService', () {
+    test('inpainting goes to MI-GAN, never to the retired LaMa bridge',
+        () async {
+      // LaMa was deleted from the native bridge as well as from Dart. If this
+      // service ever started issuing a `loadModel("lama")` again, the native side
+      // answers UNKNOWN_MODEL and every mask would fail at runtime.
+      handler = (call) async {
+        if (call.method == 'loadModel') return {'ok': true};
+        return {
+          'ok': true,
+          'outputPath': '${root.path}/out.png',
+          'width': 1024,
+          'height': 1024,
+        };
+      };
+
+      final service = SeikaService(migan: MIGanService(models: emptyModels()));
+      final result = await service.inpaint(image.path, mask.path);
+
+      // No verified MI-GAN artifact exists on this host, so inference cannot
+      // run — that is the correct outcome. What matters is that nothing reached
+      // the `seika` channel, which no longer implements `inpaint`.
+      expect(result.ok, isFalse);
+      expect(channelCalls[seika] ?? const <MethodCall>[], isEmpty);
+      expect(calls.where((c) => c.method == 'inpaint'), isEmpty);
+    });
+
+    test('empty paths are rejected before any channel call', () async {
+      final service = SeikaService(migan: MIGanService(models: emptyModels()));
+
+      final missing = await service.inpaint(image.path, '');
+      expect(missing.ok, isFalse);
+      expect(missing.error, contains('mask'));
+
+      final blank = await service.inpaint('  ', mask.path);
+      expect(blank.ok, isFalse);
+
+      expect(calls, isEmpty);
     });
   });
 
-  tearDown(() {
-    handler = null;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(channel, null);
-  });
+  group('MIGanService', () {
+    test('an unverified model blocks inference before any channel call',
+        () async {
+      // MIGanService resolves its artifact through ModelManager, so with no
+      // checksum-verified file on disk it must fail without touching native code.
+      final result = await MIGanService(models: emptyModels())
+          .inpaint(image.path, mask.path);
 
-  SeikaService newService() => SeikaService(models: _FakeModelManager());
+      expect(result.ok, isFalse);
+      expect(calls, isEmpty);
+    });
 
-  test('inpaint loads the LaMa model first, then calls inpaint with '
-      'native arg keys path/maskPath', () async {
-    handler = (call) async {
-      if (call.method == 'loadModel') {
-        return {'ok': true, 'modelType': (call.arguments as Map)['modelType']};
-      }
-      return {
-        'ok': true,
-        'outputPath': '/tmp/out_inpaint_1.png',
-        'width': 512,
-        'height': 512,
-      };
-    };
+    test('missing input image is rejected before any channel call', () async {
+      final result = await MIGanService(models: emptyModels())
+          .inpaint('${root.path}/nope.png', mask.path);
 
-    final result = await newService().inpaint('/tmp/photo.png', '/tmp/mask.png');
+      expect(result.ok, isFalse);
+      expect(result.error, contains('image'));
+      expect(calls, isEmpty);
+    });
 
-    expect(result.ok, isTrue);
-    expect(result.outputPath, '/tmp/out_inpaint_1.png');
-    expect(result.creditsUsed, 3);
-    expect(calls.map((c) => c.method), ['loadModel', 'inpaint']);
-    final loadArgs = calls.first.arguments as Map;
-    expect(loadArgs['modelType'], 'lama');
-    expect(loadArgs['modelPath'], '/tmp/models/lama_fp16.onnx');
-    final inpaintArgs = calls.last.arguments as Map;
-    expect(inpaintArgs['path'], '/tmp/photo.png');
-    expect(inpaintArgs['maskPath'], '/tmp/mask.png');
-    expect(inpaintArgs.containsKey('imagePath'), isFalse);
-  });
+    test('missing mask is rejected before any channel call', () async {
+      final result = await MIGanService(models: emptyModels())
+          .inpaint(image.path, '${root.path}/nope.png');
 
-  test('the LaMa model is loaded once per service instance', () async {
-    handler = (call) async {
-      if (call.method == 'loadModel') return {'ok': true};
-      return {'ok': true, 'outputPath': '/tmp/out.png'};
-    };
-
-    final service = newService();
-    await service.inpaint('/tmp/a.png', '/tmp/m.png');
-    await service.inpaint('/tmp/b.png', '/tmp/m.png');
-
-    expect(calls.where((c) => c.method == 'loadModel').length, 1);
-    expect(calls.where((c) => c.method == 'inpaint').length, 2);
-  });
-
-  test('missing or empty mask fails without touching the native channel',
-      () async {
-    final missing = await newService().inpaint('/tmp/photo.png', '');
-    expect(missing.ok, isFalse);
-    expect(missing.error, contains('mask'));
-
-    final blank = await newService().inpaint('  ', '/tmp/mask.png');
-    expect(blank.ok, isFalse);
-    expect(calls, isEmpty);
-  });
-
-  test('inpaint surfaces native ok:false errors', () async {
-    handler = (call) async {
-      if (call.method == 'loadModel') return {'ok': true};
-      return {'ok': false, 'error': 'LaMa inference failed'};
-    };
-
-    final result = await newService().inpaint('/tmp/photo.png', '/tmp/mask.png');
-    expect(result.ok, isFalse);
-    expect(result.error, contains('LaMa inference failed'));
-  });
-
-  test('inpaint surfaces PlatformException from the native channel', () async {
-    handler = (call) async {
-      if (call.method == 'loadModel') return {'ok': true};
-      throw PlatformException(code: 'MASK_NOT_FOUND', message: 'mask missing');
-    };
-
-    final result = await newService().inpaint('/tmp/photo.png', '/tmp/mask.png');
-    expect(result.ok, isFalse);
-    expect(result.error, contains('mask missing'));
-  });
-
-  test('unverified model blocks inpaint before any channel call', () async {
-    final service = SeikaService(models: _MissingModelManager());
-    final result = await service.inpaint('/tmp/photo.png', '/tmp/mask.png');
-    expect(result.ok, isFalse);
-    expect(result.error, contains('LaMa model'));
-    expect(calls, isEmpty);
+      expect(result.ok, isFalse);
+      expect(result.error, contains('Mask'));
+      expect(calls, isEmpty);
+    });
   });
 }

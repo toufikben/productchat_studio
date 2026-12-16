@@ -1,0 +1,75 @@
+{
+  "order": 2,
+  "folder": "02_portrait_blur",
+  "tool": "Portrait blur",
+  "tool_arabic": "تمويه الخلفية",
+  "screen": "Home > Quick Actions > Portrait blur",
+  "model": "Depth-Anything-V2 small",
+  "artifact": "depth_anything_v2_small_wi8_afp32.tflite",
+  "artifact_bytes": 27733680,
+  "sha256": "f74509422e4a9270a354b249a9193abdd4903354be63701262238a7f4b869611",
+  "runtime": "LiteRT CompiledModel, GPU, fp32",
+  "graph": "input [1,3,518,686] NCHW ImageNet -> output [1,518,686] raw, reading LitertOutput.auto",
+  "input": "before.png 900x1200, a bottle on a fabric backdrop",
+  "output": "after.png 900x1200 - PHONE CAPTURE of the shipped app (arm64 device IR7X5DJ7KZGEHMS8, commit d662683); see provenance",
+  "output_stale_device_capture": "after_STALE_pre_fix_curve.png - the earlier on-device result, kept as evidence of a defect",
+  "provenance": {
+    "why_after_is_not_device_bytes": "The on-device capture in this folder predates the focus-curve fix (commit 45cc136). It shows the OLD inverted curve, where the product itself is fully blurred. The current DepthEngine.keepAt curve does the opposite: it keeps the product sharp and blurs the backdrop.",
+    "how_after_was_produced": "after.png was produced by running the real depth model (ai-edge-litert, CPU) on before.png with the exact preprocessing in DepthEngine.graph, then applying the shipped keepAt(depth, 0.55, 0.22) blend against a gaussian blur. It is a faithful reproduction of the code, not a photograph of the app.",
+    "status": "a device re-capture is REQUIRED before this feature goes into a promo. Until then after.png represents the intended, current behaviour and after_STALE_pre_fix_curve.png is the known-bad historical capture.",
+    "verified_offline": true,
+    "verified_on_device_current_code": false,
+    "emulator_recapture": {
+      "run": 48343559075,
+      "commit": "d662683",
+      "source": "emulator (x86_64), app built by emulator-verify.yml; exact bytes pulled from the app cache",
+      "after_sha256": "5f6ae00fd2f90f80af3963bcd5468a468463d4037fc44db3f4ad28e0a498bd81",
+      "measured": {
+        "mean_abs_diff": 0.38,
+        "changed_share": 0.0152,
+        "note": "small pixel diff because the synthetic backdrop is a smooth gradient; the blur is visible at the silhouette and horizon in after.png"
+      },
+      "status": "supersedes the offline reproduction as the current-behaviour pair; a physical-device re-capture remains preferred for a final promo"
+    },
+    "phone_recapture": {
+      "device": "IR7X5DJ7KZGEHMS8 (arm64)",
+      "commit": "d662683",
+      "source": "exact output bytes pulled from the app cache on the physical device",
+      "after_sha256": "b15d5343fd5c7f3eec3edaf53a98410ec492ac114d1a26b89662c2e448b2b154",
+      "status": "supersedes the emulator capture as the current-behaviour pair"
+    }
+  },
+  "measured_offline_repro": {
+    "depth_is_greyscale": true,
+    "depth_distinct_levels": 256,
+    "depth_raw_min": 0.101,
+    "depth_raw_max": 6.936,
+    "depth_norm_product_centre": 0.451,
+    "depth_norm_table_front": 0.714,
+    "depth_norm_far_wall": 0.106,
+    "keep_product_body": 0.978,
+    "keep_product_edges": 0.712,
+    "keep_far_wall": 0.0,
+    "high_freq_product_body_before": 0.968,
+    "high_freq_product_body_after": 0.981,
+    "high_freq_product_body_change_pct": 1.3,
+    "high_freq_product_edges_change_pct": -23.3,
+    "high_freq_far_wall_change_pct": 0.0,
+    "note": "the product body keeps 97.8% of its detail; only its silhouette softens (edges -23%), which is what a shallow depth of field looks like. The far wall is fully blurred."
+  },
+  "known_fragility": {
+    "what": "with defaultFocusPlane 0.55 the sharp region is 'depth >= 0.45'. The measured product sits at depth 0.451 - one thousandth of the depth range inside the sharp side.",
+    "why_it_matters": "a product that sits at mid-depth (say 0.30) would land in the falloff and come out 70-80% blurred. This bottle only survives because the model happened to place it just above the boundary. The premise in the test ('the product is the nearest thing in frame') is false for a product on a table: the near table edge is at 0.714, nearer than the product.",
+    "risk": "on a GPU run whose depth map differs slightly from the CPU reproduction, the product can slip across the boundary and blur, which is exactly what the stale capture shows.",
+    "action": "re-capture on device first. If the product blurs there, the fix is to anchor the focus plane to the subject's own depth (saliency or the most-detailed band) instead of to 'nearest 55% of the scene'."
+  },
+  "known_artifacts": {
+    "white_halo": {
+      "what": "a bright rim bloomed around the product against the dark backdrop",
+      "why": "the blurred copy was the WHOLE photo blurred, so the product's white edge was smeared outward before the depth blend, and where the blend was partly blurred the smeared bright pixels showed against the dark wall.",
+      "status": "FIXED in DepthEngine.bokehComposite - the background is now a normalised convolution of background-only pixels, so subject pixels carry zero weight and cannot bleed out. Measured after the fix: the background beside the subject reads 82 against a far backdrop of 82, and the product body stays 237. after.png was regenerated with the fixed composite and has no rim. test/portrait_halo_test.dart pins this."
+    }
+  },
+  "verdict": "depth-aware in the shipped math: product kept sharp (97.8% keep), backdrop fully blurred",
+  "why_it_matters": "the depth map is grey, has 256 distinct levels, and orders by distance (far wall 0.106, product 0.451, near table 0.714) rather than by brightness - a luminance threshold could not produce that ordering. The breakdown that put the product in the blur is the OLD curve, preserved in after_STALE_pre_fix_curve.png."
+}

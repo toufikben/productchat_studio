@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 
 class ExportOptions {
   final String format;
@@ -23,8 +24,9 @@ class _ExportDialogState extends State<ExportDialog> {
       child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('Export',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            Text(AppLocalizations.of(context).actionExport,
+                style:
+                    const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             DropdownButton<String>(
                 value: format,
                 items: ['jpg', 'png', 'webp']
@@ -49,6 +51,6 @@ class _ExportDialogState extends State<ExportDialog> {
                     context,
                     ExportOptions(
                         format: format, size: size, quality: quality)),
-                child: const Text('Export'))
+                child: Text(AppLocalizations.of(context).actionExport))
           ])));
 }

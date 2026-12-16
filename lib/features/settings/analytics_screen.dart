@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
 class AnalyticsScreen extends ConsumerWidget {
@@ -9,8 +10,9 @@ class AnalyticsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Analytics')),
+      appBar: AppBar(title: Text(t?.analyticsTitle ?? 'Analytics')),
       body: ValueListenableBuilder(
         valueListenable: Hive.box<dynamic>('analytics').listenable(),
         builder: (context, Box box, _) {
@@ -34,7 +36,7 @@ class AnalyticsScreen extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: _Stat(
-                      label: 'Total events',
+                      label: t?.analyticsTotalEvents ?? 'Total events',
                       value: '${events.length}',
                       icon: Icons.bolt,
                       color: AppColors.primary,
@@ -43,7 +45,7 @@ class AnalyticsScreen extends ConsumerWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _Stat(
-                      label: 'Event types',
+                      label: t?.analyticsEventTypes ?? 'Event types',
                       value: '${byEvent.length}',
                       icon: Icons.category,
                       color: AppColors.success,
@@ -53,8 +55,8 @@ class AnalyticsScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 24),
               if (sorted.isNotEmpty) ...[
-                const Text('Top events',
-                    style: TextStyle(
+                Text(t?.analyticsTopEvents ?? 'Top events',
+                    style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
                         fontWeight: FontWeight.w600)),
@@ -63,15 +65,18 @@ class AnalyticsScreen extends ConsumerWidget {
                       margin: const EdgeInsets.only(bottom: 6),
                       child: ListTile(
                         dense: true,
+                        // The event name is a recorded identifier, not prose,
+                        // so it is shown as stored.
                         title: Text(e.key),
                         trailing: Text('${e.value}'),
                       ),
                     )),
               ] else
-                const EmptyState(
+                EmptyState(
                   icon: Icons.analytics_outlined,
-                  title: 'No events yet',
-                  subtitle: 'Usage statistics will appear here',
+                  title: t?.analyticsEmptyTitle ?? 'No events yet',
+                  subtitle: t?.analyticsEmptySub ??
+                      'Usage statistics will appear here',
                 ),
             ],
           );

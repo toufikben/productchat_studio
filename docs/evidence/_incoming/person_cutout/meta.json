@@ -1,0 +1,34 @@
+{
+  "feature": "Person cut-out",
+  "tool": "Person cut-out",
+  "model": "MODNet (portrait matting)",
+  "what_a_correct_pair_shows": "a clean person matte",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
+  "output_suffix": "_cutout",
+  "artifacts": {
+    "before": "person.png -> before.png (1081633 B, sha256 6cd5b7c80aabb691)",
+    "after": "1000101505_modnet.png -> after.png (809802 B, sha256 e8ff852f68e2bcca)"
+  },
+  "measured": {
+    "before_size": [
+      1050,
+      1400
+    ],
+    "after_size": [
+      1050,
+      1400
+    ],
+    "alpha": {
+      "min": 0,
+      "max": 255,
+      "transparent_share": 0.6448,
+      "opaque_share": 0.3489,
+      "mean": 89.2
+    }
+  },
+  "screenshots": {
+    "picker": "person_cutout-picker.png",
+    "result": "person_cutout-result.png"
+  },
+  "recapture": "phone-verified round-3 fix"
+}

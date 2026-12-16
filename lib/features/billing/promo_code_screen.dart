@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/promo_code_service.dart';
 import '../../widgets/app_widgets.dart';
+import 'promo_l10n.dart';
 
 final promoServiceProvider = Provider((_) => PromoCodeService());
 
@@ -42,27 +44,33 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
 
     if (result.ok) {
       _ctrl.clear();
-      showSuccessSnack(context, result.message);
+      // The service speaks in tokens; only the UI knows the user's language.
+      final t = AppLocalizations.of(context);
+      showSuccessSnack(
+          context, t?.promoMessage(result.message) ?? result.message);
     } else {
-      showErrorSnack(context, result.message);
+      final t = AppLocalizations.of(context);
+      showErrorSnack(
+          context, t?.promoMessage(result.message) ?? result.message);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Promo Code')),
+      appBar: AppBar(title: Text(t?.promoTitle ?? 'Promo Code')),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
           AppIcons.circle(Icons.card_giftcard, size: 100),
           const SizedBox(height: 24),
-          Text('Have a promo code?',
+          Text(t?.promoHeading ?? 'Have a promo code?',
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center),
           const SizedBox(height: 8),
-          const Text('Enter it below to unlock rewards',
-              style: TextStyle(color: AppColors.textSecondary),
+          Text(t?.promoSubheading ?? 'Enter it below to unlock rewards',
+              style: const TextStyle(color: AppColors.textSecondary),
               textAlign: TextAlign.center),
           const SizedBox(height: 32),
           TextField(
@@ -101,7 +109,7 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
                       ),
                     )
                   : const Icon(Icons.check),
-              label: const Text('Redeem'),
+              label: Text(t?.promoRedeem ?? 'Redeem'),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -113,16 +121,17 @@ class _PromoCodeScreenState extends ConsumerState<PromoCodeScreen> {
           ),
           if (kDebugMode) ...[
             const SizedBox(height: 32),
-            const Text('Example codes (debug builds only):',
-                style: TextStyle(
+            Text(t?.promoDebugExamples ?? 'Example codes (debug builds only):',
+                style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                 )),
             const SizedBox(height: 8),
-            _exampleCode('WELCOME10', '+10 credits'),
-            _exampleCode('LAUNCH50', '+50 credits'),
-            _exampleCode('PRO7DAY', '7 days Pro'),
+            _exampleCode(
+                'WELCOME10', t?.promoCreditsAdded(10) ?? '+10 credits'),
+            _exampleCode('LAUNCH50', t?.promoCreditsAdded(50) ?? '+50 credits'),
+            _exampleCode('PRO7DAY', t?.promoProActivated(7) ?? '7 days Pro'),
           ],
         ],
       ),

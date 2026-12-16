@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../services/storage_service.dart';
 import '../../widgets/app_widgets.dart';
 
@@ -11,20 +12,21 @@ class ChatHistoryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
     final store = StorageService();
     final items = store.getHistory();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Chat History'),
+        title: Text(t.chatHistoryTitle),
         actions: [
           if (items.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.delete_sweep_outlined),
               onPressed: () async {
                 final ok = await showConfirmDialog(context,
-                    title: 'Clear history?',
-                    message: 'Cannot be undone',
+                    title: t.chatHistoryClearTitle,
+                    message: t.chatHistoryClearBody,
                     destructive: true);
                 if (ok) {
                   await store.clearHistory();
@@ -35,10 +37,10 @@ class ChatHistoryScreen extends ConsumerWidget {
         ],
       ),
       body: items.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               icon: Icons.history,
-              title: 'No history yet',
-              subtitle: 'Your edits will appear here',
+              title: t.chatHistoryEmptyTitle,
+              subtitle: t.chatHistoryEmptySub,
             )
           : ListView.separated(
               padding: const EdgeInsets.all(16),
@@ -56,8 +58,8 @@ class _HistoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     final output = item['output'] as String?;
-    final input = item['input'] as String?;
     final op = item['op'] as String? ?? 'unknown';
     final ts = item['ts'] as String? ?? '';
 
@@ -88,13 +90,13 @@ class _HistoryCard extends StatelessWidget {
               child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_labelFor(op),
+              Text(_labelFor(op, t),
                   style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 14,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 4),
-              Text(_formatDate(ts),
+              Text(_formatDate(ts, t),
                   style: const TextStyle(
                       color: AppColors.textTertiary, fontSize: 11)),
             ],
@@ -109,25 +111,39 @@ class _HistoryCard extends StatelessWidget {
     );
   }
 
-  String _labelFor(String op) => switch (op) {
-        'removeBg' => 'Background Removed',
-        'enhance' => 'Enhanced',
-        'shadow' => 'Shadow Added',
-        'relight' => 'Relit',
-        'colorize' => 'Colorized',
-        'inpaint' => 'Object Removed',
-        'conversational' => 'AI Edit',
+  /// Labels the operation that produced a history entry.
+  ///
+  /// Keyed by `EditOp.name`, which is what the chat controller writes, so the
+  /// map has to cover the enum rather than the older hand-written op strings.
+  /// An id with no label falls back to the id itself rather than to a blank
+  /// row: seeing `unknown` tells us which id is missing, whereas an empty
+  /// string looks like a rendering bug.
+  String _labelFor(String op, AppLocalizations t) => switch (op) {
+        'removeBg' => t.historyOpRemoveBg,
+        'enhance' => t.historyOpEnhance,
+        'shadow' => t.historyOpShadow,
+        'relight' => t.historyOpRelight,
+        'autoWhiteBalance' => t.historyOpWhiteBalance,
+        'inpaint' => t.historyOpInpaint,
+        'deblur' => t.historyOpDeblur,
+        'lowLight' => t.historyOpLowLight,
+        'upscaleFaithful' || 'upscaleCrisp' => t.historyOpUpscale,
+        'portraitBlur' => t.historyOpPortraitBlur,
+        'faceBrighten' => t.historyOpFaceBrighten,
+        'autoStraighten' => t.historyOpStraighten,
+        'perspectiveFix' => t.historyOpPerspectiveFix,
+        'conversational' => t.historyOpAiEdit,
         _ => op,
       };
 
-  String _formatDate(String iso) {
+  String _formatDate(String iso, AppLocalizations t) {
     try {
       final dt = DateTime.parse(iso);
       final diff = DateTime.now().difference(dt);
-      if (diff.inMinutes < 1) return 'Just now';
-      if (diff.inHours < 1) return '${diff.inMinutes}m ago';
-      if (diff.inDays < 1) return '${diff.inHours}h ago';
-      if (diff.inDays < 7) return '${diff.inDays}d ago';
+      if (diff.inMinutes < 1) return t.timeJustNow;
+      if (diff.inHours < 1) return t.timeMinutesAgo(diff.inMinutes);
+      if (diff.inDays < 1) return t.timeHoursAgo(diff.inHours);
+      if (diff.inDays < 7) return t.timeDaysAgo(diff.inDays);
       return '${dt.day}/${dt.month}/${dt.year}';
     } catch (_) {
       return iso;

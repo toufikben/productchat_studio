@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../services/ai_service.dart';
-import '../../core/constants.dart';
-import '../../services/billing_service.dart';
-import '../../services/free_watermark_service.dart';
+import 'dart:io';
+
 import '../../services/history_service.dart';
+import '../../services/operation_gate.dart';
 import '../../models/edit_request.dart';
+
+/// Stand-in when a service failed without saying why.
+///
+/// The editor screen classifies this to the generic sentence. A named token
+/// rather than null, because null means "no error" to the screen.
+const errFallbackToken = 'ERR_FALLBACK';
 
 class EditorText {
   final String id;
@@ -44,6 +49,15 @@ class EditorState {
   final List<EditorText> texts;
   final int? selectedTextIndex;
   final bool showLayers, showBefore, busy;
+
+  /// The text read from the photo, when the user asked what the label says.
+  ///
+  /// Held on the state rather than returned, because the editor is the surface
+  /// that shows it and the operation is asynchronous: a returned value would
+  /// have to be awaited by the widget that tapped the button, and that widget
+  /// is a stateless toolbar item.
+  final String? readText;
+
   const EditorState(
       {this.imagePath,
       this.originalPath,
@@ -54,6 +68,7 @@ class EditorState {
       this.showLayers = false,
       this.showBefore = false,
       this.busy = false,
+      this.readText,
       this.error});
   bool get canUndo => historyIndex > 0;
   bool get canRedo => historyIndex >= 0 && historyIndex < history.length - 1;
@@ -68,7 +83,9 @@ class EditorState {
           bool clearSelection = false,
           bool? showLayers,
           bool? showBefore,
-          bool? busy}) =>
+          bool? busy,
+          String? readText,
+          bool clearReadText = false}) =>
       EditorState(
           imagePath: imagePath ?? this.imagePath,
           originalPath: originalPath ?? this.originalPath,
@@ -81,94 +98,41 @@ class EditorState {
               : (selectedTextIndex ?? this.selectedTextIndex),
           showLayers: showLayers ?? this.showLayers,
           showBefore: showBefore ?? this.showBefore,
-          busy: busy ?? this.busy);
+          busy: busy ?? this.busy,
+          readText: clearReadText ? null : (readText ?? this.readText));
 }
 
 class EditorController extends StateNotifier<EditorState> {
   EditorController() : super(const EditorState());
-  final _ai = AiService();
+  final _gate = OperationGate();
   void loadImage(String path) => state = state.copyWith(
       imagePath: path, originalPath: path, history: [path], historyIndex: 0);
-  Future<void> _apply(EditOp op) async {
+  Future<void> _apply(EditOp op,
+      {Map<String, dynamic> params = const {}}) async {
     final path = state.imagePath;
     if (path == null) return;
-    final cost = _costFor(op);
-    final isPro = billingService.proService.isPro;
-    if (!isPro && op != EditOp.removeBg) {
-      state = state.copyWith(
-        error: 'Free tier supports PatchMatch background removal only; '
-            'conversational edits require a mask and Pro.',
-      );
+
+    // Gate, run, and charge all happen in one place now. The editor used to
+    // own its own copy of that logic, which disagreed with the chat's copy on
+    // both the currency and the eligibility rule; see [OperationGate].
+    final block = _gate.blockReason(op);
+    if (block != null) {
+      state = state.copyWith(error: block);
       return;
     }
-    if (!isPro && !billingService.freeQuota.canUse()) {
-      state = state.copyWith(
-        error: 'Free monthly quota is exhausted. Upgrade to Pro to continue.',
-      );
-      return;
-    }
-    if (isPro && !billingService.canSpend(cost)) {
-      state = state.copyWith(
-          error: 'Not enough credits. Please open the Credits screen.');
-      return;
-    }
+
     state = state.copyWith(busy: true);
     try {
-      final result = await _ai.apply(path, op);
+      final result = await _gate.run(path, op, params: params);
       if (result.ok && result.outputPath != null) {
-        var outputPath = result.outputPath!;
-        if (!isPro && op == EditOp.removeBg) {
-          final watermarked = await freeWatermarkService.apply(outputPath);
-          if (watermarked == null) {
-            state =
-                state.copyWith(error: 'Unable to apply the Free watermark.');
-            return;
-          }
-          outputPath = watermarked;
-        }
-        final spent = !isPro && op == EditOp.removeBg
-            ? await billingService.freeQuota.consume()
-            : await billingService.spend(result.creditsUsed);
-        if (spent) {
-          await _push(outputPath, op.name);
-        } else {
-          state = state.copyWith(
-              error: !isPro && op == EditOp.removeBg
-                  ? 'Free monthly quota is exhausted. Upgrade to Pro to continue.'
-                  : 'Credits changed before the operation completed.');
-        }
+        await _push(result.outputPath!, op.name);
       } else {
-        state =
-            state.copyWith(error: result.error ?? 'Image operation failed.');
+        // The raw string, not a sentence: this controller has no BuildContext,
+        // so it cannot translate. The editor screen classifies and words it.
+        state = state.copyWith(error: result.error ?? errFallbackToken);
       }
     } finally {
       if (mounted) state = state.copyWith(busy: false);
-    }
-  }
-
-  int _costFor(EditOp op) {
-    // Pre-check amounts only; the actual charge is result.creditsUsed from
-    // the executing service. These values match the services' reported costs
-    // and AppConstants (audit: relight was pre-checked as 3 but charged 2).
-    switch (op) {
-      case EditOp.removeBg:
-      case EditOp.shadow:
-        return AppConstants.creditsPerShadow;
-      case EditOp.enhance:
-        return AppConstants.creditsPerEnhance;
-      case EditOp.export:
-        return AppConstants.creditsPerExport;
-      case EditOp.inpaint:
-        return AppConstants.creditsPerInpaint;
-      case EditOp.relight:
-        return AppConstants.creditsPerRelight;
-      case EditOp.colorize:
-        return AppConstants.creditsPerColorize;
-      case EditOp.batch:
-        return AppConstants.creditsPerShadow;
-      case EditOp.recipe:
-      case EditOp.conversational:
-        return AppConstants.creditsPerConversational;
     }
   }
 
@@ -183,6 +147,119 @@ class EditorController extends StateNotifier<EditorState> {
   Future<void> addShadow() => _apply(EditOp.shadow);
   Future<void> enhance() => _apply(EditOp.enhance);
   Future<void> relight() => _apply(EditOp.relight);
+  Future<void> portraitBlur() =>
+      _apply(EditOp.portraitBlur, params: const {'strength': 18});
+  Future<void> deblur() => _apply(EditOp.deblur);
+  Future<void> lowLight() => _apply(EditOp.lowLight);
+
+  /// Levels the photo against the straight lines in it.
+  Future<void> autoStraighten() => _apply(EditOp.autoStraighten);
+
+  /// Warps the detected quadrilateral onto a rectangle.
+  ///
+  /// `aspectRatio` is left unset: the engine derives the shape from the
+  /// measured corners, which is the object's own proportion. Forcing a fixed
+  /// ratio would stretch every product that is not that shape.
+  Future<void> perspectiveFix() => _apply(EditOp.perspectiveFix);
+
+  /// Scores the photo and writes the verdict into an annotated copy.
+  ///
+  /// Through [_apply] because the result is a picture, not text: the engine
+  /// writes the scores into a copy's PNG text chunks so the verdict travels
+  /// with the file, and that belongs on the undo stack like any other result.
+  Future<void> qualityCheck() => _apply(EditOp.qualityCheck);
+
+  /// Corrects the colour cast the room's lighting left on the product.
+  ///
+  /// Through [_apply] because the result is a picture, not a report.
+  Future<void> autoWhiteBalance() => _apply(EditOp.autoWhiteBalance);
+
+  /// Crops around where a buyer would look.
+  ///
+  /// The square default is what marketplace grids ask for; the share of 0.8
+  /// keeps some breathing room around the subject instead of cropping to its
+  /// bounding box, which reads as cramped on a listing.
+  Future<void> autoFrame() => _apply(
+        EditOp.autoFrame,
+        params: const {'attentionShare': 0.80, 'targetAspect': 1.0},
+      );
+
+  /// Lifts the shadows on a face without touching the background.
+  ///
+  /// A separate button from Enhance because they answer different problems: a
+  /// seller modelling the item is lit from above, so the forehead is correct and
+  /// the eyes are not. Enhancing the whole frame blows out the background before
+  /// the face comes up.
+  Future<void> faceBrighten() => _apply(
+        EditOp.faceBrighten,
+        params: const {'amount': 0.35},
+      );
+
+  /// Cuts the person out of the frame, keeping only what the multiclass
+  /// segmenter calls them: hair, both skin classes, clothes and accessories.
+  ///
+  /// A different product from [removeBg] and named differently for that reason.
+  /// `removeBg` promises a product with a clean alpha edge and uses the matting
+  /// model; this promises a *person*, which needs the model that knows which
+  /// pixels are hair. On a photo of a person the two disagree, and on a photo of
+  /// a product this one finds nothing - which is why neither is offered as a
+  /// fallback for the other.
+  Future<void> portraitCutout() => _apply(EditOp.portraitCutout);
+
+  /// Opens the shadows on a face and on the hair, weighted by how much of each
+  /// pixel belongs to them.
+  Future<void> beautyLight() => _apply(
+        EditOp.beautyLight,
+        params: const {'maxGain': 0.45},
+      );
+
+  /// Reads the text in the photo and shows it to the user.
+  ///
+  /// Handled here rather than through [_apply] because the result is a text
+  /// file, not a picture: there is nothing to push onto the undo stack, and the
+  /// editor must not replace the image being edited with a `.txt`.
+  Future<void> readLabel() async {
+    final path = state.imagePath;
+    if (path == null) return;
+
+    final block = _gate.blockReason(EditOp.readLabel);
+    if (block != null) {
+      state = state.copyWith(error: block);
+      return;
+    }
+
+    state = state.copyWith(busy: true);
+    try {
+      final result = await _gate.run(path, EditOp.readLabel);
+      if (!result.ok || result.outputPath == null) {
+        // Raw again: see the note on _apply's error.
+        state = state.copyWith(error: result.error ?? errFallbackToken);
+        return;
+      }
+      // The text itself, not the path: the user asked what the label says, and
+      // a file path is not an answer. The file is still written and can be
+      // shared from the history screen.
+      state = state.copyWith(
+        readText: await File(result.outputPath!).readAsString(),
+      );
+    } finally {
+      if (mounted) state = state.copyWith(busy: false);
+    }
+  }
+
+  Future<void> upscaleFaithful() => _apply(EditOp.upscaleFaithful);
+  Future<void> upscaleCrisp() => _apply(EditOp.upscaleCrisp);
+
+  /// Erases the text the OCR pass finds, inpainting behind it.
+  ///
+  /// Split from [removeText], which deletes a text *layer* the seller added.
+  /// Two unrelated operations sharing a name is how a toolbar button ends up
+  /// calling the wrong one - which is exactly why this is named for what it
+  /// removes rather than for the method it forwards to.
+  Future<void> erasePhotoText() => _apply(EditOp.removeText);
+
+  /// Writes the photo's text into the PNG so it is searchable.
+  Future<void> exportSearchable() => _apply(EditOp.searchableExport);
   void undo() {
     if (state.canUndo) {
       state = state.copyWith(

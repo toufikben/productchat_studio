@@ -1,0 +1,27 @@
+{
+  "feature": "Quality",
+  "tool": "Quality",
+  "model": "NIMA aesthetic + technical",
+  "what_a_correct_pair_shows": "two scores, not one",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 2638b21, REAL fixtures (round-2 full-coverage pass)",
+  "output_suffix": "_quality",
+  "artifacts": {
+    "before": "product.png -> before.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101507_quality_1797293434633147.png -> after.png (1877008 B, sha256 116e9384292e7f0b)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1189,
+      1800
+    ]
+  },
+  "screenshots": {
+    "picker": "quality-picker.png",
+    "result": "quality-result.png"
+  },
+  "recapture": "phone-verified current build (supersedes Dec-12 phone pair)"
+}

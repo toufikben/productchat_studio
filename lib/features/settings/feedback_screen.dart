@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
 class FeedbackScreen extends StatefulWidget {
@@ -15,16 +16,19 @@ class FeedbackScreen extends StatefulWidget {
 class _FeedbackScreenState extends State<FeedbackScreen> {
   final _messageCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
-  String _category = 'suggestion';
+  String _category = 'bug';
   int _rating = 0;
 
-  static const _categories = {
-    'bug': 'Bug Report',
-    'suggestion': 'Feature Suggestion',
-    'ui': 'UI/UX Feedback',
-    'performance': 'Performance Issue',
-    'other': 'Other',
-  };
+  // Category ids, not labels. The stored ticket keeps the id so a report filed
+  // in Arabic still reads as "bug" to whoever triages it; the label is resolved
+  // per locale at render time.
+  static const _categoryIds = [
+    'bug',
+    'suggestion',
+    'ui',
+    'performance',
+    'other'
+  ];
 
   @override
   void dispose() {
@@ -33,9 +37,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     super.dispose();
   }
 
+  String _labelFor(AppLocalizations? t, String id) => switch (id) {
+        'bug' => t?.feedbackBug ?? 'Bug Report',
+        'suggestion' => t?.feedbackSuggestion ?? 'Feature Suggestion',
+        'ui' => t?.feedbackUi ?? 'UI/UX Feedback',
+        'performance' => t?.feedbackPerformance ?? 'Performance Issue',
+        _ => t?.feedbackOther ?? 'Other',
+      };
+
   Future<void> _submit() async {
+    final t = AppLocalizations.of(context);
     if (_messageCtrl.text.trim().isEmpty) {
-      showErrorSnack(context, 'Please enter your feedback');
+      showErrorSnack(
+          context, t?.feedbackEmptyMessage ?? 'Please enter your feedback');
       return;
     }
     final ticket = {
@@ -50,11 +64,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     await box.add(ticket);
 
     if (!mounted) return;
-    showSuccessSnack(context, 'Thank you for your feedback!');
+    showSuccessSnack(
+        context, t?.feedbackThanks ?? 'Thank you for your feedback!');
 
     // Also offer to send via email
     final emailUri = Uri.parse(
-      'mailto:support@productchat.app?subject=Feedback: ${_categories[_category]}&body=${Uri.encodeComponent(_messageCtrl.text)}',
+      'mailto:support@productchat.app?subject=Feedback: ${_labelFor(t, _category)}&body=${Uri.encodeComponent(_messageCtrl.text)}',
     );
     if (await canLaunchUrl(emailUri)) {
       // Ask user if they want to send via email too
@@ -65,16 +80,17 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Send Feedback')),
+      appBar: AppBar(title: Text(t?.feedbackTitle ?? 'Send Feedback')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Your feedback helps us improve',
+          Text(t?.feedbackIntro ?? 'Your feedback helps us improve',
               style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 20),
-          const Text('Category',
-              style: TextStyle(
+          Text(t?.feedbackCategory ?? 'Category',
+              style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,
                   fontWeight: FontWeight.w600)),
@@ -83,15 +99,15 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             value: _category,
             dropdownColor: AppColors.surfaceAlt,
             decoration: const InputDecoration(),
-            items: _categories.entries
-                .map(
-                    (e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+            items: _categoryIds
+                .map((id) =>
+                    DropdownMenuItem(value: id, child: Text(_labelFor(t, id))))
                 .toList(),
             onChanged: (v) => setState(() => _category = v!),
           ),
           const SizedBox(height: 20),
-          const Text('Rate your experience',
-              style: TextStyle(
+          Text(t?.feedbackRate ?? 'Rate your experience',
+              style: const TextStyle(
                   color: AppColors.textSecondary,
                   fontSize: 12,
                   fontWeight: FontWeight.w600)),
@@ -113,18 +129,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           TextField(
             controller: _messageCtrl,
             maxLines: 6,
-            decoration: const InputDecoration(
-              labelText: 'Your message',
-              hintText: 'Describe your feedback in detail...',
+            decoration: InputDecoration(
+              labelText: t?.feedbackMessage ?? 'Your message',
+              hintText: t?.feedbackMessageHint ??
+                  'Describe your feedback in detail...',
             ),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _emailCtrl,
             keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(
-              labelText: 'Email (optional)',
-              hintText: 'you@example.com',
+            decoration: InputDecoration(
+              labelText: t?.feedbackEmail ?? 'Email (optional)',
+              hintText: t?.feedbackEmailHint ?? 'you@example.com',
             ),
           ),
           const SizedBox(height: 24),
@@ -133,7 +150,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             child: FilledButton.icon(
               onPressed: _submit,
               icon: const Icon(Icons.send),
-              label: const Text('Submit'),
+              label: Text(t?.feedbackSubmit ?? 'Submit'),
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(vertical: 16),

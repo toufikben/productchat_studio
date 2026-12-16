@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
 
 class OnboardingTip {
@@ -19,18 +20,26 @@ class OnboardingTip {
   });
 }
 
+/// The English here is a fallback, not the shipped copy: the screen renders
+/// `titleFor` / `bodyFor`, which look the wording up by `id`. A tip added
+/// before its translation lands still shows something true.
+///
+/// The `models` body no longer names LaMa: that model was retired from the app
+/// (MI-GAN is the only inpaint path), so advertising it sent users looking for
+/// a download that does not exist.
 const kOnboardingTips = <OnboardingTip>[
   OnboardingTip(
     id: 'chat_studio',
     title: 'Chat with your image',
-    body: 'Just type "remove background" or "add shadow" — the AI does the rest.',
+    body: 'Type "remove background" or "add shadow" and the AI does the rest.',
     icon: Icons.chat_bubble_outline,
     route: '/chat-studio',
   ),
   OnboardingTip(
     id: 'smart_analysis',
     title: 'Let AI suggest improvements',
-    body: 'Upload an image and we analyze it automatically with 5 suggestions.',
+    body: 'Upload an image and it is analyzed automatically with up to 5 '
+        'suggestions.',
     icon: Icons.auto_awesome,
   ),
   OnboardingTip(
@@ -43,7 +52,7 @@ const kOnboardingTips = <OnboardingTip>[
   OnboardingTip(
     id: 'batch_processing',
     title: 'Process 100 images at once',
-    body: 'Pro users can batch process with automatic background removal.',
+    body: 'Process many images in one go with automatic background removal.',
     icon: Icons.layers,
     route: '/batch',
   ),
@@ -57,14 +66,15 @@ const kOnboardingTips = <OnboardingTip>[
   OnboardingTip(
     id: 'compliance',
     title: 'Check marketplace compliance',
-    body: 'Verify your images meet Amazon, Etsy, and Shopify requirements.',
+    body: 'Review your image against Amazon, Etsy, and Shopify requirements.',
     icon: Icons.verified_outlined,
     route: '/compliance',
   ),
   OnboardingTip(
     id: 'models',
     title: 'Download AI models',
-    body: 'Get LaMa and Real-ESRGAN for advanced editing.',
+    body: 'Install the packs you need, from background removal to text '
+        'recognition.',
     icon: Icons.download,
     route: '/models',
   ),
@@ -75,6 +85,32 @@ const kOnboardingTips = <OnboardingTip>[
     icon: Icons.security,
   ),
 ];
+
+extension OnboardingTipsL10n on AppLocalizations {
+  String tipTitleFor(String id, String fallback) => switch (id) {
+        'chat_studio' => tipsChatTitle,
+        'smart_analysis' => tipsAnalysisTitle,
+        'voice_commands' => tipsVoiceTitle,
+        'batch_processing' => tipsBatchTitle,
+        'brand_identity' => tipsBrandTitle,
+        'compliance' => tipsComplianceTitle,
+        'models' => tipsModelsTitle,
+        'privacy' => tipsPrivacyTitle,
+        _ => fallback,
+      };
+
+  String tipBodyFor(String id, String fallback) => switch (id) {
+        'chat_studio' => tipsChatBody,
+        'smart_analysis' => tipsAnalysisBody,
+        'voice_commands' => tipsVoiceBody,
+        'batch_processing' => tipsBatchBody,
+        'brand_identity' => tipsBrandBody,
+        'compliance' => tipsComplianceBody,
+        'models' => tipsModelsBody,
+        'privacy' => tipsPrivacyBody,
+        _ => fallback,
+      };
+}
 
 class OnboardingTipsScreen extends StatefulWidget {
   const OnboardingTipsScreen({super.key});
@@ -87,13 +123,14 @@ class _OnboardingTipsScreenState extends State<OnboardingTipsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tips & Tricks'),
+        title: Text(t?.tipsTitle ?? 'Tips & Tricks'),
         actions: [
           TextButton(
             onPressed: _markAllSeen,
-            child: const Text('Skip'),
+            child: Text(t?.skip ?? 'Skip'),
           ),
         ],
       ),
@@ -134,7 +171,7 @@ class _OnboardingTipsScreenState extends State<OnboardingTipsScreen> {
                 if (_currentIndex > 0)
                   OutlinedButton(
                     onPressed: () => setState(() => _currentIndex--),
-                    child: const Text('Back'),
+                    child: Text(t?.back ?? 'Back'),
                   ),
                 const Spacer(),
                 FilledButton(
@@ -143,12 +180,13 @@ class _OnboardingTipsScreenState extends State<OnboardingTipsScreen> {
                       : () => setState(() => _currentIndex++),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 32, vertical: 14),
                   ),
                   child: Text(
                     _currentIndex == kOnboardingTips.length - 1
-                        ? 'Get Started'
-                        : 'Next',
+                        ? t?.tipsGetStarted ?? 'Get Started'
+                        : t?.next ?? 'Next',
                   ),
                 ),
               ],
@@ -171,6 +209,7 @@ class _TipPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.all(32),
       child: Column(
@@ -178,11 +217,11 @@ class _TipPage extends StatelessWidget {
         children: [
           AppIcons.circle(tip.icon, size: 120),
           const SizedBox(height: 32),
-          Text(tip.title,
+          Text(t?.tipTitleFor(tip.id, tip.title) ?? tip.title,
               style: Theme.of(context).textTheme.displayLarge,
               textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          Text(tip.body,
+          Text(t?.tipBodyFor(tip.id, tip.body) ?? tip.body,
               style: Theme.of(context).textTheme.bodyLarge,
               textAlign: TextAlign.center),
         ],
@@ -193,5 +232,6 @@ class _TipPage extends StatelessWidget {
 
 /// Utility to check if tips should be shown.
 bool shouldShowTips() {
-  return !(Hive.box<dynamic>('settings').get('tips_seen', defaultValue: false) as bool);
+  return !(Hive.box<dynamic>('settings').get('tips_seen', defaultValue: false)
+      as bool);
 }

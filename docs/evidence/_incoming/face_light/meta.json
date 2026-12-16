@@ -1,0 +1,27 @@
+{
+  "feature": "Face light",
+  "tool": "Face light",
+  "model": "SelfieMulticlass",
+  "what_a_correct_pair_shows": "the face lit, the body kept",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
+  "output_suffix": "_portrait_light",
+  "artifacts": {
+    "before": "person.png -> before.png (1081633 B, sha256 6cd5b7c80aabb691)",
+    "after": "1000101505_portrait_light_1797344810038979.png -> after.png (1131401 B, sha256 b7c367725f0e4f6a)"
+  },
+  "measured": {
+    "before_size": [
+      1050,
+      1400
+    ],
+    "after_size": [
+      1050,
+      1400
+    ]
+  },
+  "screenshots": {
+    "picker": "face_light-picker.png",
+    "result": "face_light-result.png"
+  },
+  "recapture": "phone-verified round-3 fix"
+}

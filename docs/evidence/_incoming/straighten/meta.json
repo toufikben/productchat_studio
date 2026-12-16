@@ -1,0 +1,27 @@
+{
+  "feature": "Straighten",
+  "tool": "Straighten",
+  "model": "M-LSD tiny",
+  "what_a_correct_pair_shows": "the horizon becomes level",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 379346e, REAL fixtures (round-3 improvements verified)",
+  "output_suffix": "_straight",
+  "artifacts": {
+    "before": "tilted.png -> before.png (1800834 B, sha256 0f7633e3e4ef08e8)",
+    "after": "1000101349_straight_1797344262061434.png -> after.png (1877606 B, sha256 2ed994cae7a4f3ce)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1415,
+      1940
+    ]
+  },
+  "screenshots": {
+    "picker": "straighten-picker.png",
+    "result": "straighten-result.png"
+  },
+  "recapture": "phone-verified round-3 fix"
+}

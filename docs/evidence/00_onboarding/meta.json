@@ -1,0 +1,60 @@
+{
+  "feature": "first-run onboarding",
+  "kind": "UI flow, not an image operation",
+  "device": "IR7X5DJ7KZGEHMS8",
+  "app_build": "fe97e7c (APK from CI run 47978595637)",
+  "captured": "2026-12-08",
+  "provenance": {
+    "verified_on_device_current_code": true,
+    "note": "Screenshots taken from the installed fe97e7c build on the physical device. This build has the tool-name strip, the vertical centring and the translated free-tier sentence."
+  },
+  "notes": [
+    "These are real device screenshots, not mockups.",
+    "No before/after image pair: onboarding does not transform a photo. It belongs",
+    "in the reel as a UI beat only, not as a processing result."
+  ],
+  "pages": [
+    {"n": 1, "en": "Your product photos, done properly", "ar": "صور منتجاتك، باحتراف"},
+    {"n": 2, "en": "Pick a photo, then tap a tool", "ar": "اختر صورة، ثم اضغط أداة"},
+    {"n": 3, "en": "It works without internet", "ar": "يعمل بدون إنترنت"},
+    {"n": 4, "en": "Real results, not filters", "ar": "نتائج حقيقية، ليست فلاتر"},
+    {"n": 5, "en": "Your photos never leave your phone", "ar": "صورك لا تخرج من هاتفك أبداً"}
+  ],
+  "verified_on_device": {
+    "five_pages": true,
+    "tool_name_strip_page_1": true,
+    "privacy_page_present": true,
+    "four_privacy_guarantees": true,
+    "privacy_policy_link": true,
+    "skip_present_pages_1_to_4": true,
+    "skip_absent_last_page": true,
+    "start_navigates_home": true,
+    "does_not_reappear_after_relaunch": true,
+    "arabic_rtl_correct": true,
+    "dots_mirror_in_rtl": true,
+    "content_vertically_centred": true,
+    "arabic_tool_names_translated": true,
+    "arabic_free_tier_sentence_translated": true
+  },
+  "defects_found_and_fixed": [
+    {
+      "what": "Bottom button row overflowed by 14px in English and 32px in Arabic at 1.6x font on 360dp",
+      "fix": "e5504d8"
+    },
+    {
+      "what": "Settings showed 'Any tool, with 3 monthly images.' in English inside the Arabic UI",
+      "fix": "fe97e7c - now reads 'كل الأدوات، مع 3 صور شهرياً.'"
+    },
+    {
+      "what": "Large empty gap below the body on pages 1-4",
+      "fix": "fe97e7c - content centred; tool strip added to page 1 in bc3b9ad"
+    }
+  ],
+  "known_deferred_defects": [
+    {
+      "what": "chat_controller builds English ChatMessage text ('Upload an image first', 'Free monthly quota is exhausted...', 'Done in Xms')",
+      "severity": "latent",
+      "why_deferred": "state.messages is not rendered by any screen today, so nothing shows it yet. Fixing it means injecting AppLocalizations into the controller, which is a refactor; it must be done before any screen starts rendering the list."
+    }
+  ]
+}

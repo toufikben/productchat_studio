@@ -1,0 +1,35 @@
+{
+  "feature": "Upscale true",
+  "tool": "Upscale true",
+  "model": "EDSR x4",
+  "what_a_correct_pair_shows": "4x with real detail",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, REAL photographs (Wikimedia Commons, see fixtures-real PROVENANCE), app d662683+fixes",
+  "output_suffix": "_x4_faithful",
+  "artifacts": {
+    "before": "1000101347.png (156506 B, sha256 0abb515c4eebed4a)",
+    "after": "1000101347_x4_faithful_1797050745302709.png (2433984 B, sha256 4d6b9fffc2064fa6)"
+  },
+  "measured": {
+    "before_size": [
+      297,
+      450
+    ],
+    "after_size": [
+      1188,
+      1800
+    ],
+    "scale": 4.0,
+    "alpha": {
+      "min": 255,
+      "max": 255,
+      "transparent_share": 0.0,
+      "opaque_share": 1.0
+    },
+    "mean_abs_diff": null,
+    "note": "sizes differ; rescale before comparing"
+  },
+  "screenshots": {
+    "picker": "upscale_true-picker.png",
+    "result": "upscale_true-result.png"
+  }
+}

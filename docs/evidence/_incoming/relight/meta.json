@@ -1,0 +1,27 @@
+{
+  "feature": "Relight",
+  "tool": "Relight",
+  "model": "Depth-Anything-V2 small + BiRefNet",
+  "what_a_correct_pair_shows": "the dark side lifted, the structure kept",
+  "source": "phone (arm64) IR7X5DJ7KZGEHMS8, build 2638b21, REAL fixtures (round-2 full-coverage pass)",
+  "output_suffix": "_relight",
+  "artifacts": {
+    "before": "product.png -> before.png (1783235 B, sha256 8d73690133b752ed)",
+    "after": "1000101507_relight_1797293076391052.png -> after.png (2066663 B, sha256 45b9240f89803871)"
+  },
+  "measured": {
+    "before_size": [
+      1189,
+      1800
+    ],
+    "after_size": [
+      1189,
+      1800
+    ]
+  },
+  "screenshots": {
+    "picker": "relight-picker.png",
+    "result": "relight-result.png"
+  },
+  "recapture": "phone-verified current build (supersedes Dec-12 phone pair)"
+}
