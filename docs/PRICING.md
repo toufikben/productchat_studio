@@ -65,3 +65,12 @@ Competitor prices researched 2026-12-09 from public pricing pages:
 Fallback display prices in `AppConstants.fallbackPrices` and
 `BillingService._productAmount` already match. If Play Console prices
 differ by region, fallbacks are display-only.
+
+### Do NOT add a Play free trial to the subscription
+
+The 7-day trial is granted **locally** (`TrialService` →
+`ProService.activateLocalTrial`, no card, no auto-charge). Play's own
+"Free trial" offer on `pro_monthly` would stack on top of it: a user who
+takes the local trial and then subscribes would receive a second free
+week, and the two expiry clocks disagree. Leave the Play subscription
+with **no** introductory offer; the trial is already in the app.
