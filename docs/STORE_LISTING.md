@@ -31,7 +31,8 @@ ProductChat Studio runs its AI models entirely on your phone. No account,
 no upload, no server. Your images stay yours.
 
 WHAT IT DOES
-• Remove background (MODNet) and cut out a person (MediaPipe Selfie)
+• Remove background (U²-Net salient object; BiRefNet in Pro) and cut out a
+  person (MediaPipe Selfie)
 • Add a grounded contact shadow and replace the backdrop (white, grey,
   cream, charcoal…)
 • Portrait blur from a real depth map (Depth-Anything-V2)
@@ -64,7 +65,7 @@ Works in English and Arabic (full RTL interface).
 لا رفع، لا خادم. صورك تبقى لك.
 
 ماذا يفعل؟
-• إزالة الخلفية (MODNet) وقصّ الشخص (MediaPipe Selfie)
+• إزالة الخلفية (U²-Net للجسم البارز، وBiRefNet في Pro) وقصّ الشخص (MediaPipe Selfie)
 • ظل واقعي واستبدال الخلفية (أبيض، رمادي، كريمي، فحمي…)
 • تمويه بورتريه من خريطة عمق حقيقية (Depth-Anything-V2)
 • تحسين وإزالة ضبابية (NAFNet)، ورفع إضاءة الليل (CPGA-Net)، وتوازن أبيض
