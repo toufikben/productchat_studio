@@ -113,7 +113,7 @@ jobs:
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: ${{ inputs.track }}
           status: ${{ inputs.release_status }}
-          mappingFile: build/symbols/android/mapping.txt
+          mappingFile: build/app/outputs/mapping/release/mapping.txt
 
       - name: Name the next manual step
         run: |
