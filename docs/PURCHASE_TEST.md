@@ -1,5 +1,20 @@
 # اختبار الشراء على مسار الاختبار الداخلي (Internal testing)
 
+> **الحالة الحية (17 ديسمبر 2026):** الإصدار **1.0.4 (versionCode 5)** متاح
+> للمختبِرين الداخليين على `com.productchat.aiphotostudio`.
+> - رابط الانضمام: https://play.google.com/apps/internaltest/4701618017630635666
+> - قائمة المختبِرين المختارة: `www.toufik155@gmail.com` (تضم
+>   `www.toufik.bendjeddah@gmail.com` و`dbdz200@gmail.com` و`yamada15@gmail.com`).
+> - المنتجات الستة **ACTIVE** بأسعار الولايات المتحدة الصحيحة (لا يوجد أي
+>   عرض/تجربة مجانية على Play): `pro_monthly` $4.99/شهر، `pro_yearly` $9.99/سنة،
+>   `lifetime` $19.99 مرة واحدة، `credits_100` $4.99، `credits_500` $19.99،
+>   `credits_1200` $39.99.
+> - سياسة الخصوصية: https://toufikben.github.io/productchat-policy/
+> - خطأ سابق: كان `lifetime` بـ $164.99 و`pro_yearly` بـ $49.99 والكريدت
+>   مضاعفاً؛ صُحّحت كلها عبر Play Developer API.
+> - ملاحظة: إعدادات المتجر (لقطات الهاتف) ما تزال ناقصة، لذا الإرسال للمراجعة
+>   غير مفعَّل بعد؛ هذا لا يمنع الاختبار الداخلي والشراء.
+
 هذا الملف هو الإجراء الذي يتحقق فعلياً من الشراء على Google Play. لا يمكن
 أتمتته: الشراء يحتاج حساب مستخدم حقيقياً في Play، ونافذة دفع يمر بها الجهاز.
 
@@ -10,18 +25,17 @@
 | بناء AAB موقّع بمفتاح الرفع الحقيقي | ✅ `build-release-aab.yml` (CI، سبق نجاحه) |
 | التحقق من بصمة الشهادة قبل البناء | ✅ خطوة `Verify release signing identity` |
 | حزم رموز إزالة التشويش للتحليلات | ✅ `android-symbols` |
-| رفع إلى مسار داخلي | ✅ `play-internal.yml` — لكن يشترط سر `PLAY_SERVICE_ACCOUNT_JSON` |
-| إنشاء منتجات الفوترة داخل Play Console | ⛔ يدوي |
+| رفع إلى مسار داخلي | ✅ `play-internal.yml` نجح (Run 49948522685) — 1.0.4+5 على internal |
+| حساب خدمة للنشر | ✅ `productchat-publisher@github-actions-503320.iam.gserviceaccount.com` ومضاف في Play Console، والمفتاح في سر `PLAY_SERVICE_ACCOUNT_JSON` |
+| إنشاء منتجات الفوترة داخل Play Console | ✅ الستة موجودة ونشطة، والأسعار صُحّحت عبر API |
 | الشراء الفعلي واختبار الاستحقاق | ⛔ يدوي (هذا الملف) |
 
 ## ما ينقص قبل أول رفع
 
-1. **حساب خدمة للنشر** (غير موجود حالياً — الأسرار الأربعة الموجودة توقّع فقط ولا تنشر):
-   Play Console → Setup → API access → ربط مشروع Google Cloud → إنشاء
-   Service account بمفتاح JSON → منحه صلاحية *Release to testing tracks* →
-   لصق محتوى JSON في سر باسم `PLAY_SERVICE_ACCOUNT_JSON`.
-2. **إنشاء التطبيق في Play Console** بنفس الحزمة `com.productchat.aiphotostudio`.
-3. **إنشاء المنتجات الستة** بالأسماء والأسعار المعتمدة في `docs/PRICING.md`.
+كل ما سبق أُنجز في 17 ديسمبر 2026: حساب الخدمة موجود وممنوح صلاحيات التطبيق
+(إدارة المتجر + الرفع لمسارات الاختبار + البيانات المالية)، والتطبيق
+`com.productchat.aiphotostudio` موجود، والمنتجات الستة أنشئت وسُعّرت.
+المتبقي الوحيد هو تنفيذ قائمة الشراء أدناه من هاتف عليه حساب اختبار.
 
 ## قائمة الشراء (تُنفَّذ مرة واحدة، بالترتيب)
 
