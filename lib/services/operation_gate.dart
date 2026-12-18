@@ -4,6 +4,7 @@ import '../core/constants.dart';
 import '../models/edit_request.dart';
 import 'ai_service.dart';
 import 'billing_service.dart';
+import 'device_tier_service.dart';
 import 'free_watermark_service.dart';
 import 'model_manager.dart';
 import 'png_metadata.dart';
@@ -190,13 +191,14 @@ class OperationGate {
     final block = blockReason(op);
     if (block != null) return EditResult.failure(block);
 
-    // Development bypass: run the operation with no charge and no watermark, so
-    // a verification pass can repeat an operation as often as it needs to. The
-    // real path below is untouched for every build without the flag.
-    if (AppConstants.devUnlimited) {
-      return _ai.apply(imagePath, op, params: params);
-    }
-
+    // The development bypass used to return `_ai.apply(...)` straight from
+    // here, which skipped the just-in-time install below it. The three CI
+    // workflows all build with `--dart-define=DEV_UNLIMITED=true`, so every
+    // emulator run in this repository was taking a path in which the model
+    // repair could not execute - and reported the repair as verified. The
+    // bypass now suppresses only what it is for: the charge and the watermark.
+    // It runs the same repair a release build runs, so a green sweep means the
+    // same thing on both.
     final isPro = _billing.proService.isPro;
 
     final result = await _ai.apply(imagePath, op, params: params);
@@ -221,8 +223,48 @@ class OperationGate {
     return _settle(result, op, isPro: isPro);
   }
 
-  /// Installs the pack a [MODEL_NOT_READY] failure named, then runs [op] once
-  /// more. Returns null when the failure is not that case - the caller keeps
+  /// The feature id behind [op], for the just-in-time install.
+  ///
+  /// The repair used to install the whole pack the error named. Measured
+  /// against the catalogue, `cutAndClean` is 201.8 MB across five artifacts,
+  /// while the fast cut-out the user actually tapped reads one of them: a first
+  /// tap on Remove BG downloaded 38 times what it used, and - because the
+  /// install runs inside the tap with no progress surface - the screen simply
+  /// sat there. Mapping to a feature lets the install be ordered by size and
+  /// stop as soon as the operation runs.
+  ///
+  /// Returns null for the operations whose ids differ from the catalogue's
+  /// feature ids, so a mismatch fails closed to the pack path rather than
+  /// downloading something unrelated.
+  static String? featureFor(EditOp op) => switch (op) {
+        EditOp.removeBg => 'removeBg',
+        EditOp.shadow => 'shadow',
+        EditOp.relight => 'relight',
+        EditOp.portraitBlur => 'portraitBlur',
+        EditOp.replaceBg => 'replaceBg',
+        EditOp.inpaint => 'inpaint',
+        EditOp.removeText => 'removeText',
+        EditOp.extendCanvas => 'extendCanvas',
+        EditOp.deblur => 'deblur',
+        EditOp.lowLight => 'lowLight',
+        EditOp.upscaleFaithful => 'upscaleFaithful',
+        EditOp.upscaleCrisp => 'upscaleCrisp',
+        EditOp.readLabel => 'readLabel',
+        EditOp.searchableExport => 'searchableExport',
+        EditOp.autoStraighten => 'autoStraighten',
+        EditOp.perspectiveFix => 'perspectiveFix',
+        EditOp.qualityCheck => 'qualityCheck',
+        EditOp.autoFrame => 'autoFrame',
+        EditOp.faceBrighten => 'faceBrighten',
+        EditOp.portraitCutout => 'portraitCutout',
+        EditOp.beautyLight => 'beautyLight',
+        EditOp.tapToSelect => 'tapToSelect',
+        _ => null,
+      };
+
+  /// Installs what [op] needs, then runs it once more.
+  ///
+  /// Returns null when the failure is not `MODEL_NOT_READY` - the caller keeps
   /// the original result and its message.
   Future<EditResult?> _retryAfterInstalling(
     EditResult failed,
@@ -235,10 +277,58 @@ class OperationGate {
       return null;
     }
 
+    // The feature is chosen from the error code alone. Requiring a pack title
+    // first excluded exactly the operations that name no pack:
+    // `geometry_engine.dart` answers with a bare `MODEL_NOT_READY`, so a first
+    // tap on Straighten or Fix Angle could never be repaired and always ended in
+    // "download this pack".
+    final feature = featureFor(op);
     final pack = ModelSpec.packForTitle(_packTitleFrom(error));
-    if (pack == null) return null;
+    if (feature == null && pack == null) return null;
 
     try {
+      if (feature != null) {
+        // Smallest viable artifact first, then the rest only if that was not
+        // enough to run the operation.
+        //
+        // `ensureForFeature` installs every artifact that declares the feature,
+        // which for Remove BG is birefnet (109.2MB) plus interactive
+        // segmentation (29.1MB) plus modnet (24.7MB) plus u2netp (4.4MB) -
+        // 167.4MB for a tap whose fast tier reads exactly one of them. Ordered
+        // smallest-first, the common case fetches 4.4MB and stops; the RAM
+        // floor is applied before the sort so a phone that cannot hold BiRefNet
+        // is never asked to.
+        final deviceRamMb = await _deviceRamMb();
+        final viable = ModelSpec.forFeature(feature)
+            .where((s) => s.minRamMb == 0 || s.minRamMb <= deviceRamMb)
+            .toList()
+          ..sort((a, b) => a.sizeBytes.compareTo(b.sizeBytes));
+        if (viable.isEmpty) return null;
+
+        for (var attempt = 0; attempt < 2; attempt++) {
+          // One new artifact per attempt, cheapest outstanding first. After the
+          // second the operation has had a primary and a fallback, which is the
+          // whole rung chain those tiers define.
+          ModelSpec? next;
+          for (final spec in viable) {
+            if (!await _models.isReady(spec)) {
+              next = spec;
+              break;
+            }
+          }
+          if (next == null) break;
+          await _models.download(next.fileName);
+          final retried = await _ai.apply(imagePath, op, params: params);
+          if (retried.ok) return retried;
+          if (!(retried.error ?? '').trimLeft().startsWith('MODEL_NOT_READY')) {
+            // It is running now and failing for its own reasons; a further
+            // download cannot help.
+            return null;
+          }
+        }
+        return null;
+      }
+
       await _models.ensurePack(pack);
     } on ModelUnavailable {
       // The device cannot hold this model. The service's own message says which
@@ -252,6 +342,17 @@ class OperationGate {
 
     final retried = await _ai.apply(imagePath, op, params: params);
     return retried.ok ? retried : null;
+  }
+
+  /// Total device RAM, or a conservative floor when the probe is unavailable.
+  Future<int> _deviceRamMb() async {
+    try {
+      return (await DeviceTierService().detect()).totalRamMb;
+    } catch (_) {
+      // Unknown device: assume the smallest tier. That keeps the weak cut-out
+      // rather than fetching a 114 MB graph the device may not be able to run.
+      return 4096;
+    }
   }
 
   /// The pack title inside a `MODEL_NOT_READY` error, or an empty string.
@@ -279,6 +380,13 @@ class OperationGate {
     if (!result.ok || result.outputPath == null) return result;
 
     var outputPath = result.outputPath!;
+
+    // The development bypass suppresses the charge and the watermark, and
+    // nothing else. It is checked here rather than in [run] so a verification
+    // build still runs the model repair - the old early return made it
+    // impossible for CI, which always builds with the flag, to observe that
+    // repair at all.
+    if (AppConstants.devUnlimited) return result;
 
     // A Free user's picture is watermarked; a Free user's *text* is not.
     //

@@ -105,6 +105,14 @@ jobs:
             only: auto_frame,white_balance,enhance,portrait_blur,publish
           - group: rest
             only: relight,quality,read_label,searchable,extend
+          # The released-build state: 0 of 19 packs installed. CI normally
+          # pushes every model into the app before driving it, which is a state
+          # no real first-run user is ever in, so the just-in-time install in
+          # OperationGate could not fail a sweep no matter how broken it was.
+          # This group stages nothing and lets Remove BG fetch its own file.
+          - group: empty
+            only: remove_bg
+            stage_models: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -122,12 +130,19 @@ jobs:
           mkdir -p ci-fixtures
           cp docs/evidence/fixtures-real/*.png ci-fixtures/
           ls -l ci-fixtures
+      - name: Create empty model dir
+        # The `empty` group skips the fetch, but MODELS_DIR is still named in the
+        # env and `mkdir -p` keeps the harness' existence check honest.
+        if: matrix.stage_models == '0'
+        run: mkdir -p ci-models && echo "staging deliberately empty"
       - name: Cache models
+        if: matrix.stage_models != '0'
         uses: actions/cache@v4
         with:
           path: ci-models
           key: pcm-models-${{ hashFiles('.github/ci/models.list') }}
       - name: Fetch models
+        if: matrix.stage_models != '0'
         run: |
           mkdir -p ci-models
           while IFS=$'\t' read -r url name; do
@@ -150,6 +165,7 @@ jobs:
           MODELS_DIR: ci-models
           FIXTURES_DIR: ci-fixtures
           ONLY: ${{ matrix.only }}
+          STAGE_MODELS: ${{ matrix.stage_models || '1' }}
         with:
           api-level: 34
           target: google_apis

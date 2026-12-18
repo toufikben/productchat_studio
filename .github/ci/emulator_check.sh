@@ -559,7 +559,14 @@ if [ "$installed_pkg" != "$PKG" ]; then
 fi
 say "package confirmed: $PKG"
 
-if [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
+if [ "${STAGE_MODELS:-1}" = "0" ]; then
+  # Deliberately empty model directory: this is the state a released build
+  # actually ships in (0 of 19 packs), and it is the only way to exercise the
+  # just-in-time install in OperationGate from CI. Staging is skipped rather
+  # than deleted afterwards so the app's own download path is the one under
+  # test, and nothing can be satisfied from a pushed file.
+  say "STAGE_MODELS=0: starting with no model packs, install path will be exercised"
+elif [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
   adb shell rm -rf /data/local/tmp/mm < /dev/null 2>/dev/null || true
   adb shell mkdir -p /data/local/tmp/mm < /dev/null
   adb push "$MODELS_DIR"/. /data/local/tmp/mm/ </dev/null >/dev/null 2>&1 || true
@@ -569,6 +576,18 @@ if [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
   adb shell chmod -R a+rX /data/local/tmp/mm < /dev/null || true
   adb shell "run-as $PKG sh -c 'mkdir -p files/models && cp -f /data/local/tmp/mm/* files/models/'" < /dev/null || true
   say "models on stage: $(adb shell ls /data/local/tmp/mm 2>/dev/null < /dev/null | wc -l), in app: $(adb shell run-as "$PKG" ls files/models 2>/dev/null < /dev/null | wc -l)"
+fi
+
+if [ "${STAGE_MODELS:-1}" = "0" ]; then
+  # Prove the app really starts empty, so a green run cannot be explained by a
+  # leftover pack from an earlier install -r on this AVD image.
+  adb shell "run-as $PKG sh -c 'rm -rf files/models'" < /dev/null 2>/dev/null || true
+  present=$(adb shell run-as "$PKG" ls files/models 2>/dev/null < /dev/null | wc -l)
+  say "model files present after clean: $present (expected 0)"
+  if [ "$present" -ne 0 ]; then
+    say "FAIL: could not clear the model directory, install path would not be tested"
+    exit 1
+  fi
 fi
 
 adb shell mkdir -p "$PIC" < /dev/null
