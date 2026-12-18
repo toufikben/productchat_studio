@@ -146,5 +146,62 @@ class QuotaState {
       );
 }
 
-final freeQuotaProvider = StateNotifierProvider<FreeQuotaService, QuotaState>(
-    (_) => billingService.freeQuota);
+/// A disposable mirror of the billing service's [FreeQuotaService].
+///
+/// Riverpod owns the lifetime of a `StateNotifierProvider`'s notifier and
+/// disposes it with the scope, which is wrong for a notifier that outlives the
+/// UI. This view forwards reads and writes to the real service and mirrors its
+/// state, so the container can dispose the view freely without touching the
+/// app-wide quota.
+class QuotaView extends StateNotifier<QuotaState> {
+  QuotaView(this._source) : super(_source.state) {
+    _source.addListener(_mirror);
+  }
+
+  final FreeQuotaService _source;
+
+  void _mirror() {
+    // After the scope is gone the view itself is disposed; copying into a
+    // disposed notifier would throw from inside the source's listener.
+    if (!mounted) return;
+    state = _source.state;
+  }
+
+  void stopMirroring() => _source.removeListener(_mirror);
+
+  @override
+  void dispose() {
+    stopMirroring();
+    super.dispose();
+  }
+
+  int get used => _source.used;
+  int get remaining => _source.remaining;
+  String get month => _source.month;
+  DateTime get nextReset => _source.nextReset;
+
+  bool canUse({bool isPro = false}) => _source.canUse(isPro: isPro);
+  Future<bool> consume({int images = 1}) => _source.consume(images: images);
+  Future<void> refundOne() => _source.refundOne();
+  Future<void> forceReset() => _source.forceReset();
+  void checkReset() => _source.checkReset();
+}
+
+final freeQuotaServiceProvider = Provider<FreeQuotaService>(
+  (ref) => ref.watch(billingProvider).freeQuota,
+);
+
+/// The monthly allowance as the UI sees it.
+///
+/// It must not hand out `BillingService.freeQuota` itself: a
+/// `StateNotifierProvider` disposes the notifier it returns when the scope is
+/// torn down, and that notifier is owned by the app-wide billing service. The
+/// first scope to die therefore disposed the global quota and every later read
+/// threw `Bad state: Tried to use FreeQuotaService after dispose` - reproduced
+/// by `test/home_layout_test.dart` in Dec 2026, and in the app on a hot restart
+/// or when a second `ProviderScope` mounted. Returning a [QuotaView] keeps the
+/// container's disposal to itself.
+final freeQuotaProvider = StateNotifierProvider<QuotaView, QuotaState>((ref) {
+  final service = ref.watch(freeQuotaServiceProvider);
+  return QuotaView(service);
+});
