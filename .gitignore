@@ -102,3 +102,6 @@ commitmsg.txt
 commitmsg.txt
 
 docs/evidence/__pycache__/
+
+tool/__pycache__/
+*.pyc

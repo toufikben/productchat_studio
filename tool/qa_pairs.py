@@ -41,9 +41,24 @@ def alpha_stats(img: Image.Image) -> dict:
     a = img.getchannel("A")
     hist = a.histogram()
     total = a.width * a.height
+    # `opaque` counts the subject, not the exact byte 255. U2Netp's matte
+    # plateaus at 254 across 677,858 pixels and hits 255 exactly once, so an
+    # `alpha == 255` count reported 0.000 for a perfectly good cut-out and made
+    # the degenerate-matte rule look like it had fired. The floor matches the
+    # app's own guards (`alphaIsUncut` / `alphaIsDegenerate` sample at `> 200`),
+    # so the gate and the code it is judging agree on what "opaque" means.
     return {
-        "opaque_share": hist[255] / total,
+        "opaque_share": sum(hist[200:]) / total,
+        "exact_255_share": hist[255] / total,
         "clear_share": sum(hist[:20]) / total,
+        # Pixels in the "ghost" band: not clear, not subject. A correct matte
+        # has almost none of these - the only ones are the feather rim, a thin
+        # couple of percent around the silhouette. A mask upscaled from a
+        # 256px logit field and then blurred has a *background* in this band:
+        # measured once at 63% of the frame with a floor of alpha 16, which
+        # composites as an 8%-deep grey wash of the wall behind the subject.
+        "fog_share": sum(hist[6:60]) / total,
+        "floor": next((i for i, c in enumerate(hist) if c > total * 0.001), 0),
         "mean": sum(i * c for i, c in enumerate(hist)) / total,
     }
 
@@ -135,8 +150,16 @@ def check(tag: str, folder: Path) -> tuple[str, str]:
     # Everything else must move pixels, and an alpha channel is not a change:
     # before this rule a tool that returned the input plus a fresh full-alpha
     # channel and reported success would have passed as a cut-out.
+    #
+    # A cut-out is the fifth case, and it is the one that broke this rule the
+    # first time it ran: `person_cutout` returned RGB byte-identical to its
+    # input and was failed for it, but for a matte tool unchanged colour is the
+    # correct shape - the edit lives entirely in alpha, and the caller keeps the
+    # subject's own pixels. The rule is right to demand a change; demanding the
+    # change be in colour was my error. Cut-outs are judged on the matte below,
+    # where the uncut/degenerate rules already decide whether work happened.
     if d["mean_abs_diff"] == 0.0 and d["changed_share"] == 0.0:
-        if tag not in RGB_IDENTICAL_OPS:
+        if tag not in RGB_IDENTICAL_OPS and tag not in CUTOUT_OPS:
             return "FAIL", (
                 f"pixel-identical output from {tag}: the picture was returned "
                 f"unchanged"
@@ -172,6 +195,18 @@ def check(tag: str, folder: Path) -> tuple[str, str]:
             return "FAIL", (
                 f"uncut matte: subject never separated "
                 f"(opaque {st['opaque_share']:.4f}, clear {st['clear_share']:.4f})"
+            )
+        # The opposite failure: separated, but the background was never taken
+        # to zero, so it survives as a translucent slab. Round 6 shipped this
+        # through every gate because the matte "had alpha" and the picture
+        # "changed" - neither asks whether the background is actually gone.
+        # A saleable cut-out clears its background out; this is the third
+        # distinct way a matte can be wrong (uncut, degenerate, ghosted).
+        if st["fog_share"] > 0.25 and st["clear_share"] < 0.10:
+            return "FAIL", (
+                f"ghosted background: {st['fog_share']:.3f} of the frame sits at "
+                f"alpha {st['floor']}..60 instead of 0 (clear only "
+                f"{st['clear_share']:.3f})"
             )
         if tag == "shadow":
             # shadow input was already a cut-out; result alpha follows it
