@@ -31,6 +31,10 @@ ALPHA_OPS = {"remove_bg", "person_cutout", "tap_to_select", "shadow", "backdrop"
 # background". Only these can be wrong by leaving the matte uncut; every other
 # op may legitimately emit a fully opaque RGBA (enhance, deblur, erase_text).
 CUTOUT_OPS = {"remove_bg", "person_cutout", "tap_to_select"}
+# Tools whose correct output is deliberately RGB-identical to the input: their
+# product is metadata, a container re-encode, or an alpha channel, not colour.
+# Each is held to a specific test instead of the pixel diff.
+RGB_IDENTICAL_OPS = {"quality", "searchable", "read_label", "publish", "tap_to_select"}
 
 
 def alpha_stats(img: Image.Image) -> dict:
@@ -122,8 +126,21 @@ def check(tag: str, folder: Path) -> tuple[str, str]:
         return "PASS", f"ocr {len(text)} chars"
 
     d = diff_stats(before, after)
-    if d["mean_abs_diff"] == 0.0 and d["changed_share"] == 0.0 and after.mode != "RGBA":
-        return "FAIL", "pixel-identical no-op"
+    # A result whose pixels are identical to the input is not an edit, whatever
+    # the tool is called. Four tools are legitimately RGB-identical because
+    # their output is not colour: `quality` writes scores into metadata,
+    # `searchable` writes OCR text into a PNG chunk, `publish` only re-encodes,
+    # and `tap_to_select` only writes alpha. Each is proven separately above or
+    # below - metadata is read out of the file, the matte is measured on alpha.
+    # Everything else must move pixels, and an alpha channel is not a change:
+    # before this rule a tool that returned the input plus a fresh full-alpha
+    # channel and reported success would have passed as a cut-out.
+    if d["mean_abs_diff"] == 0.0 and d["changed_share"] == 0.0:
+        if tag not in RGB_IDENTICAL_OPS:
+            return "FAIL", (
+                f"pixel-identical output from {tag}: the picture was returned "
+                f"unchanged"
+            )
 
     if tag in ALPHA_OPS or after.mode == "RGBA":
         if after.mode != "RGBA":
@@ -162,6 +179,12 @@ def check(tag: str, folder: Path) -> tuple[str, str]:
         return "PASS", f"opaque {st['opaque_share']:.3f}, clear {st['clear_share']:.3f}, diff {d['mean_abs_diff']}"
 
     if d["mean_abs_diff"] < 0.05:
+        # `publish` is a re-encode: it rewrites the file as a delivery JPEG and
+        # leaves the pixels where they were. Identical pixels are its correct
+        # output, so the only thing to check is that the container is intact.
+        if tag == "publish":
+            if d["mean_abs_diff"] == 0.0 and after.size == before.size:
+                return "PASS", f"re-encoded, pixels unchanged (diff {d['mean_abs_diff']})"
         return "FAIL", f"near no-op (diff {d})"
     if d["changed_share"] < 0.02:
         return "WARN", f"subtle change only (diff {d})"
