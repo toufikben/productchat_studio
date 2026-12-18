@@ -86,23 +86,28 @@ defects were found and fixed while capturing it, all recorded in `meta.json`: th
 action row overflowed at 360dp, the settings free-tier sentence stayed English
 under Arabic, and the pages were top-pinned leaving a dead third of the screen.
 
-## Pending pairs
+## All 26 tool runs measured
 
-The remaining features need the phone reconnected. They are listed here so the
-recording session can be planned as one pass rather than discovered one at a
-time; the models for each are already downloaded and SHA-verified.
+Every feature now has a captured output. The per-tool verdicts — output
+dimensions, pixel-change share, and what each number does or does not prove —
+live in [`ROUND5_VERDICTS.md`](ROUND5_VERDICTS.md). That file is the reference
+for the reel, because five tools legitimately produce near-identical pixels
+(`publish`, `quality`, `searchable`, `shadow`, `tap_to_select`) and a naive
+diff would call them broken.
 
-| feature | tool | model | what the pair has to show |
-|---|---|---|---|
-| object removal | Remove object | MI-GAN | the painted area rebuilt, not smeared |
-| text removal | Remove text | MI-GAN + PP-OCR | the letters gone, the packaging texture intact |
-| canvas extension | Extend | MI-GAN | the new area plausibly continues the background |
-| text reading | Read label | PP-OCR det + rec | the recognised string matches the print |
-| straighten | Straighten | MLSD | the horizon becomes level |
-| relight | Relight | CPGA | the dark side lifts, the structure survives |
-| enhance | Enhance | NAFNet | detail restored, no halo |
-| upscale | Upscale | EDSR / Real-ESRGAN | 4x with visible detail, not interpolation |
-| quality score | Score | NIMA aesthetic + technical | two numbers, not one |
-| face | Brighten face | YuNet | the face lifted, the background untouched |
-| white balance | White balance | none | the cast removed, no model involved |
-| publish | Publish | none | the five marketplace specs |
+Round 5 also closed a verification gap: the gate in `tool/qa_pairs.py` now
+fails a cut-out that separated nothing, at the same ≥98% opaque / <1% clear
+band as `alphaIsUncut()` in `lib/services/output_paths.dart`.
+
+## How this evidence was produced
+
+The per-feature `before.png` / `after.png` / `meta.json` folders below were
+pulled from the physical device in rounds 1–3. Round 5's measurements came
+from the CI emulator matrix (run `50241699800`), whose harness drives the real
+package, reads the id back after install, and fails the group on any launcher
+capture. The two sources agree on every tool.
+
+One caution worth keeping: round 4's matrix reported green while never
+launching the app at all, because the harness used a package id that has never
+existed. Anything that reports success without proving the app was driven is
+treated as no evidence.
