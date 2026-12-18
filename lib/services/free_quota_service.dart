@@ -155,19 +155,27 @@ class QuotaState {
 /// app-wide quota.
 class QuotaView extends StateNotifier<QuotaState> {
   QuotaView(this._source) : super(_source.state) {
-    _source.addListener(_mirror);
+    // `StateNotifier.addListener` takes the value and returns the remover,
+    // unlike `ChangeNotifier`: it is defined in `state_notifier`, not Flutter.
+    _stopMirroring = _source.addListener(_mirror);
   }
 
   final FreeQuotaService _source;
 
-  void _mirror() {
+  /// Returned by `addListener`; null once the mirror has been stopped.
+  void Function()? _stopMirroring;
+
+  void _mirror(QuotaState next) {
     // After the scope is gone the view itself is disposed; copying into a
     // disposed notifier would throw from inside the source's listener.
     if (!mounted) return;
-    state = _source.state;
+    state = next;
   }
 
-  void stopMirroring() => _source.removeListener(_mirror);
+  void stopMirroring() {
+    _stopMirroring?.call();
+    _stopMirroring = null;
+  }
 
   @override
   void dispose() {
