@@ -27,6 +27,10 @@ from PIL import Image, ImageChops
 
 EXPECTED_SCALE = {"upscale_true": 4.0, "upscale_crisp": 4.0}
 ALPHA_OPS = {"remove_bg", "person_cutout", "tap_to_select", "shadow", "backdrop"}
+# Operations whose whole promise is "the subject is separated from the
+# background". Only these can be wrong by leaving the matte uncut; every other
+# op may legitimately emit a fully opaque RGBA (enhance, deblur, erase_text).
+CUTOUT_OPS = {"remove_bg", "person_cutout", "tap_to_select"}
 
 
 def alpha_stats(img: Image.Image) -> dict:
@@ -141,6 +145,17 @@ def check(tag: str, folder: Path) -> tuple[str, str]:
             return "PASS", f"opaque composite, centre std {var ** 0.5:.1f}, diff {d['mean_abs_diff']}"
         if st["opaque_share"] < 0.01 and st["clear_share"] > 0.9:
             return "FAIL", f"degenerate matte (opaque {st['opaque_share']:.4f}, mean alpha {st['mean']:.1f})"
+        # An uncut matte: the model separated nothing and the "result" is the
+        # original photo wearing an alpha channel. This is the D1 defect - the
+        # tool reported success and billed, and the seller got their own photo
+        # back. It is invisible to the pixel diff above because nothing changed,
+        # so it has to be caught on the alpha. Mirrors alphaIsUncut() in
+        # lib/services/output_paths.dart; keep the 0.98 threshold in step.
+        if tag in CUTOUT_OPS and st["opaque_share"] >= 0.98 and st["clear_share"] < 0.01:
+            return "FAIL", (
+                f"uncut matte: subject never separated "
+                f"(opaque {st['opaque_share']:.4f}, clear {st['clear_share']:.4f})"
+            )
         if tag == "shadow":
             # shadow input was already a cut-out; result alpha follows it
             return "PASS", f"alpha mean {st['mean']:.1f}, opaque {st['opaque_share']:.3f}"
