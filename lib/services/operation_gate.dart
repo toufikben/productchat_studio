@@ -319,11 +319,14 @@ class OperationGate {
         // several artifacts gets every file it needs. There is deliberately no
         // fixed attempt cap: a cap of two stranded read_label, which needs
         // three files (dict 74KB, detector 10.1MB, recogniser 17.2MB), with the
-        // recogniser still absent after both retries.
+        // recogniser still absent after both retries. Every artifact installed
+        // here is one the operation itself asked for.
+        EditResult? lastRetry;
         for (final spec in viable) {
           if (await _models.isReady(spec)) continue;
           await _models.download(spec.fileName);
           final retried = await _ai.apply(imagePath, op, params: params);
+          lastRetry = retried;
           if (retried.ok ||
               !(retried.error ?? '').trimLeft().startsWith('MODEL_NOT_READY')) {
             // Success, or it is running now and failing for its own reasons.
@@ -331,8 +334,15 @@ class OperationGate {
             // "download this pack" after the pack has been installed.
             return retried;
           }
+          // Still MODEL_NOT_READY: another file of this feature is missing and
+          // the error names it. Keep walking, cheapest outstanding first.
         }
-        return null;
+        // Still MODEL_NOT_READY after installing every artifact the feature
+        // declares. Returning the last real result tells the user what the app
+        // actually needs - usually a restart so the new packs are picked up -
+        // instead of repeating "download this pack" over files that are now on
+        // disk.
+        return lastRetry;
       }
 
       // The feature path returned above, so this is the pack fallback and a
@@ -350,7 +360,10 @@ class OperationGate {
     }
 
     final retried = await _ai.apply(imagePath, op, params: params);
-    return retried.ok ? retried : null;
+    // Same rule as the feature path: once the pack is installed, a failure is
+    // the operation's own and worth showing. The stale "download this pack"
+    // would send the user to install a pack that is already on disk.
+    return retried;
   }
 
   /// Total device RAM, or a conservative floor when the probe is unavailable.

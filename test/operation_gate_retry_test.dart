@@ -114,4 +114,40 @@ void main() {
     // The service's real failure is surfaced, not the stale "download pack".
     expect(result.error, 'NO_FACE_FOUND');
   });
+
+  test('the last real failure survives a feature whose files are all installed',
+      () async {
+    // Every artifact is fetched and the operation still says MODEL_NOT_READY.
+    // Returning null here replayed the original "download this pack" over files
+    // that are now on disk, which is the one instruction guaranteed to be
+    // wrong. The app's own message (usually "restart to pick up the packs")
+    // has to reach the user.
+    final models = _MemoryModels(<String>{});
+    final ai = _ScriptedAi((path, op) async => EditResult.failure(
+          'MODEL_NOT_READY: restart the app to load the new packs',
+        ));
+
+    final result =
+        await _gate(models, ai).run('photo.png', EditOp.readLabel);
+
+    expect(models.downloads, isNotEmpty);
+    expect(result.ok, isFalse);
+    expect(result.error, 'MODEL_NOT_READY: restart the app to load the new packs');
+  });
+
+  test('a pack-path failure is surfaced once the pack is installed', () async {
+    // The pack fallback used to return null on any non-ok retry, discarding
+    // the service's own error and re-showing "download this pack" over a pack
+    // that had just been installed.
+    final models = _MemoryModels(<String>{});
+    final ai = _ScriptedAi((path, op) async =>
+        EditResult.failure('MODEL_NOT_READY: download Geometric packs'));
+
+    final result =
+        await _gate(models, ai).run('photo.png', EditOp.export);
+
+    expect(result.ok, isFalse);
+    expect(result.error, startsWith('MODEL_NOT_READY'),
+        reason: 'a real retry error must not be replaced by the stale one');
+  });
 }
