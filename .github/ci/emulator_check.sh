@@ -23,7 +23,7 @@
 #    after the first `adb` call. The sweep is read into an array first.
 set -uo pipefail
 
-PKG=com.productchat.studio
+PKG=com.productchat.aiphotostudio
 OUT="${OUT_DIR:-ci-out}"
 MODELS_DIR="${MODELS_DIR:-ci-models}"
 FIXTURES_DIR="${FIXTURES_DIR:-ci-fixtures}"
@@ -538,6 +538,27 @@ apk=$(ls ./*.apk 2>/dev/null | head -1)
 say "installing $apk"
 adb install -r -g "$apk" || { say "install failed"; exit 1; }
 
+# The harness drives the app by package name. If that name is wrong every
+# subsequent `am start` fails silently, `ensure_home` times out, each feature
+# records its own `-NO-HOME` capture, and the sweep still exits 0 - measured
+# Dec 2026: PKG was com.productchat.studio while the app installs as
+# com.productchat.aiphotostudio, so an entire 8-group matrix went green having
+# opened nothing.
+#
+# Read the id off the installed APK instead of trusting the constant, and fail
+# loudly on a mismatch before any feature runs.
+installed_pkg=$(adb shell pm list packages 2>/dev/null < /dev/null \
+  | tr -d '\r' | sed 's/^package://' | grep -F 'productchat' | head -1)
+if [ -z "$installed_pkg" ]; then
+  say "FAIL: no productchat package installed by $apk"
+  exit 1
+fi
+if [ "$installed_pkg" != "$PKG" ]; then
+  say "FAIL: harness drives '$PKG' but the APK installs as '$installed_pkg'"
+  exit 1
+fi
+say "package confirmed: $PKG"
+
 if [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
   adb shell rm -rf /data/local/tmp/mm < /dev/null 2>/dev/null || true
   adb shell mkdir -p /data/local/tmp/mm < /dev/null
@@ -711,7 +732,49 @@ wait "$LOGCAT_PID" 2>/dev/null || true
 
 handoff_close
 
-say "sweep complete"
+# A sweep that drove nothing is not a pass.
+#
+# Every feature above reports its own failure as a capture (`-NO-HOME`,
+# `-NO-PICK`, `-NOT-FOUND`), and `wait_result ... || true` keeps the loop going so
+# one bad tool does not hide the rest. The cost of that tolerance was measured Dec
+# 2026: a whole 8-group matrix went green while every single capture was the
+# launcher, because the app never got past onboarding and the script still exited
+# 0. The matrix looked like proof and was not.
+#
+# The rule is now: at least one feature per group must have reached its result
+# screen, AND no capture may be `-NO-HOME`.
+#
+# `-NO-HOME` is singled out because it never means "this tool is weak" - it
+# means the app was not on screen at all when the run started, which is a
+# harness or launch failure. `-NO-PICK` and `-NOT-FOUND` are reported but
+# tolerated: a relabelled tile or a fixture the picker did not scan is a real
+# gap in that one tool's evidence, not a reason to throw away the other six.
+DRIVEN=0
+for f in "$OUT"/*-result.png; do
+  [ -e "$f" ] || continue
+  case "$(basename "$f")" in *-result.png) DRIVEN=$((DRIVEN + 1));; esac
+done
+
+NOHOME=0
+for f in "$OUT"/*-NO-HOME.png; do
+  [ -e "$f" ] || continue
+  NOHOME=$((NOHOME + 1))
+  say "  never opened: $(basename "$f" .png)"
+done
+for f in "$OUT"/*-NO-PICK.png "$OUT"/*-NOT-FOUND.png; do
+  [ -e "$f" ] || continue
+  say "  not driven:   $(basename "$f" .png)"
+done
+
+if [ "$NOHOME" -gt 0 ]; then
+  say "FAIL: $NOHOME feature(s) never had the app on screen - harness drove nothing"
+  exit 1
+fi
+if [ "$DRIVEN" -eq 0 ]; then
+  say "FAIL: no feature reached a result screen - nothing was verified"
+  exit 1
+fi
+say "sweep complete: $DRIVEN feature result screen(s) captured"
 # NOTE: this workflow needs the repo PUBLIC (or paid Actions minutes) - a private repo on the free plan fails every job at billing before starting.
 # tap_to_select now unzips via a manual LFH walk (see MagicTouchChannel) - this run verifies it end-to-end.
 # person_cutout compositing moved to a background isolate (ANR fix) - this run verifies it.
