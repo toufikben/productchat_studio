@@ -2556,4 +2556,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'Any tool, with $count monthly images.';
   }
+
+  @override
+  String get chatNeedImage => 'Upload an image first';
+
+  @override
+  String get chatQuotaExhausted => 'Free monthly quota is exhausted. Upgrade to Pro to continue.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'This edit needs $cost credits. You have $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'Done in $ms ms';
+  }
+
+  @override
+  String get chatEditFailed => 'Could not finish that edit.';
+
+  @override
+  String get chatConversationUnsupported => 'Conversational editing is not available offline. Use the local editor tools instead.';
+
+  @override
+  String get chatMaskRequired => 'Draw over the area you want to change first.';
+
+  @override
+  String get chatBatchUnsupported => 'Batch editing is not available here. Open Batch from the menu instead.';
 }

@@ -784,5 +784,13 @@
   "obPrivB3": "データを販売・共有しません",
   "obPrivB4": "いつでもすべて削除できます",
   "obPrivReadFull": "プライバシーポリシー全文を読む",
-  "settingsFreeTierSub": "すべてのツールが使え、月{count}枚まで。"
+  "settingsFreeTierSub": "すべてのツールが使え、月{count}枚まで。",
+  "chatNeedImage": "先に画像をアップロードしてください",
+  "chatQuotaExhausted": "月間の無料枠を使い切りました。続けるには Pro にアップグレードしてください。",
+  "chatNeedCredits": "この編集には {cost} クレジットが必要です。所持数は {have} です。",
+  "chatDoneIn": "{ms} ミリ秒で完了",
+  "chatEditFailed": "この編集を完了できませんでした。",
+  "chatConversationUnsupported": "会話による編集はオフラインでは利用できません。ローカルエディタのツールをご利用ください。",
+  "chatMaskRequired": "変更したい範囲を先に指定してください。",
+  "chatBatchUnsupported": "ここでは一括編集を利用できません。メニューから「一括」を開いてください。"
 }

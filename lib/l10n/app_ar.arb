@@ -784,5 +784,13 @@
   "obPrivB3": "لا نبيع بياناتك ولا نشاركها",
   "obPrivB4": "يمكنك حذف كل شيء في أي وقت",
   "obPrivReadFull": "اقرأ سياسة الخصوصية كاملة",
-  "settingsFreeTierSub": "كل الأدوات، مع {count} صور شهرياً."
+  "settingsFreeTierSub": "كل الأدوات، مع {count} صور شهرياً.",
+  "chatNeedImage": "ارفع صورة أولاً",
+  "chatQuotaExhausted": "استهلكت حصتك الشهرية المجانية. ارتقِ إلى Pro للمتابعة.",
+  "chatNeedCredits": "يحتاج هذا التعديل {cost} رصيد. لديك {have}.",
+  "chatDoneIn": "تم في {ms} مللي ثانية",
+  "chatEditFailed": "لم يتم إكمال التعديل.",
+  "chatConversationUnsupported": "التعديل بالمحادثة غير متاح دون اتصال. استخدم أدوات المحرر المحلية بدلاً من ذلك.",
+  "chatMaskRequired": "ارسم فوق المنطقة التي تريد تغييرها أولاً.",
+  "chatBatchUnsupported": "تعديل الدفعات غير متاح هنا. افتح «دفعة» من القائمة بدلاً من ذلك."
 }

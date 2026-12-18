@@ -784,5 +784,13 @@
   "obPrivB3": "Wir verkaufen oder teilen deine Daten nicht",
   "obPrivB4": "Du kannst alles jederzeit löschen",
   "obPrivReadFull": "Vollständige Datenschutzerklärung lesen",
-  "settingsFreeTierSub": "Jedes Werkzeug, mit {count} Bildern pro Monat."
+  "settingsFreeTierSub": "Jedes Werkzeug, mit {count} Bildern pro Monat.",
+  "chatNeedImage": "Lade zuerst ein Bild hoch",
+  "chatQuotaExhausted": "Das monatliche Gratis-Kontingent ist aufgebraucht. Wechsle zu Pro, um weiterzumachen.",
+  "chatNeedCredits": "Diese Bearbeitung braucht {cost} Credits. Du hast {have}.",
+  "chatDoneIn": "Fertig in {ms} ms",
+  "chatEditFailed": "Die Bearbeitung konnte nicht abgeschlossen werden.",
+  "chatConversationUnsupported": "Bearbeitung per Chat ist offline nicht verfügbar. Nutze stattdessen die lokalen Werkzeuge im Editor.",
+  "chatMaskRequired": "Markiere zuerst den Bereich, den du ändern willst.",
+  "chatBatchUnsupported": "Stapelbearbeitung ist hier nicht verfügbar. Öffne stattdessen „Stapel“ aus dem Menü."
 }

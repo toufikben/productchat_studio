@@ -784,5 +784,13 @@
   "obPrivB3": "Verilerini satmıyor veya paylaşmıyoruz",
   "obPrivB4": "Her şeyi istediğin zaman silebilirsin",
   "obPrivReadFull": "Gizlilik politikasının tamamını oku",
-  "settingsFreeTierSub": "Tüm araçlar, ayda {count} görsel."
+  "settingsFreeTierSub": "Tüm araçlar, ayda {count} görsel.",
+  "chatNeedImage": "Önce bir görsel yükleyin",
+  "chatQuotaExhausted": "Aylık ücretsiz kota doldu. Devam etmek için Pro’ya geçin.",
+  "chatNeedCredits": "Bu düzenleme {cost} kredi gerektiriyor. Elinizde {have} var.",
+  "chatDoneIn": "{ms} ms içinde tamamlandı",
+  "chatEditFailed": "Bu düzenleme tamamlanamadı.",
+  "chatConversationUnsupported": "Sohbetle düzenleme çevrimdışı kullanılamaz. Yerel düzenleyici araçlarını kullanın.",
+  "chatMaskRequired": "Önce değiştirmek istediğiniz alanı işaretleyin.",
+  "chatBatchUnsupported": "Toplu düzenleme burada kullanılamaz. Menüden Toplu'yu açın."
 }

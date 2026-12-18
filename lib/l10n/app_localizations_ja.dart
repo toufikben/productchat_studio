@@ -2494,4 +2494,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'すべてのツールが使え、月$count枚まで。';
   }
+
+  @override
+  String get chatNeedImage => '先に画像をアップロードしてください';
+
+  @override
+  String get chatQuotaExhausted => '月間の無料枠を使い切りました。続けるには Pro にアップグレードしてください。';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'この編集には $cost クレジットが必要です。所持数は $have です。';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return '$ms ミリ秒で完了';
+  }
+
+  @override
+  String get chatEditFailed => 'この編集を完了できませんでした。';
+
+  @override
+  String get chatConversationUnsupported => '会話による編集はオフラインでは利用できません。ローカルエディタのツールをご利用ください。';
+
+  @override
+  String get chatMaskRequired => '変更したい範囲を先に指定してください。';
+
+  @override
+  String get chatBatchUnsupported => 'ここでは一括編集を利用できません。メニューから「一括」を開いてください。';
 }

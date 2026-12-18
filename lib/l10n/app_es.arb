@@ -784,5 +784,13 @@
   "obPrivB3": "No vendemos ni compartimos tus datos",
   "obPrivB4": "Puedes borrarlo todo cuando quieras",
   "obPrivReadFull": "Leer la política de privacidad completa",
-  "settingsFreeTierSub": "Cualquier herramienta, con {count} imágenes al mes."
+  "settingsFreeTierSub": "Cualquier herramienta, con {count} imágenes al mes.",
+  "chatNeedImage": "Sube una imagen primero",
+  "chatQuotaExhausted": "Se agotó la cuota mensual gratuita. Pasa a Pro para continuar.",
+  "chatNeedCredits": "Esta edición necesita {cost} créditos. Tienes {have}.",
+  "chatDoneIn": "Listo en {ms} ms",
+  "chatEditFailed": "No se pudo completar la edición.",
+  "chatConversationUnsupported": "La edición conversacional no está disponible sin conexión. Usa las herramientas del editor local.",
+  "chatMaskRequired": "Marca primero la zona que quieres cambiar.",
+  "chatBatchUnsupported": "La edición por lotes no está disponible aquí. Abre Lote desde el menú."
 }

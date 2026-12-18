@@ -2585,4 +2585,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'Jedes Werkzeug, mit $count Bildern pro Monat.';
   }
+
+  @override
+  String get chatNeedImage => 'Lade zuerst ein Bild hoch';
+
+  @override
+  String get chatQuotaExhausted => 'Das monatliche Gratis-Kontingent ist aufgebraucht. Wechsle zu Pro, um weiterzumachen.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'Diese Bearbeitung braucht $cost Credits. Du hast $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'Fertig in $ms ms';
+  }
+
+  @override
+  String get chatEditFailed => 'Die Bearbeitung konnte nicht abgeschlossen werden.';
+
+  @override
+  String get chatConversationUnsupported => 'Bearbeitung per Chat ist offline nicht verfügbar. Nutze stattdessen die lokalen Werkzeuge im Editor.';
+
+  @override
+  String get chatMaskRequired => 'Markiere zuerst den Bereich, den du ändern willst.';
+
+  @override
+  String get chatBatchUnsupported => 'Stapelbearbeitung ist hier nicht verfügbar. Öffne stattdessen „Stapel“ aus dem Menü.';
 }

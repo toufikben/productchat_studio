@@ -2587,4 +2587,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'Tous les outils, avec $count images par mois.';
   }
+
+  @override
+  String get chatNeedImage => 'Importez d\'abord une image';
+
+  @override
+  String get chatQuotaExhausted => 'Le quota mensuel gratuit est épuisé. Passez à Pro pour continuer.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'Cette retouche coûte $cost crédits. Vous en avez $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'Terminé en $ms ms';
+  }
+
+  @override
+  String get chatEditFailed => 'Impossible de terminer cette retouche.';
+
+  @override
+  String get chatConversationUnsupported => 'L\'édition par conversation n\'est pas disponible hors ligne. Utilisez les outils de l\'éditeur local.';
+
+  @override
+  String get chatMaskRequired => 'Délimitez d\'abord la zone à modifier.';
+
+  @override
+  String get chatBatchUnsupported => 'L\'édition par lot n\'est pas disponible ici. Ouvrez Lot depuis le menu.';
 }

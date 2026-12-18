@@ -2558,4 +2558,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'Все инструменты, $count изображений в месяц.';
   }
+
+  @override
+  String get chatNeedImage => 'Сначала загрузите изображение';
+
+  @override
+  String get chatQuotaExhausted => 'Бесплатный месячный лимит исчерпан. Перейдите на Pro, чтобы продолжить.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'Для этой правки нужно $cost кредитов. У вас $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'Готово за $ms мс';
+  }
+
+  @override
+  String get chatEditFailed => 'Не удалось завершить правку.';
+
+  @override
+  String get chatConversationUnsupported => 'Редактирование в диалоге недоступно без интернета. Используйте инструменты локального редактора.';
+
+  @override
+  String get chatMaskRequired => 'Сначала отметьте область, которую нужно изменить.';
+
+  @override
+  String get chatBatchUnsupported => 'Пакетное редактирование здесь недоступно. Откройте «Пакет» в меню.';
 }

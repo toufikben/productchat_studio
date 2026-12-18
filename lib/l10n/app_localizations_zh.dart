@@ -2483,4 +2483,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return '全部工具，每月 $count 张。';
   }
+
+  @override
+  String get chatNeedImage => '请先上传图片';
+
+  @override
+  String get chatQuotaExhausted => '每月免费额度已用完。升级到 Pro 继续使用。';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return '此编辑需要 $cost 积分。你有 $have。';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return '完成，用时 $ms 毫秒';
+  }
+
+  @override
+  String get chatEditFailed => '这项编辑未能完成。';
+
+  @override
+  String get chatConversationUnsupported => '对话式编辑在离线时不可用。请使用本地编辑器工具。';
+
+  @override
+  String get chatMaskRequired => '请先标出要修改的区域。';
+
+  @override
+  String get chatBatchUnsupported => '此处不支持批量编辑。请从菜单打开“批量”。';
 }

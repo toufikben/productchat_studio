@@ -2548,4 +2548,32 @@ class AppLocalizationsUr extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'تمام ٹولز، ماہانہ $count تصاویر کے ساتھ۔';
   }
+
+  @override
+  String get chatNeedImage => 'پہلے ایک تصویر اپ لوڈ کریں';
+
+  @override
+  String get chatQuotaExhausted => 'ماہانہ مفت کوٹہ ختم ہو گیا۔ جاری رکھنے کے لیے Pro میں اپ گریڈ کریں۔';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'اس ترمیم کے لیے $cost کریڈٹ درکار ہیں۔ آپ کے پاس $have ہیں۔';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return '$ms ملی سیکنڈ میں مکمل';
+  }
+
+  @override
+  String get chatEditFailed => 'یہ ترمیم مکمل نہیں ہو سکی۔';
+
+  @override
+  String get chatConversationUnsupported => 'گفتگو کے ذریعے ترمیم آف لائن دستیاب نہیں۔ مقامی ایڈیٹر کے اوزار استعمال کریں۔';
+
+  @override
+  String get chatMaskRequired => 'پہلے اس حصے کو نشان زد کریں جسے تبدیل کرنا ہے۔';
+
+  @override
+  String get chatBatchUnsupported => 'یہاں بیچ ترمیم دستیاب نہیں۔ مینو سے بیچ کھولیں۔';
 }

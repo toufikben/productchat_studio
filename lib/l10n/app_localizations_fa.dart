@@ -2552,4 +2552,32 @@ class AppLocalizationsFa extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'همه ابزارها، با $count تصویر در ماه.';
   }
+
+  @override
+  String get chatNeedImage => 'ابتدا یک تصویر بارگذاری کنید';
+
+  @override
+  String get chatQuotaExhausted => 'سهمیه ماهانه رایگان تمام شده است. برای ادامه به Pro ارتقا دهید.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'این ویرایش به $cost اعتبار نیاز دارد. شما $have دارید.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'در $ms میلی‌ثانیه انجام شد';
+  }
+
+  @override
+  String get chatEditFailed => 'این ویرایش کامل نشد.';
+
+  @override
+  String get chatConversationUnsupported => 'ویرایش گفتگویی در حالت آفلاین در دسترس نیست. از ابزارهای ویرایشگر محلی استفاده کنید.';
+
+  @override
+  String get chatMaskRequired => 'ابتدا ناحیه‌ای را که می‌خواهید تغییر دهید رسم کنید.';
+
+  @override
+  String get chatBatchUnsupported => 'ویرایش دسته‌ای در اینجا در دسترس نیست. به‌جای آن «دسته» را از منو باز کنید.';
 }

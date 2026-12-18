@@ -2496,4 +2496,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return '모든 도구 사용, 월 $count장.';
   }
+
+  @override
+  String get chatNeedImage => '먼저 이미지를 업로드하세요';
+
+  @override
+  String get chatQuotaExhausted => '이번 달 무료 사용량을 모두 썼습니다. 계속하려면 Pro로 업그레이드하세요.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return '이 편집에는 $cost 크레딧이 필요합니다. 보유: $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return '$msms 만에 완료';
+  }
+
+  @override
+  String get chatEditFailed => '이 편집을 완료하지 못했습니다.';
+
+  @override
+  String get chatConversationUnsupported => '대화형 편집은 오프라인에서 사용할 수 없습니다. 로컬 편집기 도구를 사용하세요.';
+
+  @override
+  String get chatMaskRequired => '먼저 변경할 영역을 표시하세요.';
+
+  @override
+  String get chatBatchUnsupported => '여기서는 일괄 편집을 사용할 수 없습니다. 메뉴에서 일괄을 여세요.';
 }

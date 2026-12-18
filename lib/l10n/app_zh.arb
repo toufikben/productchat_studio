@@ -784,5 +784,13 @@
   "obPrivB3": "我们不出售、不共享你的数据",
   "obPrivB4": "你可以随时删除所有内容",
   "obPrivReadFull": "阅读完整隐私政策",
-  "settingsFreeTierSub": "全部工具，每月 {count} 张。"
+  "settingsFreeTierSub": "全部工具，每月 {count} 张。",
+  "chatNeedImage": "请先上传图片",
+  "chatQuotaExhausted": "每月免费额度已用完。升级到 Pro 继续使用。",
+  "chatNeedCredits": "此编辑需要 {cost} 积分。你有 {have}。",
+  "chatDoneIn": "完成，用时 {ms} 毫秒",
+  "chatEditFailed": "这项编辑未能完成。",
+  "chatConversationUnsupported": "对话式编辑在离线时不可用。请使用本地编辑器工具。",
+  "chatMaskRequired": "请先标出要修改的区域。",
+  "chatBatchUnsupported": "此处不支持批量编辑。请从菜单打开“批量”。"
 }

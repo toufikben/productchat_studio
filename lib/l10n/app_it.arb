@@ -784,5 +784,13 @@
   "obPrivB3": "Non vendiamo né condividiamo i tuoi dati",
   "obPrivB4": "Puoi cancellare tutto in qualsiasi momento",
   "obPrivReadFull": "Leggi l'informativa completa",
-  "settingsFreeTierSub": "Tutti gli strumenti, con {count} immagini al mese."
+  "settingsFreeTierSub": "Tutti gli strumenti, con {count} immagini al mese.",
+  "chatNeedImage": "Carica prima un'immagine",
+  "chatQuotaExhausted": "La quota mensile gratuita è esaurita. Passa a Pro per continuare.",
+  "chatNeedCredits": "Questa modifica richiede {cost} crediti. Ne hai {have}.",
+  "chatDoneIn": "Fatto in {ms} ms",
+  "chatEditFailed": "Impossibile completare la modifica.",
+  "chatConversationUnsupported": "La modifica conversazionale non è disponibile offline. Usa gli strumenti dell'editor locale.",
+  "chatMaskRequired": "Seleziona prima l'area che vuoi modificare.",
+  "chatBatchUnsupported": "La modifica in blocco non è disponibile qui. Apri Blocco dal menu."
 }

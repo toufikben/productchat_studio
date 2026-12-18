@@ -4800,6 +4800,29 @@ abstract class AppLocalizations {
   /// **'Read the full privacy policy'**
   String get obPrivReadFull;
 
+  /// No description provided for @chatNeedImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload an image first'**
+  String get chatNeedImage;
+
+  /// No description provided for @chatQuotaExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Free monthly quota is exhausted. Upgrade to Pro to continue.'**
+  String get chatQuotaExhausted;
+
+  /// No description provided for @chatNeedCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'This edit needs {cost} credits. You have {have}.'**
+  String chatNeedCredits(int cost, int have);
+  String chatDoneIn(int ms);
+  String get chatEditFailed;
+  String get chatConversationUnsupported;
+  String get chatMaskRequired;
+  String get chatBatchUnsupported;
+
   /// Settings subtitle under the Free tier title: any tool, limited to N images per month.
   ///
   /// In en, this message translates to:

@@ -784,5 +784,13 @@
   "obPrivB3": "Kami tidak menjual atau membagikan data Anda",
   "obPrivB4": "Anda bisa menghapus semuanya kapan saja",
   "obPrivReadFull": "Baca kebijakan privasi lengkap",
-  "settingsFreeTierSub": "Semua alat, dengan {count} gambar per bulan."
+  "settingsFreeTierSub": "Semua alat, dengan {count} gambar per bulan.",
+  "chatNeedImage": "Unggah gambar terlebih dahulu",
+  "chatQuotaExhausted": "Kuota gratis bulanan habis. Tingkatkan ke Pro untuk melanjutkan.",
+  "chatNeedCredits": "Edit ini butuh {cost} kredit. Kamu punya {have}.",
+  "chatDoneIn": "Selesai dalam {ms} ms",
+  "chatEditFailed": "Edit itu tidak selesai.",
+  "chatConversationUnsupported": "Pengeditan percakapan tidak tersedia offline. Gunakan alat editor lokal.",
+  "chatMaskRequired": "Tandai dulu area yang ingin diubah.",
+  "chatBatchUnsupported": "Pengeditan massal tidak tersedia di sini. Buka Batch dari menu."
 }

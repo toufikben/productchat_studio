@@ -2554,4 +2554,32 @@ class AppLocalizationsId extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'Semua alat, dengan $count gambar per bulan.';
   }
+
+  @override
+  String get chatNeedImage => 'Unggah gambar terlebih dahulu';
+
+  @override
+  String get chatQuotaExhausted => 'Kuota gratis bulanan habis. Tingkatkan ke Pro untuk melanjutkan.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'Edit ini butuh $cost kredit. Kamu punya $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'Selesai dalam $ms ms';
+  }
+
+  @override
+  String get chatEditFailed => 'Edit itu tidak selesai.';
+
+  @override
+  String get chatConversationUnsupported => 'Pengeditan percakapan tidak tersedia offline. Gunakan alat editor lokal.';
+
+  @override
+  String get chatMaskRequired => 'Tandai dulu area yang ingin diubah.';
+
+  @override
+  String get chatBatchUnsupported => 'Pengeditan massal tidak tersedia di sini. Buka Batch dari menu.';
 }

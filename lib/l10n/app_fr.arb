@@ -784,5 +784,13 @@
   "obPrivB3": "Nous ne vendons ni ne partageons vos données",
   "obPrivB4": "Vous pouvez tout supprimer à tout moment",
   "obPrivReadFull": "Lire la politique de confidentialité complète",
-  "settingsFreeTierSub": "Tous les outils, avec {count} images par mois."
+  "settingsFreeTierSub": "Tous les outils, avec {count} images par mois.",
+  "chatNeedImage": "Importez d'abord une image",
+  "chatQuotaExhausted": "Le quota mensuel gratuit est épuisé. Passez à Pro pour continuer.",
+  "chatNeedCredits": "Cette retouche coûte {cost} crédits. Vous en avez {have}.",
+  "chatDoneIn": "Terminé en {ms} ms",
+  "chatEditFailed": "Impossible de terminer cette retouche.",
+  "chatConversationUnsupported": "L'édition par conversation n'est pas disponible hors ligne. Utilisez les outils de l'éditeur local.",
+  "chatMaskRequired": "Délimitez d'abord la zone à modifier.",
+  "chatBatchUnsupported": "L'édition par lot n'est pas disponible ici. Ouvrez Lot depuis le menu."
 }

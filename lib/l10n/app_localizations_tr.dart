@@ -2557,4 +2557,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'Tüm araçlar, ayda $count görsel.';
   }
+
+  @override
+  String get chatNeedImage => 'Önce bir görsel yükleyin';
+
+  @override
+  String get chatQuotaExhausted => 'Aylık ücretsiz kota doldu. Devam etmek için Pro’ya geçin.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'Bu düzenleme $cost kredi gerektiriyor. Elinizde $have var.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return '$ms ms içinde tamamlandı';
+  }
+
+  @override
+  String get chatEditFailed => 'Bu düzenleme tamamlanamadı.';
+
+  @override
+  String get chatConversationUnsupported => 'Sohbetle düzenleme çevrimdışı kullanılamaz. Yerel düzenleyici araçlarını kullanın.';
+
+  @override
+  String get chatMaskRequired => 'Önce değiştirmek istediğiniz alanı işaretleyin.';
+
+  @override
+  String get chatBatchUnsupported => 'Toplu düzenleme burada kullanılamaz. Menüden Toplu\'yu açın.';
 }

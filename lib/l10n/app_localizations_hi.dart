@@ -2550,4 +2550,32 @@ class AppLocalizationsHi extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'कोई भी टूल, हर महीने $count तस्वीरों के साथ।';
   }
+
+  @override
+  String get chatNeedImage => 'पहले एक छवि अपलोड करें';
+
+  @override
+  String get chatQuotaExhausted => 'मासिक निःशुल्क कोटा समाप्त हो गया। जारी रखने के लिए Pro लें।';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'इस संपादन के लिए $cost क्रेडिट चाहिए। आपके पास $have हैं।';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return '$ms मिलीसेकंड में पूरा हुआ';
+  }
+
+  @override
+  String get chatEditFailed => 'यह संपादन पूरा नहीं हो सका।';
+
+  @override
+  String get chatConversationUnsupported => 'संवादी संपादन ऑफ़लाइन उपलब्ध नहीं है। स्थानीय संपादक टूल्स का उपयोग करें।';
+
+  @override
+  String get chatMaskRequired => 'पहले उस हिस्से पर चिह्न लगाएँ जिसे बदलना है।';
+
+  @override
+  String get chatBatchUnsupported => 'यहाँ बैच संपादन उपलब्ध नहीं है। मेनू से बैच खोलें।';
 }

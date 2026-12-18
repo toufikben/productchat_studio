@@ -1,11 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:image_picker/image_picker.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:uuid/uuid.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/edit_request.dart';
 import '../../services/ai/lighting_engine.dart';
 import '../../services/ai_service.dart';
 import '../../services/billing_service.dart';
+import '../../services/error_l10n.dart';
+import '../../services/error_messages.dart';
 import '../../services/operation_gate.dart';
 import '../../services/product_fidelity_service.dart';
 import '../../services/seika_service.dart';
@@ -61,10 +65,33 @@ class ChatState {
 }
 
 class ChatController extends StateNotifier<ChatState> {
-  ChatController({String? imagePath, BillingService? billing})
-      : _billing = billing ?? billingService,
+  ChatController({
+    String? imagePath,
+    BillingService? billing,
+    AppLocalizations? l10n,
+  })  : _billing = billing ?? billingService,
+        _l10n = l10n ?? _systemLocalizations(),
         super(ChatState(imagePath: imagePath)) {
     _init();
+  }
+
+  /// The strings the controller writes into the conversation.
+  ///
+  /// Every message this controller produces used to be a hard-coded English
+  /// literal, so a user in any of the other 15 locales read English replies from
+  /// the assistant while the rest of the app was translated. Injected so tests
+  /// can pin a locale.
+  final AppLocalizations _l10n;
+
+  /// The app's saved locale, resolved without a `BuildContext`.
+  ///
+  /// The controller outlives any single screen and has no context of its own.
+  /// `LocaleController` persists the chosen language under `locale`, so reading
+  /// it here keeps the assistant's replies in the same language as the UI.
+  static AppLocalizations _systemLocalizations() {
+    final code = storageService.getString('locale');
+    final locale = (code != null && code.isNotEmpty) ? Locale(code) : null;
+    return lookupAppLocalizations(locale ?? const Locale('en'));
   }
 
   final BillingService _billing;
@@ -85,8 +112,7 @@ class ChatController extends StateNotifier<ChatState> {
       credits: _billing.credits,
       messages: [
         ChatMessage(
-            role: 'assistant',
-            text: 'Welcome! Upload a product photo and I\'ll analyze it.'),
+            role: 'assistant', text: _l10n.chatStudioWelcome),
       ],
     );
   }
@@ -101,7 +127,7 @@ class ChatController extends StateNotifier<ChatState> {
       lastError: null,
       messages: [
         ...state.messages,
-        ChatMessage(role: 'user', text: '📎 Image uploaded'),
+        ChatMessage(role: 'user', text: '📎 ${_l10n.uploadImage}'),
       ],
     );
 
@@ -116,11 +142,11 @@ class ChatController extends StateNotifier<ChatState> {
 
   Future<EditResult> dispatch(EditRequest request) async {
     if (state.imagePath == null || state.imagePath!.trim().isEmpty) {
-      return const EditResult.failure('Select an image first');
+      return EditResult.failure(_l10n.chatSelectImage);
     }
     if ((request.op == EditOp.inpaint || request.op == EditOp.conversational) &&
         (request.params['maskPath'] as String?)?.trim().isEmpty != false) {
-      return const EditResult.failure('A real mask is required');
+      return EditResult.failure(_l10n.chatMaskRequired);
     }
     return _dispatch(request);
   }
@@ -142,7 +168,7 @@ class ChatController extends StateNotifier<ChatState> {
     if (state.imagePath == null) {
       state = state.copyWith(messages: [
         ...state.messages,
-        ChatMessage(role: 'assistant', text: 'Upload an image first 📸'),
+        ChatMessage(role: 'assistant', text: _l10n.chatNeedImage),
       ]);
       return;
     }
@@ -156,9 +182,15 @@ class ChatController extends StateNotifier<ChatState> {
     // happened.
     final block = _gate.blockReason(req.op);
     if (block != null) {
+      // `blockReason` returns a token (`GATE_QUOTA_EXHAUSTED:30`), not a
+      // sentence: this gate has no BuildContext. Printing it raw is what put
+      // the literal string "GATE_QUOTA_EXHAUSTED:30" in the conversation.
       state = state.copyWith(messages: [
         ...state.messages,
-        ChatMessage(role: 'assistant', text: block),
+        ChatMessage(
+          role: 'assistant',
+          text: classifyError(block).message(_l10n),
+        ),
       ]);
       return;
     }
@@ -180,7 +212,7 @@ class ChatController extends StateNotifier<ChatState> {
               ...state.messages,
               ChatMessage(
                   role: 'assistant',
-                  text: 'Need $cost credits. You have ${_billing.credits}.'),
+                  text: _l10n.chatNeedCredits(cost, _billing.credits)),
             ],
           );
           return;
@@ -194,9 +226,7 @@ class ChatController extends StateNotifier<ChatState> {
           messages: [
             ...state.messages,
             ChatMessage(
-                role: 'assistant',
-                text: 'Free monthly quota is exhausted. '
-                    'Upgrade to Pro to continue.'),
+                role: 'assistant', text: _l10n.chatQuotaExhausted),
           ],
         );
         return;
@@ -228,7 +258,7 @@ class ChatController extends StateNotifier<ChatState> {
             ...state.messages,
             ChatMessage(
               role: 'assistant',
-              text: '✅ Done in ${res.duration?.inMilliseconds ?? 0}ms',
+              text: _l10n.chatDoneIn(res.duration?.inMilliseconds ?? 0),
             ),
           ],
         );
@@ -239,14 +269,21 @@ class ChatController extends StateNotifier<ChatState> {
           cost: cost,
           chargedFree: chargedFree,
         );
+        // Two sentences: what happened, and what came back. The old reply was
+        // built from `res.error` - service-layer English, untranslatable -
+        // followed by a hard-coded "(refunded)" even when nothing was charged.
+        final refunded = (isPro && charged && cost > 0) || chargedFree;
         state = state.copyWith(
           credits: _billing.credits,
           lastError: res.error,
           messages: [
             ...state.messages,
             ChatMessage(
-                role: 'assistant',
-                text: '❌ ${res.error ?? 'Unknown'} (refunded)'),
+              role: 'assistant',
+              text: refunded
+                  ? '${_l10n.chatEditFailed} ${_l10n.creditsRefunded}'
+                  : _l10n.chatEditFailed,
+            ),
           ],
         );
       }
@@ -359,16 +396,14 @@ class ChatController extends StateNotifier<ChatState> {
       case EditOp.inpaint:
         final maskPath = req.params['maskPath'] as String?;
         if (maskPath == null || maskPath.isEmpty) {
-          return const EditResult.failure('A real mask is required');
+          return EditResult.failure(_l10n.chatMaskRequired);
         }
         return _seika.inpaint(path, maskPath);
       case EditOp.conversational:
       case EditOp.recipe:
-        return const EditResult.failure(
-          'Conversational editing is not available offline. Use the local editor tools instead.',
-        );
+        return EditResult.failure(_l10n.chatConversationUnsupported);
       case EditOp.batch:
-        return EditResult.failure('Batch processing not supported here');
+        return EditResult.failure(_l10n.chatBatchUnsupported);
       case EditOp.portraitBlur:
         // Routed through AiService so the chat cannot drift into a second
         // blur implementation; the depth engine is the only one there is.

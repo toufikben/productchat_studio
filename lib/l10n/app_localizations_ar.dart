@@ -2533,4 +2533,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsFreeTierSub(int count) {
     return 'كل الأدوات، مع $count صور شهرياً.';
   }
+
+  @override
+  String get chatNeedImage => 'ارفع صورة أولاً';
+
+  @override
+  String get chatQuotaExhausted => 'استهلكت حصتك الشهرية المجانية. ارتقِ إلى Pro للمتابعة.';
+
+  @override
+  String chatNeedCredits(int cost, int have) {
+    return 'يحتاج هذا التعديل $cost رصيد. لديك $have.';
+  }
+
+  @override
+  String chatDoneIn(int ms) {
+    return 'تم في $ms مللي ثانية';
+  }
+
+  @override
+  String get chatEditFailed => 'لم يتم إكمال التعديل.';
+
+  @override
+  String get chatConversationUnsupported => 'التعديل بالمحادثة غير متاح دون اتصال. استخدم أدوات المحرر المحلية بدلاً من ذلك.';
+
+  @override
+  String get chatMaskRequired => 'ارسم فوق المنطقة التي تريد تغييرها أولاً.';
+
+  @override
+  String get chatBatchUnsupported => 'تعديل الدفعات غير متاح هنا. افتح «دفعة» من القائمة بدلاً من ذلك.';
 }
