@@ -283,7 +283,12 @@ class OperationGate {
     // tap on Straighten or Fix Angle could never be repaired and always ended in
     // "download this pack".
     final feature = featureFor(op);
-    final pack = ModelSpec.packForTitle(_packTitleFrom(error));
+    // Only the pack fallback needs a title. The feature path runs on the error
+    // code alone, so a bare `MODEL_NOT_READY` - which is exactly what
+    // `geometry_engine.dart` raises - must not be able to block it.
+    final pack = feature == null
+        ? ModelSpec.packForTitle(_packTitleFrom(error))
+        : null;
     if (feature == null && pack == null) return null;
 
     try {
@@ -329,6 +334,9 @@ class OperationGate {
         return null;
       }
 
+      // The feature path returned above, so this is the pack fallback and a
+      // title is the only thing that can have got us here.
+      if (pack == null) return null;
       await _models.ensurePack(pack);
     } on ModelUnavailable {
       // The device cannot hold this model. The service's own message says which
