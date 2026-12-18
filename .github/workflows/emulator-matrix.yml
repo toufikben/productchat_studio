@@ -21,14 +21,21 @@ name: Emulator Matrix
 #   rest      relight/quality/read_label/searchable/extend
 #             (the tools no matrix group covered - full 24-tool sweep)
 on:
+  # Manual trigger so a run can be requested on demand. Without it the only
+  # way to re-verify was an empty commit, and a push that matched no path
+  # produced no run at all with nothing to point at.
+  workflow_dispatch:
   push:
     branches: [feat/model-packs-phase0]
     paths:
       - .github/workflows/emulator-matrix.yml
       - .github/ci/**
-      - lib/services/ai/**
-      - lib/services/ai_service.dart
-      - lib/services/output_paths.dart
+      # Any library change can reach the sweep: the gate decides whether a model
+      # is installed, the AIs decide what is drawn, and a fix that only touches
+      # one service was silently untested because the list named them one by
+      # one. Widened to the whole lib tree after a gate fix pushed without a run.
+      - lib/**
+      - test/**
       - android/**
 
 permissions:
