@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
+import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:productchat_studio/services/ai/portrait_engine.dart' as engine;
-import 'package:test/test.dart';
 
 int matte(int a) => engine.matteFloor(a);
 
