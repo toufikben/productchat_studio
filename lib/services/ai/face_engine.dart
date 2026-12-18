@@ -42,6 +42,21 @@ class DetectedFace {
   double get radius => math.sqrt(width * width + height * height) / 2;
 }
 
+/// The outcome of one face-detection pass.
+///
+/// [error] is non-null when the detector could not run at all - most importantly
+/// `MODEL_NOT_READY` when YuNet is not installed, which `OperationGate` needs
+/// to see so it can install the 256KB pack and retry. An empty [faces] with a
+/// null [error] means the graph ran and found nobody.
+class FaceDetection {
+  final List<DetectedFace> faces;
+  final String? error;
+
+  const FaceDetection({this.faces = const [], this.error});
+
+  bool get ok => error == null;
+}
+
 /// Finds faces, and brightens them without touching the rest of the photo.
 ///
 /// ## Why the face specifically
@@ -89,13 +104,20 @@ class FaceEngine {
       : _litert = litert ?? LitertService.shared;
 
   /// Detects faces in [imagePath], in source pixels.
-  Future<List<DetectedFace>> detect(String imagePath) async {
+  ///
+  /// A failure to run the graph is carried in [FaceDetection.error] and never
+  /// collapsed into an empty list: empty means "the detector ran and found
+  /// nobody". Swallowing the error made a missing YuNet pack surface as
+  /// NO_FACE_FOUND, so `OperationGate` never recognised `MODEL_NOT_READY` and
+  /// declined to install the 256KB file the operation needed.
+  Future<FaceDetection> detect(String imagePath) async {
     final decoded = img.decodeImage(await File(imagePath).readAsBytes());
-    if (decoded == null) return const [];
+    if (decoded == null) {
+      return const FaceDetection(error: 'DECODE_FAILED');
+    }
 
-    final graph = await _graph();
     final result = await _litert.runTensor(
-      graph,
+      _graph(),
       imagePath,
       // YuNet is fully convolutional and handles any size that is a multiple of
       // 32. 640 is what the reference uses; a smaller input loses small faces,
@@ -103,16 +125,22 @@ class FaceEngine {
       height: 640,
       width: 640,
     );
-    if (result.tensor == null || result.tensor!.data.isEmpty) {
-      return const [];
+    if (!result.ok) {
+      return FaceDetection(error: result.error ?? 'INFERENCE_FAILED');
+    }
+    final tensor = result.tensor;
+    if (tensor == null || tensor.data.isEmpty) {
+      return const FaceDetection(error: 'OUTPUT_INVALID');
     }
 
-    return _decode(
-      result.tensor!.data,
-      sourceWidth: decoded.width,
-      sourceHeight: decoded.height,
-      inputSize: 640,
-      sizes: result.tensor!.sizes,
+    return FaceDetection(
+      faces: _decode(
+        tensor.data,
+        sourceWidth: decoded.width,
+        sourceHeight: decoded.height,
+        inputSize: 640,
+        sizes: tensor.sizes,
+      ),
     );
   }
 
@@ -127,7 +155,15 @@ class FaceEngine {
   }) async {
     final sw = Stopwatch()..start();
 
-    final detected = await detect(inputPath);
+    final detection = await detect(inputPath);
+    if (detection.error != null) {
+      return EditResult(
+        ok: false,
+        error: detection.error,
+        duration: sw.elapsed,
+      );
+    }
+    final detected = detection.faces;
     if (detected.isEmpty) {
       return EditResult(
         ok: false,

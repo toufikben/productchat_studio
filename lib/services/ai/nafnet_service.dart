@@ -87,6 +87,19 @@ class NafnetOnnxService {
         creditsUsed: 1,
         duration: sw.elapsed,
       );
+    } on StateError catch (e) {
+      // ensureLoaded() reports a missing pack as a StateError whose message is
+      // itself `MODEL_NOT_READY: ...`. Wrapping it in NAFNET_INFERENCE_FAILED
+      // hid the token from OperationGate, so deblur never triggered the
+      // just-in-time install of nafnet_fp16.onnx and sat on home until timeout.
+      final message = e.message;
+      return EditResult(
+        ok: false,
+        error: message.startsWith('MODEL_NOT_READY')
+            ? message
+            : 'NAFNET_LOAD_FAILED: $message',
+        duration: sw.elapsed,
+      );
     } on PlatformException catch (e) {
       return EditResult(
         ok: false,

@@ -87,6 +87,26 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate localization
+        run: flutter gen-l10n
+      - name: Run tests
+        # Independent of build-x86 so a failing unit test never hides the
+        # emulator captures; the job itself still goes red for the PR gate.
+        run: flutter test --concurrency=1 --reporter expanded
+
   verify:
     name: ${{ matrix.group }} (${{ matrix.only }})
     needs: build-x86
@@ -98,20 +118,28 @@ jobs:
         include:
           - group: alpha
             only: remove_bg,backdrop
+            stage_models: '1'
           - group: geometry
             only: straighten,fix_angle
+            stage_models: '1'
           - group: portrait
             only: person_cutout,face_light,brighten_face
+            stage_models: '1'
           - group: touch
             only: tap_to_select
+            stage_models: '1'
           - group: restore
             only: shadow,deblur,low_light,upscale_true,upscale_crisp
+            stage_models: '1'
           - group: text
             only: erase_text,read_label,searchable
+            stage_models: '1'
           - group: adjust
             only: auto_frame,white_balance,enhance,portrait_blur,publish
+            stage_models: '1'
           - group: rest
             only: relight,quality,read_label,searchable,extend
+            stage_models: '1'
           # The released-build state: 0 of 19 packs installed. CI normally
           # pushes every model into the app before driving it, which is a state
           # no real first-run user is ever in, so the just-in-time install in
@@ -140,16 +168,21 @@ jobs:
       - name: Create empty model dir
         # The `empty` group skips the fetch, but MODELS_DIR is still named in the
         # env and `mkdir -p` keeps the harness' existence check honest.
-        if: matrix.stage_models == '0'
+        # `|| '1'` is load-bearing: GitHub Actions evaluates an absent matrix
+        # key as null, and `null == '0'` is TRUE, so `matrix.stage_models ==
+        # '0'` matched every group (Dec 2026) and all jobs staged 0 models while
+        # declaring STAGE_MODELS=1. Normalising plus explicit keys on each
+        # group makes the condition true only for the group that asked for it.
+        if: ${{ (matrix.stage_models || '1') == '0' }}
         run: mkdir -p ci-models && echo "staging deliberately empty"
       - name: Cache models
-        if: matrix.stage_models != '0'
+        if: ${{ (matrix.stage_models || '1') != '0' }}
         uses: actions/cache@v4
         with:
           path: ci-models
           key: pcm-models-${{ hashFiles('.github/ci/models.list') }}
       - name: Fetch models
-        if: matrix.stage_models != '0'
+        if: ${{ (matrix.stage_models || '1') != '0' }}
         run: |
           mkdir -p ci-models
           while IFS=$'\t' read -r url name; do

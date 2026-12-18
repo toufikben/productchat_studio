@@ -566,7 +566,18 @@ if [ "${STAGE_MODELS:-1}" = "0" ]; then
   # than deleted afterwards so the app's own download path is the one under
   # test, and nothing can be satisfied from a pushed file.
   say "STAGE_MODELS=0: starting with no model packs, install path will be exercised"
-elif [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
+elif [ ! -d "$MODELS_DIR" ]; then
+  say "FAIL: MODELS_DIR '$MODELS_DIR' does not exist but STAGE_MODELS=${STAGE_MODELS:-1}"
+  exit 1
+elif [ -z "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
+  # A silent skip here is how an empty ci-models directory (the matrix
+  # `stage_models == '0'` condition bug) let every group run with 0 models
+  # downloaded into the app while the log claimed nothing was wrong. Only the
+  # explicit STAGE_MODELS=0 group may start empty.
+  say "FAIL: MODELS_DIR '$MODELS_DIR' is empty (set STAGE_MODELS=0 only for the empty group)"
+  exit 1
+else
+  expected=$(ls -A "$MODELS_DIR" 2>/dev/null | wc -l | tr -d ' ')
   adb shell rm -rf /data/local/tmp/mm < /dev/null 2>/dev/null || true
   adb shell mkdir -p /data/local/tmp/mm < /dev/null
   adb push "$MODELS_DIR"/. /data/local/tmp/mm/ </dev/null >/dev/null 2>&1 || true
@@ -575,7 +586,13 @@ elif [ -d "$MODELS_DIR" ] && [ -n "$(ls -A "$MODELS_DIR" 2>/dev/null)" ]; then
   # the staging dir world-readable and the copy works.
   adb shell chmod -R a+rX /data/local/tmp/mm < /dev/null || true
   adb shell "run-as $PKG sh -c 'mkdir -p files/models && cp -f /data/local/tmp/mm/* files/models/'" < /dev/null || true
-  say "models on stage: $(adb shell ls /data/local/tmp/mm 2>/dev/null < /dev/null | wc -l), in app: $(adb shell run-as "$PKG" ls files/models 2>/dev/null < /dev/null | wc -l)"
+  staged=$(adb shell ls /data/local/tmp/mm 2>/dev/null < /dev/null | tr -d '\r' | wc -l | tr -d ' ')
+  in_app=$(adb shell run-as "$PKG" ls files/models 2>/dev/null < /dev/null | tr -d '\r' | wc -l | tr -d ' ')
+  say "models on stage: $staged, in app: $in_app (source $expected)"
+  if [ "$staged" -lt "$expected" ] || [ "$in_app" -lt "$expected" ]; then
+    say "FAIL: model staging incomplete (source $expected, on device $staged, in app $in_app)"
+    exit 1
+  fi
 fi
 
 if [ "${STAGE_MODELS:-1}" = "0" ]; then
@@ -669,10 +686,20 @@ for row in "${ROWS[@]}"; do
     snap "$tag-NO-PICK"
     continue
   fi
-  wait_result "$tag" "$secs" || true
-  dismiss_dialogs
-  snap "$tag-result"
-  dump "$tag-result"
+  if wait_result "$tag" "$secs"; then
+    dismiss_dialogs
+    snap "$tag-result"
+    dump "$tag-result"
+  else
+    # The operation never reached the editor. Capturing this as
+    # `$tag-result.png` is how three tools reported success while the app sat
+    # on the home screen: the gate counts `*-result.png` as driven, so a
+    # screenshot of the tool grid was indistinguishable from a finished edit.
+    # A distinct name keeps the triage image without claiming a result.
+    dismiss_dialogs
+    snap "$tag-NO-RESULT"
+    dump "$tag-NO-RESULT"
+  fi
   pull_new "$tag"
   grab_log "$tag"
 done
@@ -730,13 +757,28 @@ route_step() {
   if [ "$kind" = publish ]; then
     adb shell input swipe 360 1200 360 500 300 < /dev/null || true
     sleep 2
-    wait_label "$tag-final" "Open in editor" "$secs" || true
+    if wait_label "$tag-final" "Open in editor" "$secs"; then
+      dismiss_dialogs
+      snap "$tag-result"
+      dump "$tag-result"
+    else
+      dismiss_dialogs
+      snap "$tag-NO-RESULT"
+      dump "$tag-NO-RESULT"
+    fi
   else
-    wait_result "$tag" "$secs" || true
+    # Same rule as the straight sweep: no editor means no result, and the
+    # triage capture must not be able to pass itself off as one.
+    if wait_result "$tag" "$secs"; then
+      dismiss_dialogs
+      snap "$tag-result"
+      dump "$tag-result"
+    else
+      dismiss_dialogs
+      snap "$tag-NO-RESULT"
+      dump "$tag-NO-RESULT"
+    fi
   fi
-  dismiss_dialogs
-  snap "$tag-result"
-  dump "$tag-result"
   pull_new "$tag"
   grab_log "$tag"
 }
@@ -785,8 +827,24 @@ for f in "$OUT"/*-NO-PICK.png "$OUT"/*-NOT-FOUND.png; do
   say "  not driven:   $(basename "$f" .png)"
 done
 
+# An operation that was picked but never reached the editor. This is the third
+# outcome and the one that was invisible: it is not "the tool is weak" (no
+# output to judge) and not "the harness failed" (the app ran, the tile opened,
+# the photo was chosen) - the run simply never finished. Counted and reported
+# per group so a group cannot look green on the strength of the others.
+NORESULT=0
+for f in "$OUT"/*-NO-RESULT.png; do
+  [ -e "$f" ] || continue
+  NORESULT=$((NORESULT + 1))
+  say "  no result:    $(basename "$f" -NO-RESULT.png)"
+done
+
 if [ "$NOHOME" -gt 0 ]; then
   say "FAIL: $NOHOME feature(s) never had the app on screen - harness drove nothing"
+  exit 1
+fi
+if [ "$NORESULT" -gt 0 ]; then
+  say "FAIL: $NORESULT feature(s) never reached a result screen"
   exit 1
 fi
 if [ "$DRIVEN" -eq 0 ]; then

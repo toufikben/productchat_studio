@@ -1,8 +1,11 @@
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:productchat_studio/services/ai/face_engine.dart';
+import 'package:productchat_studio/services/ai/litert_service.dart';
 
 /// Builds a flat YuNet output buffer with one planted detection.
 ///
@@ -382,4 +385,97 @@ void main() {
               'which would make the lift visibly uneven');
     });
   });
+
+  group('a face pass reports why it could not run', () {
+    late Directory dir;
+    late File photo;
+
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('face_engine_test_');
+      photo = File('${dir.path}/photo.png');
+      await photo.writeAsBytes(img.encodePng(img.Image(width: 32, height: 32)));
+    });
+
+    tearDown(() async {
+      if (await dir.exists()) await dir.delete(recursive: true);
+    });
+
+    test('MODEL_NOT_READY propagates to brightenFaces, not NO_FACE_FOUND',
+        () async {
+      // The missing 256KB YuNet file used to come back as an empty detection
+      // list, so the screen said "no face" and OperationGate never saw the
+      // token that triggers the just-in-time install.
+      const missing =
+          'MODEL_NOT_READY: download Light & Shape in Settings → Model packs';
+      final engine = FaceEngine(
+        litert: _ScriptedLitert((ok: false, error: missing, tensor: null)),
+      );
+
+      final detection = await engine.detect(photo.path);
+      expect(detection.ok, isFalse);
+      expect(detection.error, missing);
+      expect(detection.faces, isEmpty);
+
+      final result = await engine.brightenFaces(photo.path);
+      expect(result.ok, isFalse);
+      expect(result.error, missing);
+      expect(result.error!.startsWith('MODEL_NOT_READY'), isTrue);
+    });
+
+    test('an empty tensor reports OUTPUT_INVALID instead of "no face"',
+        () async {
+      final engine = FaceEngine(
+        litert: _ScriptedLitert((
+          ok: true,
+          error: null,
+          tensor: LitertTensor(
+            data: Float32List(0),
+            shape: const [0],
+          ),
+        )),
+      );
+
+      final result = await engine.brightenFaces(photo.path);
+      expect(result.ok, isFalse);
+      expect(result.error, 'OUTPUT_INVALID');
+    });
+
+    test('a graph that ran and saw nobody still says NO_FACE_FOUND', () async {
+      final engine = FaceEngine(
+        litert: _ScriptedLitert((
+          ok: true,
+          error: null,
+          tensor: LitertTensor(
+            data: Float32List.fromList(List<double>.filled(21200, 0)),
+            shape: const [1, 21200],
+          ),
+        )),
+      );
+
+      final detection = await engine.detect(photo.path);
+      expect(detection.ok, isTrue);
+      expect(detection.faces, isEmpty);
+
+      final result = await engine.brightenFaces(photo.path);
+      expect(result.ok, isFalse);
+      expect(result.error, 'NO_FACE_FOUND');
+    });
+  });
+}
+
+class _ScriptedLitert extends LitertService {
+  _ScriptedLitert(this.response);
+
+  final ({bool ok, String? error, LitertTensor? tensor}) response;
+
+  @override
+  Future<({bool ok, String? error, LitertTensor? tensor})> runTensor(
+    LitertGraph graph,
+    String inputPath, {
+    List<double>? mean,
+    List<double>? std,
+    int? height,
+    int? width,
+  }) async =>
+      response;
 }

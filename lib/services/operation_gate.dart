@@ -209,11 +209,12 @@ class OperationGate {
       // phone (Dec 2026): the app could cut out a photo perfectly well, but only
       // after the user found a settings screen they had no reason to open.
       //
-      // Installing the named pack here and retrying once means the first tap
-      // does the work. It is deliberately limited to one retry and to the pack
-      // the service named: a second failure is a real failure, and installing
-      // packs the operation did not ask for would spend the user's data on
-      // tools they never chose.
+      // Installing the missing artifacts and retrying means the first tap
+      // does the work. Only artifacts of the feature this operation named are
+      // installed, cheapest-first, and the walk stops as soon as the
+      // operation runs or fails for its own reason: installing packs the
+      // operation did not ask for would spend the user's data on tools they
+      // never chose.
       final retried = await _retryAfterInstalling(result, imagePath, op,
           params: params);
       if (retried != null) return _settle(retried, op, isPro: isPro);
@@ -262,10 +263,12 @@ class OperationGate {
         _ => null,
       };
 
-  /// Installs what [op] needs, then runs it once more.
+  /// Installs what [op] needs, then runs it again.
   ///
-  /// Returns null when the failure is not `MODEL_NOT_READY` - the caller keeps
-  /// the original result and its message.
+  /// Returns the fresh result as soon as the operation stops reporting
+  /// `MODEL_NOT_READY` - success, or a real failure of its own. Returns null
+  /// when the original failure is not `MODEL_NOT_READY`, or nothing could be
+  /// installed; the caller then keeps the original result and its message.
   Future<EditResult?> _retryAfterInstalling(
     EditResult failed,
     String imagePath,
@@ -310,25 +313,23 @@ class OperationGate {
           ..sort((a, b) => a.sizeBytes.compareTo(b.sizeBytes));
         if (viable.isEmpty) return null;
 
-        for (var attempt = 0; attempt < 2; attempt++) {
-          // One new artifact per attempt, cheapest outstanding first. After the
-          // second the operation has had a primary and a fallback, which is the
-          // whole rung chain those tiers define.
-          ModelSpec? next;
-          for (final spec in viable) {
-            if (!await _models.isReady(spec)) {
-              next = spec;
-              break;
-            }
-          }
-          if (next == null) break;
-          await _models.download(next.fileName);
+        // Walk the feature's artifacts cheapest-first. Each pass installs the
+        // smallest artifact still missing and re-runs the operation, so the
+        // common case fetches 4.4MB and stops, and an operation split across
+        // several artifacts gets every file it needs. There is deliberately no
+        // fixed attempt cap: a cap of two stranded read_label, which needs
+        // three files (dict 74KB, detector 10.1MB, recogniser 17.2MB), with the
+        // recogniser still absent after both retries.
+        for (final spec in viable) {
+          if (await _models.isReady(spec)) continue;
+          await _models.download(spec.fileName);
           final retried = await _ai.apply(imagePath, op, params: params);
-          if (retried.ok) return retried;
-          if (!(retried.error ?? '').trimLeft().startsWith('MODEL_NOT_READY')) {
-            // It is running now and failing for its own reasons; a further
-            // download cannot help.
-            return null;
+          if (retried.ok ||
+              !(retried.error ?? '').trimLeft().startsWith('MODEL_NOT_READY')) {
+            // Success, or it is running now and failing for its own reasons.
+            // Surfacing that error is more truthful than keeping the original
+            // "download this pack" after the pack has been installed.
+            return retried;
           }
         }
         return null;
