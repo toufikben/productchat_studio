@@ -503,6 +503,21 @@ class ModelSpec {
     }
     return null;
   }
+
+  /// The pack whose title matches [title], or null.
+  ///
+  /// `MODEL_NOT_READY` failures name the pack as a human title ("Cut & Clean"),
+  /// which is the only name a service may use: the UI translates the sentence
+  /// around it, and a file name would leak the runtime into a user-facing
+  /// string. This is the reverse lookup that turns that title back into a pack
+  /// the gate can install, so the repair action and the message cannot drift.
+  static ModelPack? packForTitle(String title) {
+    final wanted = title.trim().toLowerCase();
+    for (final pack in ModelPack.values) {
+      if (pack.title.toLowerCase() == wanted) return pack;
+    }
+    return null;
+  }
 }
 
 /// Which native runtime executes an artifact.

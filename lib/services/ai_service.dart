@@ -14,6 +14,7 @@ import 'package:image/image.dart' as img;
 import '../core/constants.dart';
 import '../models/edit_request.dart';
 import 'output_paths.dart';
+import 'model_manager.dart';
 import 'ai/birefnet_service.dart';
 import 'ai/white_balance_engine.dart';
 import 'ai/depth_engine.dart';
@@ -83,6 +84,21 @@ class BorderCutService {
         return EditResult(
           ok: false,
           error: 'Background removal output was not created',
+          duration: sw.elapsed,
+        );
+      }
+      // The last line of defence, and the one that would have caught the
+      // worst defect in this app. On a fresh install this heuristic used to
+      // write the input back unchanged and report success - charging a Free
+      // operation and stamping the watermark on an image it had not touched
+      // (byte-identical canvas, verified on device Dec 2026). Every caller of
+      // this service gets the same refusal rather than the same silent no-op.
+      final cut = img.decodeImage(await File(outputPath).readAsBytes());
+      if (cut != null && alphaIsUncut(cut)) {
+        return EditResult(
+          ok: false,
+          error: 'CUTOUT_FAILED: the background could not be separated from '
+              'this photo.',
           duration: sw.elapsed,
         );
       }
@@ -231,7 +247,6 @@ String _outputPath(String input, String suffix, {String ext = 'png'}) =>
 // batch و recipe تُرجعان رسالة واضحة بدل فشل صامت في default.
 // ─────────────────────────────────────────────────────────────────────────────
 class AiService {
-  final BorderCutService _border = BorderCutService();
   final BasicEnhanceService _enhance = BasicEnhanceService();
   final LightingEngine _lighting = LightingEngine();
   final MIGanService _migan = MIGanService();
@@ -260,6 +275,18 @@ class AiService {
     try {
       final decoded = img.decodeImage(await File(path).readAsBytes());
       return decoded != null && alphaIsDegenerate(decoded);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// True when [path] came back fully opaque - a "cut-out" that cut nothing
+  /// (see [alphaIsUncut]). The mirror of [_alphaDegenerate]: that one catches an
+  /// empty matte, this one catches the input echoed back unchanged.
+  Future<bool> _alphaUncut(String path) async {
+    try {
+      final decoded = img.decodeImage(await File(path).readAsBytes());
+      return decoded != null && alphaIsUncut(decoded);
     } catch (_) {
       return false;
     }
@@ -304,17 +331,43 @@ class AiService {
             // portrait matting and measured degenerate (empty matte) on
             // real product-only photos, while U2Netp segments the same
             // photos cleanly at 4.6MB. MODNet remains the next rung (it is
-            // the better matte for people/hair), and the border heuristic
-            // is last resort for absent packs only.
+            // the better matte for people/hair).
+            //
+            // The border heuristic used to be the last rung, and it was the
+            // worst defect in the app: on a fresh install (0 of 19 models)
+            // it wrote the photo back unchanged, reported success, charged a
+            // Free operation and added the watermark. Verified on device Dec
+            // 2026 by byte-comparing the canvas before and after the tap - it
+            // was identical. A missing pack now says so, and a "cut-out" that
+            // cut nothing is rejected instead of billed.
             result = await _u2net.removeBg(imagePath);
             if (result.ok && await _alphaDegenerate(result.outputPath!)) {
               result = await _modnet.removeBg(imagePath);
             }
-            if (result.ok && await _alphaDegenerate(result.outputPath!)) {
-              result = await _border.removeBg(imagePath);
-            }
             if (!result.ok) {
-              result = await _border.removeBg(imagePath);
+              // Both model rungs refused, usually because the pack is not
+              // installed. Surface that, with the pack name the user needs.
+              final u2Ready = await _u2net.isModelReady();
+              final modReady = await _modnet.isModelReady();
+              if (!u2Ready && !modReady) {
+                return EditResult.failure(
+                  'MODEL_NOT_READY: download ${ModelPack.cutAndClean.title} '
+                  'in Settings \u2192 Model packs',
+                );
+              }
+              return result;
+            }
+            if (await _alphaDegenerate(result.outputPath!) ||
+                await _alphaUncut(result.outputPath!)) {
+              // A matte that is empty, or one that covers the whole frame,
+              // means the model produced nothing usable. Do not charge for it.
+              return result.ok && result.outputPath != null
+                  ? EditResult.failure(
+                      'CUTOUT_FAILED: no subject was separated from the '
+                      'background. Try a photo where the product is clearly '
+                      'in frame.',
+                    )
+                  : result;
             }
             cost = AppConstants.creditsPerBackgroundFast;
           case 'balanced':
@@ -330,6 +383,27 @@ class AiService {
               if (result.ok && await _alphaDegenerate(result.outputPath!)) {
                 result = await _modnet.removeBg(imagePath);
               }
+            }
+            if (!result.ok) {
+              final birefReady = await _birefnet.isModelReady();
+              final u2Ready = await _u2net.isModelReady();
+              final modReady = await _modnet.isModelReady();
+              if (!birefReady && !u2Ready && !modReady) {
+                return EditResult.failure(
+                  'MODEL_NOT_READY: download ${ModelPack.cutAndClean.title} '
+                  'in Settings \u2192 Model packs',
+                );
+              }
+              return result;
+            }
+            // Same guard as the fast tier: an empty matte or a fully opaque
+            // one is a refused operation, never a billed one.
+            if (result.outputPath != null &&
+                (await _alphaDegenerate(result.outputPath!) ||
+                    await _alphaUncut(result.outputPath!))) {
+              return EditResult.failure(
+                'CUTOUT_FAILED: no subject was separated from the background.',
+              );
             }
             cost = quality == 'balanced'
                 ? AppConstants.creditsPerBackgroundPro
@@ -486,6 +560,16 @@ class AiService {
             feather: (params['feather'] as num?)?.toDouble(),
           );
         }
+        // A portrait matte that covers the whole frame separated nobody, and
+        // must not be presented - or billed - as a cut-out.
+        if (cut.ok &&
+            cut.outputPath != null &&
+            (await _alphaDegenerate(cut.outputPath!) ||
+                await _alphaUncut(cut.outputPath!))) {
+          return EditResult.failure(
+            'CUTOUT_FAILED: no subject was separated from the background.',
+          );
+        }
         return cut;
       case EditOp.beautyLight:
         return _portrait.beautyLight(
@@ -503,6 +587,13 @@ class AiService {
           final cut = await _birefnet.removeBg(imagePath);
           if (!cut.ok || cut.outputPath == null) return cut;
           cutout = cut.outputPath!;
+        }
+        // Compositing onto an opaque rectangle would produce the original photo
+        // with a coloured border - a failure dressed as a result.
+        if (await _alphaDegenerate(cutout) || await _alphaUncut(cutout)) {
+          return EditResult.failure(
+            'CUTOUT_FAILED: no subject was separated from the background.',
+          );
         }
         return _backdrop.replace(
           cutout,

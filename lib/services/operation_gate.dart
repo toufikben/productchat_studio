@@ -5,6 +5,7 @@ import '../models/edit_request.dart';
 import 'ai_service.dart';
 import 'billing_service.dart';
 import 'free_watermark_service.dart';
+import 'model_manager.dart';
 import 'png_metadata.dart';
 
 /// Gate refusal tokens.
@@ -51,14 +52,17 @@ class OperationGate {
   final BillingService _billing;
   final FreeWatermarkService _watermark;
   final AiService _ai;
+  final ModelManager _models;
 
   OperationGate({
     BillingService? billing,
     FreeWatermarkService? watermark,
     AiService? ai,
+    ModelManager? models,
   })  : _billing = billing ?? billingService,
         _watermark = watermark ?? freeWatermarkService,
-        _ai = ai ?? AiService();
+        _ai = ai ?? AiService(),
+        _models = models ?? ModelManager();
 
   /// Operations the Free tier cannot reach at all.
   ///
@@ -196,6 +200,82 @@ class OperationGate {
     final isPro = _billing.proService.isPro;
 
     final result = await _ai.apply(imagePath, op, params: params);
+    if (!result.ok || result.outputPath == null) {
+      // Just-in-time install. A released build ships with 0 of 19 model packs,
+      // so without this a new user's first tap on Remove BG is answered with
+      // "download Cut & Clean in Settings" - a real defect measured on the
+      // phone (Dec 2026): the app could cut out a photo perfectly well, but only
+      // after the user found a settings screen they had no reason to open.
+      //
+      // Installing the named pack here and retrying once means the first tap
+      // does the work. It is deliberately limited to one retry and to the pack
+      // the service named: a second failure is a real failure, and installing
+      // packs the operation did not ask for would spend the user's data on
+      // tools they never chose.
+      final retried = await _retryAfterInstalling(result, imagePath, op,
+          params: params);
+      if (retried != null) return _settle(retried, op, isPro: isPro);
+      return result;
+    }
+
+    return _settle(result, op, isPro: isPro);
+  }
+
+  /// Installs the pack a [MODEL_NOT_READY] failure named, then runs [op] once
+  /// more. Returns null when the failure is not that case - the caller keeps
+  /// the original result and its message.
+  Future<EditResult?> _retryAfterInstalling(
+    EditResult failed,
+    String imagePath,
+    EditOp op, {
+    required Map<String, dynamic> params,
+  }) async {
+    final error = failed.error;
+    if (error == null || !error.trimLeft().startsWith('MODEL_NOT_READY')) {
+      return null;
+    }
+
+    final pack = ModelSpec.packForTitle(_packTitleFrom(error));
+    if (pack == null) return null;
+
+    try {
+      await _models.ensurePack(pack);
+    } on ModelUnavailable {
+      // The device cannot hold this model. The service's own message says which
+      // pack; the screen will add the RAM reason if it wants to.
+      return null;
+    } catch (_) {
+      // Network or checksum failure. Returning null keeps the original
+      // "download this pack" message, which is still the correct instruction.
+      return null;
+    }
+
+    final retried = await _ai.apply(imagePath, op, params: params);
+    return retried.ok ? retried : null;
+  }
+
+  /// The pack title inside a `MODEL_NOT_READY` error, or an empty string.
+  ///
+  /// Services write `MODEL_NOT_READY: download Cut & Clean in Settings →
+  /// Model packs`. Only the title is data; everything after "in " is the
+  /// English sentence `error_l10n.dart` replaces.
+  static String _packTitleFrom(String error) {
+    final detail = error.trimLeft().substring('MODEL_NOT_READY'.length).trim();
+    final instruction = detail.startsWith(':') ? detail.substring(1).trim() : '';
+    if (instruction.isEmpty) return '';
+    final match = RegExp(r'^download (.+?) in ').firstMatch(instruction);
+    return match?.group(1) ?? '';
+  }
+
+  /// Watermarks and charges a successful result, or returns it untouched.
+  ///
+  /// Split out of [run] because the just-in-time retry needs the same tail.
+  /// Charging happens here and only here, so a retried operation is billed once.
+  Future<EditResult> _settle(
+    EditResult result,
+    EditOp op, {
+    required bool isPro,
+  }) async {
     if (!result.ok || result.outputPath == null) return result;
 
     var outputPath = result.outputPath!;

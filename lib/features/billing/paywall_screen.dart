@@ -61,19 +61,25 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   padding: EdgeInsets.only(bottom: 16),
                   child: LinearProgressIndicator(),
                 ),
-              Card(
-                child: ListTile(
-                  leading: const Icon(Icons.bolt),
-                  title: Text(t.paywallAvailableCredits),
-                  trailing: Text(
-                    '${_billing.credits}',
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
+              // Credits are shown only when they can actually be spent. A Free
+              // user never spends them (the monthly allowance is the currency,
+              // and no credit pack is offered), so the "Available credits 0"
+              // card was dead weight that contradicted the real 26/30 counter
+              // directly below it. Measured on the phone, Dec 2026.
+              if (_billing.proService.isPro)
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.bolt),
+                    title: Text(t.paywallAvailableCredits),
+                    trailing: Text(
+                      '${_billing.credits}',
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
-              ),
               if (!_billing.proService.isPro) ...[
                 const SizedBox(height: 8),
                 Card(

@@ -49,3 +49,31 @@ bool alphaIsDegenerate(img.Image image) {
   if (sampled == 0) return false;
   return opaque / sampled < 0.01;
 }
+
+/// True when an RGBA result's alpha is essentially fully opaque: the matte
+/// covers the whole frame, so nothing was actually cut out.
+///
+/// This is the mirror image of [alphaIsDegenerate] and it guards a defect
+/// measured on a real phone (Dec 2026): with no model pack installed,
+/// `removeBg` fell through to the border heuristic, which wrote the input back
+/// unchanged, reported `ok`, charged a Free operation and stamped the
+/// watermark. A cut-out that cuts nothing is a failure, not a result.
+///
+/// Real cut-outs sit far below this ratio (a product on a wall leaves most of
+/// the frame transparent), so 0.98 only trips when the alpha was never
+/// applied. An image with no alpha channel at all is treated as uncut: every
+/// caller of this check is judging a *cut-out*, and a cut-out that cannot be
+/// transparent separated nothing.
+bool alphaIsUncut(img.Image image) {
+  if (image.numChannels < 4) return true;
+  var opaque = 0;
+  var sampled = 0;
+  for (var y = 0; y < image.height; y += 8) {
+    for (var x = 0; x < image.width; x += 8) {
+      sampled++;
+      if (image.getPixel(x, y).a > 200) opaque++;
+    }
+  }
+  if (sampled == 0) return false;
+  return opaque / sampled > 0.98;
+}

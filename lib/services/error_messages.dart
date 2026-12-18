@@ -156,6 +156,13 @@ const _families = <String, ErrorKind>{
   'SALIENCY_FAILED': ErrorKind.saliencyFailed,
   'SALIENCY_UNREADABLE': ErrorKind.saliencyUnreadable,
   'NO_SALIENT_REGION': ErrorKind.noSalientRegion,
+  // A cut-out that separated nothing: an empty matte, or one that covers the
+  // whole frame. Reuses the saliency wording ("could not work out where the
+  // subject is") because it is accurate for both, and it is already translated
+  // into every shipped language. The old behaviour was far worse than a bad
+  // message: it reported success, charged a Free operation and watermarked an
+  // image the model had not changed (verified on device, Dec 2026).
+  'CUTOUT_FAILED': ErrorKind.saliencyFailed,
   'NO_COLOR_CAST': ErrorKind.noColorCast,
   'NO_FACE_FOUND': ErrorKind.noFaceFound,
   'FACE_FAILED': ErrorKind.faceFailed,

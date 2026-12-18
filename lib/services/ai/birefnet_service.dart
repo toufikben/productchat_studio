@@ -13,6 +13,14 @@ class BiRefNetService {
 
   BiRefNetService({ModelManager? models}) : _models = models ?? ModelManager();
 
+  /// Whether the BiRefNet pack is installed. Used by `removeBg`'s balanced
+  /// tier to tell "the pack is missing" (tell the user which pack to download)
+  /// apart from "this photo failed" - a distinction the fast tier already makes.
+  Future<bool> isModelReady() async {
+    final path = await _models.readyPath(ModelManager.birefnet);
+    return path != null;
+  }
+
   Future<EditResult> removeBg(String inputPath) async {
     final sw = Stopwatch()..start();
 

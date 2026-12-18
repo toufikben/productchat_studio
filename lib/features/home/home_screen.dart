@@ -17,6 +17,7 @@ import '../../services/operation_gate.dart';
 import '../../services/error_l10n.dart';
 import '../../services/history_service.dart';
 import '../../services/billing_service.dart';
+import '../../services/free_quota_service.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -97,7 +98,16 @@ class _HomeDashboard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-    final credits = ref.watch(billingProvider).credits;
+    final billing = ref.watch(billingProvider);
+    final isPro = billing.proService.isPro;
+    // A Free user never spends credits - the monthly allowance is the currency,
+    // and credit packs are not offered on the paywall. So `credits` is a dead 0
+    // that can never move. Showing it was a real defect measured on the phone
+    // (Dec 2026): the home pill read "0" next to a paywall that says "Free
+    // monthly images 26/30". Free users now see the number they actually burn.
+    final quota = ref.watch(freeQuotaProvider);
+    final badgeCount = isPro ? billing.credits : quota.remaining;
+    final badgeAccent = isPro ? AppColors.warning : AppColors.primary;
     final history = historyService.all();
     // The floating bar lifts itself by the system inset, so the scrollable
     // content has to make the same amount of room or the last row hides
@@ -133,20 +143,20 @@ class _HomeDashboard extends ConsumerWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.warning.withValues(alpha: 0.15),
+                    color: badgeAccent.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                        color: AppColors.warning.withValues(alpha: 0.3)),
+                        color: badgeAccent.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.bolt,
-                          size: 16, color: AppColors.warning),
+                      Icon(isPro ? Icons.bolt : Icons.photo_outlined,
+                          size: 16, color: badgeAccent),
                       const SizedBox(width: 4),
-                      Text('$credits',
-                          style: const TextStyle(
-                            color: AppColors.warning,
+                      Text('$badgeCount',
+                          style: TextStyle(
+                            color: badgeAccent,
                             fontWeight: FontWeight.w600,
                           )),
                     ],
