@@ -121,7 +121,10 @@ void main() {
       // returns null, and the gate then reported "Unable to apply the Free
       // watermark" - so reading a label simply did not work on the Free tier.
       expect(EditOp.readLabel.canWatermark, isFalse);
-      expect(EditOp.searchableExport.canWatermark, isFalse);
+      // A searchable export is still a picture: it carries its words in the
+      // file, so branding it is possible and the gate re-embeds the text
+      // afterwards. Only the pure-text read result cannot be branded.
+      expect(EditOp.searchableExport.canWatermark, isTrue);
       expect(EditOp.removeBg.canWatermark, isTrue);
     });
 
