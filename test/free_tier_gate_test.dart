@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:productchat_studio/core/constants.dart';
 import 'package:productchat_studio/models/edit_request.dart';
+import 'package:productchat_studio/services/ai_service.dart';
 import 'package:productchat_studio/services/billing_service.dart';
 import 'package:productchat_studio/services/free_quota_service.dart';
 import 'package:productchat_studio/services/free_watermark_service.dart';
