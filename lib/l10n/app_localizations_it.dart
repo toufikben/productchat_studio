@@ -1483,7 +1483,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Se avvii uno storno (contestazione) presso la tua banca:\n• il tuo accesso Pro sarà sospeso immediatamente\n• il tuo account sarà segnalato\n• i crediti residui potrebbero essere annullati\n• sarà necessario un nuovo acquisto per ripristinare l’accesso\n\nTi invitiamo a contattarci prima a support@productchat.app';
+      'Se avvii uno storno (contestazione) presso la tua banca:\n• il tuo accesso Pro sarà sospeso immediatamente\n• il tuo account sarà segnalato\n• i crediti residui potrebbero essere annullati\n• sarà necessario un nuovo acquisto per ripristinare l’accesso\n\nTi invitiamo a contattarci prima a www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Prova gratuita';
@@ -1497,7 +1497,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Per richieste di rimborso:\nEmail: refunds@productchat.app\nTempo di risposta: entro 48 ore\n\nIncludi:\n• il tuo ID ordine\n• il motivo del rimborso\n• screenshot se applicabile';
+      'Per richieste di rimborso:\nEmail: www.toufik.bendjeddah@gmail.com\nTempo di risposta: entro 48 ore\n\nIncludi:\n• il tuo ID ordine\n• il motivo del rimborso\n• screenshot se applicabile';
 
   @override
   String get onboardTitle => 'Per iniziare';
@@ -1519,9 +1519,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Sito web';
-
-  @override
   String get aboutContact => 'Contatti';
 
   @override
@@ -1529,9 +1526,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Termini di servizio';
-
-  @override
-  String get aboutOpenSource => 'Open source';
 
   @override
   String get aboutModelLicenses => 'Licenze dei modelli';
@@ -2018,6 +2012,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'Apri l’informativa sulla privacy pubblica';
+  @override
+  String get legalOpenTerms =>
+      'Apri i termini d\'uso completi';
+
 
   @override
   String get updateTitle => 'Controlla aggiornamenti';

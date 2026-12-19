@@ -1484,7 +1484,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Si inicias un contracargo (disputa) con tu banco:\n• Tu acceso a Pro se suspenderá de inmediato\n• Tu cuenta quedará marcada\n• Los créditos restantes pueden perderse\n• Será necesario volver a comprar para restaurar el acceso\n\nTe recomendamos contactarnos primero en support@productchat.app';
+      'Si inicias un contracargo (disputa) con tu banco:\n• Tu acceso a Pro se suspenderá de inmediato\n• Tu cuenta quedará marcada\n• Los créditos restantes pueden perderse\n• Será necesario volver a comprar para restaurar el acceso\n\nTe recomendamos contactarnos primero en www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Prueba gratuita';
@@ -1498,7 +1498,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Para solicitudes de reembolso:\nCorreo: refunds@productchat.app\nTiempo de respuesta: dentro de 48 horas\n\nIncluye:\n• Tu ID de pedido\n• Motivo del reembolso\n• Capturas de pantalla si aplica';
+      'Para solicitudes de reembolso:\nCorreo: www.toufik.bendjeddah@gmail.com\nTiempo de respuesta: dentro de 48 horas\n\nIncluye:\n• Tu ID de pedido\n• Motivo del reembolso\n• Capturas de pantalla si aplica';
 
   @override
   String get onboardTitle => 'Primeros pasos';
@@ -1520,9 +1520,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Sitio web';
-
-  @override
   String get aboutContact => 'Contacto';
 
   @override
@@ -1530,9 +1527,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Términos del servicio';
-
-  @override
-  String get aboutOpenSource => 'Código abierto';
 
   @override
   String get aboutModelLicenses => 'Licencias de modelos';
@@ -2019,6 +2013,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'Abrir la política de privacidad pública';
+
+  @override
+  String get legalOpenTerms => 'Abrir los términos de uso completos';
 
   @override
   String get updateTitle => 'Buscar actualizaciones';

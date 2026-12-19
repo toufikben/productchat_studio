@@ -1470,7 +1470,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'إذا بدأت إجراء ردّ مبلغ (نزاع) مع بنكك:\n• سيُعلَّق وصولك إلى برو فوراً\n• ستُعلَّم حسابك\n• قد تُصادَر أي نقاط متبقية\n• ستُطلب إعادة الشراء لاستعادة الوصول\n\nنشجّعك على التواصل معنا أولاً عبر support@productchat.app';
+      'إذا بدأت إجراء ردّ مبلغ (نزاع) مع بنكك:\n• سيُعلَّق وصولك إلى برو فوراً\n• ستُعلَّم حسابك\n• قد تُصادَر أي نقاط متبقية\n• ستُطلب إعادة الشراء لاستعادة الوصول\n\nنشجّعك على التواصل معنا أولاً عبر www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. التجربة المجانية';
@@ -1484,7 +1484,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'لطلبات الاسترداد:\nالبريد: refunds@productchat.app\nمدة الرد: خلال 48 ساعة\n\nيرجى إرفاق:\n• رقم طلبك\n• سبب الاسترداد\n• لقطات شاشة إن وُجدت';
+      'لطلبات الاسترداد:\nالبريد: www.toufik.bendjeddah@gmail.com\nمدة الرد: خلال 48 ساعة\n\nيرجى إرفاق:\n• رقم طلبك\n• سبب الاسترداد\n• لقطات شاشة إن وُجدت';
 
   @override
   String get onboardTitle => 'البداية';
@@ -1505,9 +1505,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'الموقع';
-
-  @override
   String get aboutContact => 'التواصل';
 
   @override
@@ -1515,9 +1512,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aboutTerms => 'شروط الخدمة';
-
-  @override
-  String get aboutOpenSource => 'المصدر المفتوح';
 
   @override
   String get aboutModelLicenses => 'تراخيص النماذج';
@@ -1987,6 +1981,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'افتح سياسة الخصوصية العامة';
+
+  @override
+  String get legalOpenTerms => 'فتح شروط الاستخدام الكاملة';
 
   @override
   String get updateTitle => 'التحقق من التحديثات';

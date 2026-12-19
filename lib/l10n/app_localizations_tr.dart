@@ -1474,7 +1474,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Bankanızda ters ibraz (itiraz) başlatırsanız:\n• Pro erişiminiz derhal askıya alınır\n• Hesabınız işaretlenir\n• Kalan krediler geçersiz sayılabilir\n• Erişimi geri kazanmak için yeniden satın alma gerekir\n\nÖnce support@productchat.app adresinden bize ulaşmanızı öneririz';
+      'Bankanızda ters ibraz (itiraz) başlatırsanız:\n• Pro erişiminiz derhal askıya alınır\n• Hesabınız işaretlenir\n• Kalan krediler geçersiz sayılabilir\n• Erişimi geri kazanmak için yeniden satın alma gerekir\n\nÖnce www.toufik.bendjeddah@gmail.com adresinden bize ulaşmanızı öneririz';
 
   @override
   String get refundS6Title => '6. Ücretsiz Deneme';
@@ -1488,7 +1488,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'İade talepleri için:\nE-posta: refunds@productchat.app\nYanıt süresi: 48 saat içinde\n\nLütfen ekleyin:\n• Sipariş kimliğiniz\n• İade nedeni\n• Varsa ekran görüntüleri';
+      'İade talepleri için:\nE-posta: www.toufik.bendjeddah@gmail.com\nYanıt süresi: 48 saat içinde\n\nLütfen ekleyin:\n• Sipariş kimliğiniz\n• İade nedeni\n• Varsa ekran görüntüleri';
 
   @override
   String get onboardTitle => 'Başlarken';
@@ -1510,9 +1510,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Web sitesi';
-
-  @override
   String get aboutContact => 'İletişim';
 
   @override
@@ -1520,9 +1517,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Hizmet Şartları';
-
-  @override
-  String get aboutOpenSource => 'Açık Kaynak';
 
   @override
   String get aboutModelLicenses => 'Model Lisansları';
@@ -2010,6 +2004,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'Genel gizlilik politikasını aç';
+  @override
+  String get legalOpenTerms =>
+      'Kullanım koşullarının tamamını aç';
+
 
   @override
   String get updateTitle => 'Güncellemeleri Denetle';

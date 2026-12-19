@@ -1446,7 +1446,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      '은행에 지불 거절(이의 제기)을 신청하면:\n• Pro 접근이 즉시 정지됩니다\n• 계정에 플래그가 지정됩니다\n• 남은 크레딧이 소멸될 수 있습니다\n• 접근을 복원하려면 다시 구매해야 합니다\n\n먼저 support@productchat.app으로 문의해 주시기 바랍니다';
+      '은행에 지불 거절(이의 제기)을 신청하면:\n• Pro 접근이 즉시 정지됩니다\n• 계정에 플래그가 지정됩니다\n• 남은 크레딧이 소멸될 수 있습니다\n• 접근을 복원하려면 다시 구매해야 합니다\n\n먼저 www.toufik.bendjeddah@gmail.com으로 문의해 주시기 바랍니다';
 
   @override
   String get refundS6Title => '6. 무료 체험';
@@ -1460,7 +1460,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      '환불 요청:\n이메일: refunds@productchat.app\n응답 시간: 48시간 이내\n\n다음을 포함해 주세요:\n• 주문 ID\n• 환불 사유\n• 해당되는 경우 스크린샷';
+      '환불 요청:\n이메일: www.toufik.bendjeddah@gmail.com\n응답 시간: 48시간 이내\n\n다음을 포함해 주세요:\n• 주문 ID\n• 환불 사유\n• 해당되는 경우 스크린샷';
 
   @override
   String get onboardTitle => '시작하기';
@@ -1481,9 +1481,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => '웹사이트';
-
-  @override
   String get aboutContact => '문의';
 
   @override
@@ -1491,9 +1488,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aboutTerms => '서비스 약관';
-
-  @override
-  String get aboutOpenSource => '오픈 소스';
 
   @override
   String get aboutModelLicenses => '모델 라이선스';
@@ -1954,6 +1948,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => '공개 개인정보 처리방침 열기';
+  @override
+  String get legalOpenTerms =>
+      '전체 이용약관 열기';
+
 
   @override
   String get updateTitle => '업데이트 확인';

@@ -1474,7 +1474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at support@productchat.app';
+      'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Free Trial';
@@ -1488,7 +1488,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable';
+      'For refund requests:\nEmail: www.toufik.bendjeddah@gmail.com\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable';
 
   @override
   String get onboardTitle => 'Getting started';
@@ -1509,9 +1509,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Website';
-
-  @override
   String get aboutContact => 'Contact';
 
   @override
@@ -1519,9 +1516,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Terms of Service';
-
-  @override
-  String get aboutOpenSource => 'Open Source';
 
   @override
   String get aboutModelLicenses => 'Model Licenses';
@@ -2007,6 +2001,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'Open public privacy policy';
+
+  @override
+  String get legalOpenTerms => 'Open full terms of use';
 
   @override
   String get updateTitle => 'Check for Updates';

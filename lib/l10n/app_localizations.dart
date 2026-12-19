@@ -2939,12 +2939,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'v{version} ({build})'**
   String aboutVersion(String version, String build);
-
-  /// No description provided for @aboutWebsite.
-  ///
-  /// In en, this message translates to:
-  /// **'Website'**
-  String get aboutWebsite;
+
 
   /// No description provided for @aboutContact.
   ///
@@ -2963,12 +2958,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms of Service'**
   String get aboutTerms;
-
-  /// No description provided for @aboutOpenSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Source'**
-  String get aboutOpenSource;
+
 
   /// No description provided for @aboutModelLicenses.
   ///
@@ -3845,6 +3835,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open public privacy policy'**
   String get legalOpenPolicy;
+
+  /// No description provided for @legalOpenTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Open full terms of use'**
+  String get legalOpenTerms;
 
   /// No description provided for @updateTitle.
   ///

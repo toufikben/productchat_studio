@@ -1443,7 +1443,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      '如果你向银行发起拒付（争议）：\n• 你的 Pro 访问权限将立即暂停\n• 你的账户将被标记\n• 剩余积分可能被作废\n• 需要重新购买才能恢复访问\n\n我们建议你先通过 support@productchat.app 联系我们';
+      '如果你向银行发起拒付（争议）：\n• 你的 Pro 访问权限将立即暂停\n• 你的账户将被标记\n• 剩余积分可能被作废\n• 需要重新购买才能恢复访问\n\n我们建议你先通过 www.toufik.bendjeddah@gmail.com 联系我们';
 
   @override
   String get refundS6Title => '6. 免费试用';
@@ -1457,7 +1457,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      '退款申请：\n邮箱：refunds@productchat.app\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图';
+      '退款申请：\n邮箱：www.toufik.bendjeddah@gmail.com\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图';
 
   @override
   String get onboardTitle => '开始使用';
@@ -1477,9 +1477,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => '网站';
-
-  @override
   String get aboutContact => '联系方式';
 
   @override
@@ -1487,9 +1484,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aboutTerms => '服务条款';
-
-  @override
-  String get aboutOpenSource => '开源';
 
   @override
   String get aboutModelLicenses => '模型许可';
@@ -1947,6 +1941,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => '打开公开隐私政策';
+  @override
+  String get legalOpenTerms =>
+      '打开完整使用条款';
+
 
   @override
   String get updateTitle => '检查更新';

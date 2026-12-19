@@ -1496,7 +1496,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Si vous engagez une contestation (litige) auprès de votre banque :\n• votre accès Pro sera immédiatement suspendu\n• votre compte sera signalé\n• les crédits restants pourront être perdus\n• un nouvel achat sera nécessaire pour rétablir l’accès\n\nNous vous invitons à nous contacter d’abord à support@productchat.app';
+      'Si vous engagez une contestation (litige) auprès de votre banque :\n• votre accès Pro sera immédiatement suspendu\n• votre compte sera signalé\n• les crédits restants pourront être perdus\n• un nouvel achat sera nécessaire pour rétablir l’accès\n\nNous vous invitons à nous contacter d’abord à www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Essai gratuit';
@@ -1510,7 +1510,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Pour les demandes de remboursement :\nE-mail : refunds@productchat.app\nDélai de réponse : sous 48 heures\n\nMerci d’indiquer :\n• votre numéro de commande\n• le motif du remboursement\n• des captures d’écran le cas échéant';
+      'Pour les demandes de remboursement :\nE-mail : www.toufik.bendjeddah@gmail.com\nDélai de réponse : sous 48 heures\n\nMerci d’indiquer :\n• votre numéro de commande\n• le motif du remboursement\n• des captures d’écran le cas échéant';
 
   @override
   String get onboardTitle => 'Premiers pas';
@@ -1532,9 +1532,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Site web';
-
-  @override
   String get aboutContact => 'Contact';
 
   @override
@@ -1542,9 +1539,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Conditions d’utilisation';
-
-  @override
-  String get aboutOpenSource => 'Open source';
 
   @override
   String get aboutModelLicenses => 'Licences des modèles';
@@ -2034,6 +2028,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get legalOpenPolicy =>
       'Ouvrir la politique de confidentialité publique';
+  @override
+  String get legalOpenTerms =>
+      'Ouvrir les conditions d\'utilisation complètes';
+
 
   @override
   String get updateTitle => 'Rechercher des mises à jour';

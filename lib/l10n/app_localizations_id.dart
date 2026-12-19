@@ -1473,7 +1473,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Jika Anda mengajukan chargeback (sengketa) ke bank:\n• Akses Pro Anda langsung ditangguhkan\n• Akun Anda akan ditandai\n• Sisa kredit dapat hangus\n• Pembelian ulang diperlukan untuk memulihkan akses\n\nKami sarankan menghubungi kami dulu di support@productchat.app';
+      'Jika Anda mengajukan chargeback (sengketa) ke bank:\n• Akses Pro Anda langsung ditangguhkan\n• Akun Anda akan ditandai\n• Sisa kredit dapat hangus\n• Pembelian ulang diperlukan untuk memulihkan akses\n\nKami sarankan menghubungi kami dulu di www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Uji Coba Gratis';
@@ -1487,7 +1487,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Untuk permintaan pengembalian dana:\nEmail: refunds@productchat.app\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada';
+      'Untuk permintaan pengembalian dana:\nEmail: www.toufik.bendjeddah@gmail.com\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada';
 
   @override
   String get onboardTitle => 'Memulai';
@@ -1508,9 +1508,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Situs web';
-
-  @override
   String get aboutContact => 'Kontak';
 
   @override
@@ -1518,9 +1515,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Ketentuan Layanan';
-
-  @override
-  String get aboutOpenSource => 'Sumber Terbuka';
 
   @override
   String get aboutModelLicenses => 'Lisensi Model';
@@ -2005,6 +1999,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'Buka kebijakan privasi publik';
+  @override
+  String get legalOpenTerms =>
+      'Buka ketentuan penggunaan lengkap';
+
 
   @override
   String get updateTitle => 'Periksa Pembaruan';

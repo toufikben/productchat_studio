@@ -1476,7 +1476,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Если вы инициируете возвратный платёж (спор) в своём банке:\n• Доступ к Pro будет немедленно приостановлен\n• Ваша учётная запись будет помечена\n• Оставшиеся кредиты могут быть аннулированы\n• Для восстановления доступа потребуется повторная покупка\n\nРекомендуем сначала связаться с нами: support@productchat.app';
+      'Если вы инициируете возвратный платёж (спор) в своём банке:\n• Доступ к Pro будет немедленно приостановлен\n• Ваша учётная запись будет помечена\n• Оставшиеся кредиты могут быть аннулированы\n• Для восстановления доступа потребуется повторная покупка\n\nРекомендуем сначала связаться с нами: www.toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Пробный период';
@@ -1490,7 +1490,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Запросы на возврат:\nЭл. почта: refunds@productchat.app\nВремя ответа: в течение 48 часов\n\nУкажите:\n• Номер заказа\n• Причину возврата\n• Скриншоты, если есть';
+      'Запросы на возврат:\nЭл. почта: www.toufik.bendjeddah@gmail.com\nВремя ответа: в течение 48 часов\n\nУкажите:\n• Номер заказа\n• Причину возврата\n• Скриншоты, если есть';
 
   @override
   String get onboardTitle => 'Начало работы';
@@ -1512,9 +1512,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get aboutWebsite => 'Сайт';
-
-  @override
   String get aboutContact => 'Контакты';
 
   @override
@@ -1522,9 +1519,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutTerms => 'Условия использования';
-
-  @override
-  String get aboutOpenSource => 'Открытый код';
 
   @override
   String get aboutModelLicenses => 'Лицензии моделей';
@@ -2010,6 +2004,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get legalOpenPolicy => 'Открыть публичную политику конфиденциальности';
+  @override
+  String get legalOpenTerms =>
+      'Открыть полные условия использования';
+
 
   @override
   String get updateTitle => 'Проверить обновления';
