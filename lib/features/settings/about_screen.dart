@@ -43,26 +43,19 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 32),
-          _tile(context, Icons.language, t?.aboutWebsite ?? 'Website',
-              'productchat.app', 'https://productchat.app'),
-          _tile(context, Icons.email, t?.aboutContact ?? 'Contact',
-              'support@productchat.app', 'mailto:support@productchat.app'),
+          // Every target here is a page we publish. The previous version pointed
+          // Website/Privacy/Terms at `productchat.app`, which does not resolve,
+          // and Open Source / Model Licenses at the source repository, which is
+          // about to be private - those two would have 404'd for every user.
           _tile(context, Icons.privacy_tip, t?.aboutPrivacy ?? 'Privacy Policy',
-              t?.aboutView ?? 'View', 'https://productchat.app/privacy'),
+              t?.aboutView ?? 'View', AppConstants.privacyPolicyUrl),
           _tile(context, Icons.gavel, t?.aboutTerms ?? 'Terms of Service',
-              t?.aboutView ?? 'View', 'https://productchat.app/terms'),
-          _tile(
-              context,
-              Icons.code,
-              t?.aboutOpenSource ?? 'Open Source',
-              'github.com/Toufikben/productchat_studio',
-              'https://github.com/Toufikben/productchat_studio'),
-          _tile(
-              context,
-              Icons.gavel,
-              t?.aboutModelLicenses ?? 'Model Licenses',
-              'MIT, Apache 2.0, BSD-3',
-              'https://github.com/toufikben/productchat_studio/blob/main/docs/MODEL_LICENSES.md'),
+              t?.aboutView ?? 'View', AppConstants.termsOfServiceUrl),
+          _tile(context, Icons.article, t?.aboutModelLicenses ?? 'Model Licenses',
+              'MIT, Apache 2.0, BSD-3', AppConstants.modelLicensesUrl),
+          _tile(context, Icons.email, t?.aboutContact ?? 'Contact',
+              AppConstants.supportEmail,
+              'mailto:${AppConstants.supportEmail}'),
           const SizedBox(height: 24),
           Center(
             child: Text(

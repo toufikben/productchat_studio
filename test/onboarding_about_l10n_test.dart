@@ -62,11 +62,9 @@ void main() {
         'obPrivB4',
         'obPrivReadFull',
         'aboutVersion',
-        'aboutWebsite',
         'aboutContact',
         'aboutPrivacy',
         'aboutTerms',
-        'aboutOpenSource',
         'aboutModelLicenses',
         'aboutView',
         'aboutMadeWith',
@@ -120,11 +118,10 @@ void main() {
         'aboutModelLicenses',
         'aboutView',
         'aboutMadeWith',
+        'legalOpenTerms',
       ];
       const loanwords = [
-        'aboutWebsite',
         'aboutContact',
-        'aboutOpenSource',
         'aboutVersion',
       ];
 

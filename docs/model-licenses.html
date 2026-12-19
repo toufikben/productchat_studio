@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProductChat Studio Model Licenses</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 860px; margin: 0 auto; padding: 32px 20px; font: 16px/1.6 system-ui, sans-serif; }
+    h1, h2 { line-height: 1.2; }
+    .updated { opacity: .75; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; font-size: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.35); vertical-align: top; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="licenses.html">Model Licenses</a>
+    </nav>
+    <h1>Model Licenses &mdash; ProductChat Studio</h1>
+    <p class="updated"><strong>Effective date:</strong> December 19, 2026</p>
+    <p>The application runs open-source machine-learning models on your device. Each model is downloaded on demand and stays under its own licence. The list below names every model the application can download, its origin, and its licence.</p>
+
+    <h2>Background removal, cut-out and matting</h2>
+    <table>
+      <tr><th>Model</th><th>Source</th><th>Licence</th></tr>
+      <tr><td>MODNet</td><td><a href="https://github.com/ZHKKKe/MODNet">ZHKKKe/MODNet</a></td><td>Apache 2.0 / CC BY-NC 4.0 (weights)</td></tr>
+      <tr><td>U-2-Net (small)</td><td><a href="https://github.com/xuebinqin/U-2-Net">xuebinqin/U-2-Net</a></td><td>Apache 2.0</td></tr>
+      <tr><td>BiRefNet</td><td><a href="https://github.com/ZhengPeng7/BiRefNet">ZhengPeng7/BiRefNet</a></td><td>MIT</td></tr>
+      <tr><td>MI-GAN</td><td><a href="https://github.com/Picsart-AI-Research/MI-GAN">Picsart-AI-Research/MI-GAN</a></td><td>MIT</td></tr>
+      <tr><td>MagicTouch</td><td><a href="https://github.com/magic-research/MagicTouch">magic-research/MagicTouch</a></td><td>Apache 2.0</td></tr>
+    </table>
+
+    <h2>Restoration and enhancement</h2>
+    <table>
+      <tr><th>Model</th><th>Source</th><th>Licence</th></tr>
+      <tr><td>NAFNet (deblur)</td><td><a href="https://github.com/megvii-research/NAFNet">megvii-research/NAFNet</a></td><td>MIT</td></tr>
+      <tr><td>Real-ESRGAN (x4)</td><td><a href="https://github.com/xinntao/Real-ESRGAN">xinntao/Real-ESRGAN</a></td><td>BSD-3-Clause</td></tr>
+      <tr><td>EDSR</td><td><a href="https://github.com/sanghyun-son/EDSR-PyTorch">sanghyun-son/EDSR-PyTorch</a></td><td>Apache 2.0</td></tr>
+      <tr><td>CPGA (low light)</td><td><a href="https://github.com/onpix/LLIE-toolbox">onpix/LLIE-toolbox</a></td><td>Apache 2.0</td></tr>
+      <tr><td>LaMa (inpainting)</td><td><a href="https://github.com/advimman/lama">advimman/lama</a></td><td>Apache 2.0</td></tr>
+    </table>
+
+    <h2>Detection and measurement</h2>
+    <table>
+      <tr><th>Model</th><th>Source</th><th>Licence</th></tr>
+      <tr><td>YuNet (face detection)</td><td><a href="https://github.com/opencv/opencv_zoo">opencv/opencv_zoo</a></td><td>MIT</td></tr>
+      <tr><td>Selfie multiclass segmentation</td><td><a href="https://github.com/tensorflow/examples">tensorflow/examples</a></td><td>Apache 2.0</td></tr>
+      <tr><td>MLSD (lines, straighten)</td><td><a href="https://github.com/navervision/mlsd">navervision/mlsd</a></td><td>Apache 2.0</td></tr>
+      <tr><td>Depth Anything</td><td><a href="https://github.com/LiheYoung/Depth-Anything">LiheYoung/Depth-Anything</a></td><td>Apache 2.0</td></tr>
+      <tr><td>NIMA (aesthetic, technical)</td><td><a href="https://github.com/idealo/image-quality-assessment">idealo/image-quality-assessment</a></td><td>Apache 2.0</td></tr>
+      <tr><td>OCR detection + recognition</td><td><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddlePaddle/PaddleOCR</a></td><td>Apache 2.0</td></tr>
+    </table>
+
+    <h2>Runtime and libraries</h2>
+    <p>On-device inference uses ONNX Runtime (MIT). The application itself and its own Kotlin/Dart code are proprietary.</p>
+
+    <h2>Attribution</h2>
+    <p>Model authors are credited above and in the application&rsquo;s open-source licence page. Weights are redistributed unmodified except for format conversion (ONNX / FP16) where required for on-device inference.</p>
+
+    <h2>Contact</h2>
+    <p>Licence questions: <a href="mailto:www.toufik.bendjeddah@gmail.com">www.toufik.bendjeddah@gmail.com</a></p>
+  </main>
+</body>
+</html>

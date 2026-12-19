@@ -1,7 +1,47 @@
 class AppConstants {
   static const appName = 'ProductChat Studio';
-  static const appVersion = '1.0.2';
-  static const buildNumber = 3;
+
+  /// Version shown in About and Developer.
+  ///
+  /// These used to be hand-maintained (`1.0.2` / `3`) while `pubspec.yaml` said
+  /// `1.0.5+6`, so a user running the released build was told they were on
+  /// 1.0.2. They must be bumped together with `pubspec.yaml`; CI asserts it.
+  static const appVersion = '1.0.5';
+  static const buildNumber = 6;
+
+  /// The public policy page.
+  ///
+  /// One URL, referenced by the onboarding privacy page, the legal screen and
+  /// the About screen. It must be the same URL that is saved in Play Console ->
+  /// Store settings -> App content -> Privacy policy: Play reviewers follow the
+  /// one on the listing, and a user who taps the one in the app has to land on
+  /// the same document.
+  static const privacyPolicyUrl =
+      'https://toufikben.github.io/productchat-policy/';
+
+  /// Terms of use. Served from the same static site as the policy.
+  static const termsOfServiceUrl =
+      'https://toufikben.github.io/productchat-policy/terms.html';
+
+  /// Model attribution page. Same static site as the policies.
+  static const modelLicensesUrl =
+      'https://toufikben.github.io/productchat-policy/licenses.html';
+
+  /// Support mailbox.
+  ///
+  /// Deliberately NOT at `productchat.app`: that domain does not resolve (NXDOMAIN
+  /// on A, MX and NS), so both the site link and this address bounced. Support
+  /// goes to the developer account address that Play Console publishes, which is
+  /// a mailbox that exists.
+  static const supportEmail = 'www.toufik.bendjeddah@gmail.com';
+
+  /// Where the referral share sheet points.
+  ///
+  /// A real page, not a bare query string: the invite code is validated on the
+  /// device (there is no server), so the link only has to show the code and the
+  /// steps to redeem it. `?code=` is read by the page and rendered.
+  static const referralInviteBase =
+      'https://toufikben.github.io/productchat-policy/invite.html';
 
   /// Development bypass for billing and the monthly quota.
   ///

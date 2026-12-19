@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/constants.dart';
 import '../../l10n/app_localizations.dart';
 
-const _privacyPolicyUrl =
-    'https://raw.githubusercontent.com/toufikben/productchat_studio/main/docs/privacy-policy.html';
+/// One policy site, one URL. This used to be a `raw.githubusercontent.com` link
+/// into the source repository; that returns 404 for everyone the moment the
+/// repository becomes private, and Play reviewers read this page. The host is
+/// now the same one saved in Play Console.
+const _privacyPolicyUrl = AppConstants.privacyPolicyUrl;
+const _termsOfServiceUrl = AppConstants.termsOfServiceUrl;
 
 class LegalScreen extends StatelessWidget {
   const LegalScreen({super.key});
@@ -32,8 +37,9 @@ class LegalScreen extends StatelessWidget {
                   'Public policy: $_privacyPolicyUrl',
               style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 8),
-          _PrivacyPolicyLink(
-              label: t?.legalOpenPolicy ?? 'Open public privacy policy'),
+          _PolicyLink(
+              label: t?.legalOpenPolicy ?? 'Open public privacy policy',
+              url: _privacyPolicyUrl),
           const SizedBox(height: 24),
           Text(t?.legalTerms ?? 'Terms of Use',
               style:
@@ -44,6 +50,10 @@ class LegalScreen extends StatelessWidget {
                   'results are provided as editing assistance and should be '
                   'reviewed before commercial use. Billing and store terms '
                   'apply when purchases are enabled.'),
+          const SizedBox(height: 8),
+          _PolicyLink(
+              label: t?.legalOpenTerms ?? 'Open full terms of use',
+              url: _termsOfServiceUrl),
           const SizedBox(height: 24),
           Text(t?.legalRetentionTitle ?? 'Data retention',
               style:
@@ -63,14 +73,15 @@ class LegalScreen extends StatelessWidget {
   }
 }
 
-class _PrivacyPolicyLink extends StatelessWidget {
+class _PolicyLink extends StatelessWidget {
   final String label;
-  const _PrivacyPolicyLink({required this.label});
+  final String url;
+  const _PolicyLink({required this.label, required this.url});
 
   @override
   Widget build(BuildContext context) => TextButton.icon(
-        onPressed: () => launchUrl(Uri.parse(_privacyPolicyUrl),
-            mode: LaunchMode.externalApplication),
+        onPressed: () =>
+            launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
         icon: const Icon(Icons.open_in_new),
         label: Text(label),
       );

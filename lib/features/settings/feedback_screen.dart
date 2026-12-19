@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
+import '../../core/constants.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/app_widgets.dart';
@@ -67,12 +68,18 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     showSuccessSnack(
         context, t?.feedbackThanks ?? 'Thank you for your feedback!');
 
-    // Also offer to send via email
-    final emailUri = Uri.parse(
-      'mailto:support@productchat.app?subject=Feedback: ${_labelFor(t, _category)}&body=${Uri.encodeComponent(_messageCtrl.text)}',
+    // Also hand the user a real email path. The previous version built a
+    // `mailto:` to `support@productchat.app` — a domain with no DNS records at
+    // all — and then never launched it, so the branch did nothing except
+    // construct a dead URI.
+    final emailUri = Uri(
+      scheme: 'mailto',
+      path: AppConstants.supportEmail,
+      query: 'subject=${Uri.encodeComponent('Feedback: ${_labelFor(t, _category)}')}'
+          '&body=${Uri.encodeComponent(_messageCtrl.text)}',
     );
     if (await canLaunchUrl(emailUri)) {
-      // Ask user if they want to send via email too
+      await launchUrl(emailUri, mode: LaunchMode.externalApplication);
     }
     if (!mounted) return;
     Navigator.pop(context);

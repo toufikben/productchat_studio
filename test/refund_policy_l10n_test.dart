@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:productchat_studio/core/constants.dart';
 import 'package:productchat_studio/features/billing/refund_policy_screen.dart';
 import 'package:productchat_studio/l10n/app_localizations.dart';
 import 'package:productchat_studio/l10n/app_localizations_ar.dart';
@@ -98,13 +99,15 @@ void main() {
 
     test('the support address survives translation', () {
       // The address is the only actionable detail in the policy; a translator
-      // localising it would make it useless.
+      // localising it would make it useless. Both strings used to advertise
+      // `support@` / `refunds@productchat.app`, a domain with no DNS records at
+      // all, so every refund question bounced.
       for (final locale in locales) {
         expect(arb(locale)['refundS7Body'].toString(),
-            contains('refunds@productchat.app'),
+            contains(AppConstants.supportEmail),
             reason: 'app_$locale.arb mangled the refunds address');
         expect(arb(locale)['refundS5Body'].toString(),
-            contains('support@productchat.app'),
+            contains(AppConstants.supportEmail),
             reason: 'app_$locale.arb mangled the support address');
       }
     });

@@ -18,7 +18,11 @@
             <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
-            <intent-filter android:autoVerify="true"><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" android:host="productchat.app" android:pathPrefix="/chat" /><data android:scheme="https" android:host="productchat.app" android:pathPrefix="/recipes" /><data android:scheme="https" android:host="productchat.app" android:pathPrefix="/invite" /><data android:scheme="https" android:host="productchat.app" android:pathPrefix="/paywall" /></intent-filter>
+            <!-- No https app-links filter: it pointed at productchat.app, a host
+                 with no DNS records and no /.well-known/assetlinks.json, and no
+                 handler in lib/ ever read the URI, so the filter only advertised
+                 a capability the app does not have. Re-add it together with a
+                 link handler and a verified assetlinks.json, not before. -->
             <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="productchat" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="image/*" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.SEND_MULTIPLE" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="image/*" /></intent-filter>

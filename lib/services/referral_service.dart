@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../core/constants.dart';
 import 'billing_service.dart';
 
 class ReferralResult {
@@ -59,5 +60,11 @@ class ReferralService {
 
   static int getTotalRewards() => getReferralCount() * _rewardPerReferral;
 
-  static String inviteLink() => 'https://productchat.app/invite?code=${getMyCode()}';
+  /// A page that actually renders the code.
+  ///
+  /// This used to point at `productchat.app`, a domain that does not resolve, so
+  /// every share produced a dead link. The page is static and the code is
+  /// redeemed on the recipient's device, so nothing server-side is involved.
+  static String inviteLink() =>
+      '${AppConstants.referralInviteBase}?code=${getMyCode()}';
 }
