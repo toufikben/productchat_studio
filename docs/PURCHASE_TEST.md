@@ -2,6 +2,10 @@
 
 > **الحالة الحية (19 ديسمبر 2026):** الإصدار **1.0.6 (versionCode 7)** متاح
 > للمختبِرين الداخليين على `com.productchat.aiphotostudio`.
+> - **1.0.7 (versionCode 8)** مبني ولم يُرفع بعد: يحمل إصلاح رسالة الفشل في
+>   المحرر (`76a1e4c`). قبل الإصلاح كان `copyWith(error:)` يُكتب ثم يُمحى في
+>   `finally`، فكان أي فشل يظهر كتجمّد صامت بلا سبب. هذا هو ما يجعل «لماذا لم
+>   يعمل removeBg؟» مرئياً على الجهاز بدل تخمينه من السجلات.
 > - رابط الانضمام: https://play.google.com/apps/internaltest/4701618017630635666
 > - قائمة المختبِرين المختارة: `toufik155@gmail.com` (تضم
 >   `toufik.bendjeddah@gmail.com` و`dbdz200@gmail.com` و`yamada15@gmail.com`).
@@ -32,6 +36,8 @@
 | التحقق من بصمة الشهادة قبل البناء | ✅ خطوة `Verify release signing identity` |
 | حزم رموز إزالة التشويش للتحليلات | ✅ `android-symbols` |
 | رفع إلى مسار داخلي | ✅ `play-internal.yml` نجح (Run 50464369596) — **1.0.6+7** على internal، edit `10547374491514213760` |
+| إصلاح عرض رسالة الفشل في المحرر | ✅ مُدمج (`76a1e4c`)، مغطّى بـ`test/editor_state_error_test.dart`، ومنتظراً في **1.0.7+8** |
+| التحقق من الطبقة المجانية الحقيقية في CI | ✅ مجموعة `free` تبني `DEV_UNLIMITED=false` وتؤكد علامة مائية + خصم رصيد (Run 50499845928) |
 | حساب خدمة للنشر | ✅ `productchat-publisher@github-actions-503320.iam.gserviceaccount.com` ومضاف في Play Console، والمفتاح في سر `PLAY_SERVICE_ACCOUNT_JSON` |
 | إنشاء منتجات الفوترة داخل Play Console | ✅ الستة موجودة ونشطة، والأسعار صُحّحت عبر API |
 | الشراء الفعلي واختبار الاستحقاق | ⛔ يدوي (هذا الملف) |

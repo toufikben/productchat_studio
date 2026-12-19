@@ -74,6 +74,18 @@ jobs:
       - name: Generate localizations
         run: flutter gen-l10n
 
+      # An upload spends a versionCode permanently, and a versionCode cannot be
+      # reused even if the release is deleted afterwards. Until now this
+      # workflow went straight from `pub get` to `flutter build appbundle`, so a
+      # broken build could reach the track without any test having run - the
+      # matrix workflow would catch it minutes later, by which point the number
+      # was already spent. Fail here instead, where nothing has been spent yet.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Test
+        run: flutter test
+
       - name: Decode upload keystore
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode \
