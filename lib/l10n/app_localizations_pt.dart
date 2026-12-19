@@ -1480,7 +1480,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Se você abrir um estorno (contestação) no seu banco:\n• Seu acesso Pro será suspenso imediatamente\n• Sua conta será sinalizada\n• Os créditos restantes podem ser perdidos\n• Será necessário comprar novamente para restaurar o acesso\n\nRecomendamos falar conosco primeiro em www.toufik.bendjeddah@gmail.com';
+      'Se você abrir um estorno (contestação) no seu banco:\n• Seu acesso Pro será suspenso imediatamente\n• Sua conta será sinalizada\n• Os créditos restantes podem ser perdidos\n• Será necessário comprar novamente para restaurar o acesso\n\nRecomendamos falar conosco primeiro em toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Teste grátis';
@@ -1494,7 +1494,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Para pedidos de reembolso:\nE-mail: www.toufik.bendjeddah@gmail.com\nPrazo de resposta: em até 48 horas\n\nInclua:\n• Seu ID de pedido\n• Motivo do reembolso\n• Capturas de tela, se aplicável';
+      'Para pedidos de reembolso:\nE-mail: toufik.bendjeddah@gmail.com\nPrazo de resposta: em até 48 horas\n\nInclua:\n• Seu ID de pedido\n• Motivo do reembolso\n• Capturas de tela, se aplicável';
 
   @override
   String get onboardTitle => 'Primeiros passos';

@@ -1496,7 +1496,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Si vous engagez une contestation (litige) auprès de votre banque :\n• votre accès Pro sera immédiatement suspendu\n• votre compte sera signalé\n• les crédits restants pourront être perdus\n• un nouvel achat sera nécessaire pour rétablir l’accès\n\nNous vous invitons à nous contacter d’abord à www.toufik.bendjeddah@gmail.com';
+      'Si vous engagez une contestation (litige) auprès de votre banque :\n• votre accès Pro sera immédiatement suspendu\n• votre compte sera signalé\n• les crédits restants pourront être perdus\n• un nouvel achat sera nécessaire pour rétablir l’accès\n\nNous vous invitons à nous contacter d’abord à toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Essai gratuit';
@@ -1510,7 +1510,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Pour les demandes de remboursement :\nE-mail : www.toufik.bendjeddah@gmail.com\nDélai de réponse : sous 48 heures\n\nMerci d’indiquer :\n• votre numéro de commande\n• le motif du remboursement\n• des captures d’écran le cas échéant';
+      'Pour les demandes de remboursement :\nE-mail : toufik.bendjeddah@gmail.com\nDélai de réponse : sous 48 heures\n\nMerci d’indiquer :\n• votre numéro de commande\n• le motif du remboursement\n• des captures d’écran le cas échéant';
 
   @override
   String get onboardTitle => 'Premiers pas';

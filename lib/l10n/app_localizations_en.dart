@@ -1474,7 +1474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at www.toufik.bendjeddah@gmail.com';
+      'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Free Trial';
@@ -1488,7 +1488,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'For refund requests:\nEmail: www.toufik.bendjeddah@gmail.com\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable';
+      'For refund requests:\nEmail: toufik.bendjeddah@gmail.com\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable';
 
   @override
   String get onboardTitle => 'Getting started';

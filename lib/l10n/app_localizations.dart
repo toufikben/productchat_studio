@@ -2883,7 +2883,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundS5Body.
   ///
   /// In en, this message translates to:
-  /// **'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at support@productchat.app'**
+  /// **'If you initiate a chargeback (dispute) with your bank:\n• Your Pro access will be suspended immediately\n• Your account will be flagged\n• Any remaining credits may be forfeited\n• Re-purchase will be required to restore access\n\nWe encourage contacting us first at toufik.bendjeddah@gmail.com'**
   String get refundS5Body;
 
   /// No description provided for @refundS6Title.
@@ -2907,7 +2907,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundS7Body.
   ///
   /// In en, this message translates to:
-  /// **'For refund requests:\nEmail: refunds@productchat.app\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable'**
+  /// **'For refund requests:\nEmail: toufik.bendjeddah@gmail.com\nResponse time: within 48 hours\n\nPlease include:\n• Your order ID\n• Reason for the refund\n• Screenshots if applicable'**
   String get refundS7Body;
 
   /// No description provided for @onboardTitle.

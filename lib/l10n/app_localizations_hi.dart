@@ -1472,7 +1472,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'यदि आप अपने बैंक के साथ चार्जबैक (विवाद) शुरू करते हैं:\n• आपकी प्रो पहुँच तुरंत निलंबित हो जाएगी\n• आपका खाता चिह्नित किया जाएगा\n• शेष क्रेडिट ज़ब्त हो सकते हैं\n• पहुँच बहाल करने के लिए दोबारा खरीदना होगा\n\nहम सुझाव देते हैं कि पहले www.toufik.bendjeddah@gmail.com पर संपर्क करें';
+      'यदि आप अपने बैंक के साथ चार्जबैक (विवाद) शुरू करते हैं:\n• आपकी प्रो पहुँच तुरंत निलंबित हो जाएगी\n• आपका खाता चिह्नित किया जाएगा\n• शेष क्रेडिट ज़ब्त हो सकते हैं\n• पहुँच बहाल करने के लिए दोबारा खरीदना होगा\n\nहम सुझाव देते हैं कि पहले toufik.bendjeddah@gmail.com पर संपर्क करें';
 
   @override
   String get refundS6Title => '6. निःशुल्क परीक्षण';
@@ -1486,7 +1486,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'धनवापसी अनुरोध के लिए:\nईमेल: www.toufik.bendjeddah@gmail.com\nउत्तर समय: 48 घंटों के भीतर\n\nकृपया शामिल करें:\n• आपकी ऑर्डर आईडी\n• धनवापसी का कारण\n• यदि लागू हो तो स्क्रीनशॉट';
+      'धनवापसी अनुरोध के लिए:\nईमेल: toufik.bendjeddah@gmail.com\nउत्तर समय: 48 घंटों के भीतर\n\nकृपया शामिल करें:\n• आपकी ऑर्डर आईडी\n• धनवापसी का कारण\n• यदि लागू हो तो स्क्रीनशॉट';
 
   @override
   String get onboardTitle => 'शुरुआत करें';

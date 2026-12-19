@@ -1483,7 +1483,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Se avvii uno storno (contestazione) presso la tua banca:\n• il tuo accesso Pro sarà sospeso immediatamente\n• il tuo account sarà segnalato\n• i crediti residui potrebbero essere annullati\n• sarà necessario un nuovo acquisto per ripristinare l’accesso\n\nTi invitiamo a contattarci prima a www.toufik.bendjeddah@gmail.com';
+      'Se avvii uno storno (contestazione) presso la tua banca:\n• il tuo accesso Pro sarà sospeso immediatamente\n• il tuo account sarà segnalato\n• i crediti residui potrebbero essere annullati\n• sarà necessario un nuovo acquisto per ripristinare l’accesso\n\nTi invitiamo a contattarci prima a toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Prova gratuita';
@@ -1497,7 +1497,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Per richieste di rimborso:\nEmail: www.toufik.bendjeddah@gmail.com\nTempo di risposta: entro 48 ore\n\nIncludi:\n• il tuo ID ordine\n• il motivo del rimborso\n• screenshot se applicabile';
+      'Per richieste di rimborso:\nEmail: toufik.bendjeddah@gmail.com\nTempo di risposta: entro 48 ore\n\nIncludi:\n• il tuo ID ordine\n• il motivo del rimborso\n• screenshot se applicabile';
 
   @override
   String get onboardTitle => 'Per iniziare';

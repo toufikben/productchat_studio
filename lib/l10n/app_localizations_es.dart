@@ -1484,7 +1484,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Si inicias un contracargo (disputa) con tu banco:\n• Tu acceso a Pro se suspenderá de inmediato\n• Tu cuenta quedará marcada\n• Los créditos restantes pueden perderse\n• Será necesario volver a comprar para restaurar el acceso\n\nTe recomendamos contactarnos primero en www.toufik.bendjeddah@gmail.com';
+      'Si inicias un contracargo (disputa) con tu banco:\n• Tu acceso a Pro se suspenderá de inmediato\n• Tu cuenta quedará marcada\n• Los créditos restantes pueden perderse\n• Será necesario volver a comprar para restaurar el acceso\n\nTe recomendamos contactarnos primero en toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Prueba gratuita';
@@ -1498,7 +1498,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Para solicitudes de reembolso:\nCorreo: www.toufik.bendjeddah@gmail.com\nTiempo de respuesta: dentro de 48 horas\n\nIncluye:\n• Tu ID de pedido\n• Motivo del reembolso\n• Capturas de pantalla si aplica';
+      'Para solicitudes de reembolso:\nCorreo: toufik.bendjeddah@gmail.com\nTiempo de respuesta: dentro de 48 horas\n\nIncluye:\n• Tu ID de pedido\n• Motivo del reembolso\n• Capturas de pantalla si aplica';
 
   @override
   String get onboardTitle => 'Primeros pasos';

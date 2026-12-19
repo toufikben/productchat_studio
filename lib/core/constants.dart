@@ -33,7 +33,7 @@ class AppConstants {
   /// on A, MX and NS), so both the site link and this address bounced. Support
   /// goes to the developer account address that Play Console publishes, which is
   /// a mailbox that exists.
-  static const supportEmail = 'www.toufik.bendjeddah@gmail.com';
+  static const supportEmail = 'toufik.bendjeddah@gmail.com';
 
   /// Where the referral share sheet points.
   ///

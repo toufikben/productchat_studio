@@ -1443,7 +1443,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      '如果你向银行发起拒付（争议）：\n• 你的 Pro 访问权限将立即暂停\n• 你的账户将被标记\n• 剩余积分可能被作废\n• 需要重新购买才能恢复访问\n\n我们建议你先通过 www.toufik.bendjeddah@gmail.com 联系我们';
+      '如果你向银行发起拒付（争议）：\n• 你的 Pro 访问权限将立即暂停\n• 你的账户将被标记\n• 剩余积分可能被作废\n• 需要重新购买才能恢复访问\n\n我们建议你先通过 toufik.bendjeddah@gmail.com 联系我们';
 
   @override
   String get refundS6Title => '6. 免费试用';
@@ -1457,7 +1457,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      '退款申请：\n邮箱：www.toufik.bendjeddah@gmail.com\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图';
+      '退款申请：\n邮箱：toufik.bendjeddah@gmail.com\n回复时间：48 小时内\n\n请附上：\n• 你的订单号\n• 退款原因\n• 如适用，请附截图';
 
   @override
   String get onboardTitle => '开始使用';

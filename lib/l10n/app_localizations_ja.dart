@@ -1446,7 +1446,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      '銀行にチャージバック（異議申立て）を行った場合:\n• Pro へのアクセスは直ちに停止されます\n• アカウントにフラグが付きます\n• 残りのクレジットは失効する場合があります\n• アクセスを復元するには再購入が必要です\n\nまず www.toufik.bendjeddah@gmail.com までご連絡ください';
+      '銀行にチャージバック（異議申立て）を行った場合:\n• Pro へのアクセスは直ちに停止されます\n• アカウントにフラグが付きます\n• 残りのクレジットは失効する場合があります\n• アクセスを復元するには再購入が必要です\n\nまず toufik.bendjeddah@gmail.com までご連絡ください';
 
   @override
   String get refundS6Title => '6. 無料トライアル';
@@ -1460,7 +1460,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      '返金のご依頼:\nメール: www.toufik.bendjeddah@gmail.com\n返信時間: 48時間以内\n\n以下をご記載ください:\n• 注文 ID\n• 返金の理由\n• 該当する場合はスクリーンショット';
+      '返金のご依頼:\nメール: toufik.bendjeddah@gmail.com\n返信時間: 48時間以内\n\n以下をご記載ください:\n• 注文 ID\n• 返金の理由\n• 該当する場合はスクリーンショット';
 
   @override
   String get onboardTitle => 'はじめに';

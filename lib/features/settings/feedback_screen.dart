@@ -69,9 +69,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         context, t?.feedbackThanks ?? 'Thank you for your feedback!');
 
     // Also hand the user a real email path. The previous version built a
-    // `mailto:` to `support@productchat.app` — a domain with no DNS records at
-    // all — and then never launched it, so the branch did nothing except
-    // construct a dead URI.
+    // `mailto:` on the old product domain (no DNS records at all) and then
+    // never launched it, so the branch did nothing except construct a dead URI.
     final emailUri = Uri(
       scheme: 'mailto',
       path: AppConstants.supportEmail,

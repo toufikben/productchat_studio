@@ -1475,7 +1475,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'اگر آپ اپنے بینک میں چارج بیک (تنازع) شروع کرتے ہیں:\n• آپ کی پرو رسائی فوراً معطل ہو جائے گی\n• آپ کے اکاؤنٹ پر نشان لگایا جائے گا\n• باقی کریڈٹس ضبط ہو سکتے ہیں\n• رسائی بحال کرنے کے لیے دوبارہ خریداری ضروری ہوگی\n\nہم مشورہ دیتے ہیں کہ پہلے www.toufik.bendjeddah@gmail.com پر رابطہ کریں';
+      'اگر آپ اپنے بینک میں چارج بیک (تنازع) شروع کرتے ہیں:\n• آپ کی پرو رسائی فوراً معطل ہو جائے گی\n• آپ کے اکاؤنٹ پر نشان لگایا جائے گا\n• باقی کریڈٹس ضبط ہو سکتے ہیں\n• رسائی بحال کرنے کے لیے دوبارہ خریداری ضروری ہوگی\n\nہم مشورہ دیتے ہیں کہ پہلے toufik.bendjeddah@gmail.com پر رابطہ کریں';
 
   @override
   String get refundS6Title => '6. مفت آزمائش';
@@ -1489,7 +1489,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'رقم واپسی کی درخواستوں کے لیے:\nای میل: www.toufik.bendjeddah@gmail.com\nجواب کا وقت: 48 گھنٹوں کے اندر\n\nبراہِ کرم شامل کریں:\n• آپ کی آرڈر آئی ڈی\n• رقم واپسی کی وجہ\n• اگر لاگو ہو تو اسکرین شاٹس';
+      'رقم واپسی کی درخواستوں کے لیے:\nای میل: toufik.bendjeddah@gmail.com\nجواب کا وقت: 48 گھنٹوں کے اندر\n\nبراہِ کرم شامل کریں:\n• آپ کی آرڈر آئی ڈی\n• رقم واپسی کی وجہ\n• اگر لاگو ہو تو اسکرین شاٹس';
 
   @override
   String get onboardTitle => 'شروعات';

@@ -1473,7 +1473,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'اگر نزد بانک خود بازگردانی پرداخت (اختلاف) را آغاز کنید:\n• دسترسی پرو شما فوراً تعلیق می‌شود\n• حساب شما علامت‌گذاری می‌شود\n• اعتبار باقی‌مانده ممکن است از بین برود\n• برای بازگرداندن دسترسی باید دوباره خرید کنید\n\nتوصیه می‌کنیم ابتدا با www.toufik.bendjeddah@gmail.com تماس بگیرید';
+      'اگر نزد بانک خود بازگردانی پرداخت (اختلاف) را آغاز کنید:\n• دسترسی پرو شما فوراً تعلیق می‌شود\n• حساب شما علامت‌گذاری می‌شود\n• اعتبار باقی‌مانده ممکن است از بین برود\n• برای بازگرداندن دسترسی باید دوباره خرید کنید\n\nتوصیه می‌کنیم ابتدا با toufik.bendjeddah@gmail.com تماس بگیرید';
 
   @override
   String get refundS6Title => '۶. دوره آزمایشی رایگان';
@@ -1487,7 +1487,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'برای درخواست بازپرداخت:\nایمیل: www.toufik.bendjeddah@gmail.com\nزمان پاسخ: حداکثر ۴۸ ساعت\n\nلطفاً موارد زیر را بنویسید:\n• شناسه سفارش\n• دلیل بازپرداخت\n• تصاویر در صورت وجود';
+      'برای درخواست بازپرداخت:\nایمیل: toufik.bendjeddah@gmail.com\nزمان پاسخ: حداکثر ۴۸ ساعت\n\nلطفاً موارد زیر را بنویسید:\n• شناسه سفارش\n• دلیل بازپرداخت\n• تصاویر در صورت وجود';
 
   @override
   String get onboardTitle => 'شروع کار';

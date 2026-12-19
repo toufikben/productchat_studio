@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -58,6 +59,58 @@ void main() {
       expect(at, greaterThan(0));
       expect(AppConstants.supportEmail.substring(at + 1),
           isNot(contains(' ')));
+    });
+
+    test('the support address is a mailbox, not a mangled URL', () {
+      // A bulk replace once rewrote the domain inside the address and yielded
+      // `www.<name>@gmail.com`. Nobody notices: the field still contains an `@`
+      // and `mailto:` still launches a mail app, so every support request went
+      // to a mailbox that never existed and silently bounced.
+      final local = AppConstants.supportEmail.split('@').first;
+      expect(local.startsWith('www.'), isFalse,
+          reason: 'the local part carries a scheme, so the address is mangled');
+      expect(local.contains(':'), isFalse);
+      expect(local.contains('/'), isFalse);
+      expect(RegExp(r'^[A-Za-z0-9._%+-]+$').hasMatch(local), isTrue,
+          reason: 'not a valid local part: $local');
+      expect(
+          RegExp(r'^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$')
+              .hasMatch(AppConstants.supportEmail.split('@').last),
+          isTrue,
+          reason: 'not a valid mail domain');
+    });
+
+    test('every locale advertises the same support mailbox', () {
+      // The ARBs restate the address in the refund policy copy. When the
+      // constant moved, the translations kept the old string, so users in 15
+      // locales were still told to write to a dead mailbox.
+      //
+      // Only the keys that actually carry the support address are checked:
+      // the feedback form's hint text is a localised placeholder (`du@beispiel.de`,
+      // `tu@ejemplo.com`, ...) and is meant to differ per locale.
+      const mailboxKeys = ['refundS5Body', 'refundS7Body'];
+      final support = AppConstants.supportEmail;
+      final offenders = <String>[];
+
+      for (final entity in Directory('lib/l10n').listSync()) {
+        if (entity is! File || !entity.path.endsWith('.arb')) continue;
+        final messages =
+            jsonDecode(entity.readAsStringSync()) as Map<String, dynamic>;
+        for (final key in mailboxKeys) {
+          final value = messages[key];
+          if (value is! String) continue;
+          for (final m
+              in RegExp(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
+                  .allMatches(value)) {
+            if (m.group(0) != support) {
+              offenders.add('${entity.path} $key -> ${m.group(0)}');
+            }
+          }
+        }
+      }
+      expect(offenders, isEmpty,
+          reason: 'locales ship a mailbox the constant does not:\n'
+              '${offenders.join('\n')}');
     });
   });
 

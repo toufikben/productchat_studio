@@ -13,7 +13,7 @@ proposed in `docs/PRICING.md`; the listing text below matches them.
 | Tags | Photo editor, Product photos, Background remover, AI tools |
 | Contains ads | No |
 | Content rating target | Everyone (photo editor; no user-generated content sharing, no chat with strangers) |
-| Contact email | `www.toufik.bendjeddah@gmail.com` (entered in Store settings) |
+| Contact email | `toufik.bendjeddah@gmail.com` (entered in Store settings) |
 | Privacy policy URL | `https://toufikben.github.io/productchat-policy/` (live, saved in App content) |
 
 ## Short description (≤80 chars)

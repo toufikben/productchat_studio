@@ -1473,7 +1473,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get refundS5Body =>
-      'Jika Anda mengajukan chargeback (sengketa) ke bank:\n• Akses Pro Anda langsung ditangguhkan\n• Akun Anda akan ditandai\n• Sisa kredit dapat hangus\n• Pembelian ulang diperlukan untuk memulihkan akses\n\nKami sarankan menghubungi kami dulu di www.toufik.bendjeddah@gmail.com';
+      'Jika Anda mengajukan chargeback (sengketa) ke bank:\n• Akses Pro Anda langsung ditangguhkan\n• Akun Anda akan ditandai\n• Sisa kredit dapat hangus\n• Pembelian ulang diperlukan untuk memulihkan akses\n\nKami sarankan menghubungi kami dulu di toufik.bendjeddah@gmail.com';
 
   @override
   String get refundS6Title => '6. Uji Coba Gratis';
@@ -1487,7 +1487,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get refundS7Body =>
-      'Untuk permintaan pengembalian dana:\nEmail: www.toufik.bendjeddah@gmail.com\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada';
+      'Untuk permintaan pengembalian dana:\nEmail: toufik.bendjeddah@gmail.com\nWaktu tanggapan: dalam 48 jam\n\nSertakan:\n• ID pesanan Anda\n• Alasan pengembalian\n• Tangkapan layar jika ada';
 
   @override
   String get onboardTitle => 'Memulai';
