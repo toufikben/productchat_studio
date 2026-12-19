@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:productchat_studio/features/chat/chat_controller.dart';
+import 'package:productchat_studio/l10n/app_localizations_en.dart';
 import 'package:productchat_studio/models/edit_request.dart';
 import 'package:productchat_studio/services/ai_service.dart';
 import 'package:productchat_studio/services/billing_service.dart';
@@ -32,8 +33,12 @@ void main() {
       const EditRequest(op: EditOp.removeBg),
     );
 
+    final en = AppLocalizationsEn();
     expect(result.ok, isFalse);
-    expect(result.error, contains('Select an image'));
+    // The controller answers from the ARB, so the assertion is against the
+    // shipped English string rather than a phrase the code used to hard-code.
+    expect(result.error, en.chatSelectImage);
+    expect(result.error, isNot(contains('image path')));
   });
 
   test('chat conversational edit requires a real mask', () async {
@@ -42,8 +47,9 @@ void main() {
       const EditRequest(op: EditOp.inpaint),
     );
 
+    final en = AppLocalizationsEn();
     expect(result.ok, isFalse);
-    expect(result.error, contains('mask'));
+    expect(result.error, en.chatMaskRequired);
   });
 
   test('Pro chat conversational edit rejects a missing mask before native code', () async {
@@ -58,9 +64,10 @@ void main() {
       const EditRequest(op: EditOp.inpaint),
     );
 
+    final en = AppLocalizationsEn();
     expect(result.ok, isFalse);
     expect(result.outputPath, isNull);
-    expect(result.error, contains('mask'));
+    expect(result.error, en.chatMaskRequired);
   });
 
   test('every operation is either dispatched or explicitly delegated', () {

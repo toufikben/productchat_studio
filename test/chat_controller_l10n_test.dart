@@ -5,6 +5,7 @@ import 'package:productchat_studio/l10n/app_localizations_ar.dart';
 import 'package:productchat_studio/l10n/app_localizations_en.dart';
 import 'package:productchat_studio/models/edit_request.dart';
 import 'package:productchat_studio/services/billing_service.dart';
+import 'package:productchat_studio/services/error_l10n.dart';
 import 'package:productchat_studio/services/error_messages.dart';
 import 'package:productchat_studio/services/storage_service.dart';
 
