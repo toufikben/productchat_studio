@@ -6,8 +6,8 @@ class AppConstants {
   /// These used to be hand-maintained (`1.0.2` / `3`) while `pubspec.yaml` said
   /// `1.0.5+6`, so a user running the released build was told they were on
   /// 1.0.2. They must be bumped together with `pubspec.yaml`; CI asserts it.
-  static const appVersion = '1.0.5';
-  static const buildNumber = 6;
+  static const appVersion = '1.0.6';
+  static const buildNumber = 7;
 
   /// The public policy page.
   ///
