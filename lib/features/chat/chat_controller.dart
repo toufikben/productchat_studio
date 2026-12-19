@@ -75,6 +75,24 @@ class ChatController extends StateNotifier<ChatState> {
     _init();
   }
 
+  /// What the assistant says when an edit produced nothing.
+  ///
+  /// [reason] is the classified service error, already worded in the user's
+  /// language; it falls back to the generic sentence. The refund clause is
+  /// appended only when a refund actually happened: the old reply said
+  /// "(refunded)" unconditionally, so a free user whose operation never charged
+  /// anything was told their credits came back.
+  static String failureReply({
+    required bool refunded,
+    required AppLocalizations l10n,
+    String? reason,
+  }) {
+    final sentence = (reason == null || reason.trim().isEmpty)
+        ? l10n.chatEditFailed
+        : reason;
+    return refunded ? '$sentence ${l10n.creditsRefunded}' : sentence;
+  }
+
   /// The strings the controller writes into the conversation.
   ///
   /// Every message this controller produces used to be a hard-coded English
@@ -95,7 +113,11 @@ class ChatController extends StateNotifier<ChatState> {
   }
 
   final BillingService _billing;
-  final _gate = OperationGate();
+  // Must share `_billing`: an injected service used to be ignored here, so the
+  // gate decided against the app-wide singleton while the rest of the
+  // controller charged the injected one. Same object in production, two
+  // different answers in a test or a preview.
+  late final _gate = OperationGate(billing: _billing);
   final _border = BorderCutService();
   final _seika = SeikaService();
   final _ai = AiService();
@@ -269,9 +291,9 @@ class ChatController extends StateNotifier<ChatState> {
           cost: cost,
           chargedFree: chargedFree,
         );
-        // Two sentences: what happened, and what came back. The old reply was
-        // built from `res.error` - service-layer English, untranslatable -
-        // followed by a hard-coded "(refunded)" even when nothing was charged.
+        // A sentence: what happened, and what came back. The old reply appended
+        // a hard-coded "(refunded)" even when nothing was charged, and left
+        // `res.error` - service-layer English - nowhere at all.
         final refunded = (isPro && charged && cost > 0) || chargedFree;
         state = state.copyWith(
           credits: _billing.credits,
@@ -280,9 +302,13 @@ class ChatController extends StateNotifier<ChatState> {
             ...state.messages,
             ChatMessage(
               role: 'assistant',
-              text: refunded
-                  ? '${_l10n.chatEditFailed} ${_l10n.creditsRefunded}'
-                  : _l10n.chatEditFailed,
+              text: failureReply(
+                refunded: refunded,
+                l10n: _l10n,
+                reason: (res.error == null || res.error!.trim().isEmpty)
+                    ? null
+                    : localisedError(res.error, _l10n),
+              ),
             ),
           ],
         );

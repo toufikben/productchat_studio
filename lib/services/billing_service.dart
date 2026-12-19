@@ -401,10 +401,24 @@ class BillingService extends ChangeNotifier {
     return known[id] ?? 0.0;
   }
 
+  /// Detaches the purchase stream but does **not** mark the notifier disposed.
+  ///
+  /// Riverpod's `ChangeNotifierProvider` disposes the notifier it handed out
+  /// when its `ProviderScope` is torn down, and `billingProvider` hands out the
+  /// process-wide [billingService] singleton. Calling `super.dispose()` there
+  /// marked the singleton dead, so the *next* scope to read it threw
+  /// `A BillingService was used after being disposed`: a second
+  /// `ProviderContainer` (test/free_quota_provider_test.dart), a rebuilt tree,
+  /// or a hot restart - after which the credits pill, the paywall and
+  /// `BillingService.freeQuota` were all unusable for the rest of the process.
+  ///
+  /// Keeping the notifier live is safe: the element removes its own listener
+  /// before calling this, the only other resource is the purchase stream, and
+  /// [init] re-subscribes when it runs again.
   @override
   void dispose() {
     _subscription?.cancel();
-    super.dispose();
+    _subscription = null;
   }
 }
 

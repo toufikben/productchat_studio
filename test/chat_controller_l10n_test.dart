@@ -93,7 +93,8 @@ void main() {
       imagePath: '/tmp/product.png',
     );
 
-    final result = await controller.dispatch(const EditRequest(op: EditOp.inpaint));
+    final result =
+        await controller.dispatch(const EditRequest(op: EditOp.inpaint));
 
     expect(result.ok, isFalse);
     expect(result.error, AppLocalizationsAr().chatMaskRequired);
@@ -106,12 +107,29 @@ void main() {
       imagePath: '/tmp/product.png',
     );
 
-    final result = await controller.dispatch(
-      const EditRequest(op: EditOp.conversational, prompt: 'make it pop'),
-    );
+    // A mask is supplied so the refusal comes from the offline branch rather
+    // than from the missing-mask guard in front of it.
+    final result = await controller.dispatch(EditRequest(
+      op: EditOp.conversational,
+      prompt: 'make it pop',
+      params: const {'maskPath': '/tmp/mask.png'},
+    ));
 
     expect(result.ok, isFalse);
     expect(result.error, AppLocalizationsAr().chatConversationUnsupported);
+  });
+
+  test('the failure reply mentions the refund only when one happened', () {
+    // The old reply appended "(refunded)" unconditionally, including on the
+    // free path where the operation never charged anything, so the user was
+    // told credits came back that never left.
+    final ar = AppLocalizationsAr();
+    expect(ChatController.failureReply(refunded: false, l10n: ar),
+        ar.chatEditFailed);
+    expect(ChatController.failureReply(refunded: true, l10n: ar),
+        '${ar.chatEditFailed} ${ar.creditsRefunded}');
+    expect(ChatController.failureReply(refunded: true, l10n: ar),
+        isNot(ChatController.failureReply(refunded: false, l10n: ar)));
   });
 
   test('the failure reply is translated, and the done reply carries the time',

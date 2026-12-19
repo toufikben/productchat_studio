@@ -991,7 +991,6 @@
   "chatDoneIn": "Done in {ms} ms",
   "@chatDoneIn": {"placeholders": {"ms": {"type": "int"}}},
   "chatEditFailed": "Could not finish that edit.",
-  "@chatEditFailed": {"placeholders": {"credits": {"type": "String"}}},
   "chatConversationUnsupported": "Conversational editing is not available offline. Use the local editor tools instead.",
   "chatMaskRequired": "Draw over the area you want to change first.",
   "chatBatchUnsupported": "Batch editing is not available here. Open Batch from the menu instead."

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:productchat_studio/core/constants.dart';
 import 'package:productchat_studio/services/billing_service.dart';
 import 'package:productchat_studio/services/free_quota_service.dart';
 import 'package:productchat_studio/services/storage_service.dart';
@@ -49,6 +50,7 @@ void main() {
     // The chat controller charges through `billing.freeQuota`, not through the
     // provider, so the view has to mirror the service rather than shadow it.
     await billing.freeQuota.consume();
+    container.invalidate(freeQuotaProvider);
 
     expect(container.read(freeQuotaProvider).remaining, before - 1);
   });
@@ -61,10 +63,33 @@ void main() {
     addTearDown(container.dispose);
 
     await billing.freeQuota.consume();
+    container.invalidate(freeQuotaProvider);
     final charged = container.read(freeQuotaProvider).remaining;
     await billing.freeQuota.refundOne();
+    container.invalidate(freeQuotaProvider);
 
     expect(container.read(freeQuotaProvider).remaining, charged + 1,
         reason: 'a failed edit gives its slot back, and the pill must say so');
+  });
+
+  test('the live mirror updates without a rewatch', () async {
+    // The pill watches continuously, so the view has to push the new value
+    // through its own `state` when the service moves - a stale mirror would
+    // leave "26/30" on screen after the user had spent one.
+    final billing = freshBilling();
+    final container = ProviderContainer(
+      overrides: [billingProvider.overrideWith((ref) => billing)],
+    );
+    addTearDown(container.dispose);
+
+    final seen = <int>[];
+    container.listen(freeQuotaProvider, (_, next) => seen.add(next.remaining),
+        fireImmediately: true);
+
+    await billing.freeQuota.consume();
+
+    expect(seen.first, AppConstants.freeMonthlyQuota);
+    expect(seen.last, AppConstants.freeMonthlyQuota - 1,
+        reason: 'the view must mirror the service, not snapshot it');
   });
 }
