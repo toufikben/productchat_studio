@@ -852,6 +852,44 @@ if [ "$DRIVEN" -eq 0 ]; then
   exit 1
 fi
 say "sweep complete: $DRIVEN feature result screen(s) captured"
+
+# --- Free-tier assertions ------------------------------------------------
+# The billing bypass is OFF in this build, so the operation had to spend one of
+# the monthly allowance and the file it produced had to be branded. Without
+# these two checks the group proves only that Remove BG still runs - which is
+# what every other group already proves on the Pro path.
+if [ "${FREE_TIER:-0}" = "1" ]; then
+  FAILED=0
+
+  # `_settle` deletes the raw output once the watermark replaced it, so the
+  # only picture a Free user is left with carries the suffix. A build that
+  # skipped the branding leaves a plain output file here.
+  branded=$(find "$OUT" -type f -name '*_free_watermarked_*' 2>/dev/null | head -3)
+  if [ -z "$branded" ]; then
+    say "FAIL(free): no watermarked output was written - the Free tier was not charged or not branded"
+    FAILED=1
+  else
+    for f in $branded; do say "  branded output: $(basename "$f")"; done
+  fi
+
+  # The allowance is the other half of the Free contract. It is stored by
+  # shared_preferences as `flutter.free_quota_used`; a zero after a successful
+  # operation means the operation was free, which is exactly the bug the bypass
+  # used to hide.
+  prefs=$(adb shell run-as "$PKG" cat shared_prefs/FlutterSharedPreferences.xml 2>/dev/null < /dev/null | tr -d '\r')
+  used=$(printf '%s' "$prefs" | sed -n 's/.*name="flutter\.free_quota_used" value="\([0-9]*\)".*/\1/p' | head -1)
+  say "  free_quota_used after sweep: ${used:-unreadable}"
+  if [ -z "${used:-}" ]; then
+    say "FAIL(free): could not read the allowance, so the charge is unproven"
+    FAILED=1
+  elif [ "$used" -lt 1 ]; then
+    say "FAIL(free): the allowance is untouched - a Free operation was not charged"
+    FAILED=1
+  fi
+
+  if [ "$FAILED" -ne 0 ]; then exit 1; fi
+  say "free tier verified: branded output and a spent allowance"
+fi
 # NOTE: this workflow needs the repo PUBLIC (or paid Actions minutes) - a private repo on the free plan fails every job at billing before starting.
 # tap_to_select now unzips via a manual LFH walk (see MagicTouchChannel) - this run verifies it end-to-end.
 # person_cutout compositing moved to a background isolate (ANR fix) - this run verifies it.

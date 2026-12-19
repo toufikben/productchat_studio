@@ -86,6 +86,26 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 2
+      # The same app with the billing bypass OFF - the tier every real user
+      # starts on. Every other job here builds with DEV_UNLIMITED=true, which
+      # skips the monthly allowance and the watermark entirely, so the one path
+      # a paying customer never takes was the only path CI ever took. The
+      # `free` group below drives this APK instead.
+      - name: Build Free-tier debug APK (bypass off)
+        run: |
+          flutter build apk --debug --dart-define=DEV_UNLIMITED=false || {
+            sleep 45
+            flutter build apk --debug --dart-define=DEV_UNLIMITED=false
+          }
+          cp build/app/outputs/flutter-apk/app-debug.apk /tmp/app-debug-free.apk
+          ls -l /tmp/app-debug-free.apk
+      - name: Upload Free-tier APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-x86-free-${{ github.sha }}
+          path: /tmp/app-debug-free.apk
+          if-no-files-found: error
+          retention-days: 2
 
   unit-tests:
     name: Unit tests
@@ -148,6 +168,20 @@ jobs:
           - group: empty
             only: remove_bg
             stage_models: '0'
+          # The tier every real user starts on, with the billing bypass OFF.
+          # `empty` proved the just-in-time install works; this proves the other
+          # half of the gate - the monthly allowance and the watermark - which
+          # no other job can reach while it builds with DEV_UNLIMITED=true.
+          # `FREE_TIER=1` makes the harness assert the branding landed instead of
+          # quietly passing on a picture that was never charged or marked.
+          - group: free
+            only: remove_bg
+            stage_models: '1'
+            free_tier: '1'
+            # Artifact suffix, so the matrix names the APK it drives instead of
+            # an expression deciding it - an absent key renders empty here,
+            # which is what every other group wants.
+            apk_variant: 'free-'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -157,7 +191,10 @@ jobs:
       - name: Download x86_64 APK
         uses: actions/download-artifact@v4
         with:
-          name: app-debug-x86-${{ github.sha }}
+          # The Free-tier group drives the build with the billing bypass OFF.
+          # Same code, same fixtures, different compile-time tier - so a
+          # difference in outcome is the tier and nothing else.
+          name: app-debug-x86-${{ matrix.apk_variant }}${{ github.sha }}
       - name: Collect REAL fixtures
         # Same real photographs the phone sweep used (docs/evidence/fixtures-real),
         # so an emulator result here is comparable to the device result.
@@ -206,6 +243,7 @@ jobs:
           FIXTURES_DIR: ci-fixtures
           ONLY: ${{ matrix.only }}
           STAGE_MODELS: ${{ matrix.stage_models || '1' }}
+          FREE_TIER: ${{ matrix.free_tier || '0' }}
         with:
           api-level: 34
           target: google_apis
