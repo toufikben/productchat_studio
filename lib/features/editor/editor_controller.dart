@@ -85,11 +85,24 @@ class EditorState {
           bool? showBefore,
           bool? busy,
           String? readText,
-          bool clearReadText = false}) =>
+          bool clearReadText = false,
+          bool clearError = false}) =>
       EditorState(
           imagePath: imagePath ?? this.imagePath,
           originalPath: originalPath ?? this.originalPath,
-          error: error,
+          // Carried forward, not dropped.
+          //
+          // This used to be `error: error`, which meant *every* copyWith
+          // erased the error along with the fields it was not given. `_apply`
+          // sets the failure message and then clears `busy` in its `finally`,
+          // so the message was gone before the frame that would have drawn it.
+          // Every failed operation on a released build therefore looked like a
+          // button that did nothing: spinner, then silence. Measured on the
+          // phone Dec 2026 for Remove BG, Shadow and Enhance.
+          //
+          // Clearing is now explicit and opt-in ([clearError]), which is what
+          // the successful paths and the next attempt want.
+          error: clearError ? null : (error ?? this.error),
           history: history ?? this.history,
           historyIndex: historyIndex ?? this.historyIndex,
           texts: texts ?? this.texts,
@@ -121,7 +134,7 @@ class EditorController extends StateNotifier<EditorState> {
       return;
     }
 
-    state = state.copyWith(busy: true);
+    state = state.copyWith(busy: true, clearError: true);
     try {
       final result = await _gate.run(path, op, params: params);
       if (result.ok && result.outputPath != null) {
@@ -131,6 +144,16 @@ class EditorController extends StateNotifier<EditorState> {
         // so it cannot translate. The editor screen classifies and words it.
         state = state.copyWith(error: result.error ?? errFallbackToken);
       }
+    } catch (e) {
+      // A throw used to leave the editor silent: `finally` cleared `busy` and
+      // the exception went to the zone handler, which on a release build is not
+      // wired to any surface. Whatever the gate did not catch, the user is
+      // told about here.
+      //
+      // `e.toString()` is the raw text, not a sentence, for the same reason as
+      // above: the screen classifies it. classifyError passes unknown text
+      // through untouched, so nothing here needs wording.
+      state = state.copyWith(error: 'ERR_EXCEPTION: $e');
     } finally {
       if (mounted) state = state.copyWith(busy: false);
     }
@@ -228,7 +251,7 @@ class EditorController extends StateNotifier<EditorState> {
       return;
     }
 
-    state = state.copyWith(busy: true);
+    state = state.copyWith(busy: true, clearError: true);
     try {
       final result = await _gate.run(path, EditOp.readLabel);
       if (!result.ok || result.outputPath == null) {
@@ -242,6 +265,8 @@ class EditorController extends StateNotifier<EditorState> {
       state = state.copyWith(
         readText: await File(result.outputPath!).readAsString(),
       );
+    } catch (e) {
+      state = state.copyWith(error: 'ERR_EXCEPTION: $e');
     } finally {
       if (mounted) state = state.copyWith(busy: false);
     }
