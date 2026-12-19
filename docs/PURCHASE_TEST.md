@@ -1,6 +1,6 @@
 # اختبار الشراء على مسار الاختبار الداخلي (Internal testing)
 
-> **الحالة الحية (19 ديسمبر 2026):** الإصدار **1.0.5 (versionCode 6)** متاح
+> **الحالة الحية (19 ديسمبر 2026):** الإصدار **1.0.6 (versionCode 7)** متاح
 > للمختبِرين الداخليين على `com.productchat.aiphotostudio`.
 > - رابط الانضمام: https://play.google.com/apps/internaltest/4701618017630635666
 > - قائمة المختبِرين المختارة: `toufik155@gmail.com` (تضم
@@ -31,7 +31,7 @@
 | بناء AAB موقّع بمفتاح الرفع الحقيقي | ✅ `build-release-aab.yml` (CI، سبق نجاحه) |
 | التحقق من بصمة الشهادة قبل البناء | ✅ خطوة `Verify release signing identity` |
 | حزم رموز إزالة التشويش للتحليلات | ✅ `android-symbols` |
-| رفع إلى مسار داخلي | ✅ `play-internal.yml` نجح (Run 50234891576) — 1.0.5+6 على internal |
+| رفع إلى مسار داخلي | ✅ `play-internal.yml` نجح (Run 50464369596) — **1.0.6+7** على internal، edit `10547374491514213760` |
 | حساب خدمة للنشر | ✅ `productchat-publisher@github-actions-503320.iam.gserviceaccount.com` ومضاف في Play Console، والمفتاح في سر `PLAY_SERVICE_ACCOUNT_JSON` |
 | إنشاء منتجات الفوترة داخل Play Console | ✅ الستة موجودة ونشطة، والأسعار صُحّحت عبر API |
 | الشراء الفعلي واختبار الاستحقاق | ⛔ يدوي (هذا الملف) |
